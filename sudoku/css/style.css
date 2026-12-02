@@ -249,8 +249,8 @@
   font-weight: 800;
 }
 
-.sdk-cell--label {
-  padding-block-start: 29%;
+.sdk-grid--cages .sdk-cell-value {
+  transform: translateY(calc(8cqi / var(--span)));
 }
 
 .sdk-cell-notes {

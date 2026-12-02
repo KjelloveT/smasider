@@ -36,7 +36,7 @@
     const labels = Sudoku.draw.labelCells(puzzle);
     const active = new Map();
     let art;
-    const grid = el('div', 'sdk-grid');
+    const grid = el('div', 'sdk-grid' + (labels.size ? ' sdk-grid--cages' : ''));
     grid.setAttribute('role', 'grid');
     grid.setAttribute('aria-label', label(puzzle));
     host.replaceChildren(grid);
