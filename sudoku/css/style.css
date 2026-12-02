@@ -364,8 +364,8 @@
 
 .sdk-a4 {
   position: relative;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: clamp(9px, 2vw, 18px);
   width: min(100%, 210mm);
   padding: clamp(10px, 4vw, 12mm);
@@ -404,10 +404,26 @@
   width: min(100%, 183mm);
 }
 
-.sdk-page-number {
-  margin: 5px 0 0;
-  text-align: right;
+.sdk-sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: auto;
   font-size: .85rem;
+}
+
+.sdk-sheet-credit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.sdk-sheet-credit img {
+  display: block;
+  width: auto;
+  height: 24px;
 }
 
 @media (max-width: 810px) {
@@ -499,8 +515,13 @@
   .sdk-a4--with-rule .sdk-sheet-puzzle .sdk-rendered-board {
     width: 116mm;
   }
-  .sdk-page-number {
+  .sdk-sheet-footer {
     position: absolute;
-    inset: auto 13mm 8mm auto;
+    inset: auto 13mm 8mm;
+    margin: 0;
+    font-size: 9.5pt;
+  }
+  .sdk-sheet-credit img {
+    height: 7mm;
   }
 }
