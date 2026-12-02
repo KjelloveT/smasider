@@ -18,32 +18,43 @@ const out = join(__dirname, '../data');
 
 const answers = ('blome brett drake drikk drope farge feber ferje fiske flake flaum flint fluge frost fugle gjere glans grein grine grøft halte halde halde henge heste hjarte hjelp hytte jakke kaste kjole klage knute korga krone kvern lampe lande lomme lukke lyfte matte mjuke mørke notat omveg piske plask plage plikt pose? prakt rakne ringe roleg sanke sekke skape skare skinn skjørt skule sleng smake smile spele stige stokk storm stram tanke teppe tiger trapp trave trega trive trone trøye tru? tulip tur? tvers ugler varde vaske velte verse vills vinge ønske').split(' ');
 const guessWords = ('stein runde gamle høgde plass brann mjølk sumar grise bruka fylle skift kloss frukt verdi hobby kross snøre snøgt vante bilet handa mjuke grynt riste klokt glimt tufta fjord snart glade klage draum gløtt frost kvite varme brett malte kiste brunt strid tynga fulla glise blyet ordet kleda borna stiar tilja kritt torsk styrt månen målar flokk tusen krans blaut tunge våren roleg romma eplet tavla potet tenne båten').split(' ');
+const guessPool = guessWords.filter(word => dictionary.includes(word));
+
+function duldordClues(answer, seed, maxGreen) {
+  if (!dictionary.includes(answer)) return null;
+  const random = Vy.rng(seed);
+  const patterns = new Map(guessPool.filter(guess => guess !== answer).map(guess => {
+    const marks = DuldordState.scoreGuess(guess, answer);
+    return [guess, { key: marks.join(','), green: marks.flatMap((mark, index) => mark === 'correct' ? [index] : []) }];
+  }));
+  const firstRows = new Map();
+  for (let attempt = 0; attempt < 72; attempt++) {
+    const rows = [];
+    let matches = dictionary;
+    let greens = new Set();
+    for (const guess of Vy.shuffle([...patterns.keys()], random)) {
+      const { key, green } = patterns.get(guess);
+      const marked = new Set([...greens, ...green]);
+      if (marked.size > maxGreen) continue;
+      const next = (rows.length === 0 && firstRows.has(guess)) ? firstRows.get(guess)
+        : matches.filter(word => DuldordState.scoreGuess(guess, word).join(',') === key);
+      if (!rows.length) firstRows.set(guess, next);
+      if (next.length === matches.length || (rows.length < 3 && next.length < 2)) continue;
+      if (rows.length === 3 && next.length !== 1) continue;
+      rows.push(guess);
+      greens = marked;
+      matches = next;
+      if (rows.length === 4) return { answer, guesses: rows };
+    }
+  }
+  return null;
+}
 
 function duldordBank() {
-  const guesses = guessWords.filter(word => dictionary.includes(word));
-  const pattern = (guess, answer) => DuldordState.scoreGuess(guess, answer).join(',');
   const bank = [];
   for (const [index, answer] of [...new Set(answers)].entries()) {
-    if (!dictionary.includes(answer)) continue;
-    const random = Vy.rng(1315 + index * 37);
-    for (let attempt = 0; attempt < 40; attempt++) {
-      const four = [];
-      let matches = dictionary;
-      for (const guess of Vy.shuffle(guesses, random)) {
-        if (guess === answer) continue;
-        const colours = pattern(guess, answer);
-        const next = matches.filter(word => pattern(guess, word) === colours);
-        if (next.length === matches.length || (four.length < 3 && next.length < 2)) continue;
-        if (four.length === 3 && next.length !== 1) continue;
-        four.push(guess);
-        matches = next;
-        if (four.length === 4) break;
-      }
-      if (four.length === 4) {
-        bank.push({ answer, guesses: four });
-        break;
-      }
-    }
+    const puzzle = duldordClues(answer, 1315 + index * 37, 2);
+    if (puzzle) bank.push(puzzle);
     if (bank.length === 35) break;
   }
   assert.equal(bank.length, 35, 'Finn fleire eintydige Duldord.');
@@ -85,7 +96,7 @@ function flagBank() {
     ['NO', 'Noreg'], ['JP', 'Japan'], ['GR', 'Hellas'], ['BR', 'Brasil'], ['IN', 'India'],
     ['SE', 'Sverige'], ['ZA', 'Sør-Afrika'], ['CN', 'Kina'], ['DE', 'Tyskland'], ['CA', 'Canada'],
     ['EG', 'Egypt'], ['VN', 'Vietnam'], ['HR', 'Kroatia'], ['KR', 'Sør-Korea'], ['MA', 'Marokko'],
-    ['AL', 'Albania'], ['NG', 'Nigeria'], ['KE', 'Kenya'], ['GH', 'Ghana'], ['BW', 'Botswana']
+    ['AL', 'Albania'], ['NG', 'Nigeria'], ['KE', 'Kenya'], ['GH', 'Ghana'], ['BW', 'Botswana'], ['NP', 'Nepal']
   ];
   mkdirSync(join(out, 'flagg'), { recursive: true });
   return selected.map(([code, name]) => {
@@ -128,9 +139,36 @@ const english = [
   ['tannkrem', 'toothpaste'], ['torden', 'thunder'], ['kompass', 'compass']
 ];
 
+function examples(sudoku, flag) {
+  const duldord = duldordClues('banan', 420, 3);
+  assert.ok(duldord);
+  const math = Sudoku.generate('math4', 'medium', 812, { excluded: new Set(sudoku.map(Sudoku.puzzles.fingerprint)) });
+  assert.ok(math);
+  const emptyCells = math.givens.flatMap((number, index) => number ? [] : [index]).slice(0, 2);
+  math.givens = math.solution.map((number, index) => emptyCells.includes(index) ? 0 : number);
+  const board = [
+    ['🍓', 'jordbær'], ['🐝', 'bie'], ['🐟', 'fisk'],
+    ['🌙', 'måne'], ['🍐', 'pære'], ['🥁', 'tromme'],
+    ['🍂', 'lauv'], ['🐿️', 'ekorn'], ['🍞', 'brød']
+  ];
+  return {
+    tidvis: { time: { h: 3, m: 15 }, options: ['03:00', '03:15', '04:15', '03:45'], answer: '03:15' },
+    ordaklok: { prompt: 'stol', answer: 'chair' },
+    duldord,
+    ordsmia: { letters: [...'pylapar'], answer: 'paraply' },
+    sudoku: math,
+    talsmia: { form: ['(', null, '+', null, ')', '×', null], target: 12, tiles: [4, 2, 5, 1, 6], used: [1, 5, 2] },
+    vidfaren: { ...flag, answer: flag.name, options: ['Noreg', 'Japan', 'Nepal', 'India'] },
+    frodebrett: { question: 'Kva heiter den raude planeten?', answer: 'Mars', options: ['Venus', 'Mars', 'Jupiter', 'Jorda'] },
+    kims: { board, hidden: [1, 4, 8], tiles: [board[4], ['🪵', 'ved'], board[8], ['🧺', 'korg'], board[1], ['🌷', 'tulipan']] }
+  };
+}
+
+const flags = flagBank();
+const sudoku = sudokuBank();
 const bank = {
   app: 'dagens-utfordring', version: 1,
-  duldord: duldordBank(), anagrams: anagramBank(), sudoku: sudokuBank(),
-  flags: flagBank(), english, quiz: quizBank()
+  duldord: duldordBank(), anagrams: anagramBank(), sudoku,
+  flags: flags.slice(0, -1), english, quiz: quizBank(), examples: examples(sudoku, flags.at(-1))
 };
 writeFileSync(join(out, 'oppgavebank.json'), JSON.stringify(bank, null, 2) + '\n');

@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  function controls(bank, slots, tray, initial, onChange) {
+  function controls(bank, slots, tray, initial, onChange, classify) {
     let values = initial.slice();
     let picked = -1;
     let dragged = -1;
@@ -33,16 +33,16 @@
     }
 
     function place(index, tile) {
+      picked = -1;
+      if (values[index] === tile) {
+        paint();
+        return;
+      }
       const next = values.map(value => value === tile ? -1 : value);
       next[index] = tile;
-      picked = -1;
-      update(next);
-    }
-
-    function update(next) {
       values = next;
       paint();
-      onChange(next.slice());
+      onChange(next.slice(), index);
     }
 
     function paint() {
@@ -52,8 +52,11 @@
       });
       slots.forEach((button, index) => {
         const tile = bank[values[index]];
+        const mark = classify?.(values[index], index);
+        const status = { correct: ', rett plassert', wrong: ', galen plassering' }[mark] ?? '';
         button.textContent = tile?.[0] ?? '·';
-        button.setAttribute('aria-label', button.dataset.slot + ', ' + (tile?.[1] ?? 'tom'));
+        button.dataset.mark = mark ?? '';
+        button.setAttribute('aria-label', button.dataset.slot + ', ' + (tile?.[1] ?? 'tom') + status);
         button.draggable = !!tile;
       });
     }

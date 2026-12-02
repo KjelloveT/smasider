@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="/_resources/vyrdepil-design/vyrde.png" sizes="any">
     <link rel="apple-touch-icon" href="/_resources/vyrdepil-design/vyrde.png">
 <link rel="stylesheet" href="css/vyrdepil-design.css?v=1.9">
-    <link rel="stylesheet" href="css/vyrdepil-home.css?v=13">
+    <link rel="stylesheet" href="css/vyrdepil-home.css?v=14">
     <script src="js/vyrdepil-icons.js" defer></script>
     <script src="js/vyrdepil-storage.js?v=2" defer></script>
     <script src="js/vyrdepil-bragd.js?v=5" defer></script>
@@ -26,36 +26,38 @@
 
     <main id="main" class="vp-shell vp-home-main">
 
-        <section class="vp-panel vp-home-challenge" aria-labelledby="dailyTitle">
-            <div class="vp-decor vp-decor--grain" aria-hidden="true"></div>
-            <div class="vp-content vp-home-challenge-content">
-                <div>
-                    <h1 class="vp-heading" id="dailyTitle">Dagens utfordring</h1>
-                    <p>Seks oppgåver frå Vyrdepil på tid. Eitt forsøk om dagen.</p>
-                    <a class="vp-button vp-button--primary" id="dailyChallengeLink" href="dagens-utfordring/">
-                        <span data-icon="timer" aria-hidden="true"></span>
-                        <span id="dailyChallengeLabel">Start dagens utfordring</span>
-                    </a>
-                </div>
-                <div class="vp-home-challenge-logos" aria-hidden="true">
-                    <img src="_resources/vyrdepil-design/logos/duldord-mala.png" width="72" height="72" alt="">
-                    <img src="_resources/vyrdepil-design/logos/tidvis-mala.png" width="72" height="72" alt="">
-                    <img src="_resources/vyrdepil-design/logos/frodebrett-question-grid.png" width="72" height="72" alt="">
-                    <img src="_resources/vyrdepil-design/logos/talsmia-number-forge.png" width="72" height="72" alt="">
-                </div>
-            </div>
-        </section>
         <section class="vp-home-hero-layout" aria-labelledby="homeTitle">
-            <div class="vp-hero-stage vp-home-hero-stage">
-                <div class="vp-hero vp-home-hero">
-                    <div class="vp-hero-content vp-hero-content--app vp-home-hero-content">
-                        <img class="vp-hero-logo" data-vp-mascot src="_resources/vyrdepil-design/vyrde.png" width="384" height="384" alt="" fetchpriority="high">
-                        <div class="vp-hero-copy">
-                            <h2 id="homeTitle" class="vp-title">Vyrdepil</h2>
-                            <p>Spel og verktøy laga for skulen</p>
+            <div class="vp-home-lead">
+                <div class="vp-hero-stage vp-home-hero-stage">
+                    <div class="vp-hero vp-home-hero">
+                        <div class="vp-hero-content vp-hero-content--app vp-home-hero-content">
+                            <img class="vp-hero-logo" data-vp-mascot src="_resources/vyrdepil-design/vyrde.png" width="384" height="384" alt="" fetchpriority="high">
+                            <div class="vp-hero-copy">
+                                <h1 id="homeTitle" class="vp-title">Vyrdepil</h1>
+                                <p>Spel og verktøy laga for skulen</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <section class="vp-panel vp-home-challenge" aria-labelledby="dailyTitle">
+                    <div class="vp-decor vp-decor--grain" aria-hidden="true"></div>
+                    <div class="vp-content vp-home-challenge-content">
+                        <div>
+                            <h2 class="vp-heading" id="dailyTitle">Dagens utfordring</h2>
+                            <p>Seks oppgåver frå Vyrdepil på tid. Eitt forsøk om dagen.</p>
+                            <a class="vp-button vp-button--primary" id="dailyChallengeLink" href="dagens-utfordring/">
+                                <span data-icon="timer" aria-hidden="true"></span>
+                                <span id="dailyChallengeLabel">Start dagens utfordring</span>
+                            </a>
+                        </div>
+                        <div class="vp-home-challenge-logos" aria-hidden="true">
+                            <img src="_resources/vyrdepil-design/logos/duldord-mala.png" width="72" height="72" alt="">
+                            <img src="_resources/vyrdepil-design/logos/tidvis-mala.png" width="72" height="72" alt="">
+                            <img src="_resources/vyrdepil-design/logos/frodebrett-question-grid.png" width="72" height="72" alt="">
+                            <img src="_resources/vyrdepil-design/logos/talsmia-number-forge.png" width="72" height="72" alt="">
+                        </div>
+                    </div>
+                </section>
             </div>
             <aside class="vp-sign vp-sign--grounded vp-home-note" aria-label="Nyaste endringar">
                 <details class="vp-panel vp-panel--wood vp-accordion vp-home-updates" data-vp-support>
@@ -66,6 +68,13 @@
                     <img class="vp-home-news-art" src="frodebrett/resources/vekanyheiter.webp" width="720" height="480" alt="">
                     <h2 class="vp-home-news-title">Vekas nyheitsfrøde</h2>
                     <p>I <a href="frodebrett/#weekly-news-heading">Frødebrett</a> spelar klassen på lag med kategoriar, poeng og finale. Kvar veke får de eit nytt brett med aktuelle saker, bilete og svaralternativ.</p>
+                    <section class="vp-home-note-sudoku" aria-labelledby="homeSudokuTitle">
+                        <img src="_resources/vyrdepil-design/logos/sudoku-mala.png" width="44" height="44" alt="">
+                        <div>
+                            <h2 class="vp-home-news-title" id="homeSudokuTitle"><a href="sudoku/">Prøv Sudoku</a></h2>
+                            <p>Eit komplett sudokuverktøy med dagsoppgåver, stegvis opplæring, mange variantar og arbeidshefte med reglar og fasit.</p>
+                        </div>
+                    </section>
                     <p><a href="endringar.html">Sjå alle endringar <span aria-hidden="true">→</span></a></p>
                     <!-- Fast del av infoskiltet: Behald knappen ved manuell oppdatering av teksten ovanfor. -->
                     <p><a class="vp-button vp-button--tool vp-button--block" href="merke.html">Vis bragder</a></p>
@@ -73,10 +82,6 @@
                 </details>
             </aside>
         </section>
-        <aside class="vp-notice vp-home-highlight" aria-label="Sudoku på Vyrdepil">
-            <span class="vp-notice-icon" aria-hidden="true"><img src="_resources/vyrdepil-design/logos/sudoku-mala.png" width="36" height="36" alt=""></span>
-            <p><strong><a href="sudoku/">Prøv Sudoku</a>.</strong> Eit komplett sudokuverktøy med dagsoppgåver, stegvis opplæring, mange variantar og arbeidshefte med reglar og fasit.</p>
-        </aside>
         <!-- Spel, aktivitetar og verktøy byggjast frå json/apps.json av js/home.js -->
         <div id="appSections"></div>
 

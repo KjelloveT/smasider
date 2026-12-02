@@ -5,7 +5,14 @@
   const STUDY_MS = 7000;
   const HINT = 15;
   const RETRY = 10;
-  const levels = ['Pilsnøgg', 'Rapp som røyskatten', 'Stø på stigen', 'Seig som fjellbjørka', 'Varden er nådd!'];
+  const KIMS_MISS = 5;
+  const levels = Object.freeze([
+    { name: 'Pilsnøgg', image: 'pilsnogg' },
+    { name: 'Rapp som røyskatten', image: 'royskatt' },
+    { name: 'Stø på stigen', image: 'stigen' },
+    { name: 'Seig som fjellbjørka', image: 'fjellbjorka' },
+    { name: 'Varden er nådd!', image: 'varden' }
+  ]);
 
   function read(date) {
     const run = VyrdepilStorage.getGameState(APP);
@@ -60,7 +67,8 @@
     const solved = run.results.filter(step => step.outcome === 'correct').length;
     const ratio = time.total / (benchmark * 1000);
     const level = [0.65, 0.9, 1.2, 1.65].findIndex(limit => ratio <= limit);
-    return { ...time, solved, title: levels[level < 0 ? 4 : Math.max(solved === run.tasks.length ? 0 : 2, level)] };
+    const rank = level < 0 ? 4 : Math.max(solved === run.tasks.length ? 0 : 2, level);
+    return { ...time, solved, rank };
   }
 
   function formatTime(milliseconds) {
@@ -72,5 +80,5 @@
     return target === value ? 0 : value === null ? 40 : Math.min(40, 10 + Math.ceil(Math.abs(target - value)));
   }
 
-  global.DagensRound = { APP, STUDY_MS, HINT, RETRY, read, write, create, begin, finish, next, activeTime, totals, result, formatTime, numberPenalty };
+  global.DagensRound = { APP, STUDY_MS, HINT, RETRY, KIMS_MISS, levels, read, write, create, begin, finish, next, activeTime, totals, result, formatTime, numberPenalty };
 })(globalThis);

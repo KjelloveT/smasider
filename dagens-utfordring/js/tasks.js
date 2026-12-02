@@ -3,15 +3,42 @@
 
   const { el } = Vy;
   const info = {
-    tidvis: { pace: 12, skip: 30, help: 'Les av urskiva. Vel rett klokkeslett mellom fire alternativ.' },
-    ordaklok: { pace: 25, skip: 50, help: 'Skriv det engelske ordet. Du ser straks om kvar bokstav er rett. Ein galen bokstav kostar 5 sekund.' },
-    duldord: { pace: 43, skip: 70, help: 'Fire gjett er alt utfylte. Bruk fargane og merka for å finne det einaste ordet som passar. Du har éi rad att.' },
-    ordsmia: { pace: 32, skip: 55, help: 'Stokk om bokstavane. Bruk alle éin gong for å finne det eine ordet som passar.' },
-    sudoku: { pace: 85, skip: 110, help: 'Set tala 1 til 4 éin gong i kvar rad og kolonne. Rekneteiknet i eit bur viser korleis du kjem fram til måltalet i buret. Bruk det største talet fyrst ved minus og deling.' },
-    talsmia: { pace: 34, skip: 60, help: 'Dra ei talbrikke til kvar tom plass, eller vel brikka og trykk på plassen. Treff måltalet på éi innsending. Eit svar lenger frå målet kostar meir tid.' },
-    vidfaren: { pace: 14, skip: 30, help: 'Sjå på flagget. Vel landet det høyrer til mellom fire alternativ.' },
-    frodebrett: { pace: 19, skip: 35, help: 'Les spørsmålet og vel rett svar mellom fire alternativ.' },
-    kims: { pace: 28, skip: 50, help: 'Hugs dei ni emojiane. Etter sju sekund blir tre ruter tomme. Då startar klokka. Dra eller vel brikkene og plasser dei i rett rute.' }
+    tidvis: { pace: 12, skip: 30, help: [
+      'Sjå på den korte visaren for å finne timen. Den lange visaren syner minutta. Frå eitt tal til det neste er det fem minutt.',
+      'Vel klokkeslettet som passar. Eit feil svar kostar 10 sekund, og du får prøve att.'
+    ] },
+    ordaklok: { pace: 25, skip: 50, help: [
+      'Omset det norske ordet til engelsk. Du får éi rute per bokstav, og kvar bokstav blir sjekka medan du skriv.',
+      'Grønt tyder at bokstaven er rett. Ein raud bokstav kostar 5 sekund. Du kan slette og rette han med ein gong.'
+    ] },
+    duldord: { pace: 43, skip: 70, help: [
+      'Fire gjett er alt utfylte. Ei grøn hake syner rett bokstav på rett plass. Ein gul prikk tyder at bokstaven høyrer heime ein annan stad. Eit grått kryss tyder at ordet ikkje har denne førekomsten av bokstaven.',
+      'Samanlikn dei fire radene. Prøv å tenkje ut eit ord som passar med alle merka. Skriv ordet på fem bokstavar og send inn det siste gjettet.'
+    ] },
+    ordsmia: { pace: 32, skip: 55, help: [
+      'Bokstavane høyrer til eitt ord. Tenk deg kvar bokstav på ein ny plass til du kjenner att ordet. Bruk kvar bokstavbrikke éin gong, også når ein bokstav finst fleire gonger.',
+      'Skriv heile ordet og trykk Svar. Eit bomskot kostar 10 sekund, og du får prøve att.'
+    ] },
+    sudoku: { pace: 85, skip: 110, help: [
+      'Set tala 1 til 4 éin gong i kvar rad og kolonne. I kvart innramma bur skal tala gje måltalet ved hjelp av rekneteiknet. Til dømes kan eit bur merkt 6 × ha tala 2 og 3.',
+      'Bruk det største talet fyrst ved minus og deling. Vel ei rute og skriv eit tal, eller trykk på ein talknapp. Sjekk brettet når alle rutene er fylte.'
+    ] },
+    talsmia: { pace: 34, skip: 60, help: [
+      'Fyll dei tomme plassane med talbrikker. Rekneteikna og parentesane står klare. Rekn ut det som står i parentesen fyrst, og bruk kvar brikke høgst éin gong.',
+      'Dra ei brikke, eller vel henne og trykk på plassen. Du får éi innsending. Eit svar lenger frå måltalet kostar fleire sekund.'
+    ] },
+    vidfaren: { pace: 14, skip: 30, help: [
+      'Sjå etter fargar, striper, krossar eller andre kjenneteikn i flagget. Vel landet flagget høyrer til.',
+      'Eit feil svar kostar 10 sekund. Du kan velje eit av dei attverande landa.'
+    ] },
+    frodebrett: { pace: 19, skip: 35, help: [
+      'Les spørsmålet og vel eitt av dei fire svara. Ved eit bomskot blir det svaret grått, og 10 sekund blir lagde til tida.',
+      'Vel blant dei attverande svara til du finn fasiten.'
+    ] },
+    kims: { pace: 28, skip: 50, help: [
+      'Du får sju sekund til å hugse kva som ligg i kvar av dei ni rutene. Tre ruter blir så tomme, og klokka startar.',
+      'Dra ein emoji til ei tom rute, eller vel emojien og trykk på ruta. Grønt tyder rett plass. Ei raud rute kostar 5 sekund, og du kan flytte eller byte emojien.'
+    ] }
   };
   const registryRoot = new URL('../', DagensCalendar.appRoot);
 

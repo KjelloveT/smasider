@@ -64,7 +64,7 @@
     const task = part();
     const pace = tasks.info[task.kind];
     const revision = generation;
-    const elements = view.arena(apps.get(task.kind), getHint, { cost: pace.skip, activate: skip });
+    const elements = view.arena(apps.get(task.kind), task.kind, getHint, { cost: pace.skip, activate: skip });
     elements.actions.hidden = true;
     elements.task.inert = true;
     elements.feedback.textContent = run.step.message;
@@ -117,6 +117,7 @@
       else focus(elements.heading);
       activeSince = performance.now();
       refreshTimer();
+      control.resume?.();
     }, () => {
       if (!holding || generation !== revision) return;
       focus(view.problem('Flagget kunne ikkje lastast.', render));
@@ -160,12 +161,13 @@
       const pace = run.tasks.reduce((sum, task) => sum + tasks.info[task.kind].pace, 0);
       view.setProgress(null, 0, 0);
       focus(view.result(run, round.result(run, pace), apps, refreshDate));
+      window.scrollTo(0, 0);
       return;
     }
     const index = phase === 'feedback' ? count - 1 : count;
     const current = run?.step;
     const playing = current ? round.activeTime(part().kind, current.elapsed) : 0;
-    view.setProgress(index, daily.length, round.totals(run, playing, current?.added).total);
+    view.setProgress(index, daily.length, round.totals(run, playing, current?.added).total, run?.results);
     if (phase === 'feedback') {
       const task = run.tasks[index];
       focus(view.feedback(apps.get(task.kind), task, run.results[index], count === daily.length, advance));
@@ -173,7 +175,8 @@
       play();
     } else {
       const task = part();
-      focus(view.intro(apps.get(task.kind), tasks.info[task.kind].help, count === 0 ? date : null, start));
+      const example = { ...bank.examples[task.kind], kind: task.kind };
+      focus(view.intro(apps.get(task.kind), tasks.info[task.kind].help, count === 0 ? date : null, start, example));
     }
   }
 
@@ -231,6 +234,7 @@
 
   function suspend() {
     if (!holding) return;
+    view.closeExample();
     if (activeSince !== null) {
       checkpoint();
       activeSince = null;
@@ -261,7 +265,7 @@
     booting = true;
     try {
       [bank, apps, news] = await Promise.all([
-        fetch(new URL('data/oppgavebank.json', calendar.appRoot)).then(response => {
+        fetch(new URL('data/oppgavebank.json?v=2', calendar.appRoot)).then(response => {
           if (!response.ok) throw Error('Oppgåvebanken kunne ikkje lastast.');
           return response.json();
         }),

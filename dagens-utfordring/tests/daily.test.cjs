@@ -77,23 +77,27 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
   }
 });
 
-test('Fire Duldord-gjett gjev nøyaktig éi løysing over heile ordlista', () => {
+test('Fire Duldord-gjett gjev nøyaktig éi løysing utan å vise meir enn to bokstavplassar', () => {
   const dictionary = require('../../duldord/data/gjettbare.json').ord;
   for (const { answer, guesses } of bank.duldord) {
     assert.equal(new Set(guesses).size, 4);
     let candidates = dictionary;
-    for (const guess of guesses) {
+    const green = new Set();
+    for (const [index, guess] of guesses.entries()) {
       assert.ok(guess !== answer && dictionary.includes(guess));
-      const pattern = DuldordState.scoreGuess(guess, answer).join('');
-      candidates = candidates.filter(word => DuldordState.scoreGuess(guess, word).join('') === pattern);
+      const pattern = DuldordState.scoreGuess(guess, answer);
+      pattern.forEach((mark, place) => { if (mark === 'correct') green.add(place); });
+      candidates = candidates.filter(word => DuldordState.scoreGuess(guess, word).join(',') === pattern.join(','));
+      if (index < guesses.length - 1) assert.ok(candidates.length > 1, 'Oppgåva treng alle fire gjetta.');
     }
     assert.deepEqual(candidates, [answer]);
+    assert.ok(green.size <= 2);
   }
 });
 
 test('Ordsmia-orda er eintydige og Mathdoku-bretta er 4 × 4 med middels vanskegrad', () => {
   const signature = word => [...word].sort().join('');
-  const counts = new Map(bank.anagrams.map(word => [signature(word), 0]));
+  const counts = new Map([...bank.anagrams, bank.examples.ordsmia.answer].map(word => [signature(word), 0]));
   for (const word of new Set(require('../../ordsmia/norsk_ordliste.json').ord.map(word => word.toLowerCase()))) {
     if (word.length < 6 || word.length > 8) continue;
     const key = signature(word);
@@ -109,6 +113,29 @@ test('Ordsmia-orda er eintydige og Mathdoku-bretta er 4 × 4 med middels vanskeg
     const report = Sudoku.logic.analyze(model, puzzle.givens);
     assert.equal(Sudoku.logic.difficulty(report.stats, model.variant), 'medium');
   }
+});
+
+test('Alle oppgåvetypar har eigne prøvedøme', () => {
+  assert.deepEqual(Object.keys(bank.examples).sort(), types);
+  const { duldord, frodebrett, kims, ordaklok, ordsmia, sudoku, talsmia, tidvis, vidfaren } = bank.examples;
+  assert.ok(!bank.duldord.some(task => task.answer === duldord.answer));
+  const dictionary = require('../../duldord/data/gjettbare.json').ord;
+  const patterns = duldord.guesses.map(guess => DuldordState.scoreGuess(guess, duldord.answer).join(','));
+  assert.deepEqual(dictionary.filter(word => duldord.guesses.every((guess, i) =>
+    DuldordState.scoreGuess(guess, word).join(',') === patterns[i])), [duldord.answer]);
+  assert.ok(!bank.anagrams.includes(ordsmia.answer));
+  assert.equal(ordsmia.letters.slice().sort().join(''), [...ordsmia.answer].sort().join(''));
+  assert.ok(bank.english.every(([, answer]) => answer !== ordaklok.answer));
+  assert.equal(tidvis.answer, TidvisTime.toDigital(tidvis.time));
+  assert.equal(talsmia.target, Game.parseAndEvaluate('(1 + 5) * 2', talsmia.tiles).value);
+  assert.equal(sudoku.givens.filter(value => !value).length, 2);
+  assert.equal(Sudoku.search.solve(Sudoku.constraints.makeModel(sudoku), sudoku.givens).count, 1);
+  assert.ok(!bank.flags.some(flag => flag.name === vidfaren.answer));
+  assert.ok(existsSync(resolve(__dirname, '..', vidfaren.image)));
+  assert.ok(!bank.quiz.some(item => item.question === frodebrett.question));
+  assert.equal(kims.hidden.length, 3);
+  assert.equal(kims.tiles.length, 6);
+  for (const index of kims.hidden) assert.ok(kims.tiles.some(tile => tile[0] === kims.board[index][0]));
 });
 
 test('Nyheitsspørsmål går føre reserve for den eine datoen', () => {
@@ -134,7 +161,22 @@ test('Speltid, utfall og tillegg blir samla éin gong per steg', () => {
   assert.equal(DagensRound.numberPenalty(24, 24), 0);
   assert.equal(DagensRound.numberPenalty(24, 110), 40);
   assert.equal(DagensRound.numberPenalty(24, null), 40);
+  assert.equal(DagensRound.KIMS_MISS, 5);
   assert.equal(DagensWords.insertedErrors('', 'zc', 'abc'), 2);
   assert.equal(DagensWords.insertedErrors('zac', 'zbc', 'abc'), 0);
   assert.equal(DagensWords.insertedErrors('zbc', 'bc', 'abc'), 0);
+});
+
+test('Tid og løyste steg avgjer nivå, og alle nivåa har ei illustrasjon', () => {
+  const run = DagensRound.create(date, DagensSchedule.schedule(date, bank));
+  run.results = run.tasks.map(() => ({ outcome: 'correct', elapsed: 1000, added: 0 }));
+  assert.equal(DagensRound.result(run, 100).rank, 0);
+  run.results[0].outcome = 'wrong';
+  assert.equal(DagensRound.result(run, 100).rank, 2);
+  run.results[0].added = 180;
+  assert.equal(DagensRound.result(run, 100).rank, 4);
+  assert.equal(DagensRound.levels.length, 5);
+  for (const level of DagensRound.levels) {
+    assert.ok(existsSync(resolve(__dirname, '../resources/resultat', level.image + '.jpg')), level.name);
+  }
 });

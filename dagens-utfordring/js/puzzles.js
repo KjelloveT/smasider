@@ -54,44 +54,61 @@
     return { hint: () => 'Eit uttrykk som treff målet, har ' + task.used[0] + ' på fyrste talplass.' };
   }
 
-  function kims(task, host, api) {
+  const memoryPosition = index => 'Rad ' + (Math.floor(index / 3) + 1) + ', kolonne ' + (index % 3 + 1);
+
+  function memoryBoard(task, solved = false) {
     const grid = el('div', 'du-memory-grid');
     grid.setAttribute('role', 'group');
-    grid.setAttribute('aria-label', 'Kims leik, tre gonger tre ruter');
+    grid.setAttribute('aria-label', solved ? 'Rett plassering i Kims leik' : 'Kims leik, tre gonger tre ruter');
     const slots = [];
     const covers = [];
-    const position = index => 'Rad ' + (Math.floor(index / 3) + 1) + ', kolonne ' + (index % 3 + 1);
     task.board.forEach(([icon, name], index) => {
       const square = el('div', 'du-memory-square');
       const cover = el('span', 'du-memory-cover', icon);
       cover.setAttribute('role', 'img');
-      cover.setAttribute('aria-label', position(index) + ', ' + name);
+      cover.setAttribute('aria-label', memoryPosition(index) + ', ' + name);
       square.append(cover);
       if (task.hidden.includes(index)) {
-        const slot = DagensTiles.slot(position(index));
-        square.append(slot);
-        covers.push(cover);
-        slots.push(slot);
+        if (solved) {
+          cover.dataset.mark = 'correct';
+          cover.setAttribute('aria-label', memoryPosition(index) + ', ' + name + ', rett plassert');
+        } else {
+          const slot = DagensTiles.slot(memoryPosition(index));
+          square.append(slot);
+          covers.push(cover);
+          slots.push(slot);
+        }
       }
       grid.append(square);
     });
+    return { grid, slots, covers };
+  }
+
+  function kims(task, host, api) {
+    const { grid, slots, covers } = memoryBoard(task);
     const counter = el('p', 'du-memory-count');
     const tray = el('div', 'du-tray du-memory-tray');
     tray.setAttribute('role', 'group');
     tray.setAttribute('aria-label', 'Emojiar å velje mellom');
+    const classify = (tile, index) => tile < 0 ? null
+      : task.tiles[tile]?.[0] === task.board[task.hidden[index]][0] ? 'correct' : 'wrong';
     let values = api.state.draft || slots.map(() => -1);
-    const check = checkButton('Sjekk plasseringa', () => {
-      const wrong = values.filter((tile, index) => task.tiles[tile][0] !== task.board[task.hidden[index]][0]).length;
-      if (!wrong) api.finish('correct', 'Alle tre emojiane er på rett plass.');
-      else api.edit(values, DagensRound.RETRY, (wrong === 1 ? 'Éi brikke står feil.' : wrong + ' brikker står feil.') + ' +10 sekund.');
-    });
-    check.disabled = values.includes(-1);
-    host.append(counter, grid, tray, check);
-    DagensTiles.controls(task.tiles, slots, tray, values, next => {
+    host.append(counter, grid, tray);
+
+    function finishIfSolved() {
+      if (!values.every((tile, index) => classify(tile, index) === 'correct')) return false;
+      api.finish('correct', 'Alle tre emojiane er på rett plass.');
+      return true;
+    }
+
+    DagensTiles.controls(task.tiles, slots, tray, values, (next, index) => {
       values = next;
-      check.disabled = values.includes(-1);
-      api.edit(values, 0, '');
-    });
+      if (finishIfSolved()) return;
+      const mark = classify(next[index], index);
+      const cost = mark === 'wrong' ? DagensRound.KIMS_MISS : 0;
+      const message = cost ? 'Galen plassering. +' + cost + ' sekund.' : mark === 'correct' ? 'Rett plassert.' : '';
+      api.edit(values, cost, message);
+    }, classify);
 
     let studying;
     function tick(elapsed) {
@@ -99,7 +116,7 @@
       const preview = remaining > 0;
       if (studying !== preview) {
         covers.forEach(cover => { cover.hidden = !preview; });
-        [...slots, tray, check].forEach(node => { node.hidden = preview; });
+        [...slots, tray].forEach(node => { node.hidden = preview; });
         studying = preview;
       }
       const text = preview ? 'Sjå og hugs · ' + remaining + ' s' : 'Kva for tre emojiar manglar?';
@@ -109,11 +126,14 @@
     tick(api.state.elapsed);
     return {
       tick,
+      resume: () => {
+        if (!studying) finishIfSolved();
+      },
       hint: () => {
         const index = values.findIndex((tile, i) => task.tiles[tile]?.[0] !== task.board[task.hidden[i]][0]);
         if (index < 0) return 'Alle brikkene ligg rett. Sjekk plasseringa.';
         const cell = task.hidden[index];
-        return position(cell) + ' skal ha ' + task.board[cell][1] + '.';
+        return memoryPosition(cell) + ' skal ha ' + task.board[cell][1] + '.';
       }
     };
   }
@@ -184,5 +204,5 @@
     };
   }
 
-  global.DagensPuzzles = { talsmia, kims, sudoku, fillExpression };
+  global.DagensPuzzles = { talsmia, kims, sudoku, fillExpression, memoryBoard };
 })(globalThis);

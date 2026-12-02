@@ -14,10 +14,10 @@
     {
       "answer": "brett",
       "guesses": [
-        "flokk",
-        "vante",
-        "mjuke",
-        "brunt"
+        "månen",
+        "kiste",
+        "handa",
+        "borna"
       ]
     },
     {
@@ -26,7 +26,7 @@
         "torsk",
         "bruka",
         "tusen",
-        "draum"
+        "fjord"
       ]
     },
     {
@@ -44,16 +44,16 @@
         "glade",
         "fulla",
         "grynt",
-        "kross"
+        "potet"
       ]
     },
     {
       "answer": "farge",
       "guesses": [
-        "malte",
-        "eplet",
-        "riste",
-        "klage"
+        "kross",
+        "borna",
+        "handa",
+        "glimt"
       ]
     },
     {
@@ -79,8 +79,8 @@
       "guesses": [
         "tufta",
         "fylle",
-        "tusen",
-        "glimt"
+        "snøre",
+        "grise"
       ]
     },
     {
@@ -89,7 +89,7 @@
         "hobby",
         "plass",
         "tavla",
-        "klage"
+        "kleda"
       ]
     },
     {
@@ -107,7 +107,7 @@
         "kloss",
         "brann",
         "malte",
-        "frost"
+        "tufta"
       ]
     },
     {
@@ -123,9 +123,9 @@
       "answer": "frost",
       "guesses": [
         "kritt",
-        "snøre",
-        "glade",
-        "fjord"
+        "glimt",
+        "vante",
+        "potet"
       ]
     },
     {
@@ -134,7 +134,7 @@
         "kleda",
         "stiar",
         "grise",
-        "fulla"
+        "frukt"
       ]
     },
     {
@@ -143,16 +143,16 @@
         "snart",
         "skift",
         "brett",
-        "tenne"
+        "draum"
       ]
     },
     {
       "answer": "glans",
       "guesses": [
-        "krans",
+        "handa",
+        "mjølk",
         "bruka",
-        "stiar",
-        "målar"
+        "stiar"
       ]
     },
     {
@@ -167,10 +167,10 @@
     {
       "answer": "grine",
       "guesses": [
-        "snøre",
-        "kleda",
-        "kritt",
-        "grise"
+        "skift",
+        "ordet",
+        "eplet",
+        "tynga"
       ]
     },
     {
@@ -179,25 +179,25 @@
         "skift",
         "potet",
         "sumar",
-        "ordet"
+        "høgde"
       ]
     },
     {
       "answer": "halte",
       "guesses": [
-        "snart",
-        "kritt",
-        "eplet",
-        "handa"
+        "borna",
+        "høgde",
+        "brunt",
+        "blyet"
       ]
     },
     {
       "answer": "halde",
       "guesses": [
-        "klokt",
-        "tunge",
-        "gamle",
-        "høgde"
+        "romma",
+        "ordet",
+        "tavla",
+        "hobby"
       ]
     },
     {
@@ -240,9 +240,9 @@
       "answer": "kaste",
       "guesses": [
         "mjuke",
-        "kvite",
         "kleda",
-        "tusen"
+        "brann",
+        "frost"
       ]
     },
     {
@@ -250,17 +250,17 @@
       "guesses": [
         "klage",
         "strid",
-        "fulla",
-        "flokk"
+        "brunt",
+        "roleg"
       ]
     },
     {
       "answer": "klage",
       "guesses": [
-        "grise",
-        "kvite",
-        "månen",
-        "kleda"
+        "tynga",
+        "glimt",
+        "fjord",
+        "frukt"
       ]
     },
     {
@@ -269,7 +269,7 @@
         "tynga",
         "snart",
         "våren",
-        "mjuke"
+        "frukt"
       ]
     },
     {
@@ -286,8 +286,8 @@
       "guesses": [
         "tufta",
         "kvite",
-        "bruka",
-        "borna"
+        "roleg",
+        "snøgt"
       ]
     },
     {
@@ -4312,5 +4312,275 @@
         "4/8"
       ]
     }
-  ]
+  ],
+  "examples": {
+    "tidvis": {
+      "time": {
+        "h": 3,
+        "m": 15
+      },
+      "options": [
+        "03:00",
+        "03:15",
+        "04:15",
+        "03:45"
+      ],
+      "answer": "03:15"
+    },
+    "ordaklok": {
+      "prompt": "stol",
+      "answer": "chair"
+    },
+    "duldord": {
+      "answer": "banan",
+      "guesses": [
+        "glade",
+        "tilja",
+        "kritt",
+        "handa"
+      ]
+    },
+    "ordsmia": {
+      "letters": [
+        "p",
+        "y",
+        "l",
+        "a",
+        "p",
+        "a",
+        "r"
+      ],
+      "answer": "paraply"
+    },
+    "sudoku": {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7,
+            11
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            6,
+            10
+          ],
+          "operation": "x",
+          "total": 16
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            9
+          ],
+          "operation": "x",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            2
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            15
+          ],
+          "operation": "=",
+          "total": 2
+        }
+      ],
+      "givens": [
+        0,
+        3,
+        0,
+        4,
+        3,
+        2,
+        4,
+        1,
+        1,
+        4,
+        2,
+        3,
+        4,
+        1,
+        3,
+        2
+      ],
+      "solution": [
+        2,
+        3,
+        1,
+        4,
+        3,
+        2,
+        4,
+        1,
+        1,
+        4,
+        2,
+        3,
+        4,
+        1,
+        3,
+        2
+      ]
+    },
+    "talsmia": {
+      "form": [
+        "(",
+        null,
+        "+",
+        null,
+        ")",
+        "×",
+        null
+      ],
+      "target": 12,
+      "tiles": [
+        4,
+        2,
+        5,
+        1,
+        6
+      ],
+      "used": [
+        1,
+        5,
+        2
+      ]
+    },
+    "vidfaren": {
+      "name": "Nepal",
+      "image": "data/flagg/np.png",
+      "alt": "To raude trekantar med blå kant, kvit måne øvst og kvit sol nedst.",
+      "credit": {
+        "title": "Flag of Nepal.svg",
+        "author": "Pumbaa80 og Achim1999",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg"
+      },
+      "answer": "Nepal",
+      "options": [
+        "Noreg",
+        "Japan",
+        "Nepal",
+        "India"
+      ]
+    },
+    "frodebrett": {
+      "question": "Kva heiter den raude planeten?",
+      "answer": "Mars",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Jorda"
+      ]
+    },
+    "kims": {
+      "board": [
+        [
+          "🍓",
+          "jordbær"
+        ],
+        [
+          "🐝",
+          "bie"
+        ],
+        [
+          "🐟",
+          "fisk"
+        ],
+        [
+          "🌙",
+          "måne"
+        ],
+        [
+          "🍐",
+          "pære"
+        ],
+        [
+          "🥁",
+          "tromme"
+        ],
+        [
+          "🍂",
+          "lauv"
+        ],
+        [
+          "🐿️",
+          "ekorn"
+        ],
+        [
+          "🍞",
+          "brød"
+        ]
+      ],
+      "hidden": [
+        1,
+        4,
+        8
+      ],
+      "tiles": [
+        [
+          "🍐",
+          "pære"
+        ],
+        [
+          "🪵",
+          "ved"
+        ],
+        [
+          "🍞",
+          "brød"
+        ],
+        [
+          "🧺",
+          "korg"
+        ],
+        [
+          "🐝",
+          "bie"
+        ],
+        [
+          "🌷",
+          "tulipan"
+        ]
+      ]
+    }
+  }
 }
