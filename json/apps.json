@@ -48,6 +48,19 @@
   ],
   "apps": [
     {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "href": "sudoku/index.html",
+      "cat": "matematikk_programmering",
+      "btn": "Løys ei oppgåve",
+      "img": "_resources/vyrdepil-design/logos/sudoku-mala.png",
+      "audience": ["Alle elevgrupper", "Lærarar"],
+      "desc": [
+        "Løys dagens sudoku, lær reglane eller lag ei ny oppgåve. Vel mellom mini-sudoku, klassisk sudoku og variantar som Mathdoku, Sum-sudoku og Samurai.",
+        "Set saman arbeidshefte med illustrerte reglar og fasit, eller last ned fleire brett som PNG-bilete i ei ZIP-fil."
+      ]
+    },
+    {
       "id": "ordvett",
       "name": "UvissaOrd",
       "href": "uvissaord/index.html",

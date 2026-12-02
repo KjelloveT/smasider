@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Løys dagens sudoku, lær reglane og lag sudokuoppgåver og arbeidshefte til utskrift.">
+  <title>Sudoku — Vyrdepil</title>
+  <link rel="icon" type="image/png" href="../_resources/vyrdepil-design/logos/sudoku-mala.png">
+  <link rel="stylesheet" href="../css/vyrdepil-design.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../js/vyrdepil-storage.js" defer></script>
+  <script src="../js/vyrdepil-icons.js" defer></script>
+  <script src="../js/vyrdepil-util.js" defer></script>
+  <script src="../js/vyrdepil-design.js" defer></script>
+  <script src="../js/vyrdepil-app-shell.js" defer></script>
+  <script src="../js/vyrdepil-menu.js" defer></script>
+  <script src="../js/vyrdepil-footer.js" defer></script>
+  <script src="../_libs/jszip/jszip.min.js" defer></script>
+  <script src="js/puzzles.js" defer></script>
+  <script src="js/constraints.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/logic.js" defer></script>
+  <script src="js/daily-bank.js" defer></script>
+  <script src="js/daily.js" defer></script>
+  <script src="js/jobs.js" defer></script>
+  <script src="js/session.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/draw.js" defer></script>
+  <script src="js/board.js" defer></script>
+  <script src="js/guide-examples.js" defer></script>
+  <script src="js/guides.js" defer></script>
+  <script src="js/exports.js" defer></script>
+  <script src="js/print.js" defer></script>
+  <script src="js/play.js" defer></script>
+  <script src="js/workbook.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="vp-page" data-vp-design data-vp-app="sudoku" data-vp-layout="expanded" data-vp-open-shell data-vp-site-footer>
+  <main class="vp-shell vp-shell--wide sdk-shell" id="hovudinnhald">
+    <div class="vp-app-intro sdk-intro">
+      <section class="vp-panel vp-panel--plain vp-app-intro-board" aria-labelledby="sdk-title">
+        <img class="vp-app-logo" data-vp-app-logo src="../_resources/vyrdepil-design/logos/sudoku-mala.png" width="384" height="384" alt="">
+        <div class="vp-app-intro-copy">
+          <h1 id="sdk-title" class="vp-title">Sudoku</h1>
+        </div>
+      </section>
+      <img class="vp-app-intro-mascot" data-vp-mascot src="../_resources/vyrdepil-design/vyrde.png" width="384" height="368" alt="">
+    </div>
+
+    <nav class="vp-toolbar sdk-nav" aria-label="Sudoku">
+      <button type="button" class="vp-button vp-button--tool" data-route="daily" aria-controls="sdk-daily" aria-pressed="true">Dagens sudoku</button>
+      <button type="button" class="vp-button vp-button--tool" data-route="practice" aria-controls="sdk-practice" aria-pressed="false">Ny oppgåve</button>
+      <button type="button" class="vp-button vp-button--tool" data-route="learn" aria-controls="sdk-learn" aria-pressed="false">Lær sudoku</button>
+      <button type="button" class="vp-button vp-button--tool" data-route="workbook" aria-controls="sdk-workbook" aria-pressed="false">Arbeidshefte</button>
+    </nav>
+
+    <section class="vp-panel vp-panel--plain sdk-toolbar-panel" data-screen="practice" id="sdk-practice" hidden>
+      <h2 class="vp-heading" id="sdk-practice-title" tabindex="-1">Lag ei oppgåve</h2>
+      <form class="sdk-fields" id="sdk-practice-form">
+        <label class="vp-field"><span>Variant</span><select class="vp-input" name="family"></select></label>
+        <label class="vp-field"><span>Storleik</span><select class="vp-input" name="size"></select></label>
+        <label class="vp-field"><span>Vanskegrad</span><select class="vp-input" name="level"></select></label>
+        <button class="vp-button vp-button--primary" type="submit" id="sdk-practice-go">Lag oppgåve</button>
+        <button class="vp-button" type="button" id="sdk-practice-cancel" hidden>Stans</button>
+        <p class="sdk-status" id="sdk-practice-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="vp-panel vp-panel--plain sdk-guide" data-screen="learn" id="sdk-learn" hidden>
+      <h2 class="vp-heading">Lær reglane</h2>
+      <div class="sdk-guide-options">
+        <label class="vp-field"><span>Variant</span><select class="vp-input"></select></label>
+        <div class="sdk-guide-stages sdk-actions" aria-label="Steg i opplæringa"></div>
+      </div>
+      <div class="sdk-guide-body">
+        <div class="sdk-guide-diagram"></div>
+        <div class="sdk-guide-text"></div>
+      </div>
+      <button class="vp-button vp-button--primary" type="button" data-guide-practice>Spel eit øvingsbrett</button>
+    </section>
+
+    <section class="vp-panel vp-panel--plain sdk-workbook" data-screen="workbook" id="sdk-workbook" hidden>
+      <h2 class="vp-heading">Set saman eit arbeidshefte</h2>
+      <form class="sdk-fields" id="sdk-work-form">
+        <label class="vp-field"><span>Variant</span><select class="vp-input" name="family"></select></label>
+        <label class="vp-field"><span>Storleik</span><select class="vp-input" name="size"></select></label>
+        <label class="vp-field"><span>Vanskegrad</span><select class="vp-input" name="level"></select></label>
+        <label class="vp-field sdk-amount"><span>Tal på oppgåver</span><input class="vp-input" type="number" name="amount" min="1" max="40" value="3" required></label>
+        <button class="vp-button vp-button--primary" type="submit" data-work-add>Legg til oppgåver</button>
+        <button class="vp-button" type="button" data-work-stop hidden>Stans</button>
+      </form>
+      <p class="sdk-work-status sdk-status" role="status"></p>
+      <div class="vp-editor sdk-work-layout">
+        <div class="sdk-work-entries">
+          <div class="sdk-work-summary">
+            <label class="vp-choice"><input type="checkbox" data-work-select-all><span>Vel alle</span></label>
+            <p class="sdk-work-overview"></p>
+          </div>
+          <ol class="sdk-work-list"></ol>
+        </div>
+        <aside class="vp-panel vp-panel--inset sdk-work-output" aria-label="Eksport">
+          <fieldset class="sdk-work-rules" hidden>
+            <legend>Ta med reglar for</legend>
+            <div class="sdk-rule-choices"></div>
+          </fieldset>
+          <label class="vp-choice"><input type="checkbox" data-work-answers><span>Fasit bakarst</span></label>
+          <button class="vp-button vp-button--tool" type="button" data-work-zip>Last ned bilete som ZIP</button>
+          <button class="vp-button vp-button--tool" type="button" data-work-preview>Førehandsvis A4-hefte</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="vp-panel vp-panel--plain sdk-play" id="sdk-play" aria-labelledby="sdk-puzzle-title" hidden>
+      <header class="sdk-play-head">
+        <div>
+          <h2 class="vp-heading" id="sdk-puzzle-title" data-puzzle-title></h2>
+          <p data-puzzle-level></p>
+        </div>
+        <div class="sdk-daily-options" data-screen="daily" id="sdk-daily">
+          <p id="sdk-date-caption"></p>
+          <details class="vp-accordion sdk-archive">
+            <summary>Tidlegare oppgåver</summary>
+            <div class="vp-accordion-body sdk-actions sdk-date-actions">
+              <label class="vp-field" for="sdk-archive-date">
+                <span>Vel dato</span>
+                <input class="vp-input" id="sdk-archive-date" type="date">
+              </label>
+              <button class="vp-button vp-button--compact" type="button" id="sdk-return-today">Til i dag</button>
+            </div>
+          </details>
+        </div>
+        <label class="vp-field sdk-focus-field" hidden><span>Vis brett</span><select class="vp-input" data-board-focus></select></label>
+      </header>
+      <div class="sdk-play-layout">
+        <div class="sdk-board"></div>
+        <div class="sdk-play-tools">
+          <div class="sdk-keypad" role="group" aria-label="Talpanel"></div>
+          <div class="sdk-play-toolbar">
+            <div class="sdk-actions" role="group" aria-label="Skriving og trekk">
+              <button class="vp-button vp-button--compact vp-button--tool" type="button" data-play="notes" aria-pressed="false">Notat</button>
+              <button class="vp-button vp-button--compact" type="button" data-play="erase">Visk</button>
+              <button class="vp-button vp-button--compact" type="button" data-play="undo">Angre</button>
+              <button class="vp-button vp-button--compact" type="button" data-play="redo">Gjer om</button>
+            </div>
+            <div class="sdk-actions" role="group" aria-label="Marker ruta">
+              <span class="sdk-tool-label" aria-hidden="true">Marker</span>
+              <button class="vp-button vp-button--compact sdk-mark" type="button" data-mark="1" aria-pressed="false" aria-label="Marker ruta i honning"><span aria-hidden="true"></span></button>
+              <button class="vp-button vp-button--compact sdk-mark" type="button" data-mark="2" aria-pressed="false" aria-label="Marker ruta i blått"><span aria-hidden="true"></span></button>
+              <button class="vp-button vp-button--compact sdk-mark" type="button" data-mark="3" aria-pressed="false" aria-label="Marker ruta i grønt"><span aria-hidden="true"></span></button>
+            </div>
+            <div class="sdk-actions">
+              <button class="vp-button vp-button--compact vp-button--tool" type="button" data-play="check">Sjekk brettet</button>
+              <button class="vp-button vp-button--compact vp-button--tool" type="button" data-play="hint">Få eit hint</button>
+              <button class="vp-button vp-button--compact vp-button--quiet" type="button" data-play="png">Last ned PNG</button>
+            </div>
+            <div class="sdk-play-feedback">
+              <p class="sdk-play-status sdk-status" role="status"></p>
+              <ul class="sdk-hint-steps"></ul>
+              <button class="vp-button vp-button--compact" type="button" data-play="use-hint" hidden>Set inn talet</button>
+            </div>
+          </div>
+          <details class="vp-accordion">
+            <summary>Reglar og tastatur</summary>
+            <div class="vp-accordion-body">
+              <p data-puzzle-rule></p>
+              <p>Bruk piltastane for å flytte deg, tal eller bokstavar for å fylle ut, N for notat og slettetasten for å viske ut.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="vp-shell vp-shell--wide sdk-output" id="sdk-print-output" aria-labelledby="sdk-output-title" hidden>
+    <div class="vp-panel vp-panel--plain sdk-toolbar-panel sdk-print-controls">
+      <h2 class="vp-heading" id="sdk-output-title">Førehandsvising av heftet</h2>
+      <div class="sdk-actions">
+        <button class="vp-button vp-button--primary" type="button" data-print-now>Skriv ut / lagre PDF</button>
+        <button class="vp-button" type="button" data-print-close>Lukk</button>
+      </div>
+    </div>
+    <div class="sdk-pages"></div>
+  </section>
+</body>
+</html>

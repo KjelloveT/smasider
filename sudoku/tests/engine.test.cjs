@@ -1,0 +1,161 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+require('../../js/vyrdepil-util.js');
+for (const file of ['puzzles', 'constraints', 'search', 'logic', 'patterns', 'generate',
+  'daily-bank', 'daily', 'guide-examples', 'guides']) require('../js/' + file + '.js');
+
+const { puzzles, constraints, logic, search, generate, daily, guides } = Sudoku;
+const basic = constraints.makeModel({ variant: 'classic' });
+const total = values => values.reduce((sum, value) => sum + value, 0);
+
+function connected(cells, layout) {
+  const reached = new Set([cells[0]]);
+  for (const cell of reached) {
+    for (const neighbor of layout.adjacent[cell]) if (cells.includes(neighbor)) reached.add(neighbor);
+  }
+  return reached.size === cells.length;
+}
+
+function validateClue(clue, puzzle, model) {
+  const values = clue.cells.map(cell => puzzle.solution[cell]);
+  const [a, b] = values;
+  switch (clue.type) {
+    case 'cage': {
+      assert.ok(connected(clue.cells, model));
+      const operation = {
+        '=': () => a, '+': () => total(values), '-': () => Math.abs(a - b),
+        'x': () => values.reduce((product, value) => product * value, 1),
+        '/': () => Math.max(a, b) / Math.min(a, b)
+      }[clue.operation];
+      assert.equal(operation(), clue.total);
+      if (puzzle.variant === 'killer') assert.equal(new Set(values).size, values.length);
+      break;
+    }
+    case 'arrow':
+      assert.equal(a, total(values.slice(1)));
+      assert.ok(values.length >= 3);
+      break;
+    case 'thermo':
+      assert.ok(values.slice(1).every((value, index) => value > values[index]));
+      break;
+    case 'dot':
+      assert.ok(model.adjacent[clue.cells[0]].includes(clue.cells[1]));
+      assert.equal(clue.color === 'white' ? Math.abs(a - b) : Math.max(a, b) / Math.min(a, b),
+        clue.color === 'white' ? 1 : 2);
+      break;
+    case 'sandwich': {
+      const i = Math.min(values.indexOf(1), values.indexOf(9));
+      const j = Math.max(values.indexOf(1), values.indexOf(9));
+      assert.equal(total(values.slice(i + 1, j)), clue.total);
+      break;
+    }
+    default: assert.fail('Ukjend sporvariant');
+  }
+}
+
+test('Skil mellom inga, éi og fleire løysingar, og eit søk som blei avbrote', () => {
+  const model = constraints.makeModel({ variant: 'mini4' });
+  const blank = Array(16).fill(0);
+  assert.equal(search.solve(model, blank).count, 2);
+  const duplicate = [...blank];
+  duplicate[0] = duplicate[1] = 1;
+  assert.equal(search.solve(model, duplicate).count, 0);
+  const puzzle = generate('mini4', 'hard', 22);
+  assert.equal(search.solve(model, puzzle.givens).count, 1);
+  assert.equal(search.solve(model, blank, { nodeLimit: 1 }).aborted, true);
+});
+
+for (const variant of Object.values(puzzles.variants)) {
+  test(variant.id + ' har nye og eintydige oppgåver på alle nivå', () => {
+    const seen = new Set();
+    for (const level of Object.keys(puzzles.levels)) {
+      for (const seed of [7, 19, 109, 431]) {
+        const puzzle = generate(variant.id, level, seed, { excluded: seen });
+        assert.ok(puzzle, variant.id + ' ' + level + ' ' + seed);
+        const model = constraints.makeModel(puzzle);
+        const result = search.solve(model, puzzle.givens);
+        const report = logic.analyze(model, puzzle.givens);
+        assert.equal(result.aborted, false);
+        assert.equal(result.count, 1);
+        assert.deepEqual(result.solution, puzzle.solution);
+        assert.equal(report.status, 'solved');
+        assert.equal(logic.difficulty(report.stats, variant), level);
+        for (const group of model.groups) assert.equal(new Set(group.cells.map(cell => result.solution[cell])).size, model.size);
+        for (const clue of puzzle.clues) validateClue(clue, puzzle, model);
+        if (variant.family === 'math' || variant.id === 'killer') {
+          const covered = puzzle.clues.flatMap(clue => clue.cells).sort((a, b) => a - b);
+          assert.deepEqual(covered, model.cells);
+        }
+        if (variant.family === 'math' || puzzle.clues.length) {
+          assert.equal(search.solve(constraints.makeModel({ variant: variant.id }), puzzle.givens).count, 2);
+        }
+        if (variant.id === 'jigsaw') {
+          assert.equal(puzzle.regions.length, 9);
+          assert.deepEqual(puzzle.regions.flat().sort((a, b) => a - b), model.cells);
+          assert.ok(puzzle.regions.every(cells => cells.length === 9 && connected(cells, model)));
+        }
+        if (variant.id === 'samurai') {
+          assert.equal(model.cells.length, 369);
+          assert.ok(model.boards.filter((_, index) => index !== 2).some(board => {
+            const alone = Array.from({ length: 81 }, (_, index) =>
+              puzzle.givens[(board.y + Math.floor(index / 9)) * 21 + board.x + index % 9]);
+            return search.solve(basic, alone).count === 2;
+          }));
+        }
+        const identity = puzzles.fingerprint(puzzle);
+        assert.ok(!seen.has(identity));
+        seen.add(identity);
+      }
+    }
+  });
+}
+
+test('Dagsoppgåvene er faste, eintydige og har rett nivå', () => {
+  const start = Date.parse(daily.first + 'T00:00:00Z');
+  const end = Date.parse(daily.last + 'T00:00:00Z');
+  const seen = new Set();
+  for (let time = start; time <= end; time += 86400000) {
+    const key = new Date(time).toISOString().slice(0, 10);
+    const puzzle = daily.puzzleFor(key);
+    assert.equal(puzzle.givens.length, 81);
+    assert.equal(search.solve(basic, puzzle.givens).count, 1);
+    const report = logic.analyze(basic, puzzle.givens);
+    assert.equal(report.status, 'solved');
+    assert.equal(logic.difficulty(report.stats, basic.variant), puzzle.level);
+    seen.add(puzzle.givens.join(''));
+  }
+  assert.equal(seen.size, (end - start) / 86400000 + 1);
+  assert.equal(daily.puzzleFor('2027-02-30'), null);
+  assert.equal(daily.puzzleFor('2026-11-30'), null);
+});
+
+test('Generatoren kan lage Sum-sudoku og Mathdoku med berre bur som spor', () => {
+  for (const id of ['killer', 'math4', 'math6']) {
+    const found = Array.from({ length: 18 }, (_, index) => generate(id, 'hard', index + 1))
+      .find(puzzle => puzzle && puzzle.givens.every(value => !value));
+    assert.ok(found, id);
+    assert.equal(search.solve(constraints.makeModel(found), found.givens).count, 1);
+  }
+});
+
+test('Datoen vekslar ved midnatt i Oslo både sommar og vinter', () => {
+  assert.equal(daily.today(new Date('2026-12-02T22:59:59Z')), '2026-12-02');
+  assert.equal(daily.today(new Date('2026-12-02T23:00:00Z')), '2026-12-03');
+  assert.equal(daily.today(new Date('2027-06-01T21:59:59Z')), '2027-06-01');
+  assert.equal(daily.today(new Date('2027-06-01T22:00:00Z')), '2027-06-02');
+});
+
+test('Alle opplæringssteg har eit aktivt mål og ulike svaralternativ', () => {
+  for (const id of Object.keys(puzzles.variants)) {
+    for (let stage = 0; stage < guides.forVariant(id).topics.length; stage++) {
+      const demo = guides.demonstration(id, stage);
+      assert.ok(demo.focus.includes(demo.target), id);
+      assert.equal(demo.puzzle.givens[demo.target], 0);
+      assert.ok(demo.choices.includes(demo.answer));
+      assert.ok(demo.choices.length >= 2);
+      assert.equal(new Set(demo.choices).size, demo.choices.length);
+    }
+  }
+});
