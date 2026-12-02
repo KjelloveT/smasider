@@ -16,8 +16,10 @@
     const svg = new XMLSerializer().serializeToString(drawing);
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     const canvas = el('canvas');
-    canvas.width = Number(drawing.getAttribute('width'));
-    canvas.height = Number(drawing.getAttribute('height'));
+    const width = Number(drawing.getAttribute('width'));
+    const height = Number(drawing.getAttribute('height'));
+    canvas.width = width;
+    canvas.height = height + Sudoku.exportCredit.heightFor(width);
     try {
       const image = new Image();
       await new Promise((resolve, reject) => {
@@ -25,7 +27,9 @@
         image.onerror = reject;
         image.src = url;
       });
-      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0, width, height);
+      await Sudoku.exportCredit.draw(context, height);
       return await new Promise((resolve, reject) => {
         canvas.toBlob(blob => { if (blob) resolve(blob); else reject(new Error('PNG')); }, 'image/png');
       });

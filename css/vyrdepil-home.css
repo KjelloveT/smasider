@@ -30,6 +30,7 @@ body.vp-home-page {
 .vp-home-updates > .vp-accordion-body { padding: 0; }
 @media (min-width: 821px) {
   .vp-home-updates > summary { display: none; }
+  .vp-home-highlight { margin-block-start: 36px; }
 }
 .vp-home-note .vp-home-kicker { margin-bottom: 12px; }
 .vp-home-news-art { display: block; width: min(100%, 188px); height: auto; margin: 0 auto 8px; }

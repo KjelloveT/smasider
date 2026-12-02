@@ -82,7 +82,7 @@
       remaining = 0;
       for (const entry of entries) add(entry, true, 'Fasit');
     }
-    result.forEach((sheet, index) => sheet.append(el('p', 'sdk-page-number', String(index + 1))));
+    result.forEach((sheet, index) => sheet.append(Sudoku.exportCredit.pageFooter(index + 1)));
     return result;
   }
 
