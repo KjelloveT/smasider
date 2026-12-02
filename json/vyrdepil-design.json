@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-20",
+  "updated": "2026-12-02",
   "appCatalog": "json/apps.json",
   "policy": {
     "allocation": "random-unused-on-creation",
@@ -11,6 +11,7 @@
     "style": "mala",
     "name": "Måla flater",
     "files": {
+      "sudoku": "_resources/vyrdepil-design/logos/sudoku-mala.png",
       "fykefuga": "fykefuga/assets/logo.png",
       "duldord": "_resources/vyrdepil-design/logos/duldord-mala.png",
       "klassekart": "_resources/vyrdepil-design/logos/klassekart-mala.png",
@@ -863,7 +864,7 @@
         1672,
         941
       ],
-      "assignedTo": null
+      "assignedTo": "sudoku"
     },
     {
       "id": "bypark-haust-natt",
@@ -2552,6 +2553,9 @@
     },
     "seb-laerarens-verkty": {
       "backgroundId": "hogfjell-sommar-kveld"
+    },
+    "sudoku": {
+      "backgroundId": "myr-var-morgon"
     }
   },
   "siteBackgroundSets": {
