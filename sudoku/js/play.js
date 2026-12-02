@@ -23,6 +23,7 @@
     const focusField = focus.closest('.vp-field');
     const status = get('.sdk-play-status');
     const hintList = get('.sdk-hint-steps');
+    const complete = get('.sdk-play-complete');
     const useHint = get('[data-play="use-hint"]');
     const notesButton = get('[data-play="notes"]');
     const undoButton = get('[data-play="undo"]');
@@ -32,6 +33,7 @@
     let errors = [];
     let highlight = [];
     let suggestion = null;
+    let celebrated = false;
 
     function resetFeedback() {
       errors = [];
@@ -54,14 +56,25 @@
     }
 
     function save() {
-      Sudoku.session.remember(context, puzzle, state);
+      if (context.onChange) context.onChange(state);
+      else Sudoku.session.remember(context, puzzle, state);
     }
 
-    function finished() {
-      if (model.cells.some(cell => !state.values[cell])) return;
+    function finished(animate = true) {
+      if (model.cells.some(cell => !state.values[cell])) {
+        if (celebrated) complete.replaceChildren();
+        celebrated = false;
+        return;
+      }
       const wrong = Sudoku.search.conflicts(model, state.values);
-      status.textContent = wrong.size ? 'Brettet er fylt. Bruk «Sjekk brettet» for å finne rutene du bør sjå på.'
-        : 'Rett løyst! Du har fylt ut heile brettet.';
+      if (wrong.size) {
+        if (celebrated) complete.replaceChildren();
+        celebrated = false;
+        status.textContent = 'Brettet er fylt. Bruk «Sjekk brettet» for å finne rutene du bør sjå på.';
+      } else if (!celebrated) {
+        celebrated = true;
+        complete.replaceChildren(Sudoku.celebration.make('Godt jobba! Du løyste heile brettet.', animate));
+      }
     }
 
     function select(cell) {
@@ -262,13 +275,16 @@
       undo = [];
       redo = [];
       noteMode = false;
+      celebrated = false;
+      complete.replaceChildren();
       resetFeedback();
       root.hidden = false;
       get('.sdk-play-layout').hidden = false;
       host.classList.toggle('sdk-board--wide', model.width > 9);
       get('[data-puzzle-title]').textContent = label(puzzle);
-      get('[data-puzzle-level]').textContent = levels[puzzle.level];
-      get('[data-puzzle-rule]').textContent = Sudoku.guides.forVariant(puzzle.variant).rule;
+      get('[data-puzzle-level]').textContent = context.type === 'lesson' ? 'Fast øvingsbrett' : levels[puzzle.level];
+      get('[data-key-digits]').textContent = model.size > 9 ? '1–9 + A–G' : '1–' + model.size;
+      get('[data-puzzle-rule]').replaceChildren(Sudoku.guides.ruleList(Sudoku.guides.forVariant(puzzle.variant).rules));
       focusField.hidden = puzzle.variant !== 'samurai';
       focus.replaceChildren(Sudoku.settings.option('-1', 'Heile brettet'), ...model.boards.map((part, index) =>
         Sudoku.settings.option(String(index), part.name)));
@@ -283,7 +299,7 @@
       }
       keypad.replaceChildren(...keys);
       keypad.style.setProperty('--keys', model.size <= 9 ? model.size : 8);
-      finished();
+      finished(false);
       render();
     }
 

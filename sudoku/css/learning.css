@@ -1,0 +1,402 @@
+.sdk-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.2rem), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin: var(--sdk-space) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sdk-variant-card {
+  display: grid;
+  grid-template-rows: auto 8.5rem 1fr;
+  position: relative;
+  gap: 11px;
+  min-width: 0;
+  padding: 15px;
+}
+
+.sdk-variant-card:hover,
+.sdk-variant-card:focus-within {
+  background: var(--vp-wood);
+}
+
+.sdk-variant-card:has(.sdk-variant-select:focus-visible) {
+  box-shadow: inset 0 -4px var(--vp-focus), 0 3px var(--vp-frame);
+}
+
+.sdk-variant-card-head,
+.sdk-learn-head,
+.sdk-practice-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.sdk-variant-card :is(h3, p),
+.sdk-guide-strategy :is(h3, p),
+.sdk-learn-progress,
+.sdk-rule-panel h3,
+.sdk-key-panel h3 {
+  margin: 0;
+}
+
+.sdk-variant-card h3 { min-width: 0; }
+
+.sdk-variant-card p { font-size: .94rem; }
+
+.sdk-variant-select {
+  border: 0;
+  margin: 0;
+  min-height: 44px;
+  padding: 3px 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sdk-variant-select::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sdk-variant-logo {
+  display: grid;
+  flex: 0 0 2.55rem;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px solid var(--vp-frame);
+  border-radius: 8px;
+  background: linear-gradient(140deg, var(--vp-paper) 0%, var(--sdk-tone, var(--vp-honey)) 51%);
+  box-shadow: 0 2px var(--vp-frame);
+}
+
+.sdk-variant-card[data-tone="sky"] { --sdk-tone: var(--vp-sky); }
+.sdk-variant-card[data-tone="moss"] { --sdk-tone: var(--vp-moss); }
+.sdk-variant-card[data-tone="heather"] { --sdk-tone: var(--vp-heather); }
+.sdk-variant-card[data-tone="coral"] { --sdk-tone: var(--vp-coral); }
+
+.sdk-variant-logo .icon { display: block; }
+
+.sdk-variant-preview {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--sdk-tone, var(--vp-honey)) 29%, var(--vp-paper));
+}
+
+.sdk-variant-preview .sdk-rendered-board {
+  width: 100%;
+  max-width: 11.7rem;
+  height: 7.05rem;
+}
+
+.sdk-practice-selection,
+.sdk-practice-heading,
+.sdk-learn-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.sdk-practice-heading,
+.sdk-learn-head {
+  row-gap: 12px;
+}
+
+.sdk-practice-heading .vp-button {
+  min-height: 38px;
+}
+
+.sdk-learn-progress {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.sdk-guide-body {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  grid-template-areas: "picture strategy" "picture quiz";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(14px, 4vw, 45px);
+}
+
+.sdk-guide[data-lesson-type="practice"] .sdk-guide-body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "strategy";
+  grid-template-rows: auto;
+}
+
+.sdk-guide-diagram { grid-area: picture; }
+
+.sdk-guide-picture {
+  display: block;
+  width: min(100%, 25rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.sdk-guide-quiz {
+  grid-area: quiz;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sdk-guide-quiz h3 { margin: 0; }
+
+.sdk-guide-strategy {
+  grid-area: strategy;
+  --vp-panel-fill: var(--vp-honey);
+}
+
+.sdk-guide-strategy p {
+  max-width: 65ch;
+  margin-block-start: 6px;
+}
+
+.sdk-guide-answers .vp-button {
+  min-width: 48px;
+  font-size: 1.1rem;
+}
+
+.sdk-guide-result:empty,
+.sdk-play-complete:empty {
+  margin: 0;
+}
+
+.sdk-guide-result > p { margin: 0; }
+
+.sdk-celebration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 82px;
+  overflow: hidden;
+}
+
+.sdk-celebration img {
+  display: block;
+  width: 70px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.sdk-celebration-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sdk-celebration-copy strong {
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  line-height: 1.22;
+}
+
+.sdk-celebration-name {
+  font-weight: 700;
+  font-size: .89rem;
+}
+
+.sdk-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sdk-confetti i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: 6px;
+  height: 9px;
+  border-radius: 2px;
+  opacity: 0;
+  background: #a96236;
+  animation: sdk-confetti-fall 940ms var(--delay) both;
+}
+
+.sdk-confetti i:nth-child(3n) { background: #426c62; }
+.sdk-confetti i:nth-child(3n + 1) { background: #9771ae; }
+
+@keyframes sdk-confetti-fall {
+  0% { transform: translateY(-16px); opacity: 0; }
+  21% { opacity: .9; }
+  100% { transform: translateY(105px) rotate(var(--turn)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sdk-confetti { display: none; }
+}
+
+.sdk-rule-panel { --vp-panel-fill: var(--vp-moss); }
+.sdk-key-panel { --vp-panel-fill: var(--vp-sky); }
+
+.sdk-rules {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-inline-start: 1.15em;
+}
+
+.sdk-key-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 9px 0 0;
+}
+
+.sdk-key-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sdk-key-legend dd { margin: 0; }
+
+.sdk-key-legend kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 3px 2px;
+  border: 1px solid var(--vp-frame);
+  border-radius: 4px;
+  background: var(--vp-paper);
+  box-shadow: 0 2px var(--vp-frame);
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sdk-key-arrows {
+  display: grid;
+  grid-template-columns: repeat(3, 24px);
+  gap: 3px;
+}
+
+.sdk-key-arrows kbd:first-child { grid-column: 2; }
+.sdk-key-arrows kbd:nth-child(2) { grid-column: 1; }
+
+.sdk-print-basics,
+.sdk-print-math {
+  display: grid;
+  gap: 14px;
+}
+
+.sdk-print-basics :is(h3, p),
+.sdk-print-math :is(h3, p),
+.sdk-print-example :is(h4, p),
+.sdk-print-strategies {
+  margin: 0;
+}
+
+.sdk-print-rules,
+.sdk-print-strategies {
+  display: grid;
+  gap: .3em;
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.sdk-print-basics-examples,
+.sdk-print-math-examples,
+.sdk-print-extra-figures {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+}
+
+.sdk-print-basics-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sdk-print-math-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sdk-print-extra-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 1fr)); }
+
+.sdk-print-example {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+  break-inside: avoid;
+}
+
+.sdk-print-example .sdk-rendered-board {
+  width: 100%;
+  height: auto;
+}
+
+.sdk-print-equation {
+  font-weight: 750;
+  margin-block-start: .3em !important;
+}
+
+.sdk-print-math .sdk-rendered-board { max-height: 33mm; }
+
+.sdk-sheet-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 13px;
+  break-inside: avoid;
+}
+
+.sdk-sheet-rule h3 { grid-column: 1 / -1; }
+.sdk-sheet-rule .sdk-rendered-board { max-height: 43mm; }
+
+.sdk-a4--instruction .sdk-sheet-rule .sdk-rendered-board {
+  max-height: 80mm;
+}
+
+@media (max-width: 810px) {
+  .sdk-guide-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "strategy" "picture" "quiz";
+    grid-template-rows: auto;
+  }
+}
+
+@media screen and (max-width: 510px) {
+  .sdk-variant-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.8rem), 1fr));
+  }
+  .sdk-variant-card { padding: 11px; grid-template-rows: auto 6.9rem 1fr; }
+  .sdk-variant-card-head { gap: 8px; }
+  .sdk-variant-logo { flex-basis: 2rem; }
+  .sdk-variant-logo .icon { width: 19px; height: 19px; }
+  .sdk-variant-preview .sdk-rendered-board { height: 5.75rem; }
+  .sdk-guide-diagram .sdk-guide-picture { max-width: 18rem; }
+  .sdk-key-legend { gap: 10px 7px; }
+  .sdk-key-legend > div:first-child { grid-column: 1 / -1; }
+  .sdk-print-basics,
+  .sdk-print-math,
+  .sdk-sheet-rule {
+    font-size: .82rem;
+  }
+  .sdk-print-basics-examples { gap: 6px; }
+}
+
+@media print {
+  .sdk-a4--instruction,
+  .sdk-a4--with-rule .sdk-sheet-rule {
+    font-size: 11pt;
+    line-height: 1.38;
+  }
+  .sdk-print-basics,
+  .sdk-print-math {
+    gap: 5mm;
+  }
+  .sdk-print-basics-examples,
+  .sdk-print-math-examples,
+  .sdk-print-extra-figures {
+    gap: 4mm;
+  }
+  .sdk-print-math .sdk-rendered-board { height: 28mm; }
+  .sdk-sheet-rule { margin-block: 0 6mm; }
+  .sdk-rendered-board { print-color-adjust: exact; }
+}

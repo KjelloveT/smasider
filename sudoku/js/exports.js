@@ -12,16 +12,30 @@
     return prefix + slug(name) + '-' + boardSize + '-' + slug(levels[puzzle.level]) + '.png';
   }
 
-  function png(puzzle) {
+  async function png(puzzle) {
+    const drawing = Sudoku.draw.render(puzzle, { forPrint: true });
+    const side = Math.max(1440, Math.round(Sudoku.draw.frame(puzzle).extent * 110));
+    drawing.setAttribute('width', side);
+    drawing.setAttribute('height', side);
+    const svg = new XMLSerializer().serializeToString(drawing);
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     const canvas = el('canvas');
-    Sudoku.draw.paint(canvas, puzzle, { unit: 82 });
-    return new Promise((resolve, reject) => {
-      canvas.toBlob(blob => {
-        canvas.width = canvas.height = 1;
-        if (blob) resolve(blob);
-        else reject(new Error('PNG'));
-      }, 'image/png');
-    });
+    canvas.width = canvas.height = side;
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = url;
+      });
+      canvas.getContext('2d').drawImage(image, 0, 0, side, side);
+      return await new Promise((resolve, reject) => {
+        canvas.toBlob(blob => { if (blob) resolve(blob); else reject(new Error('PNG')); }, 'image/png');
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+      canvas.width = canvas.height = 1;
+    }
   }
 
   async function zip(entries, progress) {

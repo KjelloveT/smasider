@@ -36,17 +36,20 @@
     const clues = readClues(puzzle, layout);
     const labels = Sudoku.draw.labelCells(puzzle);
     const active = new Map();
-    const canvas = el('canvas', 'sdk-board-ink');
-    canvas.setAttribute('aria-hidden', 'true');
+    let art;
     const grid = el('div', 'sdk-grid');
     grid.setAttribute('role', 'grid');
     grid.setAttribute('aria-label', label(puzzle));
-    host.replaceChildren(canvas, grid);
+    host.replaceChildren(grid);
     let view;
 
     function setFocus(focus = -1) {
       view = Sudoku.draw.frame(puzzle, focus);
-      Sudoku.draw.paint(canvas, puzzle, { values: null, focus, unit: 49 });
+      const nextArt = Sudoku.draw.render(puzzle, { values: null, focus });
+      nextArt.classList.add('sdk-board-ink');
+      if (art) art.replaceWith(nextArt);
+      else host.prepend(nextArt);
+      art = nextArt;
       host.style.setProperty('--span', view.extent);
       grid.setAttribute('aria-rowcount', view.span);
       grid.setAttribute('aria-colcount', view.span);
@@ -109,6 +112,8 @@
       const relatedCells = new Set(related);
       const errorCells = new Set(errors);
       const hintCells = new Set(hint);
+      const paints = new Map();
+      const markColors = ['#fffdf5', '#ffe7ab', '#c9e7f3', '#d7ebc6'];
       for (const [cell, parts] of active) {
         const { button, value, notes } = parts;
         const given = puzzle.givens[cell];
@@ -120,7 +125,10 @@
         const y = Math.floor(cell / layout.width);
         button.classList.toggle('sdk-cell--given', Boolean(given));
         button.classList.toggle('sdk-cell--chosen', chosen);
-        button.classList.toggle('sdk-cell--related', relatedCells.has(cell));
+        if (cell === selected || relatedCells.has(cell)) {
+          paints.set(cell, cell === selected ? '#f9eccb' : '#edf2e9');
+        }
+        if (mark) paints.set(cell, markColors[mark]);
         button.classList.toggle('sdk-cell--error', errorCells.has(cell));
         button.classList.toggle('sdk-cell--hint', hintCells.has(cell));
         button.dataset.mark = mark || '';
@@ -141,6 +149,7 @@
         if (errorCells.has(cell)) description.push('sjekk denne ruta');
         button.setAttribute('aria-label', description.join(', '));
       }
+      Sudoku.draw.highlight(art, layout.width, paints);
     }
 
     setFocus();
