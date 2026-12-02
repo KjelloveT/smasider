@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="../_resources/vyrdepil-design/logos/sudoku-mala.png">
   <link rel="stylesheet" href="../css/vyrdepil-design.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/learning.css">
   <script src="../js/vyrdepil-storage.js" defer></script>
   <script src="../js/vyrdepil-icons.js" defer></script>
   <script src="../js/vyrdepil-util.js" defer></script>
@@ -29,6 +30,11 @@
   <script src="js/board.js" defer></script>
   <script src="js/guide-examples.js" defer></script>
   <script src="js/guides.js" defer></script>
+  <script src="js/variant-cards.js" defer></script>
+  <script src="js/celebration.js" defer></script>
+  <script src="js/learn.js" defer></script>
+  <script src="js/print-guides.js" defer></script>
+  <script src="js/rule-image.js" defer></script>
   <script src="js/exports.js" defer></script>
   <script src="js/print.js" defer></script>
   <script src="js/play.js" defer></script>
@@ -49,34 +55,59 @@
 
     <nav class="vp-toolbar sdk-nav" aria-label="Sudoku">
       <button type="button" class="vp-button vp-button--tool" data-route="daily" aria-controls="sdk-daily" aria-pressed="true">Dagens sudoku</button>
-      <button type="button" class="vp-button vp-button--tool" data-route="practice" aria-controls="sdk-practice" aria-pressed="false">Ny oppgåve</button>
+      <button type="button" class="vp-button vp-button--tool" data-route="practice" aria-controls="sdk-practice" aria-pressed="false">Meir Sudoku</button>
       <button type="button" class="vp-button vp-button--tool" data-route="learn" aria-controls="sdk-learn" aria-pressed="false">Lær sudoku</button>
       <button type="button" class="vp-button vp-button--tool" data-route="workbook" aria-controls="sdk-workbook" aria-pressed="false">Arbeidshefte</button>
     </nav>
 
-    <section class="vp-panel vp-panel--plain sdk-toolbar-panel" data-screen="practice" id="sdk-practice" hidden>
-      <h2 class="vp-heading" id="sdk-practice-title" tabindex="-1">Lag ei oppgåve</h2>
-      <form class="sdk-fields" id="sdk-practice-form">
-        <label class="vp-field"><span>Variant</span><select class="vp-input" name="family"></select></label>
-        <label class="vp-field"><span>Storleik</span><select class="vp-input" name="size"></select></label>
-        <label class="vp-field"><span>Vanskegrad</span><select class="vp-input" name="level"></select></label>
-        <button class="vp-button vp-button--primary" type="submit" id="sdk-practice-go">Lag oppgåve</button>
-        <button class="vp-button" type="button" id="sdk-practice-cancel" hidden>Stans</button>
-        <p class="sdk-status" id="sdk-practice-status" role="status"></p>
-      </form>
+    <section data-screen="practice" id="sdk-practice" hidden>
+      <div id="sdk-variant-picker">
+        <header class="vp-panel vp-panel--plain sdk-toolbar-panel">
+          <h2 class="vp-heading" id="sdk-picker-title" tabindex="-1">Vel ein sudokuvariant</h2>
+          <button class="vp-button vp-button--tool" data-practice-resume type="button" hidden>Hald fram</button>
+        </header>
+        <ul class="sdk-variant-grid"></ul>
+      </div>
+      <div class="vp-panel vp-panel--plain sdk-toolbar-panel sdk-practice-selection" id="sdk-practice-selection" hidden>
+        <div class="sdk-practice-heading">
+          <h2 class="vp-heading" id="sdk-practice-title" tabindex="-1"></h2>
+          <div class="sdk-actions">
+            <button class="vp-button vp-button--compact" type="button" data-practice-back>Attende til variantane</button>
+            <button class="vp-button vp-button--compact vp-button--tool" type="button" data-practice-learn>Lær denne varianten</button>
+          </div>
+        </div>
+        <form class="sdk-fields" id="sdk-practice-form">
+          <label class="vp-field"><span>Vanskegrad</span><select class="vp-input" name="level"></select></label>
+          <button class="vp-button vp-button--primary" type="submit" id="sdk-practice-go">Lag ny oppgåve</button>
+          <button class="vp-button" type="button" id="sdk-practice-cancel" hidden>Stans</button>
+          <p class="sdk-status" id="sdk-practice-status" role="status"></p>
+        </form>
+      </div>
     </section>
 
     <section class="vp-panel vp-panel--plain sdk-guide" data-screen="learn" id="sdk-learn" hidden>
-      <h2 class="vp-heading">Lær reglane</h2>
-      <div class="sdk-guide-options">
-        <label class="vp-field"><span>Variant</span><select class="vp-input"></select></label>
-        <div class="sdk-guide-stages sdk-actions" aria-label="Steg i opplæringa"></div>
-      </div>
+      <header class="sdk-learn-head">
+        <div>
+          <p class="sdk-learn-progress"></p>
+          <h2 class="vp-heading" id="sdk-learn-title" tabindex="-1"></h2>
+        </div>
+        <div class="sdk-actions">
+          <button class="vp-button" type="button" data-learn-back>Attende</button>
+          <button class="vp-button vp-button--primary" type="button" data-learn-next>Neste</button>
+        </div>
+      </header>
       <div class="sdk-guide-body">
+        <div class="vp-panel vp-panel--soft vp-panel--compact sdk-guide-strategy">
+          <h3 class="vp-heading vp-heading--small">Strategi</h3>
+          <p></p>
+        </div>
         <div class="sdk-guide-diagram"></div>
-        <div class="sdk-guide-text"></div>
+        <div class="sdk-guide-quiz">
+          <h3 class="vp-heading sdk-guide-question"></h3>
+          <div class="sdk-actions sdk-guide-answers" role="group" aria-label="Svaralternativ"></div>
+          <div class="sdk-guide-result" role="status" aria-live="polite"></div>
+        </div>
       </div>
-      <button class="vp-button vp-button--primary" type="button" data-guide-practice>Spel eit øvingsbrett</button>
     </section>
 
     <section class="vp-panel vp-panel--plain sdk-workbook" data-screen="workbook" id="sdk-workbook" hidden>
@@ -102,6 +133,7 @@
           <fieldset class="sdk-work-rules" hidden>
             <legend>Ta med reglar for</legend>
             <div class="sdk-rule-choices"></div>
+            <p class="vp-help sdk-rules-note" hidden>Heftet byrjar med ei felles side med dei vanlege sudokureglane.</p>
           </fieldset>
           <label class="vp-choice"><input type="checkbox" data-work-answers><span>Fasit bakarst</span></label>
           <button class="vp-button vp-button--tool" type="button" data-work-zip>Last ned bilete som ZIP</button>
@@ -157,15 +189,30 @@
               <p class="sdk-play-status sdk-status" role="status"></p>
               <ul class="sdk-hint-steps"></ul>
               <button class="vp-button vp-button--compact" type="button" data-play="use-hint" hidden>Set inn talet</button>
+              <div class="sdk-play-complete" role="status" aria-live="polite"></div>
             </div>
           </div>
-          <details class="vp-accordion">
-            <summary>Reglar og tastatur</summary>
-            <div class="vp-accordion-body">
-              <p data-puzzle-rule></p>
-              <p>Bruk piltastane for å flytte deg, tal eller bokstavar for å fylle ut, N for notat og slettetasten for å viske ut.</p>
-            </div>
-          </details>
+          <section class="vp-panel vp-panel--soft vp-panel--compact sdk-rule-panel" aria-labelledby="sdk-rule-title">
+            <h3 class="vp-heading vp-heading--small" id="sdk-rule-title">Reglar</h3>
+            <div data-puzzle-rule></div>
+          </section>
+          <section class="vp-panel vp-panel--soft vp-panel--compact sdk-key-panel" aria-labelledby="sdk-key-title">
+            <h3 class="vp-heading vp-heading--small" id="sdk-key-title">Tastatur</h3>
+            <dl class="sdk-key-legend">
+              <div>
+                <dt class="sdk-key-arrows" aria-label="Piltastar">
+                  <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+                </dt>
+                <dd>Flytt i brettet</dd>
+              </div>
+              <div><dt><kbd>N</kbd></dt><dd>Notat</dd></div>
+              <div><dt><kbd>Del</kbd></dt><dd>Visk</dd></div>
+              <div>
+                <dt class="sdk-key-symbols"><kbd data-key-digits>1–9</kbd><kbd data-key-letters hidden>Skift + A–G</kbd></dt>
+                <dd>Fyll inn</dd>
+              </div>
+            </dl>
+          </section>
         </div>
       </div>
     </section>

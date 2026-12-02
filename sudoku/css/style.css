@@ -138,9 +138,11 @@
 
 .sdk-play-feedback {
   display: grid;
-  justify-items: start;
+  justify-items: stretch;
   gap: 8px;
 }
+
+.sdk-play-feedback button { justify-self: start; }
 
 .sdk-keypad {
   display: grid;
@@ -239,9 +241,8 @@
 }
 
 .sdk-cell-value {
-  font-size: min(2.2rem, calc(55cqi / var(--span)));
-  font-weight: 500;
-  text-shadow: -1px -1px 0 #fff, -1px 1px 0 #fff, 1px -1px 0 #fff, 1px 1px 0 #fff;
+  font-size: calc(54cqi / var(--span));
+  font-weight: 550;
 }
 
 .sdk-cell--given .sdk-cell-value {
@@ -249,11 +250,7 @@
 }
 
 .sdk-cell--label {
-  padding-block-start: 24%;
-}
-
-.sdk-cell--label .sdk-cell-value {
-  font-size: min(2rem, calc(46cqi / var(--span)));
+  padding-block-start: 29%;
 }
 
 .sdk-cell-notes {
@@ -266,7 +263,6 @@
   gap: 0 9%;
   font-size: min(.8rem, calc(21cqi / var(--span)));
   font-weight: 650;
-  text-shadow: 0 0 2px #fff, 0 0 2px #fff;
 }
 
 .sdk-cell--label .sdk-cell-notes {
@@ -275,22 +271,6 @@
 
 .sdk-board--wide .sdk-cell-notes {
   font-size: min(.7rem, calc(18cqi / var(--span)));
-}
-
-.sdk-cell--related {
-  background: #d9e8fb55;
-}
-
-.sdk-cell[data-mark="1"] {
-  background: #ffe29bb8;
-}
-
-.sdk-cell[data-mark="2"] {
-  background: #b9e4f9b8;
-}
-
-.sdk-cell[data-mark="3"] {
-  background: #c5ebbbb8;
 }
 
 .sdk-cell--hint {
@@ -313,32 +293,6 @@
 .sdk-grid .sdk-cell:focus-visible {
   outline: 2px dashed #673d15;
   outline-offset: -4px;
-}
-
-.sdk-guide-options {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-}
-
-.sdk-guide-picture {
-  display: block;
-  width: min(100%, 28rem);
-  height: auto;
-  margin-inline: auto;
-}
-
-.sdk-guide-text {
-  max-width: 60ch;
-}
-
-.sdk-guide-result {
-  min-height: 1.5em;
-}
-
-.sdk-guide > button {
-  justify-self: start;
 }
 
 .sdk-work-layout {
@@ -393,6 +347,8 @@
   font-weight: 700;
 }
 
+.sdk-rules-note { margin: 8px 0 0; }
+
 .sdk-output {
   margin-block-start: var(--vp-gap, 20px);
 }
@@ -438,32 +394,14 @@
   text-align: center;
 }
 
-.sdk-sheet-puzzle canvas {
+.sdk-sheet-puzzle .sdk-rendered-board {
   display: block;
   width: min(70%, 104mm);
   height: auto;
 }
 
-.sdk-sheet-puzzle--large canvas {
+.sdk-sheet-puzzle--large .sdk-rendered-board {
   width: min(100%, 183mm);
-}
-
-.sdk-sheet-rule {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 42%);
-  align-items: center;
-  gap: 8px;
-  break-inside: avoid;
-}
-
-.sdk-sheet-rule h3 {
-  grid-column: 1 / -1;
-}
-
-.sdk-sheet-rule-text {
-  display: grid;
-  gap: 6px;
-  font-size: .89rem;
 }
 
 .sdk-page-number {
@@ -501,12 +439,6 @@
   }
   .sdk-play .sdk-keypad {
     grid-template-columns: repeat(var(--keys), minmax(0, 1fr));
-  }
-  .sdk-guide-body .sdk-guide-text {
-    grid-row: 1;
-  }
-  .sdk-sheet-rule-text {
-    font-size: .75rem;
   }
 }
 
@@ -558,23 +490,14 @@
   .sdk-sheet-puzzle {
     margin-block: 0 5mm;
   }
-  .sdk-sheet-puzzle canvas {
+  .sdk-sheet-puzzle .sdk-rendered-board {
     width: 104mm;
   }
-  .sdk-sheet-puzzle--large canvas {
+  .sdk-sheet-puzzle--large .sdk-rendered-board {
     width: 181mm;
   }
-  .sdk-a4--with-rule .sdk-sheet-puzzle canvas {
-    width: 120mm;
-  }
-  .sdk-sheet-rule {
-    margin-block: 0 6mm;
-  }
-  .sdk-sheet-rule canvas {
-    max-width: 67mm;
-  }
-  .sdk-sheet-rule-text {
-    font-size: 10pt;
+  .sdk-a4--with-rule .sdk-sheet-puzzle .sdk-rendered-board {
+    width: 116mm;
   }
   .sdk-page-number {
     position: absolute;

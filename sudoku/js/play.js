@@ -5,6 +5,10 @@
   const { el, downloadBlob } = global.Vy;
   const { levels, symbol, symbols, label } = Sudoku.puzzles;
   const { bit, digits, makeModel } = Sudoku.constraints;
+  const directions = {
+    ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+    w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0]
+  };
   const groupNames = { row: 'raden', column: 'kolonnen', box: 'boksen', region: 'området', diagonal: 'diagonalen' };
   const clueNames = {
     cage: 'Tala i buret må gje resultatet som står i hjørnet.',
@@ -16,6 +20,7 @@
 
   function connect(root) {
     const get = selector => root.querySelector(selector);
+    const playingArea = get('.sdk-play-layout');
     const host = get('.sdk-board');
     const toolbar = get('.sdk-play-toolbar');
     const keypad = get('.sdk-keypad');
@@ -23,6 +28,7 @@
     const focusField = focus.closest('.vp-field');
     const status = get('.sdk-play-status');
     const hintList = get('.sdk-hint-steps');
+    const complete = get('.sdk-play-complete');
     const useHint = get('[data-play="use-hint"]');
     const notesButton = get('[data-play="notes"]');
     const undoButton = get('[data-play="undo"]');
@@ -32,6 +38,7 @@
     let errors = [];
     let highlight = [];
     let suggestion = null;
+    let celebrated = false;
 
     function resetFeedback() {
       errors = [];
@@ -54,14 +61,25 @@
     }
 
     function save() {
-      Sudoku.session.remember(context, puzzle, state);
+      if (context.onChange) context.onChange(state);
+      else Sudoku.session.remember(context, puzzle, state);
     }
 
-    function finished() {
-      if (model.cells.some(cell => !state.values[cell])) return;
+    function finished(animate = true) {
+      if (model.cells.some(cell => !state.values[cell])) {
+        if (celebrated) complete.replaceChildren();
+        celebrated = false;
+        return;
+      }
       const wrong = Sudoku.search.conflicts(model, state.values);
-      status.textContent = wrong.size ? 'Brettet er fylt. Bruk «Sjekk brettet» for å finne rutene du bør sjå på.'
-        : 'Rett løyst! Du har fylt ut heile brettet.';
+      if (wrong.size) {
+        if (celebrated) complete.replaceChildren();
+        celebrated = false;
+        status.textContent = 'Brettet er fylt. Bruk «Sjekk brettet» for å finne rutene du bør sjå på.';
+      } else if (!celebrated) {
+        celebrated = true;
+        complete.replaceChildren(Sudoku.celebration.make('Godt jobba! Du løyste heile brettet.', animate));
+      }
     }
 
     function select(cell) {
@@ -194,30 +212,45 @@
       render();
     }
 
-    function onKey(event, cell) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+    function onKey(event) {
+      const target = event.target;
+      if (!board || root.hidden || playingArea.hidden || event.defaultPrevented || event.isComposing || event.altKey
+        || target?.isContentEditable || target?.closest?.('input, select, textarea, [role="textbox"], dialog[open]')
+        || global.Vy.anyModalOpen()) return;
+      const key = event.key.toLowerCase();
+      if ((event.ctrlKey || event.metaKey) && key === 'z') {
         event.preventDefault();
         if (event.shiftKey) stepForward();
         else stepBack();
         board.focusCell(selected);
         return;
       }
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key === 'n' || event.key === 'N') {
+      if (event.ctrlKey || event.metaKey) return;
+      const move = directions[event.key.startsWith('Arrow') ? event.key : event.shiftKey ? '' : key];
+      if (move) {
         event.preventDefault();
-        noteMode = !noteMode;
-        render();
+        select(board.neighbor(selected, move));
+        board.focusCell(selected, false);
+        return;
+      }
+      if (key === 'n' || (key === 'e' && !event.shiftKey)) {
+        event.preventDefault();
+        if (!event.repeat) {
+          noteMode = !noteMode;
+          render();
+        }
         return;
       }
       const index = event.key.length === 1 ? symbols.indexOf(event.key.toUpperCase()) + 1 : 0;
       if (index && index <= model.size) {
         event.preventDefault();
-        place(index, cell);
-      } else if (event.key === 'Backspace' || event.key === 'Delete' || event.key === '0') {
+        place(index);
+      } else if (key === 'backspace' || key === 'delete' || key === '0' || key === 'q') {
         event.preventDefault();
-        place(0, cell);
+        place(0);
       }
     }
+    document.addEventListener('keydown', onKey);
 
     toolbar.addEventListener('click', event => {
       const button = event.target.closest('button');
@@ -262,17 +295,21 @@
       undo = [];
       redo = [];
       noteMode = false;
+      celebrated = false;
+      complete.replaceChildren();
       resetFeedback();
       root.hidden = false;
-      get('.sdk-play-layout').hidden = false;
+      playingArea.hidden = false;
       host.classList.toggle('sdk-board--wide', model.width > 9);
       get('[data-puzzle-title]').textContent = label(puzzle);
-      get('[data-puzzle-level]').textContent = levels[puzzle.level];
-      get('[data-puzzle-rule]').textContent = Sudoku.guides.forVariant(puzzle.variant).rule;
+      get('[data-puzzle-level]').textContent = context.type === 'lesson' ? 'Fast øvingsbrett' : levels[puzzle.level];
+      get('[data-key-digits]').textContent = '1–' + Math.min(model.size, 9);
+      get('[data-key-letters]').hidden = model.size <= 9;
+      get('[data-puzzle-rule]').replaceChildren(Sudoku.guides.ruleList(Sudoku.guides.forVariant(puzzle.variant).rules));
       focusField.hidden = puzzle.variant !== 'samurai';
       focus.replaceChildren(Sudoku.settings.option('-1', 'Heile brettet'), ...model.boards.map((part, index) =>
         Sudoku.settings.option(String(index), part.name)));
-      board = Sudoku.board.connect(host, puzzle, select, onKey);
+      board = Sudoku.board.connect(host, puzzle, select);
       selected = model.cells.find(cell => !state.values[cell]) ?? board.first();
       const keys = [];
       for (let value = 1; value <= model.size; value++) {
@@ -283,13 +320,13 @@
       }
       keypad.replaceChildren(...keys);
       keypad.style.setProperty('--keys', model.size <= 9 ? model.size : 8);
-      finished();
+      finished(false);
       render();
     }
 
     function noDailyPuzzle() {
       root.hidden = false;
-      get('.sdk-play-layout').hidden = true;
+      playingArea.hidden = true;
       get('[data-puzzle-title]').textContent = 'Dagens sudoku';
       get('[data-puzzle-level]').textContent = '';
       focusField.hidden = true;

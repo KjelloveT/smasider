@@ -1,35 +1,90 @@
-/* Regeltekst og små illustrerte øvingar. Same døme i opplæring og hefte. */
+/* Regeltekst og illustrerte enkeltdøme som blir brukte på skjerm og papir. */
 (function (global, Sudoku) {
   'use strict';
 
   const { el } = global.Vy;
-  const { variants, label, makeLayout, symbol } = Sudoku.puzzles;
-  const classic = 'Kvart tal skal stå éin gong i kvar rad, kolonne og boks.';
+  const { variants, makeLayout, symbol } = Sudoku.puzzles;
+  const lineRules = ['Kvart tal skal stå éin gong i kvar rad.', 'Kvart tal skal stå éin gong i kvar kolonne.'];
+  const boxRule = 'Kvart tal skal stå éin gong i kvar boks.';
+  const baseTopics = ['Rad', 'Kolonne', 'Boks'];
   const guides = {
-    classic: { rule: classic, topics: ['Rad', 'Kolonne', 'Boks'] },
-    mini: { rule: classic, topics: ['Rad', 'Kolonne', 'Boks'] },
-    diagonal: { rule: classic + ' Dei to diagonalane frå hjørne til hjørne skal òg ha alle tala éin gong.', topics: ['Diagonal'] },
-    jigsaw: { rule: 'Kvart tal skal stå éin gong i kvar rad, kolonne og kvart område med tjukk kant. Kvart slikt område har ni ruter.', topics: ['Område'] },
-    killer: { rule: classic + ' Tala i kvart stipla bur må ha summen i hjørnet. Kvart tal kan berre brukast éin gong i buret.', topics: ['Sum i buret'] },
-    math: {
-      rule: 'Kvart tal skal stå éin gong i kvar rad og kolonne. Rekn med tala i buret og teiknet +, −, × eller ÷ for å få resultatet i hjørnet. Ved minus og deling brukar du det største talet fyrst. Slike bur har to ruter. Eit bur på éi rute gjev talet direkte.',
-      topics: ['Pluss', 'Minus', 'Gonging', 'Deling']
+    classic: { topics: baseTopics, extra: [], practice: 'Ta ei rad, ein kolonne eller ein boks som nesten er ferdig. Sjekk alltid alle tre før du set inn talet.' },
+    mini: { topics: baseTopics, extra: [], practice: 'Sjå først etter ei gruppe med berre éi tom rute. Skriv moglege tal som notat om det står att fleire val.' },
+    diagonal: {
+      topics: ['Diagonal'], extra: ['På kvar av dei to lange diagonalane skal tala 1–9 stå éin gong.'],
+      practice: 'Prøv ei tom rute på ein diagonal. Stryk tal som alt står på diagonalen, i raden, i kolonnen eller i boksen.'
     },
-    thermo: { rule: classic + ' Les termometeret frå kula. Kvart tal må vere større enn det førre.', topics: ['Frå kula'] },
-    arrow: { rule: classic + ' Legg saman tala på streken langs pila. Summen skal stå i sirkelen.', topics: ['Summen av pila'] },
-    sandwich: { rule: classic + ' Talet utanfor ei rad eller ein kolonne er summen av tala mellom 1 og 9.', topics: ['Mellom 1 og 9'] },
-    knight: { rule: classic + ' To like tal kan heller ikkje stå eitt springartrekk frå kvarandre. Det er to ruter éin veg og så éi rute på tvers.', topics: ['Springartrekk'] },
-    king: { rule: classic + ' To like tal kan heller ikkje stå i ruter som møtest på skrå, slik ein konge kan gå i sjakk.', topics: ['Kongetrekk'] },
-    kropki: { rule: classic + ' Kvit prikk mellom to ruter tyder nabotal. Svart prikk tyder at det eine talet er dobbelt så stort som det andre. Les dei prikkane som er teikna.', topics: ['Kvit prikk', 'Svart prikk'] },
-    samurai: { rule: 'Klassiske reglar gjeld på kvart av dei fem bretta. Dei fire ytre bretta deler kvar sin hjørneboks med midtbrettet. Ei felles rute har same tal på begge bretta.', topics: ['Felles rute'] },
-    hexa: { rule: 'Bruk 1–9 og A–G éin gong i kvar rad, kolonne og boks på 4 × 4 ruter.', topics: ['Boks med tal og bokstavar'] }
+    jigsaw: {
+      topics: ['Ujamne område'], extra: ['Dei tjukke linjene avgrensar dei ujamne områda.', 'Kvart område skal ha tala 1–9 éin gong.'],
+      practice: 'Følg den tjukke kanten rundt eitt område. Vel ei tom rute og sjekk kva tal som manglar i området, raden og kolonnen.'
+    },
+    killer: {
+      topics: ['Sum i buret'], extra: ['Tala i kvart stipla bur skal ha summen som står i hjørnet.', 'Kvart tal kan berre brukast éin gong i buret.'],
+      practice: 'Start med eit lite bur. Skriv ned talkombinasjonar som gjev summen, og stryk dei som kolliderer med tal du alt ser.'
+    },
+    math: {
+      topics: ['Pluss', 'Minus', 'Gonging', 'Deling'],
+      extra: [
+        'Rekn med tala i buret og teiknet +, −, × eller ÷ for å få resultatet i hjørnet.',
+        'Ved minus og deling har buret to ruter. Start med det største talet.',
+        'Eit bur på éi rute gjev talet direkte.'
+      ],
+      practice: 'Fyll først bur på éi rute. Sjekk deretter rekneteiknet i eit bur på to ruter, og bruk raden og kolonnen til å finne rekkjefølgja.'
+    },
+    thermo: {
+      topics: ['Frå kula'], extra: ['Les termometeret frå kula. Kvart tal må vere større enn det førre.'],
+      practice: 'Tel rutene på eit termometer. Tenk på kor mange større tal det må vere plass til etter kula.'
+    },
+    arrow: {
+      topics: ['Summen langs pila'], extra: ['Summen av tala langs pila skal stå i sirkelen.'],
+      practice: 'Start med ei kort pil. Prøv små tal langs pila og sjå kva sum dei kan gje i sirkelen.'
+    },
+    sandwich: {
+      topics: ['Mellom 1 og 9'], extra: ['Talet utanfor ei rad eller ein kolonne er summen av tala mellom 1 og 9.'],
+      practice: 'Sjå etter eit spor med summen 0. Der må 1 og 9 stå rett ved sida av kvarandre.'
+    },
+    knight: {
+      topics: ['Springartrekk'], extra: ['Like tal kan heller ikkje stå eitt springartrekk frå kvarandre.', 'Eit springartrekk er to ruter éin veg og så éi rute på tvers.'],
+      practice: 'Vel ei rute og sjå etter starttal eitt springartrekk unna. Stryk dei frå dei moglege tala i ruta.'
+    },
+    king: {
+      topics: ['Kongetrekk'], extra: ['Like tal kan heller ikkje stå i ruter som møtest på skrå.'],
+      practice: 'Sjekk dei fire rutene som rører hjørna til ei tom rute. Tal du ser der, kan du stryke.'
+    },
+    kropki: {
+      topics: ['Kvit prikk', 'Svart prikk'],
+      extra: ['Kvit prikk mellom to ruter tyder nabotal.', 'Svart prikk tyder at det eine talet er dobbelt så stort som det andre.', 'Bruk dei prikkane som er teikna på brettet.'],
+      practice: 'Start ved ein prikk med eit tal på eine sida. Rekn ut kva som kan stå på den andre sida, og sjekk rad og kolonne.'
+    },
+    samurai: {
+      topics: ['Felles rute'], extra: ['Bruk klassiske reglar på kvart av dei fem bretta.', 'Dei fire ytre bretta deler kvar sin hjørneboks med midtbrettet.', 'Same tal gjeld på begge bretta i ei felles rute.'],
+      practice: 'Arbeid først på eit ytre brett. Når du fyller ei delt rute, kan du bruke talet vidare på midtbrettet.'
+    },
+    hexa: {
+      topics: ['Boks med tal og bokstavar'], extra: ['Bruk tala 1–9 og bokstavane A–G.', 'Kvar boks er 4 × 4 ruter.'],
+      practice: 'Tel bokstavar og tal saman. Finn eit symbol som manglar i ei nesten ferdig rad, kolonne eller boks.'
+    }
   };
 
   function forVariant(id) {
-    const variant = variants[id];
-    const guide = guides[variant.family];
-    if (id === 'hexa' || id === 'samurai') return guide;
-    return { ...guide, rule: 'Bruk tala frå 1 til ' + variant.size + '. ' + guide.rule };
+    const { family, size } = variants[id];
+    const guide = guides[family];
+    const digits = 'Bruk tala frå 1 til ' + size + '.';
+    if (id === 'samurai') return { ...guide, rules: guide.extra };
+    if (id === 'hexa') return { ...guide, rules: [...guide.extra,
+      'Kvart symbol skal stå éin gong i kvar rad.', 'Kvart symbol skal stå éin gong i kvar kolonne.',
+      'Kvart symbol skal stå éin gong i kvar boks.'] };
+    const extra = family === 'mini' ? [digits,
+      'Kvar boks er ' + variants[id].boxHeight + ' × ' + variants[id].boxWidth + ' ruter.'] : guide.extra;
+    const noBoxes = family === 'math' || id === 'jigsaw';
+    return { ...guide, extra,
+      rules: [digits, ...lineRules, ...(noBoxes ? [] : [boxRule]), ...extra.filter(rule => rule !== digits)] };
+  }
+
+  function ruleList(items, className = 'sdk-rules') {
+    const list = el('ul', className);
+    list.append(...items.map(rule => el('li', '', rule)));
+    return list;
   }
 
   function groupExample(id, stage, example, layout) {
@@ -41,38 +96,49 @@
     const target = id === 'samurai' ? 132 : id === 'hexa' ? focus.find(cell => example.solution[cell] > 9)
       : focus[Math.floor(focus.length / 2)];
     const place = { row: 'raden', column: 'kolonnen', box: 'boksen', diagonal: 'diagonalen', region: 'området' };
-    return { focus, target, clues: [],
-      question: 'Kva manglar i ' + place[type] + '?',
-      explanation: id === 'samurai' ? 'Talet som manglar i raden, gjeld òg i den delte ruta på brettet ved sida av.'
-        : 'Sjå kva som er brukt i ' + place[type] + '. Det siste ledige symbolet høyrer til i ruta med svart ramme.' };
+    return { focus, target, clues: [], question: 'Kva manglar i ' + place[type] + '?',
+      strategy: id === 'samurai'
+        ? 'Finn talet som manglar i den markerte raden. Ruta høyrer til to brett, så talet kan brukast vidare på begge.'
+        : 'Sjå kva symbol som alt er brukte i ' + place[type] + '. Finn det eine som står att.' };
   }
 
+  const arithmetic = [
+    ['+', 'Trekk tala du ser frå summen i hjørnet. Då finn du talet som manglar.', ' + '],
+    ['-', 'Prøv å trekkje det minste talet frå det største. Skilnaden skal vere talet i hjørnet.', ' − '],
+    ['x', 'Del talet i hjørnet på tala du ser. Då finn du faktoren som manglar.', ' × '],
+    ['/', 'Prøv å dele det største talet på det minste. Svaret skal vere talet i hjørnet.', ' ÷ ']
+  ];
+
   function spotExample(id, stage, example, layout) {
-    const kind = id === 'killer' || variants[id].family === 'math' ? 'cage' : id === 'kropki' ? 'dot' : id;
+    const math = variants[id].family === 'math';
+    const kind = id === 'killer' || math ? 'cage' : id === 'kropki' ? 'dot' : id;
     let clue = example.clues.find(item => item.type === kind);
     if (id === 'killer') clue = example.clues.find(item => item.type === kind && item.cells.length === 2);
-    if (variants[id].family === 'math') clue = example.clues.find(item => item.operation === ['+', '-', 'x', '/'][stage]);
+    if (math) clue = example.clues.find(item => item.operation === arithmetic[stage][0]);
     if (id === 'kropki') clue = example.clues.find(item => item.color === (stage ? 'black' : 'white'));
     const info = { focus: clue.cells, target: clue.cells[0], clues: [clue], question: 'Kva tal passar i den markerte ruta?' };
+    const sequence = Array.from({ length: layout.size }, (_, index) => index + 1);
     if (kind === 'cage') {
-      info.explanation = 'Bruk talet i hjørnet og tala du ser i buret for å finne talet som manglar.';
-      info.distractors = Array.from({ length: layout.size }, (_, index) => index + 1).filter(value => {
-        const values = [value, ...clue.cells.slice(1).map(cell => example.solution[cell])];
-        return Sudoku.constraints.cageTotal(values, clue.operation) !== clue.total;
-      });
+      info.strategy = math ? arithmetic[stage][1] : 'Trekk talet du ser i buret frå summen i hjørnet.';
+      const visible = clue.cells.slice(1).map(cell => example.solution[cell]);
+      info.distractors = sequence.filter(value => Sudoku.constraints.cageTotal([value, ...visible], clue.operation) !== clue.total);
+      if (math) {
+        const values = clue.cells.map(cell => example.solution[cell]);
+        if (stage === 1 || stage === 3) values.sort((first, second) => second - first);
+        info.equation = values.join(arithmetic[stage][2]) + ' = ' + clue.total;
+      }
     }
-    if (kind === 'arrow') info.explanation = 'Legg saman tala langs pila. Summen skal inn i ruta med sirkelen.';
+    if (kind === 'arrow') info.strategy = 'Legg saman tala langs pila. Skriv summen i sirkelen.';
     if (kind === 'thermo') {
-      info.explanation = 'Start ved kula. Talet der må vere lågare enn talet i neste rute.';
-      const next = example.solution[clue.cells[1]];
-      info.distractors = Array.from({ length: layout.size - next + 1 }, (_, i) => next + i);
+      info.strategy = 'Start ved kula. Av tala du kan velje mellom, ser du etter eit som er mindre enn talet i neste rute.';
+      info.distractors = sequence.filter(value => value >= example.solution[clue.cells[1]]);
     }
     if (kind === 'dot') {
       const pivot = example.solution[clue.cells[1]];
-      info.distractors = Array.from({ length: layout.size }, (_, index) => index + 1).filter(value =>
+      info.distractors = sequence.filter(value =>
         clue.color === 'white' ? Math.abs(pivot - value) !== 1 : pivot * 2 !== value && value * 2 !== pivot);
-      info.explanation = clue.color === 'white' ? 'Finn talet som ligg éin unna talet på andre sida av prikken.'
-        : 'Finn paret der det eine talet er dobbelt så stort som det andre.';
+      info.strategy = clue.color === 'white' ? 'Sjå etter eit tal som er éin større eller éin mindre enn talet ved sida av prikken.'
+        : 'Dobla eller halver talet du ser. Sjekk kva som passar med svarvala.';
     }
     if (kind === 'sandwich') {
       clue = example.clues.find(item => item.total > 0);
@@ -81,7 +147,7 @@
       const j = Math.max(ends.indexOf(1), ends.indexOf(9));
       const between = clue.cells.slice(i, j + 1);
       return { ...info, target: between[1], focus: between, clues: [clue],
-        explanation: 'Trekk dei synlege tala mellom 1 og 9 frå den oppgjevne summen.' };
+        strategy: 'Les summen ved kanten av brettet. Trekk frå dei synlege tala mellom 1 og 9.' };
     }
     return info;
   }
@@ -92,89 +158,37 @@
     const chess = id === 'knight' || id === 'king';
     const info = chess ? {
       focus: id === 'knight' ? [2, 13] : [20, 30], target: id === 'knight' ? 13 : 30, clues: [],
-      question: 'Kva tal kan du stryke i den markerte ruta?',
-      explanation: id === 'knight' ? 'Den markerte ruta ligg eitt springartrekk unna talet du ser.'
-        : 'Talruter som møtest på skrå, kan ikkje ha same tal.'
+      move: id === 'knight' ? [2, 4, 13] : [20, 30], question: 'Kva tal kan du stryke i den markerte ruta?',
+      strategy: id === 'knight' ? 'Følg L-linja frå talet du ser. Stryk det same talet i ruta der springaren landar.'
+        : 'Følg streken på skrå frå talet du ser. Stryk det same talet i ruta der kongen landar.'
     } : example.clues.length ? spotExample(id, stage, example, layout) : groupExample(id, stage, example, layout);
-    const values = layout.active.map((_, cell) => cell !== info.target && info.focus.includes(cell) ? example.solution[cell] : 0);
+    const givens = Array.from(layout.active, (_, cell) => cell !== info.target && info.focus.includes(cell) ? example.solution[cell] : 0);
     const answer = example.solution[chess ? info.focus[0] : info.target];
     const length = layout.size;
     const distractors = info.distractors || [(answer % length) + 1, ((answer + 1) % length) + 1];
     const choices = [answer, ...distractors.slice(0, 2)].sort((first, second) => first - second);
-    return { ...info, answer, choices, chess, puzzle: { ...example, clues: info.clues, givens: Array.from(values) } };
+    return { ...info, answer, choices, chess, puzzle: { ...example, clues: info.clues, givens } };
   }
 
-  function picture(demo, reveal) {
-    const canvas = el('canvas', 'sdk-guide-picture');
-    canvas.setAttribute('role', 'img');
-    const marks = demo.focus.filter(cell => demo.puzzle.givens[cell]).map(cell =>
-      symbol(demo.puzzle.givens[cell]));
-    canvas.setAttribute('aria-label', (marks.length ? 'Markerte tal i dømet er ' + marks.join(', ') + '. ' : '')
-      + demo.question + (reveal ? ' Svaret er ' + symbol(demo.answer) + '.' : ''));
+  function picture(demo, options = {}) {
+    const { reveal = false, compact = false, forPrint = false, decorative = false } = options;
+    const marks = demo.focus.filter(cell => demo.puzzle.givens[cell]).map(cell => symbol(demo.puzzle.givens[cell]));
+    const clue = demo.clues[0];
+    const parts = [];
+    if (marks.length) parts.push('Markerte tal i dømet er ' + marks.join(', ') + '.');
+    if (clue?.type === 'cage') parts.push('Buret er merkt ' + Sudoku.draw.cageLabel(clue, demo.puzzle.variant) + '.');
+    if (clue?.type === 'sandwich') parts.push('Summen ved kanten er ' + clue.total + '.');
+    parts.push(demo.question);
+    if (reveal) parts.push('Svaret er ' + symbol(demo.answer) + '.');
     const values = [...demo.puzzle.givens];
     if (reveal && !demo.chess) values[demo.target] = demo.answer;
-    Sudoku.draw.paint(canvas, demo.puzzle, { values, unit: 45, emphasis: demo.focus, target: demo.target });
-    return canvas;
+    const canCrop = !['sandwich', 'samurai'].includes(demo.puzzle.variant);
+    const drawing = Sudoku.draw.render(demo.puzzle, { values, emphasis: demo.focus, target: demo.target,
+      success: reveal, move: demo.move, forPrint, caption: decorative ? undefined : parts.join(' '),
+      crop: compact && canCrop ? demo.focus : undefined });
+    drawing.classList.add('sdk-guide-picture');
+    return drawing;
   }
 
-  function printCard(id) {
-    const { rule, topics } = forVariant(id);
-    const demo = demonstration(id);
-    const card = el('section', 'sdk-sheet-rule');
-    const title = el('h3', '', 'Slik løyser du ' + label(demo.puzzle));
-    const text = el('div', 'sdk-sheet-rule-text');
-    text.append(el('p', '', rule), el('h4', '', topics[0]),
-      el('p', '', demo.question + ' Vel mellom ' + demo.choices.map(symbol).join(', ') + '.'),
-      el('p', '', demo.explanation), el('p', '', 'Svaret i dømet er ' + symbol(demo.answer) + '.'));
-    card.append(title, text, picture(demo, true));
-    return card;
-  }
-
-  function connect(root, startPractice) {
-    const select = root.querySelector('select');
-    const stages = root.querySelector('.sdk-guide-stages');
-    const text = root.querySelector('.sdk-guide-text');
-    const diagram = root.querySelector('.sdk-guide-diagram');
-    let stage = 0;
-    select.replaceChildren(...Object.keys(variants).map(id => Sudoku.settings.option(id, label({ variant: id }))));
-    select.value = 'mini4';
-
-    function render(moveFocus = false) {
-      const id = select.value;
-      const guide = forVariant(id);
-      const demo = demonstration(id, stage);
-      const tabs = guide.topics.map((topic, index) => {
-        const action = el('button', 'vp-button vp-button--compact', topic);
-        action.type = 'button';
-        action.setAttribute('aria-pressed', stage === index);
-        action.addEventListener('click', () => { stage = index; render(true); });
-        return action;
-      });
-      stages.hidden = tabs.length < 2;
-      stages.replaceChildren(...tabs);
-      const result = el('p', 'sdk-guide-result');
-      result.setAttribute('role', 'status');
-      const answers = el('div', 'sdk-actions');
-      for (const value of demo.choices) {
-        const action = el('button', 'vp-button vp-button--compact', symbol(value));
-        action.type = 'button';
-        action.addEventListener('click', () => {
-          const right = value === demo.answer;
-          result.textContent = right ? 'Rett! ' + demo.explanation : 'Prøv ein gong til. ' + demo.explanation;
-          if (right && !demo.chess) diagram.replaceChildren(picture(demo, true));
-        });
-        answers.append(action);
-      }
-      const question = el('h3', 'vp-heading', demo.question);
-      text.replaceChildren(el('p', '', guide.rule), question, answers, result);
-      diagram.replaceChildren(picture(demo, false));
-      if (moveFocus) tabs[stage].focus();
-    }
-
-    select.addEventListener('change', () => { stage = 0; render(); });
-    root.querySelector('[data-guide-practice]').addEventListener('click', () => startPractice(select.value));
-    render();
-  }
-
-  Sudoku.guides = { forVariant, demonstration, printCard, connect };
+  Sudoku.guides = { forVariant, demonstration, picture, ruleList };
 })(globalThis, globalThis.Sudoku);

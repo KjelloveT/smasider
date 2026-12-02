@@ -5,7 +5,11 @@
   const play = Sudoku.play.connect(get('#sdk-play'));
   const workbook = Sudoku.workbook.connect(get('#sdk-workbook'), get('#sdk-print-output'));
   const practiceForm = get('#sdk-practice-form');
-  const settings = Sudoku.settings.connect(practiceForm);
+  const levelSelect = practiceForm.elements.level;
+  const picker = get('#sdk-variant-picker');
+  const selection = get('#sdk-practice-selection');
+  const selectionTitle = get('#sdk-practice-title');
+  const resume = get('[data-practice-resume]');
   const generateButton = get('#sdk-practice-go');
   const cancelButton = get('#sdk-practice-cancel');
   const practiceStatus = get('#sdk-practice-status');
@@ -16,12 +20,22 @@
   let followToday = true;
   let date = day;
   let mode = 'daily';
-  let practice = Sudoku.session.practice();
+  let practice = savedPractice();
+  let selected = null;
 
-  if (practice?.puzzle && Object.hasOwn(Sudoku.puzzles.variants, practice.puzzle.variant)) {
-    settings.set(practice.puzzle.variant, practice.puzzle.level);
-  } else practice = null;
+  for (const [id, name] of Object.entries(Sudoku.puzzles.levels)) levelSelect.append(Sudoku.settings.option(id, name));
   dayInput.min = Sudoku.daily.first;
+
+  const learn = Sudoku.learn.connect(get('#sdk-learn'), {
+    practice: (puzzle, state, onChange) => play.show(puzzle, { type: 'lesson', onChange }, state),
+    example: play.hide,
+    finish: () => switchTo('practice', null, true)
+  });
+
+  function savedPractice() {
+    const record = Sudoku.session.practice();
+    return Object.hasOwn(Sudoku.puzzles.variants, record?.puzzle?.variant) ? record : null;
+  }
 
   function showDaily() {
     const max = day < Sudoku.daily.last ? day : Sudoku.daily.last;
@@ -45,12 +59,41 @@
   }
 
   function showPractice() {
-    if (practice) play.show(practice.puzzle, { type: 'practice' }, practice.state);
-    else play.hide();
+    picker.hidden = Boolean(selected);
+    selection.hidden = !selected;
+    resume.hidden = !practice;
+    if (practice) resume.textContent = 'Hald fram med ' + Sudoku.puzzles.label(practice.puzzle);
+    const ready = selected && selected === practice?.puzzle.variant;
+    const titleWasFocused = document.activeElement === selectionTitle;
+    selectionTitle.hidden = Boolean(ready);
+    if (ready) {
+      play.show(practice.puzzle, { type: 'practice' }, practice.state);
+      if (titleWasFocused) levelSelect.focus({ preventScroll: true });
+    } else play.hide();
   }
 
-  function switchTo(next) {
-    if (mode === 'practice' && next !== 'practice') practice = Sudoku.session.practice();
+  function pickerView(focus = false) {
+    if (generateButton.disabled) Sudoku.jobs.cancel();
+    if (selected) practice = savedPractice() || practice;
+    selected = null;
+    showPractice();
+    if (focus) get('#sdk-picker-title').focus();
+  }
+
+  function choose(variant) {
+    if (generateButton.disabled) Sudoku.jobs.cancel();
+    selected = variant;
+    const resumeBoard = practice?.puzzle.variant === variant;
+    levelSelect.value = resumeBoard ? practice.puzzle.level : 'easy';
+    practiceStatus.textContent = '';
+    selectionTitle.textContent = Sudoku.puzzles.label({ variant });
+    showPractice();
+    (resumeBoard ? levelSelect : selectionTitle).focus();
+    if (!resumeBoard) newPractice();
+  }
+
+  function switchTo(next, chapter, focus = false) {
+    if (mode === 'practice' && next !== 'practice') practice = savedPractice() || practice;
     if (mode === 'workbook' && next !== 'workbook') workbook.closePreview();
     mode = next;
     for (const pane of document.querySelectorAll('[data-screen]')) pane.hidden = pane.dataset.screen !== next;
@@ -61,14 +104,15 @@
       day = Sudoku.daily.today();
       if (followToday) date = day;
       showDaily();
-    } else if (next === 'practice') showPractice();
+    } else if (next === 'practice') pickerView(focus);
+    else if (next === 'learn') learn.open(chapter, focus);
     else play.hide();
   }
 
   function newPractice() {
-    const config = settings.get();
+    if (!selected) return;
     const kicked = Sudoku.jobs.start({
-      ...config, amount: 1,
+      variant: selected, level: levelSelect.value, amount: 1,
       excluded: practice?.puzzle ? [Sudoku.puzzles.fingerprint(practice.puzzle)] : [],
       receive(puzzle) {
         const context = { type: 'practice' };
@@ -96,8 +140,13 @@
   for (const button of document.querySelectorAll('[data-route]')) {
     button.addEventListener('click', () => {
       if (button.dataset.route !== mode) switchTo(button.dataset.route);
+      else if (mode === 'practice' && selected) pickerView(true);
     });
   }
+  Sudoku.variantCards.connect(get('.sdk-variant-grid'), choose);
+  resume.addEventListener('click', () => { if (practice) choose(practice.puzzle.variant); });
+  get('[data-practice-back]').addEventListener('click', () => pickerView(true));
+  get('[data-practice-learn]').addEventListener('click', () => switchTo('learn', selected, true));
   practiceForm.addEventListener('submit', event => {
     event.preventDefault();
     newPractice();
@@ -117,11 +166,5 @@
   global.addEventListener('focus', refreshDate);
   document.addEventListener('visibilitychange', refreshDate);
   global.setInterval(refreshDate, 20000);
-  Sudoku.guides.connect(get('#sdk-learn'), id => {
-    switchTo('practice');
-    settings.set(id, 'easy');
-    get('#sdk-practice-title').focus();
-    newPractice();
-  });
   switchTo('daily');
 })(globalThis, globalThis.Sudoku);

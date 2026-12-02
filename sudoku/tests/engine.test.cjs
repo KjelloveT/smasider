@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 require('../../js/vyrdepil-util.js');
 for (const file of ['puzzles', 'constraints', 'search', 'logic', 'patterns', 'generate',
-  'daily-bank', 'daily', 'guide-examples', 'guides']) require('../js/' + file + '.js');
+  'daily-bank', 'daily', 'guide-examples', 'guides', 'variant-cards', 'learn',
+  'print-guides', 'print', 'exports']) require('../js/' + file + '.js');
 
 const { puzzles, constraints, logic, search, generate, daily, guides } = Sudoku;
 const basic = constraints.makeModel({ variant: 'classic' });
@@ -156,6 +157,57 @@ test('Alle opplæringssteg har eit aktivt mål og ulike svaralternativ', () => {
       assert.ok(demo.choices.includes(demo.answer));
       assert.ok(demo.choices.length >= 2);
       assert.equal(new Set(demo.choices).size, demo.choices.length);
+      assert.ok(demo.strategy.length > 10);
     }
   }
+});
+
+test('Opplæringa går frå 4 × 4 via 6 × 6 til 9 × 9 og har eitt fast, eintydig brett per variant', () => {
+  const steps = Sudoku.learn.steps();
+  const boards = steps.filter(step => step.practice).map(step => step.variant);
+  assert.deepEqual(boards.slice(0, 3), ['mini4', 'mini6', 'classic']);
+  assert.deepEqual([...boards].sort(), Object.keys(puzzles.variants).sort());
+  for (const variant of boards) {
+    const puzzle = Sudoku.guideExamples[variant];
+    const result = search.solve(constraints.makeModel(puzzle), puzzle.givens);
+    assert.ok(puzzle.givens.some(value => !value));
+    assert.equal(result.count, 1);
+    assert.deepEqual(result.solution, puzzle.solution);
+  }
+});
+
+test('Mathdoku har døme for alle fire rekneartar og treng sine eigne grunnreglar', () => {
+  const topics = ['+', '-', 'x', '/'];
+  for (const variant of ['math4', 'math6']) {
+    for (const [stage, operation] of topics.entries()) {
+      const demo = guides.demonstration(variant, stage);
+      assert.equal(demo.clues[0].operation, operation);
+      assert.ok(demo.equation.includes(['+', '−', '×', '÷'][stage]));
+    }
+  }
+  const mixed = [{ puzzle: { variant: 'math4' } }, { puzzle: { variant: 'killer' } }];
+  assert.equal(Sudoku.print.includeBasics(mixed, new Set(['math'])), false);
+  assert.equal(Sudoku.print.includeBasics(mixed, new Set(['killer'])), true);
+});
+
+test('ZIP legg berre ved valde reglar og fasit for dei valde oppgåvene', () => {
+  const bank = Sudoku.guideExamples;
+  const entries = [{ puzzle: bank.classic, number: 2 }, { puzzle: bank.math4, number: 4 },
+    { puzzle: bank.math6, number: 5 }, { puzzle: bank.samurai, number: 9 }];
+  const list = (rules, answerKey) =>
+    Sudoku.exports.zipImages(entries, new Set(rules), answerKey).map(([name]) => name);
+  const base = entries.map(({ puzzle, number }) => Sudoku.exports.filename(puzzle, number));
+  assert.deepEqual(list([], false), base);
+  assert.deepEqual(list(['math', 'jigsaw'], false), [...base, 'reglar/01-mathdoku.png']);
+
+  const answers = base.map(name => 'fasit/' + name.replace('.png', '-fasit.png'));
+  assert.deepEqual(list([], true), [...base, ...answers]);
+  assert.deepEqual(list(['classic', 'math', 'samurai'], true),
+    [...base, 'reglar/01-grunnreglar.png', 'reglar/02-mathdoku.png', 'reglar/03-samurai-sudoku.png', ...answers]);
+
+  const guides = Sudoku.print.instructionsFor(entries, new Set(['math']));
+  assert.equal(guides.basics, null);
+  const math = guides.byFamily.get('math');
+  assert.equal(math.examples.length, 4);
+  assert.match(math.rules[0], /4 × 4.*6 × 6/);
 });

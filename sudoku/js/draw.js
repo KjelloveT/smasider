@@ -1,17 +1,32 @@
-/* Brettstrekane på skjerm, i PNG og på papir kjem frå same geometri. */
+/* Éin vektorteiknar for spel, opplæring, PNG og utskrift. */
 (function (Sudoku) {
   'use strict';
 
   const { makeLayout, symbol } = Sudoku.puzzles;
-  const margin = 0.055;
-  const operations = { '+': '+', '-': '−', 'x': '×', '/': '÷' };
-  const font = 'system-ui, sans-serif';
+  const ns = 'http://www.w3.org/2000/svg';
+  const frameWidth = 0.066;
+  const margin = 0.059;
+  const operations = { '+': '+', '-': '−', x: '×', '/': '÷' };
+  const ink = '#142820';
+  const screen = { paper: '#fffdf5', grid: '#a1a89d', clue: '#35594c', guide: '#f4e6b8', correct: '#d4ecc8' };
+  const paper = { paper: '#ffffff', grid: '#929b92', clue: '#30463a', guide: '#f2edda', correct: '#dcead5' };
+
+  function node(name, attrs, text) {
+    const element = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function position(cell, width) {
+    return [cell % width, Math.floor(cell / width)];
+  }
 
   function frame(puzzle, focus = -1) {
     const layout = makeLayout(puzzle.variant, puzzle.regions);
     const board = focus >= 0 ? layout.boards[focus] : { x: 0, y: 0 };
     const span = focus >= 0 ? layout.size : layout.width;
-    const gutter = puzzle.variant === 'sandwich' ? 0.77 : 0;
+    const gutter = puzzle.variant === 'sandwich' ? 0.74 : 0;
     return {
       x: board.x, y: board.y, span,
       left: board.x - gutter - margin, top: board.y - gutter - margin,
@@ -19,194 +34,231 @@
     };
   }
 
-  function position(cell, width) {
-    return [cell % width, Math.floor(cell / width)];
+  function cropFrame(cells, width) {
+    const points = cells.map(cell => position(cell, width));
+    const columns = points.map(([x]) => x);
+    const rows = points.map(([, y]) => y);
+    const pad = 0.12;
+    const x = Math.min(...columns);
+    const y = Math.min(...rows);
+    return { left: x - pad, top: y - pad,
+      width: Math.max(...columns) - x + 1 + pad * 2, height: Math.max(...rows) - y + 1 + pad * 2 };
   }
 
-  function segment(ctx, x1, y1, x2, y2) {
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
+  function rect(x, y, width, height, attrs = {}) {
+    return node('rect', { x, y, width, height, ...attrs });
+  }
+
+  function lines(segments, attrs) {
+    return node('path', { d: [...segments].join(' '), fill: 'none', ...attrs });
+  }
+
+  function edges(x, y, columns) {
+    const cell = y * columns + x;
+    return [
+      [x > 0 ? cell - 1 : -1, 'M' + x + ' ' + y + 'v1'],
+      [x < columns - 1 ? cell + 1 : -1, 'M' + (x + 1) + ' ' + y + 'v1'],
+      [y > 0 ? cell - columns : -1, 'M' + x + ' ' + y + 'h1'],
+      [y < columns - 1 ? cell + columns : -1, 'M' + x + ' ' + (y + 1) + 'h1']
+    ];
+  }
+
+  function grid(svg, puzzle, layout, bounds, colors) {
+    const { width, active, cells, boxes } = layout;
+    const inside = new Set();
+    const outside = new Set();
+    const sections = new Set();
+    for (const cell of cells) {
+      for (const [next, path] of edges(...position(cell, width), width)) {
+        if (active[next]) inside.add(path);
+        else outside.add(path);
+      }
+    }
+    const groups = layout.variant.family === 'math'
+      ? puzzle.clues.filter(clue => clue.type === 'cage') : boxes;
+    for (const { cells: region } of groups) {
+      const regionCells = new Set(region);
+      for (const cell of region) {
+        for (const [next, path] of edges(...position(cell, width), width)) {
+          if (active[next] && !regionCells.has(next)) sections.add(path);
+        }
+      }
+    }
+    svg.append(lines(inside, { stroke: colors.grid, 'stroke-width': 0.016 }),
+      lines(sections, { stroke: ink, 'stroke-width': 0.044, 'stroke-linecap': 'square' }));
+    if (width === 21 && bounds.span === width) {
+      svg.append(lines(outside, { stroke: ink, 'stroke-width': frameWidth, 'stroke-linecap': 'square' }));
+    } else {
+      svg.append(rect(bounds.x, bounds.y, bounds.span, bounds.span, {
+        fill: 'none', stroke: ink, 'stroke-width': frameWidth, rx: 0.093
+      }));
+    }
   }
 
   function cageLabel(clue, variant) {
     return String(clue.total) + (variant !== 'killer' ? operations[clue.operation] || '' : '');
   }
 
-  function drawCage(ctx, clue, layout) {
-    const math = layout.variant.family === 'math';
-    const inset = math ? 0.047 : 0.086;
-    const cells = new Set(clue.cells);
-    ctx.save();
-    ctx.strokeStyle = '#222';
-    ctx.lineWidth = math ? 0.039 : 0.025;
-    if (!math) ctx.setLineDash([0.085, 0.051]);
-    ctx.beginPath();
+  function killerOutline(cells, width, colors) {
+    const inset = 0.086;
+    const members = new Set(cells);
+    const parts = [];
+    const add = (x1, y1, x2, y2) => parts.push('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2);
     for (const cell of cells) {
-      const [x, y] = position(cell, layout.width);
-      const left = x === 0 || !cells.has(cell - 1);
-      const right = x === layout.width - 1 || !cells.has(cell + 1);
-      const top = !cells.has(cell - layout.width);
-      const bottom = !cells.has(cell + layout.width);
-      if (top) segment(ctx, x + (left ? inset : 0), y + inset, x + 1 - (right ? inset : 0), y + inset);
-      if (bottom) segment(ctx, x + (left ? inset : 0), y + 1 - inset, x + 1 - (right ? inset : 0), y + 1 - inset);
-      if (left) segment(ctx, x + inset, y + (top ? inset : 0), x + inset, y + 1 - (bottom ? inset : 0));
-      if (right) segment(ctx, x + 1 - inset, y + (top ? inset : 0), x + 1 - inset, y + 1 - (bottom ? inset : 0));
+      const [x, y] = position(cell, width);
+      const left = x === 0 || !members.has(cell - 1);
+      const right = x === width - 1 || !members.has(cell + 1);
+      const top = !members.has(cell - width);
+      const bottom = !members.has(cell + width);
+      if (top) add(x + (left ? inset : 0), y + inset, x + 1 - (right ? inset : 0), y + inset);
+      if (bottom) add(x + (left ? inset : 0), y + 1 - inset, x + 1 - (right ? inset : 0), y + 1 - inset);
+      if (left) add(x + inset, y + (top ? inset : 0), x + inset, y + 1 - (bottom ? inset : 0));
+      if (right) add(x + 1 - inset, y + (top ? inset : 0), x + 1 - inset, y + 1 - (bottom ? inset : 0));
     }
-    ctx.stroke();
-    const [x, y] = position(Math.min(...clue.cells), layout.width);
-    const text = cageLabel(clue, layout.variant.id);
-    ctx.font = '700 0.24px ' + font;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(x + 0.08, y + 0.105, ctx.measureText(text).width + 0.065, 0.23);
-    ctx.fillStyle = '#000';
-    ctx.fillText(text, x + 0.115, y + 0.226);
-    ctx.restore();
+    return lines(parts, { stroke: colors.clue, 'stroke-width': 0.024, 'stroke-dasharray': '.09 .044',
+      'stroke-linecap': 'round' });
   }
 
-  function drawPath(ctx, clue, points) {
+  function polyline(points, attrs) {
+    return node('polyline', { points: points.map(point => point.join(',')).join(' '),
+      fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs });
+  }
+
+  function circle([cx, cy], r, attrs) {
+    return node('circle', { cx, cy, r, ...attrs });
+  }
+
+  function center(cell, layout) {
+    return position(cell, layout.width).map(axis => axis + 0.5);
+  }
+
+  function drawPath(svg, clue, points, colors) {
     const [start, ...rest] = points;
     const tip = rest[rest.length - 1];
-    const thermo = clue.type === 'thermo';
-    ctx.save();
-    ctx.lineJoin = ctx.lineCap = 'round';
-    ctx.strokeStyle = thermo ? '#969696' : '#454545';
-    ctx.lineWidth = thermo ? 0.125 : 0.047;
-    ctx.beginPath();
-    ctx.moveTo(...start);
-    for (const point of rest) ctx.lineTo(...point);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(start[0], start[1], thermo ? 0.233 : 0.277, 0, Math.PI * 2);
-    ctx.fillStyle = thermo ? '#d0d0d0' : '#fff';
-    ctx.fill();
-    ctx.lineWidth = 0.047;
-    ctx.stroke();
-    if (!thermo) {
-      const [fromX, fromY] = points[points.length - 2];
-      const angle = Math.atan2(tip[1] - fromY, tip[0] - fromX);
-      ctx.beginPath();
-      for (const side of [-0.56, 0.56]) {
-        segment(ctx, ...tip, tip[0] - 0.21 * Math.cos(angle + side), tip[1] - 0.21 * Math.sin(angle + side));
-      }
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function drawClue(ctx, clue, layout) {
-    if (clue.type === 'cage') {
-      drawCage(ctx, clue, layout);
+    if (clue.type === 'thermo') {
+      svg.append(polyline(points, { stroke: colors.clue, 'stroke-opacity': 0.32, 'stroke-width': 0.15 }),
+        circle(start, 0.235, { fill: colors.paper, stroke: colors.clue, 'stroke-width': 0.037 }));
       return;
     }
-    const points = clue.cells.map(cell => position(cell, layout.width).map(axis => axis + 0.5));
+    const [fromX, fromY] = points[points.length - 2];
+    const angle = Math.atan2(tip[1] - fromY, tip[0] - fromX);
+    const arrow = [tip[0] - 0.22 * Math.cos(angle), tip[1] - 0.22 * Math.sin(angle)];
+    const wing = side => [arrow[0] - 0.2 * Math.cos(angle + side), arrow[1] - 0.2 * Math.sin(angle + side)];
+    const stroke = { stroke: colors.clue, 'stroke-width': 0.046 };
+    svg.append(polyline([...points.slice(0, -1), arrow], stroke), polyline([wing(-0.58), arrow, wing(0.58)], stroke),
+      circle(start, 0.275, { fill: colors.paper, ...stroke }));
+  }
+
+  function drawClue(svg, clue, layout, colors) {
+    if (clue.type === 'cage') {
+      if (layout.variant.id === 'killer') svg.append(killerOutline(clue.cells, layout.width, colors));
+      return;
+    }
+    const points = clue.cells.map(cell => center(cell, layout));
     if (clue.type === 'thermo' || clue.type === 'arrow') {
-      drawPath(ctx, clue, points);
+      drawPath(svg, clue, points, colors);
     } else if (clue.type === 'dot') {
-      ctx.beginPath();
-      ctx.arc((points[0][0] + points[1][0]) / 2, (points[0][1] + points[1][1]) / 2, 0.105, 0, Math.PI * 2);
-      ctx.fillStyle = clue.color === 'white' ? '#fff' : '#000';
-      ctx.fill();
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 0.033;
-      ctx.stroke();
+      const location = points[0].map((axis, index) => (axis + points[1][index]) / 2);
+      svg.append(circle(location, 0.103, { fill: clue.color === 'white' ? '#fff' : ink,
+        stroke: ink, 'stroke-width': 0.032 }));
     } else if (clue.type === 'sandwich') {
       const [x, y] = points[0];
-      ctx.font = '700 0.34px ' + font;
-      ctx.fillStyle = '#000';
-      ctx.fillText(String(clue.total), clue.direction === 'row' ? -0.36 : x, clue.direction === 'row' ? y : -0.36);
-    }
-  }
-
-  function drawGrid(ctx, layout) {
-    const { width, cells, boxes, active } = layout;
-    ctx.beginPath();
-    for (const cell of cells) {
-      const [x, y] = position(cell, width);
-      ctx.rect(x, y, 1, 1);
-    }
-    ctx.strokeStyle = '#767676';
-    ctx.lineWidth = 0.018;
-    ctx.stroke();
-    ctx.beginPath();
-    // Cover the outside even when the variant has no ordinary boxes.
-    for (const cell of cells) {
-      const [x, y] = position(cell, width);
-      if (y === 0 || !active[cell - width]) segment(ctx, x, y, x + 1, y);
-      if (y === width - 1 || !active[cell + width]) segment(ctx, x, y + 1, x + 1, y + 1);
-      if (x === 0 || !active[cell - 1]) segment(ctx, x, y, x, y + 1);
-      if (x === width - 1 || !active[cell + 1]) segment(ctx, x + 1, y, x + 1, y + 1);
-    }
-    for (const group of boxes) {
-      const members = new Set(group.cells);
-      for (const cell of group.cells) {
-        const [x, y] = position(cell, width);
-        if (!members.has(cell - width)) segment(ctx, x, y, x + 1, y);
-        if (!members.has(cell + width)) segment(ctx, x, y + 1, x + 1, y + 1);
-        if (!x || !members.has(cell - 1)) segment(ctx, x, y, x, y + 1);
-        if (x === width - 1 || !members.has(cell + 1)) segment(ctx, x + 1, y, x + 1, y + 1);
-      }
-    }
-    ctx.strokeStyle = '#13201a';
-    ctx.lineWidth = 0.063;
-    ctx.stroke();
-  }
-
-  function paint(canvas, puzzle, options = {}) {
-    const { values = puzzle.givens, focus = -1, unit = 58, emphasis = [], target = -1, showSolution = false } = options;
-    const layout = makeLayout(puzzle.variant, puzzle.regions);
-    const bounds = frame(puzzle, focus);
-    canvas.width = canvas.height = Math.ceil(bounds.extent * unit);
-    const ctx = canvas.getContext('2d');
-    const scale = canvas.width / bounds.extent;
-    ctx.scale(scale, scale);
-    ctx.translate(-bounds.left, -bounds.top);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(bounds.left, bounds.top, bounds.extent, bounds.extent);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineCap = 'square';
-
-    for (const cell of emphasis) {
-      ctx.fillStyle = '#efe3bb';
-      ctx.fillRect(...position(cell, layout.width), 1, 1);
-    }
-    if (layout.variant.id === 'diagonal') {
-      ctx.beginPath();
-      ctx.setLineDash([0.10, 0.075]);
-      ctx.strokeStyle = '#777';
-      ctx.lineWidth = 0.043;
-      segment(ctx, 0.06, 0.06, 8.94, 8.94);
-      segment(ctx, 8.94, 0.06, 0.06, 8.94);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    drawGrid(ctx, layout);
-    for (const clue of puzzle.clues) drawClue(ctx, clue, layout);
-    if (target !== -1) {
-      const [x, y] = position(target, layout.width);
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 0.068;
-      ctx.strokeRect(x + 0.11, y + 0.11, 0.78, 0.78);
-    }
-    if (!values) return;
-    const labels = labelCells(puzzle);
-    for (const cell of layout.cells) {
-      if (!values[cell]) continue;
-      const [x, y] = position(cell, layout.width);
-      const given = !showSolution || puzzle.givens[cell];
-      ctx.font = (given ? '750 ' : '500 ') + (labels.has(cell) ? '0.46px ' : '0.54px ') + font;
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 0.055;
-      ctx.strokeText(symbol(values[cell]), x + 0.5, y + (labels.has(cell) ? 0.64 : 0.54));
-      ctx.fillStyle = '#000';
-      ctx.fillText(symbol(values[cell]), x + 0.5, y + (labels.has(cell) ? 0.64 : 0.54));
+      svg.append(node('text', { x: clue.direction === 'row' ? -0.36 : x,
+        y: (clue.direction === 'row' ? y : -0.36) + 0.112,
+        'text-anchor': 'middle', 'font-size': 0.34, 'font-weight': 750 }, String(clue.total)));
     }
   }
 
   function labelCells(puzzle) {
     return new Set(puzzle.clues.filter(clue => clue.type === 'cage').map(clue => Math.min(...clue.cells)));
   }
-  Sudoku.draw = { frame, paint, labelCells, cageLabel };
+
+  function drawLabels(svg, puzzle, layout, colors) {
+    for (const clue of puzzle.clues) {
+      if (clue.type !== 'cage') continue;
+      const [x, y] = position(Math.min(...clue.cells), layout.width);
+      const label = cageLabel(clue, puzzle.variant);
+      if (puzzle.variant === 'killer') {
+        svg.append(rect(x + 0.097, y + 0.097, 0.06 + label.length * 0.148, 0.22, { fill: colors.paper, rx: 0.022 }));
+      }
+      svg.append(node('text', { x: x + 0.12, y: y + 0.29,
+        'font-size': 0.248, 'font-weight': 750, 'data-cage-label': '' }, label));
+    }
+  }
+
+  function highlight(svg, width, fills) {
+    const layer = svg.querySelector('[data-board-shading]');
+    layer.replaceChildren(...[...fills].map(([cell, color]) =>
+      rect(...position(cell, width), 1, 1, { fill: color })));
+  }
+
+  function render(puzzle, options = {}) {
+    const { values = puzzle.givens, focus = -1, emphasis = [], target = -1, success = false,
+      showSolution = false, caption, crop, move, forPrint = false } = options;
+    const colors = forPrint ? paper : screen;
+    const layout = makeLayout(puzzle.variant, puzzle.regions);
+    const bounds = frame(puzzle, focus);
+    const view = crop ? cropFrame(crop, layout.width)
+      : { left: bounds.left, top: bounds.top, width: bounds.extent, height: bounds.extent };
+    const viewBox = [view.left, view.top, view.width, view.height].join(' ');
+    const svg = node('svg', {
+      viewBox,
+      width: Math.ceil(view.width * 72), height: Math.ceil(view.height * 72),
+      'font-family': 'system-ui, sans-serif', fill: '#000', class: 'sdk-rendered-board'
+    });
+    if (caption) {
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', caption);
+    } else svg.setAttribute('aria-hidden', 'true');
+
+    // Eit eige utsnitt klipper bort resten av brettet, òg når figuren har
+    // ekstra plass på sidene i eit kort eller i ei utskriftsrute.
+    const surface = crop ? node('svg', {
+      x: view.left, y: view.top, width: view.width, height: view.height, viewBox, overflow: 'hidden'
+    }) : svg;
+    if (crop) svg.append(surface);
+    surface.append(rect(view.left, view.top, view.width, view.height, { fill: colors.paper, rx: 0.11 }),
+      node('g', { 'data-board-shading': '' }));
+    const fills = new Map(emphasis.map(cell => [cell, colors.guide]));
+    if (success && target !== -1) fills.set(target, colors.correct);
+    if (fills.size) highlight(svg, layout.width, fills);
+
+    if (layout.variant.id === 'diagonal') {
+      surface.append(lines(['M.10 .10L8.9 8.9', 'M8.9 .10L.10 8.9'],
+        { stroke: colors.clue, 'stroke-width': 0.044, 'stroke-dasharray': '.12 .067', 'stroke-opacity': 0.72 }));
+    }
+    grid(surface, puzzle, layout, bounds, colors);
+    for (const clue of puzzle.clues) drawClue(surface, clue, layout, colors);
+
+    if (move) {
+      surface.append(polyline(move.map(cell => center(cell, layout)), {
+        stroke: colors.clue, 'stroke-width': 0.057, 'stroke-dasharray': '.11 .077', 'stroke-opacity': 0.62
+      }));
+    }
+    const labels = labelCells(puzzle);
+    if (target !== -1) {
+      const [x, y] = position(target, layout.width);
+      const top = labels.has(target) ? 0.35 : 0.095;
+      surface.append(rect(x + 0.095, y + top, 0.81, 0.905 - top, {
+        fill: 'none', stroke: success ? '#3f6b44' : '#724a20', 'stroke-width': 0.046, rx: 0.075,
+        'data-board-target': ''
+      }));
+    }
+    drawLabels(surface, puzzle, layout, colors);
+
+    if (values) {
+      for (const cell of layout.cells) {
+        if (!values[cell]) continue;
+        const [x, y] = position(cell, layout.width);
+        const labeled = labels.has(cell);
+        const given = !showSolution || puzzle.givens[cell];
+        surface.append(node('text', { x: x + 0.5, y: y + (labeled ? 0.805 : 0.69),
+          'font-size': 0.54, 'font-weight': given ? 750 : 550,
+          'text-anchor': 'middle', 'data-board-value': cell }, symbol(values[cell])));
+      }
+    }
+    return svg;
+  }
+
+  Sudoku.draw = { frame, render, highlight, labelCells, cageLabel, element: node };
 })(globalThis.Sudoku);

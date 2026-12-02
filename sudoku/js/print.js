@@ -10,17 +10,37 @@
     const large = puzzle.variant === 'samurai' || puzzle.variant === 'hexa';
     const name = number + '. ' + label(puzzle) + ' · ' + levels[puzzle.level];
     const figure = el('figure', 'sdk-sheet-puzzle' + (large ? ' sdk-sheet-puzzle--large' : ''));
-    const canvas = el('canvas');
-    canvas.setAttribute('aria-label', (solved ? 'Fasit for ' : 'Brett for ') + name);
-    canvas.setAttribute('role', 'img');
-    Sudoku.draw.paint(canvas, puzzle, { values: solved ? puzzle.solution : puzzle.givens, showSolution: solved, unit: 56 });
-    figure.append(el('figcaption', '', name), canvas);
+    const drawing = Sudoku.draw.render(puzzle, { values: solved ? puzzle.solution : puzzle.givens,
+      showSolution: solved, forPrint: true, caption: (solved ? 'Fasit for ' : 'Brett for ') + name });
+    figure.append(el('figcaption', '', name), drawing);
     return figure;
+  }
+
+  function includeBasics(entries, rules) {
+    return entries.some(({ puzzle }) => {
+      const family = variants[puzzle.variant].family;
+      return family !== 'math' && rules.has(family);
+    });
+  }
+
+  function instructionsFor(entries, rules) {
+    const familyVariants = new Map();
+    for (const { puzzle } of entries) {
+      const { family } = variants[puzzle.variant];
+      if (family === 'classic' || !rules.has(family)) continue;
+      if (!familyVariants.has(family)) familyVariants.set(family, new Set());
+      familyVariants.get(family).add(puzzle.variant);
+    }
+    const byFamily = new Map([...familyVariants].map(([family, ids]) => [
+      family, family === 'math' ? Sudoku.printGuides.math([...ids]) : Sudoku.printGuides.variant([...ids])
+    ]));
+    return { basics: includeBasics(entries, rules) ? Sudoku.printGuides.basics() : null, byFamily };
   }
 
   function sheets(entries, rules, answerKey) {
     const result = [];
     const introduced = new Set();
+    const instructions = instructionsFor(entries, rules);
     let page = null;
     let remaining = 0;
 
@@ -39,14 +59,22 @@
       remaining -= cost;
     }
 
+    if (instructions.basics) {
+      newPage(instructions.basics.title, 'sdk-a4--instruction sdk-a4--basics');
+      page.append(Sudoku.printGuides.render(instructions.basics));
+      remaining = 0;
+    }
     for (const entry of entries) {
       const family = variants[entry.puzzle.variant].family;
-      if (rules.has(family) && !introduced.has(family)) {
-        const large = ['samurai', 'hexa'].includes(entry.puzzle.variant);
-        newPage(large ? 'Reglar' : 'Sudokuhefte', large ? 'sdk-a4--rules' : 'sdk-a4--with-rule');
-        page.append(Sudoku.guides.printCard(entry.puzzle.variant));
+      const guide = instructions.byFamily.get(family);
+      if (guide && !introduced.has(family)) {
+        const math = family === 'math';
+        const separate = math || family === 'samurai' || family === 'hexa';
+        newPage(math ? guide.title : separate ? 'Variantreglar' : 'Sudokuhefte',
+          math ? 'sdk-a4--instruction sdk-a4--math' : separate ? 'sdk-a4--instruction' : 'sdk-a4--with-rule');
+        page.append(Sudoku.printGuides.render(guide));
+        remaining = separate ? 0 : 1;
         introduced.add(family);
-        remaining = large ? 0 : 1;
       }
       add(entry, false, 'Sudokuhefte');
     }
@@ -58,5 +86,5 @@
     return result;
   }
 
-  Sudoku.print = { sheets };
+  Sudoku.print = { sheets, includeBasics, instructionsFor };
 })(globalThis, globalThis.Sudoku);

@@ -13,6 +13,7 @@
     const overview = get('.sdk-work-overview');
     const masterCheck = get('[data-work-select-all]');
     const ruleChoices = get('.sdk-rule-choices');
+    const rulesNote = get('.sdk-rules-note');
     const status = get('.sdk-work-status');
     const add = get('[data-work-add]');
     const stop = get('[data-work-stop]');
@@ -41,6 +42,7 @@
 
     function selections() {
       const selected = chosen();
+      rulesNote.hidden = !Sudoku.print.includeBasics(selected, rules);
       masterCheck.checked = selected.length > 0 && selected.length === workbook.length;
       masterCheck.indeterminate = selected.length > 0 && selected.length < workbook.length;
       overview.textContent = selected.length + ' av ' + workbook.length + ' valde';
@@ -59,6 +61,7 @@
         check.addEventListener('change', () => {
           if (check.checked) rules.add(family);
           else rules.delete(family);
+          rulesNote.hidden = !Sudoku.print.includeBasics(chosen(), rules);
           previewOff();
         });
         field.append(check, el('span', '', name));
@@ -173,10 +176,15 @@
       zipping = true;
       exportZip.disabled = true;
       let ready = 0;
-      status.textContent = 'Lagar ' + entries.length + ' bilete …';
+      status.textContent = 'Lagar bilete …';
       try {
-        const blob = await Sudoku.exports.zip(entries, () => {
-          status.textContent = 'Laga ' + (++ready) + ' av ' + entries.length + ' bilete.';
+        const blob = await Sudoku.exports.zip(entries, {
+          rules: new Set(rules),
+          answerKey: answerKey.checked,
+          progress(completed, total) {
+            ready = completed;
+            status.textContent = 'Laga ' + ready + ' av ' + total + ' bilete.';
+          }
         });
         downloadBlob(blob, 'sudoku-oppgaver.zip');
         status.textContent = 'ZIP-fila med ' + ready + ' bilete er klar.';
