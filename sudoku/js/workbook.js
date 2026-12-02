@@ -176,10 +176,15 @@
       zipping = true;
       exportZip.disabled = true;
       let ready = 0;
-      status.textContent = 'Lagar ' + entries.length + ' bilete …';
+      status.textContent = 'Lagar bilete …';
       try {
-        const blob = await Sudoku.exports.zip(entries, () => {
-          status.textContent = 'Laga ' + (++ready) + ' av ' + entries.length + ' bilete.';
+        const blob = await Sudoku.exports.zip(entries, {
+          rules: new Set(rules),
+          answerKey: answerKey.checked,
+          progress(completed, total) {
+            ready = completed;
+            status.textContent = 'Laga ' + ready + ' av ' + total + ' bilete.';
+          }
         });
         downloadBlob(blob, 'sudoku-oppgaver.zip');
         status.textContent = 'ZIP-fila med ' + ready + ' bilete er klar.';

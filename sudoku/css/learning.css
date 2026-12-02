@@ -260,6 +260,12 @@
 
 .sdk-key-legend dd { margin: 0; }
 
+.sdk-key-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .sdk-key-legend kbd {
   display: inline-grid;
   place-items: center;

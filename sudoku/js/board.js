@@ -4,7 +4,6 @@
   const { el } = global.Vy;
   const { digits } = Sudoku.constraints;
   const { makeLayout, symbol, label } = Sudoku.puzzles;
-  const directions = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 
   function readClues(puzzle, layout) {
     const lookup = Array.from(layout.active, () => []);
@@ -31,7 +30,7 @@
     return lookup;
   }
 
-  function connect(host, puzzle, onSelect, onKey) {
+  function connect(host, puzzle, onSelect) {
     const layout = makeLayout(puzzle.variant, puzzle.regions);
     const clues = readClues(puzzle, layout);
     const labels = Sudoku.draw.labelCells(puzzle);
@@ -78,24 +77,6 @@
           notes.setAttribute('aria-hidden', 'true');
           button.append(value, notes);
           button.addEventListener('click', () => onSelect(cell));
-          button.addEventListener('keydown', event => {
-            const move = directions[event.key];
-            if (move) {
-              event.preventDefault();
-              let nextX = x + move[0];
-              let nextY = y + move[1];
-              while (nextX >= view.x && nextY >= view.y && nextX < view.x + view.span && nextY < view.y + view.span) {
-                const next = nextY * layout.width + nextX;
-                if (active.has(next)) {
-                  onSelect(next);
-                  focusCell(next);
-                  break;
-                }
-                nextX += move[0];
-                nextY += move[1];
-              }
-            } else onKey(event, cell);
-          });
           active.set(cell, { button, value, notes, lastNotes: -1 });
           row.append(button);
         }
@@ -104,8 +85,20 @@
       grid.replaceChildren(...rows);
     }
 
-    function focusCell(cell) {
-      active.get(cell)?.button.focus({ preventScroll: true });
+    function focusCell(cell, preventScroll = true) {
+      active.get(cell)?.button.focus({ preventScroll });
+    }
+
+    function neighbor(cell, [dx, dy]) {
+      let x = cell % layout.width + dx;
+      let y = Math.floor(cell / layout.width) + dy;
+      while (x >= view.x && y >= view.y && x < view.x + view.span && y < view.y + view.span) {
+        const next = y * layout.width + x;
+        if (active.has(next)) return next;
+        x += dx;
+        y += dy;
+      }
+      return cell;
     }
 
     function update(state, { selected, related = [], errors = [], hint = [] }) {
@@ -153,7 +146,7 @@
     }
 
     setFocus();
-    return { setFocus, update, focusCell, has: cell => active.has(cell), first: () => active.keys().next().value };
+    return { setFocus, update, focusCell, neighbor, has: cell => active.has(cell), first: () => active.keys().next().value };
   }
 
   Sudoku.board = { connect };

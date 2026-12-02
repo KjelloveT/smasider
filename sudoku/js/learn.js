@@ -63,7 +63,7 @@
           button.addEventListener('click', () => {
             if (solved.has(number)) return;
             if (value !== demo.answer) {
-              feedback.replaceChildren(el('p', 'vp-notice vp-notice--warning', 'Prøv ein gong til. Sjå på strategien.'));
+              feedback.replaceChildren(el('p', 'vp-notice vp-notice--text vp-notice--warning', 'Prøv ein gong til. Sjå på strategien.'));
               return;
             }
             solved.add(number);

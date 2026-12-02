@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 require('../../js/vyrdepil-util.js');
 for (const file of ['puzzles', 'constraints', 'search', 'logic', 'patterns', 'generate',
-  'daily-bank', 'daily', 'guide-examples', 'guides', 'variant-cards', 'learn', 'print']) require('../js/' + file + '.js');
+  'daily-bank', 'daily', 'guide-examples', 'guides', 'variant-cards', 'learn',
+  'print-guides', 'print', 'exports']) require('../js/' + file + '.js');
 
 const { puzzles, constraints, logic, search, generate, daily, guides } = Sudoku;
 const basic = constraints.makeModel({ variant: 'classic' });
@@ -187,4 +188,26 @@ test('Mathdoku har døme for alle fire rekneartar og treng sine eigne grunnregla
   const mixed = [{ puzzle: { variant: 'math4' } }, { puzzle: { variant: 'killer' } }];
   assert.equal(Sudoku.print.includeBasics(mixed, new Set(['math'])), false);
   assert.equal(Sudoku.print.includeBasics(mixed, new Set(['killer'])), true);
+});
+
+test('ZIP legg berre ved valde reglar og fasit for dei valde oppgåvene', () => {
+  const bank = Sudoku.guideExamples;
+  const entries = [{ puzzle: bank.classic, number: 2 }, { puzzle: bank.math4, number: 4 },
+    { puzzle: bank.math6, number: 5 }, { puzzle: bank.samurai, number: 9 }];
+  const list = (rules, answerKey) =>
+    Sudoku.exports.zipImages(entries, new Set(rules), answerKey).map(([name]) => name);
+  const base = entries.map(({ puzzle, number }) => Sudoku.exports.filename(puzzle, number));
+  assert.deepEqual(list([], false), base);
+  assert.deepEqual(list(['math', 'jigsaw'], false), [...base, 'reglar/01-mathdoku.png']);
+
+  const answers = base.map(name => 'fasit/' + name.replace('.png', '-fasit.png'));
+  assert.deepEqual(list([], true), [...base, ...answers]);
+  assert.deepEqual(list(['classic', 'math', 'samurai'], true),
+    [...base, 'reglar/01-grunnreglar.png', 'reglar/02-mathdoku.png', 'reglar/03-samurai-sudoku.png', ...answers]);
+
+  const guides = Sudoku.print.instructionsFor(entries, new Set(['math']));
+  assert.equal(guides.basics, null);
+  const math = guides.byFamily.get('math');
+  assert.equal(math.examples.length, 4);
+  assert.match(math.rules[0], /4 × 4.*6 × 6/);
 });

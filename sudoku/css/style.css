@@ -241,7 +241,7 @@
 }
 
 .sdk-cell-value {
-  font-size: min(2.2rem, calc(55cqi / var(--span)));
+  font-size: calc(54cqi / var(--span));
   font-weight: 550;
 }
 
@@ -251,10 +251,6 @@
 
 .sdk-cell--label {
   padding-block-start: 29%;
-}
-
-.sdk-cell--label .sdk-cell-value {
-  font-size: min(2rem, calc(46cqi / var(--span)));
 }
 
 .sdk-cell-notes {

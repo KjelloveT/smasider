@@ -253,12 +253,12 @@
         const labeled = labels.has(cell);
         const given = !showSolution || puzzle.givens[cell];
         surface.append(node('text', { x: x + 0.5, y: y + (labeled ? 0.805 : 0.69),
-          'font-size': labeled ? 0.45 : 0.54, 'font-weight': given ? 750 : 550,
+          'font-size': 0.54, 'font-weight': given ? 750 : 550,
           'text-anchor': 'middle', 'data-board-value': cell }, symbol(values[cell])));
       }
     }
     return svg;
   }
 
-  Sudoku.draw = { frame, render, highlight, labelCells, cageLabel };
+  Sudoku.draw = { frame, render, highlight, labelCells, cageLabel, element: node };
 })(globalThis.Sudoku);
