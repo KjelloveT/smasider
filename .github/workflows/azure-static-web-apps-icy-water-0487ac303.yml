@@ -38,9 +38,12 @@ jobs:
                return await coredemo.getIDToken()
            result-encoding: string
       - name: Prepare static site content
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p _deploy-content
           git archive HEAD | tar -x -C _deploy-content
+          node .github/frodebrett/daily-news.mjs _deploy-content
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1

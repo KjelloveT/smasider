@@ -17,7 +17,7 @@ function creditText(credit) {
     .filter(Boolean).join(' · ');
 }
 
-function reviewText({ period, quiz, testRun }, prUrl) {
+function reviewText({ period, quiz, testRun, dailyWeek }, prUrl) {
   function questionText(question, number) {
     const { title, url, published, publisher } = question.source;
     const credit = question.imageCredit;
@@ -45,7 +45,8 @@ function reviewText({ period, quiz, testRun }, prUrl) {
     ]),
     'Finale · ' + quiz.final.category,
     'Hint – ' + quiz.final.hint,
-    questionText(quiz.final, 31)
+    questionText(quiz.final, 31),
+    ...(dailyWeek ? ['Dagens utfordring', ...Object.entries(dailyWeek.questions).map(([date, item]) => questionText(item, date))] : [])
   ].join('\n\n');
 }
 
@@ -96,7 +97,7 @@ function reviewPhotos(quiz, readPhoto) {
 }
 
 function reviewHtml(data, prUrl, photos) {
-  const { quiz, period, testRun } = data;
+  const { quiz, period, testRun, dailyWeek } = data;
   const bySlot = new Map(photos.map(photo => [photo.slot, photo]));
   const para = 'style="margin:8px 0"';
   const small = 'style="margin:8px 0;font-size:14px"';
@@ -125,7 +126,10 @@ function reviewHtml(data, prUrl, photos) {
     + '<p ' + para + '>' + htmlLink(prUrl, 'Opne PR-en for redaksjonell gjennomgang') + '</p>'
     + categories.join('') + '<h2>Finale · ' + escapeHtml(quiz.final.category) + '</h2>'
     + (quiz.final.hint ? '<p ' + para + '><strong>Hint før innsats:</strong> ' + escapeHtml(quiz.final.hint) + '</p>' : '')
-    + '<ol style="margin:0;padding-left:20px">' + question(quiz.final, 'finale', '') + '</ol></div></body></html>';
+    + '<ol style="margin:0;padding-left:20px">' + question(quiz.final, 'finale', '') + '</ol>'
+    + (dailyWeek ? '<h2>Dagens utfordring</h2><ol style="margin:0;padding-left:20px">'
+      + Object.entries(dailyWeek.questions).map(([date, item]) => question(item, date, date)).join('') + '</ol>' : '')
+    + '</div></body></html>';
 }
 
 export function reviewEmail(data, { prUrl, from, to, readPhoto }) {

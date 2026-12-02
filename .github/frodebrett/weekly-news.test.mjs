@@ -9,6 +9,7 @@ import { readResearch } from './news-research.mjs';
 import { licensedImage, publisherImage, storeWeeklyImages, weeklyImageFile } from './news-images.mjs';
 import { quizQuestions, reviewImages } from './news-review.mjs';
 import { addReviewedPhoto } from './add-reviewed-photo.mjs';
+import { beforeDeadline, publishedQuestions, writeDailyWeek } from './daily-news.mjs';
 
 const period = { edition: '2026-11-28', from: '2026-11-21', through: '2026-11-27' };
 const filePage = 'https://commons.wikimedia.org/wiki/File:Test.jpg';
@@ -68,6 +69,38 @@ test('fire svaralternativ er ulike, og fasiten er med éin gong i alle rutene', 
   }
   draft.final.entry.distractors[2] = 'OSLO';
   assert.throws(() => validateDraft(draft, period), /tre ulike/);
+});
+
+test('Sju nyheitsspørsmål blir datofesta for neste veke og frosne før sundag klokka tolv', async t => {
+  const directory = mkdtempSync(join(tmpdir(), 'frodebrett-daily-'));
+  t.after(() => rmSync(directory, { recursive: true }));
+  const draft = exampleDraft();
+  draft.daily = Array.from({ length: 7 }, (_, i) => ({
+    ...draft.final.entry,
+    question: 'Kva by gjeld dagsspørsmål ' + (i + 1) + '?',
+    source: { ...draft.final.entry.source, story: 'daily-' + (i + 1), url: 'https://example.org/daily/' + i }
+  }));
+  const board = await buildQuiz(draft, period);
+  const pack = board.dailyWeek;
+  assert.equal(pack.week, '2026-11-30');
+  assert.equal(Object.keys(pack.questions).length, 7);
+  assert.equal(pack.questions['2026-12-06'].question, draft.daily.at(-1).question);
+  assert.equal(pack.questions['2026-12-06'].source.url, draft.daily.at(-1).source.url);
+  const now = new Date('2026-12-02T12:00:00Z');
+  assert.deepEqual((await publishedQuestions(directory, { now })).questions, {});
+  writeDailyWeek(pack, directory);
+  assert.doesNotThrow(() => writeDailyWeek(pack, directory));
+  assert.throws(() => writeDailyWeek({ ...pack, questions: {} }, directory), /EEXIST/);
+  const early = async () => '2026-11-29T10:59:59Z';
+  const late = async () => '2026-11-29T11:00:00Z';
+  assert.deepEqual((await publishedQuestions(directory, { now, committedAt: early })).questions, pack.questions);
+  assert.deepEqual((await publishedQuestions(directory, { now, committedAt: late })).questions, {});
+  assert.equal(beforeDeadline('2027-07-05', '2027-07-04T09:59:59Z'), true);
+  assert.equal(beforeDeadline('2027-07-05', '2027-07-04T10:00:00Z'), false);
+  draft.daily[1].source.story = draft.daily[0].source.story;
+  assert.throws(() => validateDraft(draft, period), /ulike hendingar/);
+  assert.doesNotThrow(() => validateDraft(draft, period, undefined, true));
+  assert.equal(draft.daily, undefined);
 });
 
 test('episodemetadata frå Supernytt er avgrensa til veka', async () => {

@@ -20,6 +20,10 @@ Lag eitt Frødebrett for 5.–10. trinn. Skriv på nynorsk og lever JSON i det g
 - Omtal store konflikt- og krigshendingar nøkternt gjennom geografi, diplomati, våpenkvile, infrastruktur eller samfunnsfølgjer. Hald spørsmål, fasitar og bilete fri for drap, tal på drepne eller skadde, skildringar av vald og detaljar om korleis åtak vart gjennomførte. Utelat saker om mishandling, overgrep, sjølvmord, rus, pengespel og anna vaksent eller skremmande innhald.
 - Bruk opplysningar om ei hending eller oppdatering i perioden. Vel `sourceId` frå `id`-feltet til artikkelen som støttar fasiten. Skriv spørsmålet med eigne ord.
 
+## Dagens utfordring
+
+Skriv i tillegg sju korte fleirvalsspørsmål i `daily`, eitt for kvar dag frå måndag til sundag. Bruk sju ulike hendingar og vel stoff som passar mellomtrinnet og ungdomstrinnet. Spelaren skal kunne lese og svare raskt. Kvar oppføring har `question`, `answer`, tre ulike `distractors` og `sourceId` frå kjeldegrunnlaget. Bruk same skuleeigna språk og kjeldekrav som for brettet. Spør etter ei anna opplysning dersom hendinga òg er med på brettet. Dagsoppgåvene treng ingen bilete eller hint.
+
 ## Vel kjeldebilete
 
 - Planlegg gode bilete til minst 22 av dei 30 brettspørsmåla, helst fleire. Minst 15 må ende opp med eit faktisk bilete. Sikt mot at fleirtalet av bileta kjem frå nyheitskjeldene. Når to saker er like gode, prioriter saka med eit relevant og kreditert foto.

@@ -458,6 +458,7 @@ const Game = (function () {
         addNumber,
         removeLastNumber,
         generateRound,
+        parseAndEvaluate,
         validateExpression,
         validateMultipleExpressions,
         solveRound,

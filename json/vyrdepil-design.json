@@ -11,6 +11,7 @@
     "style": "mala",
     "name": "Måla flater",
     "files": {
+      "dagens-utfordring": "_resources/vyrdepil-design/vyrde.png",
       "sudoku": "_resources/vyrdepil-design/logos/sudoku-mala.png",
       "fykefuga": "fykefuga/assets/logo.png",
       "duldord": "_resources/vyrdepil-design/logos/duldord-mala.png",
@@ -1080,7 +1081,7 @@
         1672,
         941
       ],
-      "assignedTo": null
+      "assignedTo": "dagens-utfordring"
     },
     {
       "id": "sykkelsti-sommar-natt",
@@ -2556,6 +2557,9 @@
     },
     "sudoku": {
       "backgroundId": "myr-var-morgon"
+    },
+    "dagens-utfordring": {
+      "backgroundId": "vidde-var-morgon"
     }
   },
   "siteBackgroundSets": {

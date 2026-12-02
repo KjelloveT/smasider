@@ -1,0 +1,4316 @@
+{
+  "app": "dagens-utfordring",
+  "version": 1,
+  "duldord": [
+    {
+      "answer": "blome",
+      "guesses": [
+        "tilja",
+        "vante",
+        "snøre",
+        "romma"
+      ]
+    },
+    {
+      "answer": "brett",
+      "guesses": [
+        "flokk",
+        "vante",
+        "mjuke",
+        "brunt"
+      ]
+    },
+    {
+      "answer": "drake",
+      "guesses": [
+        "torsk",
+        "bruka",
+        "tusen",
+        "draum"
+      ]
+    },
+    {
+      "answer": "drikk",
+      "guesses": [
+        "potet",
+        "runde",
+        "tunge",
+        "skift"
+      ]
+    },
+    {
+      "answer": "drope",
+      "guesses": [
+        "glade",
+        "fulla",
+        "grynt",
+        "kross"
+      ]
+    },
+    {
+      "answer": "farge",
+      "guesses": [
+        "malte",
+        "eplet",
+        "riste",
+        "klage"
+      ]
+    },
+    {
+      "answer": "feber",
+      "guesses": [
+        "borna",
+        "potet",
+        "plass",
+        "skift"
+      ]
+    },
+    {
+      "answer": "ferje",
+      "guesses": [
+        "mjølk",
+        "brunt",
+        "klage",
+        "flokk"
+      ]
+    },
+    {
+      "answer": "fiske",
+      "guesses": [
+        "tufta",
+        "fylle",
+        "tusen",
+        "glimt"
+      ]
+    },
+    {
+      "answer": "flake",
+      "guesses": [
+        "hobby",
+        "plass",
+        "tavla",
+        "klage"
+      ]
+    },
+    {
+      "answer": "flaum",
+      "guesses": [
+        "brunt",
+        "potet",
+        "kloss",
+        "sumar"
+      ]
+    },
+    {
+      "answer": "flint",
+      "guesses": [
+        "kloss",
+        "brann",
+        "malte",
+        "frost"
+      ]
+    },
+    {
+      "answer": "fluge",
+      "guesses": [
+        "glade",
+        "verdi",
+        "skift",
+        "draum"
+      ]
+    },
+    {
+      "answer": "frost",
+      "guesses": [
+        "kritt",
+        "snøre",
+        "glade",
+        "fjord"
+      ]
+    },
+    {
+      "answer": "fugle",
+      "guesses": [
+        "kleda",
+        "stiar",
+        "grise",
+        "fulla"
+      ]
+    },
+    {
+      "answer": "gjere",
+      "guesses": [
+        "snart",
+        "skift",
+        "brett",
+        "tenne"
+      ]
+    },
+    {
+      "answer": "glans",
+      "guesses": [
+        "krans",
+        "bruka",
+        "stiar",
+        "målar"
+      ]
+    },
+    {
+      "answer": "grein",
+      "guesses": [
+        "kvite",
+        "mjuke",
+        "snøre",
+        "riste"
+      ]
+    },
+    {
+      "answer": "grine",
+      "guesses": [
+        "snøre",
+        "kleda",
+        "kritt",
+        "grise"
+      ]
+    },
+    {
+      "answer": "grøft",
+      "guesses": [
+        "skift",
+        "potet",
+        "sumar",
+        "ordet"
+      ]
+    },
+    {
+      "answer": "halte",
+      "guesses": [
+        "snart",
+        "kritt",
+        "eplet",
+        "handa"
+      ]
+    },
+    {
+      "answer": "halde",
+      "guesses": [
+        "klokt",
+        "tunge",
+        "gamle",
+        "høgde"
+      ]
+    },
+    {
+      "answer": "henge",
+      "guesses": [
+        "fylle",
+        "brett",
+        "glade",
+        "høgde"
+      ]
+    },
+    {
+      "answer": "hjelp",
+      "guesses": [
+        "fylle",
+        "høgde",
+        "gamle",
+        "kiste"
+      ]
+    },
+    {
+      "answer": "hytte",
+      "guesses": [
+        "brann",
+        "båten",
+        "kross",
+        "hobby"
+      ]
+    },
+    {
+      "answer": "jakke",
+      "guesses": [
+        "fulla",
+        "stiar",
+        "verdi",
+        "mjuke"
+      ]
+    },
+    {
+      "answer": "kaste",
+      "guesses": [
+        "mjuke",
+        "kvite",
+        "kleda",
+        "tusen"
+      ]
+    },
+    {
+      "answer": "kjole",
+      "guesses": [
+        "klage",
+        "strid",
+        "fulla",
+        "flokk"
+      ]
+    },
+    {
+      "answer": "klage",
+      "guesses": [
+        "grise",
+        "kvite",
+        "månen",
+        "kleda"
+      ]
+    },
+    {
+      "answer": "knute",
+      "guesses": [
+        "tynga",
+        "snart",
+        "våren",
+        "mjuke"
+      ]
+    },
+    {
+      "answer": "korga",
+      "guesses": [
+        "verdi",
+        "kross",
+        "stein",
+        "gamle"
+      ]
+    },
+    {
+      "answer": "krone",
+      "guesses": [
+        "tufta",
+        "kvite",
+        "bruka",
+        "borna"
+      ]
+    },
+    {
+      "answer": "kvern",
+      "guesses": [
+        "kross",
+        "gamle",
+        "krans",
+        "månen"
+      ]
+    },
+    {
+      "answer": "lampe",
+      "guesses": [
+        "potet",
+        "romma",
+        "verdi",
+        "blaut"
+      ]
+    },
+    {
+      "answer": "lande",
+      "guesses": [
+        "romma",
+        "kritt",
+        "snart",
+        "glade"
+      ]
+    }
+  ],
+  "anagrams": [
+    "fotball",
+    "snømann",
+    "pingvin",
+    "jordbær",
+    "fyrlykt",
+    "padling",
+    "nordlys",
+    "blåbær",
+    "skogtur",
+    "solbrun",
+    "regndag",
+    "snøball",
+    "buljong",
+    "marsvin",
+    "måneskin",
+    "symjing",
+    "kylling",
+    "kikkert",
+    "padleåre",
+    "vasshjul",
+    "trompet",
+    "turnips",
+    "solskin",
+    "sandkorn",
+    "bilhjul",
+    "skiløypa",
+    "skiglede",
+    "avokado",
+    "solbær",
+    "bjørker",
+    "bjørnen",
+    "bladlus",
+    "lågland",
+    "hjulspor",
+    "bokstav",
+    "bokhylle",
+    "eikeskog",
+    "romskip",
+    "romfart",
+    "fjordarm",
+    "steinbit",
+    "snøfnugg",
+    "morosam",
+    "oktober",
+    "solhatt",
+    "slåball"
+  ],
+  "sudoku": [
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11
+          ],
+          "operation": "=",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            13
+          ],
+          "operation": "=",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2
+          ],
+          "operation": "=",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            5
+          ],
+          "operation": "-",
+          "total": 3
+        }
+      ],
+      "givens": [
+        3,
+        4,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        1,
+        2,
+        0,
+        3
+      ],
+      "solution": [
+        3,
+        4,
+        2,
+        1,
+        4,
+        1,
+        3,
+        2,
+        2,
+        3,
+        1,
+        4,
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            13,
+            14
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1,
+            4
+          ],
+          "operation": "+",
+          "total": 10
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            6,
+            10
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            9
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            7,
+            11,
+            15
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3
+          ],
+          "operation": "=",
+          "total": 1
+        }
+      ],
+      "givens": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        4,
+        0
+      ],
+      "solution": [
+        4,
+        3,
+        2,
+        1,
+        3,
+        4,
+        1,
+        2,
+        1,
+        2,
+        3,
+        4,
+        2,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            9
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            5
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            15
+          ],
+          "operation": "=",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            6
+          ],
+          "operation": "x",
+          "total": 8
+        }
+      ],
+      "givens": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "solution": [
+        3,
+        1,
+        4,
+        2,
+        1,
+        3,
+        2,
+        4,
+        4,
+        2,
+        1,
+        3,
+        2,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "operation": "+",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            2
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11,
+            15
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            9
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 1
+        }
+      ],
+      "givens": [
+        0,
+        2,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        2,
+        4,
+        3,
+        2,
+        3,
+        1,
+        4,
+        3,
+        4,
+        2,
+        1,
+        4,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            7,
+            11
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10,
+            14
+          ],
+          "operation": "+",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            2
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            15
+          ],
+          "operation": "=",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 2
+        }
+      ],
+      "givens": [
+        0,
+        4,
+        1,
+        3,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        3,
+        2,
+        4
+      ],
+      "solution": [
+        2,
+        4,
+        1,
+        3,
+        4,
+        1,
+        3,
+        2,
+        3,
+        2,
+        4,
+        1,
+        1,
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            5
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 24
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            14,
+            15
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            2
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            13
+          ],
+          "operation": "x",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 4
+        }
+      ],
+      "givens": [
+        0,
+        3,
+        0,
+        2,
+        0,
+        2,
+        0,
+        3,
+        2,
+        0,
+        0,
+        4,
+        3,
+        4,
+        2,
+        1
+      ],
+      "solution": [
+        4,
+        3,
+        1,
+        2,
+        1,
+        2,
+        4,
+        3,
+        2,
+        1,
+        3,
+        4,
+        3,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            13,
+            14
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            9
+          ],
+          "operation": "x",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            15
+          ],
+          "operation": "-",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8,
+            12
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            6,
+            10
+          ],
+          "operation": "+",
+          "total": 6
+        }
+      ],
+      "givens": [
+        0,
+        2,
+        0,
+        3,
+        2,
+        0,
+        0,
+        1,
+        3,
+        1,
+        2,
+        4,
+        1,
+        0,
+        0,
+        2
+      ],
+      "solution": [
+        4,
+        2,
+        1,
+        3,
+        2,
+        4,
+        3,
+        1,
+        3,
+        1,
+        2,
+        4,
+        1,
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            13
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            5
+          ],
+          "operation": "-",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "/",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2
+          ],
+          "operation": "=",
+          "total": 3
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        3,
+        1,
+        4,
+        0,
+        1,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        4,
+        3,
+        2,
+        3,
+        2,
+        4,
+        1,
+        2,
+        3,
+        1,
+        4,
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 24
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            9,
+            13
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1
+          ],
+          "operation": "=",
+          "total": 1
+        }
+      ],
+      "givens": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        4,
+        1,
+        2,
+        3,
+        2,
+        3,
+        4,
+        1,
+        1,
+        2,
+        3,
+        4,
+        3,
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8,
+            12
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            15
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            13,
+            14
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            6,
+            7,
+            10
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            9
+          ],
+          "operation": "/",
+          "total": 2
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        4,
+        2,
+        3,
+        3,
+        1,
+        4,
+        2,
+        4,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            6
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            4,
+            5
+          ],
+          "operation": "x",
+          "total": 24
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9
+          ],
+          "operation": "=",
+          "total": 1
+        }
+      ],
+      "givens": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        1,
+        3,
+        3,
+        1,
+        4,
+        2,
+        4,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1,
+            5
+          ],
+          "operation": "x",
+          "total": 32
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11,
+            15
+          ],
+          "operation": "+",
+          "total": 10
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            6
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9
+          ],
+          "operation": "=",
+          "total": 1
+        }
+      ],
+      "givens": [
+        0,
+        2,
+        3,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "solution": [
+        4,
+        2,
+        3,
+        1,
+        1,
+        4,
+        2,
+        3,
+        3,
+        1,
+        4,
+        2,
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 48
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4,
+            8
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            15
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10,
+            14
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2
+          ],
+          "operation": "=",
+          "total": 1
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        3,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        3,
+        4,
+        1,
+        2,
+        2,
+        3,
+        4,
+        1,
+        4,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            5
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            13
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            15
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            14
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12
+          ],
+          "operation": "-",
+          "total": 1
+        }
+      ],
+      "givens": [
+        2,
+        3,
+        0,
+        0,
+        0,
+        4,
+        2,
+        0,
+        3,
+        2,
+        0,
+        0,
+        4,
+        1,
+        3,
+        2
+      ],
+      "solution": [
+        2,
+        3,
+        4,
+        1,
+        1,
+        4,
+        2,
+        3,
+        3,
+        2,
+        1,
+        4,
+        4,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            5,
+            8
+          ],
+          "operation": "+",
+          "total": 10
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            15
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10,
+            14
+          ],
+          "operation": "x",
+          "total": 32
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 8
+        }
+      ],
+      "givens": [
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        3,
+        1,
+        2,
+        3,
+        4,
+        2,
+        1,
+        2,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            9,
+            10
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12
+          ],
+          "operation": "-",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            15
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            13,
+            14
+          ],
+          "operation": "x",
+          "total": 6
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "solution": [
+        1,
+        2,
+        4,
+        3,
+        3,
+        4,
+        1,
+        2,
+        2,
+        1,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            14,
+            15
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            6
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "x",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            7
+          ],
+          "operation": "=",
+          "total": 4
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        3,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "solution": [
+        2,
+        4,
+        3,
+        1,
+        3,
+        2,
+        1,
+        4,
+        1,
+        3,
+        4,
+        2,
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            6,
+            7,
+            10
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3
+          ],
+          "operation": "-",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            5
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11,
+            14,
+            15
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            13
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12
+          ],
+          "operation": "=",
+          "total": 2
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        3
+      ],
+      "solution": [
+        3,
+        2,
+        4,
+        1,
+        4,
+        1,
+        3,
+        2,
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            7,
+            11
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            9,
+            12
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            2,
+            3
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            13,
+            14
+          ],
+          "operation": "+",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "-",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            15
+          ],
+          "operation": "=",
+          "total": 4
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "solution": [
+        4,
+        2,
+        3,
+        1,
+        1,
+        4,
+        2,
+        3,
+        3,
+        1,
+        4,
+        2,
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "operation": "x",
+          "total": 24
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            7,
+            11
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            15
+          ],
+          "operation": "=",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3
+          ],
+          "operation": "=",
+          "total": 2
+        }
+      ],
+      "givens": [
+        0,
+        4,
+        1,
+        0,
+        1,
+        0,
+        2,
+        4,
+        0,
+        1,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        3,
+        4,
+        1,
+        2,
+        1,
+        3,
+        2,
+        4,
+        2,
+        1,
+        4,
+        3,
+        4,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            13
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            11
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12
+          ],
+          "operation": "=",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2
+          ],
+          "operation": "=",
+          "total": 2
+        }
+      ],
+      "givens": [
+        3,
+        4,
+        2,
+        1,
+        4,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        3
+      ],
+      "solution": [
+        3,
+        4,
+        2,
+        1,
+        4,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        4,
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "/",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "-",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            9,
+            10
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 9
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            6
+          ],
+          "operation": "+",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11
+          ],
+          "operation": "=",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1
+          ],
+          "operation": "=",
+          "total": 3
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        3,
+        1
+      ],
+      "solution": [
+        1,
+        3,
+        2,
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        1,
+        4,
+        2,
+        2,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            9,
+            10
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            5
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7,
+            11
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "operation": "+",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            6
+          ],
+          "operation": "=",
+          "total": 3
+        }
+      ],
+      "givens": [
+        0,
+        1,
+        4,
+        2,
+        4,
+        2,
+        3,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "solution": [
+        3,
+        1,
+        4,
+        2,
+        4,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        4,
+        1,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            5,
+            6
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3,
+            7
+          ],
+          "operation": "x",
+          "total": 16
+        },
+        {
+          "type": "cage",
+          "cells": [
+            15
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 3
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        4,
+        4,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3
+      ],
+      "solution": [
+        3,
+        2,
+        4,
+        1,
+        2,
+        1,
+        3,
+        4,
+        4,
+        3,
+        1,
+        2,
+        1,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3
+          ],
+          "operation": "x",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            6
+          ],
+          "operation": "x",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "/",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            7
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8
+          ],
+          "operation": "=",
+          "total": 3
+        }
+      ],
+      "givens": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        2,
+        3,
+        4,
+        1,
+        4,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        4,
+        1,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8,
+            9
+          ],
+          "operation": "x",
+          "total": 12
+        },
+        {
+          "type": "cage",
+          "cells": [
+            10,
+            14
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2,
+            3
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            7,
+            11,
+            15
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            5,
+            6
+          ],
+          "operation": "+",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0
+          ],
+          "operation": "=",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            12,
+            13
+          ],
+          "operation": "x",
+          "total": 8
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        4,
+        2,
+        4,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        4,
+        2,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10
+          ],
+          "operation": "-",
+          "total": 1
+        },
+        {
+          "type": "cage",
+          "cells": [
+            14,
+            15
+          ],
+          "operation": "-",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            4
+          ],
+          "operation": "+",
+          "total": 7
+        },
+        {
+          "type": "cage",
+          "cells": [
+            1,
+            2,
+            5
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            6,
+            7
+          ],
+          "operation": "/",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            11
+          ],
+          "operation": "=",
+          "total": 2
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3
+          ],
+          "operation": "=",
+          "total": 3
+        },
+        {
+          "type": "cage",
+          "cells": [
+            8,
+            12,
+            13
+          ],
+          "operation": "+",
+          "total": 6
+        }
+      ],
+      "givens": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        4,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        4,
+        1,
+        4,
+        3,
+        2,
+        2,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "variant": "math4",
+      "level": "medium",
+      "clues": [
+        {
+          "type": "cage",
+          "cells": [
+            5,
+            6
+          ],
+          "operation": "+",
+          "total": 4
+        },
+        {
+          "type": "cage",
+          "cells": [
+            3,
+            7,
+            11
+          ],
+          "operation": "x",
+          "total": 6
+        },
+        {
+          "type": "cage",
+          "cells": [
+            9,
+            10
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            0,
+            1
+          ],
+          "operation": "+",
+          "total": 5
+        },
+        {
+          "type": "cage",
+          "cells": [
+            13,
+            14,
+            15
+          ],
+          "operation": "x",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            4,
+            8,
+            12
+          ],
+          "operation": "+",
+          "total": 8
+        },
+        {
+          "type": "cage",
+          "cells": [
+            2
+          ],
+          "operation": "=",
+          "total": 4
+        }
+      ],
+      "givens": [
+        0,
+        0,
+        4,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        2,
+        1,
+        4
+      ],
+      "solution": [
+        2,
+        3,
+        4,
+        1,
+        4,
+        1,
+        3,
+        2,
+        1,
+        4,
+        2,
+        3,
+        3,
+        2,
+        1,
+        4
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "Noreg",
+      "image": "data/flagg/no.png",
+      "alt": "Raud duk med blå nordisk kross med kvit kant.",
+      "credit": {
+        "title": "Flag of Norway.svg",
+        "author": "Original: Fredrik Meltzer Vector: Gutten på Hemsen",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
+      }
+    },
+    {
+      "name": "Japan",
+      "image": "data/flagg/jp.png",
+      "alt": "Ein raud sirkel midt på ein kvit duk.",
+      "credit": {
+        "title": "Flag of Japan.svg",
+        "author": "Fleire bidragsytarar",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg"
+      }
+    },
+    {
+      "name": "Hellas",
+      "image": "data/flagg/gr.png",
+      "alt": "Blå og kvite vassrette striper med kvit kross i blått felt oppe til venstre.",
+      "credit": {
+        "title": "Flag of Greece.svg",
+        "author": "Ukjend opphavsperson",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
+      }
+    },
+    {
+      "name": "Brasil",
+      "image": "data/flagg/br.png",
+      "alt": "Grøn duk med ei gul rombe og ein blå sirkel med kvitt band og stjerner.",
+      "credit": {
+        "title": "Flag of Brazil.svg",
+        "author": "Raimundo Teixeira Mendes",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg"
+      }
+    },
+    {
+      "name": "India",
+      "image": "data/flagg/in.png",
+      "alt": "Tre vassrette felt i safranfarge, kvitt og grønt. Eit blått hjul i det kvite feltet.",
+      "credit": {
+        "title": "Flag of India.svg",
+        "author": "Government of India",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg"
+      }
+    },
+    {
+      "name": "Sverige",
+      "image": "data/flagg/se.png",
+      "alt": "Gul nordisk kross på blå duk.",
+      "credit": {
+        "title": "Flag of Sweden.svg",
+        "author": "Jon Harald Søby and others.",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg"
+      }
+    },
+    {
+      "name": "Sør-Afrika",
+      "image": "data/flagg/za.png",
+      "alt": "Ei grøn, sidelengs Y-form på raud og blå botn. Ein svart trekant med gul kant til venstre.",
+      "credit": {
+        "title": "Flag of South Africa.svg",
+        "author": "Frederick Brownell og bidragsytarar på Wikimedia Commons",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg"
+      }
+    },
+    {
+      "name": "Kina",
+      "image": "data/flagg/cn.png",
+      "alt": "Fem gule stjerner på raud duk, fire små rundt éi større øvst til venstre.",
+      "credit": {
+        "title": "Flag of the People's Republic of China.svg",
+        "author": "Zeng Liansong",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_China.svg"
+      }
+    },
+    {
+      "name": "Tyskland",
+      "image": "data/flagg/de.png",
+      "alt": "Tre vassrette felt, svart øvst, så raudt og gull.",
+      "credit": {
+        "title": "Flag of Germany.svg",
+        "author": "SKopp, Madden og andre bidragsytarar",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg"
+      }
+    },
+    {
+      "name": "Canada",
+      "image": "data/flagg/ca.png",
+      "alt": "Raude felt på sidene. Eit raudt lønneblad i det kvite feltet i midten.",
+      "credit": {
+        "title": "Flag of Canada (Pantone).svg",
+        "author": "George F. G. Stanley, Illegitimate Barrister og MapGrid",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg"
+      }
+    },
+    {
+      "name": "Egypt",
+      "image": "data/flagg/eg.png",
+      "alt": "Ei gyllen ørn over den kvite stripa mellom ei raud og ei svart stripe.",
+      "credit": {
+        "title": "Flag of Egypt.svg",
+        "author": "Bidragsytarar på Wikimedia Commons",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg"
+      }
+    },
+    {
+      "name": "Vietnam",
+      "image": "data/flagg/vn.png",
+      "alt": "Éi gul stjerne med fem taggar midt på raud duk.",
+      "credit": {
+        "title": "Flag of Vietnam.svg",
+        "author": "Bidragsytarar på Wikimedia Commons",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg"
+      }
+    },
+    {
+      "name": "Kroatia",
+      "image": "data/flagg/hr.png",
+      "alt": "Tre vassrette felt i raudt, kvitt og blått, med eit rutete skjold i midten.",
+      "credit": {
+        "title": "Flag of Croatia.svg",
+        "author": "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370 og Ma Ga",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg"
+      }
+    },
+    {
+      "name": "Sør-Korea",
+      "image": "data/flagg/kr.png",
+      "alt": "Raudt og blått symbol i midten og fire grupper svarte strekar på kvit botn.",
+      "credit": {
+        "title": "Flag of South Korea.svg",
+        "author": "Original: Government of the Republic of Korea Vector: Great Brightstar and others",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg"
+      }
+    },
+    {
+      "name": "Marokko",
+      "image": "data/flagg/ma.png",
+      "alt": "Grøn femtagga stjerne midt på raud duk.",
+      "credit": {
+        "title": "Flag of Morocco.svg",
+        "author": "Denelson83 , Zscout370",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
+      }
+    },
+    {
+      "name": "Albania",
+      "image": "data/flagg/al.png",
+      "alt": "Ei svart ørn med to hovud og vengene ut på raud duk.",
+      "credit": {
+        "title": "Flag of Albania.svg",
+        "author": "Sadik Kaceli",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg"
+      }
+    },
+    {
+      "name": "Nigeria",
+      "image": "data/flagg/ng.png",
+      "alt": "Eit kvitt felt med eit grønt felt på kvar side.",
+      "credit": {
+        "title": "Flag of Nigeria.svg",
+        "author": "Jon Harald Søby",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg"
+      }
+    },
+    {
+      "name": "Kenya",
+      "image": "data/flagg/ke.png",
+      "alt": "Ei skjoldform over to kryssa kvite spyd på svarte, raude og grøne felt.",
+      "credit": {
+        "title": "Flag of Kenya.svg",
+        "author": "User:Pumbaa80",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg"
+      }
+    },
+    {
+      "name": "Ghana",
+      "image": "data/flagg/gh.png",
+      "alt": "Svart stjerne på vassrett gul stripe med raudt felt øvst og grønt nedst.",
+      "credit": {
+        "title": "Flag of Ghana.svg",
+        "author": "Theodosia Okoh",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg"
+      }
+    },
+    {
+      "name": "Botswana",
+      "image": "data/flagg/bw.png",
+      "alt": "Ei vassrett svart stripe med tynne kvite kantar på lyseblå duk.",
+      "credit": {
+        "title": "Flag of Botswana.svg",
+        "author": "SKopp , Gabbe , Madden",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Botswana.svg"
+      }
+    }
+  ],
+  "english": [
+    [
+      "sommarfugl",
+      "butterfly"
+    ],
+    [
+      "bibliotek",
+      "library"
+    ],
+    [
+      "trekant",
+      "triangle"
+    ],
+    [
+      "snøfnugg",
+      "snowflake"
+    ],
+    [
+      "ekorn",
+      "squirrel"
+    ],
+    [
+      "skulder",
+      "shoulder"
+    ],
+    [
+      "ryggsekk",
+      "backpack"
+    ],
+    [
+      "jordbær",
+      "strawberry"
+    ],
+    [
+      "paraply",
+      "umbrella"
+    ],
+    [
+      "vassmelon",
+      "watermelon"
+    ],
+    [
+      "augnestikkar",
+      "dragonfly"
+    ],
+    [
+      "tastatur",
+      "keyboard"
+    ],
+    [
+      "kval",
+      "whale"
+    ],
+    [
+      "eple",
+      "apple"
+    ],
+    [
+      "målestokk til å måle lengd med",
+      "ruler"
+    ],
+    [
+      "saks",
+      "scissors"
+    ],
+    [
+      "spegel",
+      "mirror"
+    ],
+    [
+      "isbre",
+      "glacier"
+    ],
+    [
+      "pass (reisedokument)",
+      "passport"
+    ],
+    [
+      "regnboge",
+      "rainbow"
+    ],
+    [
+      "frosk",
+      "frog"
+    ],
+    [
+      "igelkott",
+      "hedgehog"
+    ],
+    [
+      "blåbær",
+      "blueberry"
+    ],
+    [
+      "gulrot",
+      "carrot"
+    ],
+    [
+      "kokosnøtt",
+      "coconut"
+    ],
+    [
+      "potet",
+      "potato"
+    ],
+    [
+      "løve",
+      "lion"
+    ],
+    [
+      "elv",
+      "river"
+    ],
+    [
+      "teikneblyant",
+      "pencil"
+    ],
+    [
+      "auge",
+      "eye"
+    ],
+    [
+      "tannbørste",
+      "toothbrush"
+    ],
+    [
+      "sjøstjerne",
+      "starfish"
+    ],
+    [
+      "tannkrem",
+      "toothpaste"
+    ],
+    [
+      "torden",
+      "thunder"
+    ],
+    [
+      "kompass",
+      "compass"
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Kva organ pumpar blod rundt i kroppen?",
+      "answer": "Hjartet",
+      "options": [
+        "Levera",
+        "Nyrene",
+        "Lungene",
+        "Hjartet"
+      ]
+    },
+    {
+      "question": "Kva heiter setlar og myntar med eitt felles ord?",
+      "answer": "Kontantar",
+      "options": [
+        "Bankkort",
+        "Kvitteringar",
+        "Gåvekort",
+        "Kontantar"
+      ]
+    },
+    {
+      "question": "Kva slags rørsle i trommeskinnet startar lyden når du slår lett på det?",
+      "answer": "Vibrasjon",
+      "options": [
+        "Tyngdekraft",
+        "Fordamping",
+        "Rotasjon",
+        "Vibrasjon"
+      ]
+    },
+    {
+      "question": "Kva treng ei lommelykt vanlegvis for å få straum når ho ikkje har leidning?",
+      "answer": "Batteri",
+      "options": [
+        "Batteri",
+        "Motstand",
+        "Kompass",
+        "Vekt"
+      ]
+    },
+    {
+      "question": "Kva reiskap måler massen til ein pose med frø?",
+      "answer": "Vekt",
+      "options": [
+        "Stoppeklokke",
+        "Linjal",
+        "Målebeger",
+        "Vekt"
+      ]
+    },
+    {
+      "question": "Kva heiter dei små byggesteinane som alle grunnstoff er bygde opp av?",
+      "answer": "Atom",
+      "options": [
+        "Atom",
+        "Mineral",
+        "Celler",
+        "Fiber"
+      ]
+    },
+    {
+      "question": "I «Nora teiknar ein hund» er «teiknar» eit ord for kva Nora gjer. Kva ordklasse er det?",
+      "answer": "Verb",
+      "options": [
+        "Substantiv",
+        "Pronomen",
+        "Adjektiv",
+        "Verb"
+      ]
+    },
+    {
+      "question": "Kva kallar vi ein seremoni der to personar giftar seg?",
+      "answer": "Vigsel",
+      "options": [
+        "Dåp",
+        "Namnefest",
+        "Konfirmasjon",
+        "Vigsel"
+      ]
+    },
+    {
+      "question": "Kva kallar vi lappen som stadfestar at kunden har betalt for ei vare i butikken?",
+      "answer": "Kvittering",
+      "options": [
+        "Faktura",
+        "Handleliste",
+        "Kvittering",
+        "Prislapp"
+      ]
+    },
+    {
+      "question": "Tre elevar vel raudt, fem vel blått og to vel grønt. Kva farge får flest stemmer?",
+      "answer": "Blått",
+      "options": [
+        "Grønt",
+        "Raudt",
+        "Gult",
+        "Blått"
+      ]
+    },
+    {
+      "question": "Kva energikjelde nyttar eit solcellepanel rett frå himmelen?",
+      "answer": "Sollys",
+      "options": [
+        "Regn",
+        "Sollys",
+        "Vind",
+        "Tidevatn"
+      ]
+    },
+    {
+      "question": "Kva for teikn skal stå sist i «Kvar går bussen»?",
+      "answer": "Spørjeteikn",
+      "options": [
+        "Kolon",
+        "Spørjeteikn",
+        "Punktum",
+        "Komma"
+      ]
+    },
+    {
+      "question": "Kva kallar vi ei gruppe som framfører ein song saman med stemmene sine?",
+      "answer": "Kor",
+      "options": [
+        "Band",
+        "Danselag",
+        "Orkester",
+        "Kor"
+      ]
+    },
+    {
+      "question": "Kva form har vatn når det er is?",
+      "answer": "Fast form",
+      "options": [
+        "Gassform",
+        "Plasma",
+        "Flytande form",
+        "Fast form"
+      ]
+    },
+    {
+      "question": "Tre identiske bøker kostar 150 kr til saman. Kva kostar éi bok?",
+      "answer": "50 kr",
+      "options": [
+        "30 kr",
+        "75 kr",
+        "45 kr",
+        "50 kr"
+      ]
+    },
+    {
+      "question": "Kva rolle har ei plante som lagar næring frå lys, luft og vatn, i ei næringskjede?",
+      "answer": "Produsent",
+      "options": [
+        "Produsent",
+        "Nedbrytar",
+        "Planteetar",
+        "Rovdyr"
+      ]
+    },
+    {
+      "question": "Kva urfolk har område i både Noreg, Sverige, Finland og Russland?",
+      "answer": "Samane",
+      "options": [
+        "Romfolket",
+        "Kvenane",
+        "Samane",
+        "Inuittane"
+      ]
+    },
+    {
+      "question": "Ein gitarist og ein songar øver på å byrje samtidig. Kva tidleg teikn kan dei bruke for å bli einige om farten før første slag?",
+      "answer": "Innteljing",
+      "options": [
+        "Innteljing",
+        "Pauseteikn",
+        "Utteljing",
+        "Avrunding"
+      ]
+    },
+    {
+      "question": "Kva kallar vi eit tal du får ved å bruke ein reiskap til å finne ein temperatur?",
+      "answer": "Måleverdi",
+      "options": [
+        "Teikning",
+        "Forklaring",
+        "Påstand",
+        "Måleverdi"
+      ]
+    },
+    {
+      "question": "Kva blir mesteparten av rørsleenergien til når du bremsar ein vanleg sykkel?",
+      "answer": "Varme",
+      "options": [
+        "Lyd",
+        "Varme",
+        "Lys",
+        "Elektrisitet"
+      ]
+    },
+    {
+      "question": "Kva skjer med vatnet frå eit vått handkle når det tørkar på ei snor?",
+      "answer": "Det fordampar",
+      "options": [
+        "Det smeltar",
+        "Det kondenserer",
+        "Det fordampar",
+        "Det frys"
+      ]
+    },
+    {
+      "question": "«Ta bollen ut av omnen når han er gyllen.» Kva slags tekst passar setninga best i?",
+      "answer": "Oppskrift",
+      "options": [
+        "Reklame",
+        "Intervju",
+        "Dikt",
+        "Oppskrift"
+      ]
+    },
+    {
+      "question": "Kva heiter faget som spør kva som er rett og gale å gjere?",
+      "answer": "Etikk",
+      "options": [
+        "Estetikk",
+        "Geografi",
+        "Etikk",
+        "Historie"
+      ]
+    },
+    {
+      "question": "Eit foto viser utsida av ein fabrikk den dagen han opna. Kva type kjelde er fotoet til korleis utsida såg ut då?",
+      "answer": "Primærkjelde",
+      "options": [
+        "Sekundærkjelde",
+        "Ordbok",
+        "Oversikt",
+        "Primærkjelde"
+      ]
+    },
+    {
+      "question": "Kva verdi har sifferet 7 i talet 2 735?",
+      "answer": "700",
+      "options": [
+        "70",
+        "7",
+        "700",
+        "7000"
+      ]
+    },
+    {
+      "question": "Kva namn har eit raskt, automatisk svar i kroppen, slik som ei blunking når noko kjem mot auget?",
+      "answer": "Refleks",
+      "options": [
+        "Pusterytme",
+        "Refleks",
+        "Balanse",
+        "Samantrekking"
+      ]
+    },
+    {
+      "question": "Kva betyr «avgangen er innstilt» på eit togskilt?",
+      "answer": "Avlyst",
+      "options": [
+        "Tidleg",
+        "Forseinka",
+        "Fullt",
+        "Avlyst"
+      ]
+    },
+    {
+      "question": "Kva slags utstyr koplar du til for å spele lyd direkte inn i to puter som sit utanpå øyra?",
+      "answer": "Hovudtelefonar",
+      "options": [
+        "Mikrofon",
+        "Høyrselsvern",
+        "Bluetooth-høgtalar",
+        "Hovudtelefonar"
+      ]
+    },
+    {
+      "question": "Kva kallar vi noterte tal før de har rekna om eller tolka dei?",
+      "answer": "Rådata",
+      "options": [
+        "Konklusjon",
+        "Teori",
+        "Rådata",
+        "Fasit"
+      ]
+    },
+    {
+      "question": "Kor mange små klossar treng du til ein kube som er fire klossar brei, fire djup og fire høg?",
+      "answer": "64",
+      "options": [
+        "48",
+        "64",
+        "16",
+        "128"
+      ]
+    },
+    {
+      "question": "Kva kallar vi vassdråpane som dannar seg på graset ei klar natt, når lufta blir kjølt ned?",
+      "answer": "Dogg",
+      "options": [
+        "Dogg",
+        "Rim",
+        "Skodde",
+        "Hagl"
+      ]
+    },
+    {
+      "question": "Kva kallar vi informasjon som er feil, og som nokon spreier med vilje for å lure andre?",
+      "answer": "Desinformasjon",
+      "options": [
+        "Desinformasjon",
+        "Rettleiing",
+        "Nyheitsstoff",
+        "Reklame"
+      ]
+    },
+    {
+      "question": "Ein filmskapar vel rask musikk til eit klipp med ein syklist som kjem for seint. Kva kan musikken særleg forsterke?",
+      "answer": "Hastverket",
+      "options": [
+        "Hastverket",
+        "Fargen",
+        "Lysstyrken",
+        "Talet"
+      ]
+    },
+    {
+      "question": "Kva celler fraktar mest oksygen i blodet?",
+      "answer": "Raude blodceller",
+      "options": [
+        "Nerveceller",
+        "Kvite blodceller",
+        "Blodplater",
+        "Raude blodceller"
+      ]
+    },
+    {
+      "question": "Kva kallar vi cellene som sender signal langs nervebanar i kroppen?",
+      "answer": "Nerveceller",
+      "options": [
+        "Kjertelceller",
+        "Hudceller",
+        "Blodplater",
+        "Nerveceller"
+      ]
+    },
+    {
+      "question": "Ein dam har amfibium, insekt, plantar og fuglar. Kva ord brukar vi om variasjonen i levande organismar på staden?",
+      "answer": "Naturmangfald",
+      "options": [
+        "Naturmangfald",
+        "Klima",
+        "Berggrunn",
+        "Jordlag"
+      ]
+    },
+    {
+      "question": "«Eg er klar!» ropte Sara. Kva kallar vi orda Sara seier i ei scene?",
+      "answer": "Replikk",
+      "options": [
+        "Replikk",
+        "Innleiing",
+        "Referat",
+        "Oppsummering"
+      ]
+    },
+    {
+      "question": "Kva heiter det jødiske hovudplagget som mange brukar i synagogen?",
+      "answer": "Kippa",
+      "options": [
+        "Hette",
+        "Turban",
+        "Kippa",
+        "Birett"
+      ]
+    },
+    {
+      "question": "Tre forslag til parken får fem, elleve og ni stemmer. Kva slags fleirtal har vinnaren når han får flest stemmer, men færre enn halvparten?",
+      "answer": "Relativt fleirtal",
+      "options": [
+        "Relativt fleirtal",
+        "Kvalifisert fleirtal",
+        "Absolutt fleirtal",
+        "Samrøystes vedtak"
+      ]
+    },
+    {
+      "question": "Kor mange av 32 bollar har rosiner dersom tre firedelar har rosiner?",
+      "answer": "24",
+      "options": [
+        "12",
+        "28",
+        "24",
+        "8"
+      ]
+    },
+    {
+      "question": "Kva kallar vi området ein art lever i og finn mat, ly og vatn?",
+      "answer": "Leveområde",
+      "options": [
+        "Næringskjede",
+        "Leveområde",
+        "Vinterkvile",
+        "Pollinering"
+      ]
+    },
+    {
+      "question": "Kva heiter teksten under eit arkivfoto av ei bru som oppgir kvar bildet er tatt?",
+      "answer": "Bildetekst",
+      "options": [
+        "Ingress",
+        "Byline",
+        "Bildetekst",
+        "Mellomtittel"
+      ]
+    },
+    {
+      "question": "Kva heiter stilen der ein framfører tekst rytmisk, ofte over eit fast beat?",
+      "answer": "Rap",
+      "options": [
+        "Rap",
+        "Joik",
+        "Opera",
+        "Vals"
+      ]
+    },
+    {
+      "question": "Kva fornybar energikjelde blir nytta når elvevatn får ein turbin til å rotere?",
+      "answer": "Vasskraft",
+      "options": [
+        "Vasskraft",
+        "Vindkraft",
+        "Bølgjekraft",
+        "Solenergi"
+      ]
+    },
+    {
+      "question": "Du serverer tre av åtte like store brødskiver. Kor stor brøkdel ligg igjen?",
+      "answer": "5/8",
+      "options": [
+        "7/8",
+        "3/8",
+        "5/8",
+        "4/8"
+      ]
+    }
+  ]
+}
