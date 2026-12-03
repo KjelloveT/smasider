@@ -238,7 +238,7 @@
     const labels = labelCells(puzzle);
     if (target !== -1) {
       const [x, y] = position(target, layout.width);
-      const top = labels.has(target) ? 0.35 : 0.095;
+      const top = labels.has(target) ? 0.33 : 0.095;
       surface.append(rect(x + 0.095, y + top, 0.81, 0.905 - top, {
         fill: 'none', stroke: success ? '#3f6b44' : '#724a20', 'stroke-width': 0.046, rx: 0.075,
         'data-board-target': ''
@@ -247,12 +247,12 @@
     drawLabels(surface, puzzle, layout, colors);
 
     if (values) {
+      const baseline = labels.size ? 0.77 : 0.69;
       for (const cell of layout.cells) {
         if (!values[cell]) continue;
         const [x, y] = position(cell, layout.width);
-        const labeled = labels.has(cell);
         const given = !showSolution || puzzle.givens[cell];
-        surface.append(node('text', { x: x + 0.5, y: y + (labeled ? 0.805 : 0.69),
+        surface.append(node('text', { x: x + 0.5, y: y + baseline,
           'font-size': 0.54, 'font-weight': given ? 750 : 550,
           'text-anchor': 'middle', 'data-board-value': cell }, symbol(values[cell])));
       }
