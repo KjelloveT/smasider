@@ -1,7 +1,7 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["categories", "final"],
+  "required": ["categories", "final", "daily"],
   "properties": {
     "categories": {
       "type": "array",
@@ -12,6 +12,22 @@
         "properties": {
           "name": { "type": "string" },
           "questions": { "type": "array", "items": { "$ref": "#/$defs/question" } }
+        }
+      }
+    },
+    "daily": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "answer", "distractors", "sourceId"],
+        "properties": {
+          "question": { "type": "string" },
+          "answer": { "type": "string", "pattern": "^\\S+(?: \\S+)?$" },
+          "distractors": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3 },
+          "sourceId": { "type": "string" }
         }
       }
     },

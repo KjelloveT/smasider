@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { commonsFile, findLicensedImage, imageLimit, licensedImage, publisherImage, storeWeeklyImages, weeklyImageFile } from './news-images.mjs';
 import { quizQuestions, reviewEmail, reviewImages } from './news-review.mjs';
+import { packDailyQuestions, writeDailyWeek } from './daily-news.mjs';
 export { reviewEmail } from './news-review.mjs';
 
 const points = [100, 200, 300, 400, 500, 1000];
@@ -99,10 +100,13 @@ export function attachSources(draft, sources) {
     item.pressPhoto = item.pressPhotoAlt
       ? { ...source.pressPhoto, url: source.pressPhoto?.url || source.url, description: item.pressPhotoAlt } : undefined;
   }
+  for (const item of Array.isArray(draft.daily) ? draft.daily : []) {
+    if (item && typeof item === 'object') item.source = evidence.get(item.sourceId);
+  }
   return draft;
 }
 
-export function validateDraft(draft, period, sources) {
+export function validateDraft(draft, period, sources, keepBoardOnDailyError = false) {
   const categories = draft?.categories;
   if (!Array.isArray(categories) || categories.length !== 5) throw Error('Frøda må ha fem kategoriar.');
   if (categories.filter(category => category?.name === oddNews).length !== 1) {
@@ -114,7 +118,7 @@ export function validateDraft(draft, period, sources) {
   const evidence = sources && new Map(sources.map(source => [articleKey(source.url), source]));
   let minorCount = 0;
 
-  function checkQuestion(item, context) {
+  function checkQuestion(item, context, daily = false) {
     if (!safeText(item?.question, 320) || !safeText(item.answer, 65) || item.answer.split(/\s+/u).length > 2
       || !normalized(item.answer) || /[;\/]|^eller\b|\beller$/iu.test(item.answer)) {
       throw Error(context + ' treng eit tydeleg spørsmål og éin trygg fasit på høgst to ord.');
@@ -135,6 +139,7 @@ export function validateDraft(draft, period, sources) {
       || source.importance !== verified.importance || source.publisher !== verified.publisher)) {
       throw Error(context + ' brukar kjeldeopplysningar som manglar i kjeldegrunnlaget.');
     }
+    if (daily) return;
     const count = (storyCounts.get(source.story) ?? 0) + 1;
     storyCounts.set(source.story, count);
     if (count > 2) throw Error('Meir enn to spørsmål frå same hending: ' + source.story + '.');
@@ -154,6 +159,21 @@ export function validateDraft(draft, period, sources) {
   }
   if (!safeText(draft.final?.category, 46) || !safeText(draft.final.hint, 180)) throw Error('Finalen treng eit namn og eit kort hint.');
   checkQuestion(draft.final.entry, 'Finalen');
+
+  if (draft.daily === undefined && !keepBoardOnDailyError) return;
+  try {
+    if (!Array.isArray(draft.daily) || draft.daily.length !== 7) throw Error('Dagsutfordringa treng sju spørsmål.');
+    const dailyStories = new Set();
+    for (const [index, item] of draft.daily.entries()) {
+      checkQuestion(item, 'Dagsoppgåve ' + (index + 1), true);
+      if (dailyStories.has(item.source.story)) throw Error('Dagsoppgåvene må bruke ulike hendingar.');
+      dailyStories.add(item.source.story);
+    }
+  } catch (error) {
+    if (!keepBoardOnDailyError) throw error;
+    console.warn('Dagsutfordringa bruker reservespørsmåla denne veka. ' + error.message);
+    delete draft.daily;
+  }
 }
 
 function mixOptions(item) {
@@ -222,7 +242,8 @@ export async function buildQuiz(draft, period, loadPhoto = licensedImage, loadPr
         questions: questions.map((item, index) => ({ points: points[index], ...makeQuestion(item) }))
       })),
       final: { category, hint, ...makeQuestion(entry) }
-    }
+    },
+    ...(draft.daily ? { dailyWeek: packDailyQuestions(period.edition, draft.daily) } : {})
   };
 }
 
@@ -268,7 +289,7 @@ async function run(mode) {
     case 'check': {
       const sources = readJson(file('weekly-sources.json'));
       const draft = attachSources(readJson(file('weekly-draft.json')), sources);
-      validateDraft(draft, period, sources);
+      validateDraft(draft, period, sources, true);
       output('payload', gzipSync(JSON.stringify(draft)).toString('base64'));
       return;
     }
@@ -286,6 +307,7 @@ async function run(mode) {
         + items.filter(item => item.imageCredit?.license === 'Pressefoto').length + ' pressefoto.');
       if (count < 15) throw Error('Frøda treng minst 15 brettspørsmål med bilete. Fann ' + count + '.');
       if (!WEEKLY_TEST_DATE) archivePrevious(readJson(quizPath), 'frodebrett');
+      if (!WEEKLY_TEST_DATE && board.dailyWeek) writeDailyWeek(board.dailyWeek, 'frodebrett');
       writeFileSync(quizPath, JSON.stringify(board, null, 2) + '\n');
       return;
     }

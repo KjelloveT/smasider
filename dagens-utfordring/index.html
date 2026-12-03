@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seks steg med nye oppgåver frå Vyrdepil kvar dag. Løys dei på tid.">
+  <title>Dagens utfordring — Vyrdepil</title>
+  <link rel="icon" type="image/png" href="../_resources/vyrdepil-design/vyrde.png">
+  <link rel="stylesheet" href="../css/vyrdepil-design.css">
+  <link rel="stylesheet" href="../sudoku/css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="../js/vyrdepil-storage.js" defer></script>
+  <script src="../js/vyrdepil-icons.js" defer></script>
+  <script src="../js/vyrdepil-util.js" defer></script>
+  <script src="../js/vyrdepil-design.js" defer></script>
+  <script src="../js/vyrdepil-app-shell.js" defer></script>
+  <script src="../js/vyrdepil-menu.js" defer></script>
+  <script src="../js/vyrdepil-footer.js" defer></script>
+  <script src="../duldord/js/state.js" defer></script>
+  <script src="../tidvis/js/time.js" defer></script>
+  <script src="../tidvis/js/clock.js" defer></script>
+  <script src="../talsmia/js/game.js" defer></script>
+  <script src="../sudoku/js/puzzles.js" defer></script>
+  <script src="../sudoku/js/constraints.js" defer></script>
+  <script src="../sudoku/js/draw.js" defer></script>
+  <script src="../sudoku/js/board.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/schedule.js?v=3" defer></script>
+  <script src="js/round.js?v=3" defer></script>
+  <script src="js/tiles.js?v=2" defer></script>
+  <script src="js/words.js?v=3" defer></script>
+  <script src="js/puzzles.js?v=2" defer></script>
+  <script src="js/tasks.js?v=3" defer></script>
+  <script src="js/example.js" defer></script>
+  <script src="js/view.js?v=3" defer></script>
+  <script src="js/app.js?v=3" defer></script>
+</head>
+<body class="vp-page" data-vp-design data-vp-app="dagens-utfordring" data-vp-site-footer>
+  <main class="vp-shell du-shell" id="main">
+    <div class="vp-app-intro du-intro">
+      <div class="vp-hero-stage vp-hero-stage--compact du-hero">
+        <div class="vp-hero">
+          <div class="vp-hero-content vp-hero-content--app">
+            <img class="vp-hero-logo" data-vp-app-logo src="../_resources/vyrdepil-design/vyrde.png" width="384" height="384" alt="">
+            <h1 class="vp-title">Dagens utfordring</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="vp-panel du-round" aria-label="Spelrunde">
+      <div class="vp-decor vp-decor--grain" aria-hidden="true"></div>
+      <div class="vp-content du-content">
+        <div class="du-top" id="du-top" hidden>
+          <div class="du-trail">
+            <ol class="du-progress" id="du-progress" aria-label="Sti gjennom oppgåvene"></ol>
+            <p id="du-progress-label"></p>
+          </div>
+          <div class="vp-panel vp-panel--plain vp-panel--compact du-time">
+            <p><span data-icon="timer" aria-hidden="true"></span> Samla tid</p>
+            <strong id="du-time" role="timer" aria-label="Samla tid">0:00</strong>
+            <span class="du-time-extra" id="du-time-extra" aria-hidden="true" hidden></span>
+          </div>
+          <span class="du-sr-only" id="du-time-announcement" role="status"></span>
+        </div>
+        <div id="du-screen"><p role="status">Hentar dagens oppgåver …</p></div>
+      </div>
+    </section>
+    <noscript><p class="vp-notice">Slå på JavaScript for å spele Dagens utfordring.</p></noscript>
+  </main>
+</body>
+</html>
