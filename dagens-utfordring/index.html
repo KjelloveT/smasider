@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../_resources/vyrdepil-design/vyrde.png">
   <link rel="stylesheet" href="../css/vyrdepil-design.css">
   <link rel="stylesheet" href="../sudoku/css/style.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script src="../js/vyrdepil-storage.js" defer></script>
   <script src="../js/vyrdepil-icons.js" defer></script>
   <script src="../js/vyrdepil-util.js" defer></script>
@@ -25,16 +25,16 @@
   <script src="../sudoku/js/draw.js" defer></script>
   <script src="../sudoku/js/board.js" defer></script>
   <script src="js/calendar.js" defer></script>
-  <script src="js/schedule.js?v=3" defer></script>
+  <script src="js/schedule.js?v=4" defer></script>
   <script src="js/round.js?v=4" defer></script>
   <script src="js/tiles.js?v=3" defer></script>
-  <script src="js/word-input.js" defer></script>
-  <script src="js/words.js?v=4" defer></script>
+  <script src="js/word-input.js?v=2" defer></script>
+  <script src="js/words.js?v=5" defer></script>
   <script src="js/puzzles.js?v=3" defer></script>
-  <script src="js/tasks.js?v=4" defer></script>
+  <script src="js/tasks.js?v=5" defer></script>
   <script src="js/example.js?v=2" defer></script>
-  <script src="js/view.js?v=4" defer></script>
-  <script src="js/app.js?v=4" defer></script>
+  <script src="js/view.js?v=5" defer></script>
+  <script src="js/app.js?v=5" defer></script>
 </head>
 <body class="vp-page" data-vp-design data-vp-app="dagens-utfordring" data-vp-site-footer>
   <main class="vp-shell du-shell" id="main">
@@ -57,10 +57,13 @@
             <ol class="du-progress" id="du-progress" aria-label="Sti gjennom oppgåvene"></ol>
             <p id="du-progress-label"></p>
           </div>
-          <div class="vp-panel vp-panel--plain vp-panel--compact du-time">
-            <p><span data-icon="timer" aria-hidden="true"></span> Samla tid</p>
-            <strong id="du-time" role="timer" aria-label="Samla tid">0:00</strong>
-            <span class="du-time-extra" id="du-time-extra" aria-hidden="true" hidden></span>
+          <div class="du-step-bar">
+            <div id="du-step-heading"></div>
+            <div class="vp-panel vp-panel--plain vp-panel--compact du-time">
+              <p><span data-icon="timer" aria-hidden="true"></span> Samla tid</p>
+              <strong id="du-time" role="timer" aria-label="Samla tid">0:00</strong>
+              <span class="du-time-extra" id="du-time-extra" aria-hidden="true" hidden></span>
+            </div>
           </div>
           <span class="du-sr-only" id="du-time-announcement" role="status"></span>
         </div>

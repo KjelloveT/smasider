@@ -24,27 +24,11 @@
     return cell;
   }
 
-  function entry(size, { word, change, answer, norwegian = true }) {
-    const form = el('form', 'du-entry');
-    const field = el('label', 'du-word-field');
-    const row = el('span', 'du-letter-row du-letter-row--answer');
-    row.setAttribute('aria-hidden', 'true');
-    const input = el('input', 'du-word-input');
-    input.setAttribute('aria-label', 'Skriv ordet, ' + size + ' bokstavar');
-    input.autocomplete = 'off';
-    input.autocapitalize = 'off';
-    input.spellcheck = false;
-    input.inputMode = 'none';
-    input.maxLength = size;
-    input.value = normal(word || '', size);
-    field.append(row, input);
-    form.append(field);
-
+  function makeKeyboard(insert, keys) {
     const keyboard = el('div', 'du-keyboard');
     keyboard.setAttribute('role', 'group');
     keyboard.setAttribute('aria-label', 'Bokstavtastatur');
-    const keys = new Map();
-    const layout = norwegian ? ['qwertyuiop', 'asdfghjklø', 'zxcvbnmæå'] : ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+    const layout = ['qwertyuiop', 'asdfghjklø', 'zxcvbnmæå'];
     function key(text, activate) {
       const button = el('button', 'vp-button vp-button--quiet du-key', text);
       button.type = 'button';
@@ -73,12 +57,32 @@
       }
       keyboard.append(group);
     });
+    return keyboard;
+  }
 
-    const submit = answer && el('button', 'vp-button vp-button--primary du-word-submit', 'Svar');
+  function entry(size, { word, change, answer, screenKeyboard = false }) {
+    const form = el('form', 'du-entry');
+    const field = el('label', 'du-word-field');
+    const row = el('span', 'du-letter-row du-letter-row--answer');
+    row.setAttribute('aria-hidden', 'true');
+    const input = el('input', 'du-word-input');
+    input.setAttribute('aria-label', 'Skriv ordet, ' + size + ' bokstavar');
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    input.spellcheck = false;
+    input.inputMode = screenKeyboard ? 'none' : 'text';
+    input.maxLength = size;
+    input.value = normal(word || '', size);
+    field.append(row, input);
+    form.append(field);
+    const keys = new Map();
+    const keyboard = screenKeyboard ? makeKeyboard(insert, keys) : null;
+
+    const submit = answer && el('button', 'vp-button vp-button--primary', 'Svar');
     if (submit) {
       submit.type = 'button';
       DagensTiles.bindTap(submit, () => form.requestSubmit());
-      keyboard.append(submit);
+      form.append(submit);
     }
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -126,7 +130,7 @@
     input.setSelectionRange(input.value.length, input.value.length);
     if (submit) submit.disabled = input.value.length !== size;
 
-    function paint(cells, keyMarks) {
+    function paint(cells, keyMarks = {}) {
       row.replaceChildren(...cells.map(([value, mark]) => letter(value, mark)));
       keys.forEach((button, character) => {
         const mark = keyMarks[character];

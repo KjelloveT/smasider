@@ -6,6 +6,7 @@
   const dateBadge = document.getElementById('du-date');
   const screen = document.getElementById('du-screen');
   const top = document.getElementById('du-top');
+  const stepHeading = document.getElementById('du-step-heading');
   const progress = document.getElementById('du-progress');
   const progressLabel = document.getElementById('du-progress-label');
   const timer = document.getElementById('du-time');
@@ -67,6 +68,13 @@
     return { block, heading };
   }
 
+  function stepTitle(app, entering = false) {
+    const { block, heading } = title(app.name, app);
+    block.classList.toggle('du-heading--arrival', entering);
+    stepHeading.replaceChildren(block);
+    return heading;
+  }
+
   function setRound(date, started) {
     introSign.classList.toggle('du-sr-only', started);
     introSign.parentElement.classList.toggle('du-shell--started', started);
@@ -93,13 +101,12 @@
     const bounds = timer.parentElement.getBoundingClientRect();
     const viewportTop = window.visualViewport?.offsetTop ?? 0;
     const viewportBottom = viewportTop + (window.visualViewport?.height ?? window.innerHeight);
-    const visible = bounds.top >= viewportTop + 12 && bounds.bottom <= viewportBottom;
     visiblePenalty += seconds;
     extraTime.textContent = '+' + visiblePenalty + ' s';
-    extraTime.classList.toggle('du-time-extra--floating', !visible);
     extraTime.hidden = false;
     extraTime.classList.remove('du-time-extra--show');
-    extraTime.getBoundingClientRect();
+    const visible = bounds.top >= viewportTop + extraTime.offsetHeight + 4 && bounds.bottom <= viewportBottom;
+    extraTime.classList.toggle('du-time-extra--floating', !visible);
     extraTime.classList.add('du-time-extra--show');
     timeAnnouncement.replaceChildren(document.createTextNode(visiblePenalty + ' sekund i tillegg'));
     clearTimeout(penaltyTimeout);
@@ -131,8 +138,7 @@
   }
 
   function intro(app, help, start, example) {
-    const { block, heading } = title(app.name, app);
-    block.classList.add('du-heading--arrival');
+    const heading = stepTitle(app, true);
     const instructions = el('p', 'vp-prose du-help', help);
     const actions = el('div', 'du-actions');
     const practice = el('section', 'vp-panel vp-panel--plain du-example');
@@ -160,13 +166,12 @@
     tryIt.setAttribute('aria-expanded', 'false');
     tryIt.setAttribute('aria-controls', practice.id);
     actions.append(button('Vis oppgåva', start), tryIt);
-    show(block, instructions, actions, practice);
+    show(instructions, actions, practice);
     return heading;
   }
 
   function arena(app, kind, hint, skip) {
-    const { block, heading } = title(app.name, app);
-    block.classList.add('du-heading--playing');
+    const heading = stepTitle(app);
     const task = el('div', 'du-task');
     task.dataset.kind = kind;
     const actions = el('div', 'du-actions');
@@ -175,15 +180,15 @@
     const hintButton = button('Hint · +' + DagensRound.HINT + ' s', hint, 'tool');
     const skipButton = button(skip.label + ' · +' + skip.cost + ' s', skip.activate, 'quiet');
     actions.append(hintButton, skipButton);
-    show(block, task, feedback, actions);
+    show(task, feedback, actions);
     return { heading, task, actions, hintButton, feedback };
   }
 
   function outcomeLabel(task, result) {
     const total = DagensRound.questionsFor(task).length;
-    if (total > 1 && (result.detail?.outcomes || result.outcome === 'correct')) {
-      const count = result.detail?.outcomes?.filter(outcome => outcome === 'correct').length ?? total;
-      return count + ' av ' + total + ' løyste';
+    const solved = result.detail?.solved ?? result.detail?.outcomes?.filter(outcome => outcome === 'correct').length;
+    if (total > 1 && (solved != null || result.outcome === 'correct')) {
+      return (solved ?? total) + ' av ' + total + ' løyste';
     }
     return { correct: 'Løyst', skipped: 'Hoppa over', wrong: 'Bom' }[result.outcome];
   }
@@ -207,7 +212,7 @@
   }
 
   function feedback(app, task, result, final, advance) {
-    const { block, heading } = title(app.name, app);
+    const heading = stepTitle(app);
     const { outcome } = result;
     const notice = el('div', 'vp-notice du-feedback ' + (outcome === 'correct' ? 'vp-notice--success' : 'vp-notice--warning'));
     const badge = el('span', 'vp-notice-icon');
@@ -219,7 +224,7 @@
     if (result.added) clockText.append(el('p', '', '+' + result.added + ' s i tillegg'));
     time.append(icon('clock', 30), clockText);
     const links = sources(task);
-    const nodes = [block, notice, DagensTasks.review(task, result), time];
+    const nodes = [notice, DagensTasks.review(task, result), time];
     if (links) nodes.push(links);
     nodes.push(button(final ? 'Sjå resultatet' : 'Neste steg', advance));
     show(...nodes);

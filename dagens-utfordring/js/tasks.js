@@ -42,11 +42,16 @@
   function choices(task, host, api, stimulus) {
     const questions = questionsFor(task);
     const saved = api.state.draft;
-    let progress = Array.isArray(saved) ? { index: 0, disabled: saved } : (saved ?? { index: 0, disabled: [] });
+    let progress = { index: 0, disabled: [], wrong: [], ...(Array.isArray(saved) ? { disabled: saved } : saved) };
     const position = el('p', 'du-question-position');
     position.setAttribute('role', 'status');
     const questionView = el('div', 'du-question');
     let buttons;
+
+    function finish(outcome, cost = 0) {
+      const solved = outcome === 'correct' ? questions.length : progress.index;
+      api.finish(outcome, '', cost, { solved, wrong: progress.wrong });
+    }
 
     function draw(moveFocus = false) {
       const question = questions[progress.index];
@@ -58,17 +63,20 @@
         const button = el('button', 'vp-button vp-button--tool', option);
         button.type = 'button';
         DagensTiles.bindTap(button, () => {
+          if (button.disabled) return;
           if (option === question.answer) {
             if (progress.index + 1 === questions.length) {
-              api.finish('correct', '');
+              finish('correct');
               return;
             }
-            progress = { index: progress.index + 1, disabled: [] };
+            progress = { ...progress, index: progress.index + 1, disabled: [] };
             api.edit(progress, 0, '');
             draw(true);
             return;
           }
-          progress = { ...progress, disabled: [...progress.disabled, optionIndex] };
+          const wrong = progress.wrong.slice();
+          wrong[progress.index] = [...(wrong[progress.index] ?? []), optionIndex];
+          progress = { ...progress, wrong, disabled: [...progress.disabled, optionIndex] };
           api.edit(progress, DagensRound.RETRY, 'Prøv eit anna svar.');
           paint();
           buttons.find(other => !other.disabled)?.focus({ preventScroll: true });
@@ -82,13 +90,18 @@
     }
 
     function paint() {
-      buttons.forEach((button, index) => { button.disabled = progress.disabled.includes(index); });
+      const wrong = progress.wrong[progress.index] ?? [];
+      buttons.forEach((button, index) => {
+        button.disabled = progress.disabled.includes(index);
+        button.toggleAttribute('data-wrong', wrong.includes(index));
+      });
     }
 
     if (questions.length > 1) host.append(position);
     host.append(questionView);
     draw();
     return {
+      skip: cost => finish('skipped', cost),
       hint: () => {
         const question = questions[progress.index];
         const remove = question.options.flatMap((option, index) =>
@@ -139,6 +152,14 @@
     return choices(task, host, api, question => [el('p', 'du-prompt', question.question)]);
   }
 
+  function reviewMark(name) {
+    const mark = el('span');
+    mark.dataset.icon = name;
+    mark.dataset.iconSize = '16';
+    mark.setAttribute('aria-hidden', 'true');
+    return mark;
+  }
+
   function review(task, result) {
     const { kind } = task;
     if (['duldord', 'ordaklok', 'ordsmia'].includes(kind)) return DagensWords.review(task, result);
@@ -147,16 +168,28 @@
     group.dataset.kind = kind;
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', 'Fasit');
-    for (const question of questionsFor(task)) {
-      const card = el('div', 'vp-panel vp-panel--plain vp-panel--compact du-review-choice');
+    const questions = questionsFor(task);
+    const solved = result.detail?.solved ?? (result.outcome === 'correct' ? questions.length : 0);
+    for (const [index, question] of questions.entries()) {
+      const correct = index < solved;
+      const card = el('div', 'vp-panel vp-panel--compact du-review-choice ' +
+        (correct ? 'vp-panel--soft du-review-choice--solved' : 'vp-panel--plain'));
       const illustration = kind === 'tidvis' ? clockFace(question)
         : kind === 'vidfaren' ? flag(question) : el('p', '', question.question);
-      const answer = el('p', 'du-review-answer', question.answer);
-      const mark = el('span');
-      mark.dataset.icon = 'check';
-      mark.setAttribute('aria-hidden', 'true');
-      answer.prepend(mark);
+      const answer = el('p', 'du-review-answer', correct ? question.answer : 'Fasit – ' + question.answer);
+      if (correct) answer.prepend(reviewMark('check'));
       card.append(illustration, answer);
+      const misses = result.detail?.wrong?.[index];
+      if (misses?.length) {
+        const list = el('ul', 'du-review-wrong');
+        list.setAttribute('aria-label', 'Feilvala dine');
+        for (const option of misses) {
+          const item = el('li', '', question.options[option]);
+          item.prepend(reviewMark('x'));
+          list.append(item);
+        }
+        card.append(list);
+      }
       group.append(card);
     }
     return group;

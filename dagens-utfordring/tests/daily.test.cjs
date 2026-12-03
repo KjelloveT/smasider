@@ -74,8 +74,7 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
         assert.equal(Game.parseAndEvaluate(form, task.tiles).value, task.target);
       }
       if (task.kind === 'ordsmia') {
-        assert.equal(task.questions.length, 2);
-        assert.notEqual(task.questions[0].answer, task.questions[1].answer);
+        assert.deepEqual(task.questions.map(question => question.answer.length), [5, 7]);
         for (const { letters, answer } of task.questions) {
           assert.notEqual(letters.join(''), answer);
           assert.equal(letters.slice().sort().join(''), [...answer].sort().join(''));
@@ -107,7 +106,7 @@ test('Ordsmia-orda er eintydige og Mathdoku-bretta er 4 × 4 med middels vanskeg
   const signature = word => [...word].sort().join('');
   const counts = new Map([...bank.anagrams, bank.examples.ordsmia.answer].map(word => [signature(word), 0]));
   for (const word of new Set(require('../../ordsmia/norsk_ordliste.json').ord.map(word => word.toLowerCase()))) {
-    if (word.length < 6 || word.length > 8) continue;
+    if (word.length !== 5 && word.length !== 7) continue;
     const key = signature(word);
     if (counts.has(key)) counts.set(key, counts.get(key) + 1);
   }

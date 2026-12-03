@@ -101,8 +101,9 @@
           break;
         }
         case 'ordsmia': {
-          const questions = [pick(bank.anagrams, day * 3), pick(bank.anagrams, day * 3 + 1)]
-            .map(answer => scrambledWord(answer, random));
+          const short = pick(bank.anagrams.filter(word => word.length === 5), day);
+          const long = pick(bank.anagrams.filter(word => word.length === 7), day * 3 + 1);
+          const questions = [short, long].map(answer => scrambledWord(answer, random));
           data = { questions };
           break;
         }

@@ -288,7 +288,7 @@
     booting = true;
     try {
       [bank, apps, news] = await Promise.all([
-        fetch(new URL('data/oppgavebank.json?v=2', calendar.appRoot)).then(response => {
+        fetch(new URL('data/oppgavebank.json?v=3', calendar.appRoot)).then(response => {
           if (!response.ok) throw Error('Oppgåvebanken kunne ikkje lastast.');
           return response.json();
         }),

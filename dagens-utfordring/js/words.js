@@ -79,7 +79,7 @@
       draw();
       api.edit(progress, cost, '');
       position.scrollIntoView({ block: 'nearest' });
-      editor.focus();
+      if (outcome === 'correct' || matchMedia('(pointer: fine)').matches) editor.focus();
     }
 
     function draw() {
@@ -115,12 +115,11 @@
           if (found >= 0) unused = unused.slice(0, found) + unused.slice(found + 1);
           return letter(character, found >= 0 ? 'used' : null);
         }));
-        const used = Object.fromEntries(Array.from(progress.word, character => [character, 'used']));
-        editor.paint(answerCells(answer, progress.word, api.state.hints, scope), used);
+        editor.paint(answerCells(answer, progress.word, api.state.hints, scope));
       };
       hint = letterHints(answer, api, scope, paint);
       paint();
-      question.replaceChildren(row, editor.form, editor.keyboard);
+      question.replaceChildren(row, editor.form);
     }
 
     draw();
@@ -146,21 +145,26 @@
   function typedWord(task, api, clues = {}, known = new Set()) {
     const { answer, kind } = task;
     const saved = api.state.draft;
-    let draft = { word: typeof saved === 'string' ? saved : (saved?.word ?? ''), marks: { ...saved?.marks } };
+    const screenKeyboard = kind === 'duldord';
+    let draft = { word: typeof saved === 'string' ? saved : (saved?.word ?? '') };
+    if (screenKeyboard) draft.marks = { ...saved?.marks };
     const scope = kind;
     const editor = entry(answer.length, {
       word: draft.word,
-      norwegian: kind !== 'ordaklok',
+      screenKeyboard,
       change
     });
 
     function paint() {
       const keyMarks = { ...clues };
-      for (const [character, mark] of Object.entries(draft.marks)) rememberMark(keyMarks, character, mark);
+      if (screenKeyboard) {
+        for (const [character, mark] of Object.entries(draft.marks)) rememberMark(keyMarks, character, mark);
+      }
       editor.paint(answerCells(answer, draft.word, api.state.hints, scope, true), keyMarks);
     }
 
     function rememberWord(word) {
+      if (!screenKeyboard) return { word };
       const marks = { ...draft.marks };
       Array.from(word).forEach((character, index) => rememberMark(marks, character, character === answer[index] ? 'correct' : 'wrong'));
       return { word, marks };
@@ -193,7 +197,7 @@
 
   function ordaklok(task, host, api) {
     const { editor, control } = typedWord(task, api);
-    host.append(el('p', 'du-prompt', task.prompt), editor.form, editor.keyboard);
+    host.append(el('p', 'du-prompt', task.prompt), editor.form);
     return control;
   }
 

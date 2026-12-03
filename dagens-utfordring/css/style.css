@@ -8,11 +8,11 @@
 }
 .du-intro { grid-template-columns: minmax(0, 1fr); justify-items: center; margin: 0; }
 .du-shell--started { margin-block-start: clamp(8px, 2vw, 20px); }
-.du-shell--started .du-round { padding: clamp(12px, 3.3vw, 26px); }
+.du-shell--started .du-round { padding-block: clamp(12px, 3.3vw, 26px); }
 .du-hero { max-width: 460px; }
 .du-hero::before, .du-hero::after { bottom: calc(-1 * var(--du-section-gap) - 6px); }
 .du-hero .vp-hero-content { justify-content: center; }
-.du-round { width: 100%; min-width: 0; }
+.du-round { width: 100%; min-width: 0; padding-inline: clamp(12px, 3.3vw, 26px); }
 .du-content { min-width: 0; }
 .du-content [hidden] { display: none !important; }
 .du-content button { touch-action: manipulation; }
@@ -39,6 +39,7 @@
 }
 .du-date [data-icon] { display: grid; place-items: center; }
 .du-top { display: grid; justify-items: center; gap: 9px; margin-block-end: 13px; }
+.du-step-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(8px, 2vw, 16px); width: 100%; }
 .du-trail { width: min(100%, 424px); text-align: center; }
 .du-trail p { margin: 6px 0 0; font-size: .86rem; font-weight: 750; }
 .du-progress {
@@ -74,12 +75,12 @@
 .du-progress-step[data-outcome="wrong"] .du-progress-bubble { background: var(--vp-blush); }
 .du-progress-step[aria-current="step"] .du-progress-bubble { outline: 2px solid var(--vp-frame); outline-offset: 2px; }
 .du-progress-step[data-outcome=""][aria-current="step"] .du-progress-bubble { background: var(--vp-honey); }
-.du-time { text-align: center; min-width: min(100%, 11rem); padding: 8px clamp(15px, 4vw, 27px); z-index: 2; }
-.du-time p { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 0 0 3px; font-size: .86rem; font-weight: 750; }
+.du-time { text-align: center; width: clamp(104px, 22vw, 176px); padding: 8px clamp(4px, 1.5vw, 16px); z-index: 2; }
+.du-time p { display: flex; justify-content: center; align-items: center; gap: 5px; margin: 0 0 3px; font-size: clamp(.75rem, 2.1vw, .86rem); font-weight: 750; }
 .du-time strong { display: block; font-size: clamp(2rem, 7vw, 3.1rem); font-variant-numeric: tabular-nums; line-height: 1.04; }
 .du-time-extra {
   position: absolute;
-  inset: -9px -18px auto auto;
+  inset: auto -7px calc(100% - 4px) auto;
   min-width: 3.45rem;
   padding: 4px 9px;
   border: 2px solid var(--vp-frame);
@@ -112,9 +113,9 @@
 .du-heading h2 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 2.15rem); }
 .du-heading h2:focus, .du-example h3:focus, .du-prompt:focus { outline: none; }
 .du-app-logo { width: clamp(52px, 12vw, 86px); height: auto; aspect-ratio: 1; object-fit: contain; }
-.du-heading--arrival { flex-direction: column; }
-.du-heading--arrival .du-app-logo { width: clamp(73px, 17vw, 104px); }
-.du-heading--playing .du-app-logo { width: clamp(47px, 11vw, 78px); }
+.du-step-bar .du-heading { justify-content: flex-start; flex-wrap: nowrap; text-align: start; gap: clamp(6px, 2vw, 12px); }
+.du-step-bar .du-heading h2 { min-width: 0; font-size: clamp(1.1rem, 4.3vw, 2.15rem); }
+.du-step-bar .du-app-logo { flex: none; width: clamp(42px, 10vw, 86px); }
 @media (prefers-reduced-motion: no-preference) {
   .du-heading--arrival .du-app-logo { animation: du-arrive .38s ease-out both; }
 }
@@ -147,6 +148,7 @@
 .du-question-position { margin: 0; font-size: .92rem; font-weight: 750; }
 .du-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 32rem); }
 .du-choices .vp-button { min-width: 0; overflow-wrap: anywhere; }
+.du-choices .vp-button[data-wrong] { --vp-button-fill: var(--vp-blush); }
 .du-prompt { margin: 0; font-size: clamp(1.12rem, 3.5vw, 1.5rem); font-weight: 750; }
 .du-clock { --surface: var(--vp-paper); --shadow: var(--vp-shadow); --ink: #000; --du-hand: #ae4f37; max-width: 100%; }
 .du-clock svg { display: block; max-width: 100%; height: auto; }
@@ -154,9 +156,9 @@
 .du-message { font-weight: 650; margin: 0; }
 .du-message:empty { position: absolute; clip-path: inset(50%); }
 .du-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 9px; }
-.du-entry { max-width: 100%; }
+.du-entry { display: grid; justify-items: center; gap: 8px; max-width: 100%; }
 .du-word-field { position: relative; display: block; }
-.du-word-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: text; }
+.du-word-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: text; font-size: max(16px, 1rem); }
 .du-word-field:focus-within [data-cursor] { box-shadow: inset 0 -4px var(--vp-focus); }
 .du-word-lines, .du-word-board { display: grid; justify-items: center; gap: 5px; max-width: 100%; }
 .du-letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(3px, 1vw, 6px); max-width: 100%; }
@@ -194,8 +196,6 @@
 .du-key[data-mark="present"] { --vp-button-fill: var(--vp-honey); }
 .du-key[data-mark="absent"] { --vp-button-fill: var(--vp-stone); }
 .du-key[data-mark="wrong"] { --vp-button-fill: var(--vp-blush); }
-.du-key[data-mark="used"] { --vp-button-fill: var(--vp-sky); }
-.du-word-submit { margin-block-start: 3px; }
 .du-legend { font-size: .85rem; margin: 0; }
 .du-task[data-kind="duldord"] .du-letter { width: clamp(34px, 10vw, 61px); font-size: clamp(1.25rem, 5vw, 2rem); }
 .du-expression, .du-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
@@ -249,12 +249,16 @@
 .du-number-pad .vp-button { min-width: 44px; }
 .du-review-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(100%, 33rem); }
 .du-review-choices:has(> :only-child) { grid-template-columns: minmax(0, 1fr); width: min(100%, 20rem); }
-.du-review-choice { display: grid; justify-items: center; align-content: space-between; gap: 5px; min-width: 0; padding: 8px; }
+.du-review-choice { display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; padding: 8px; }
+.du-review-choice--solved { --vp-panel-fill: var(--vp-moss); }
 .du-review-choice p { margin: 0; overflow-wrap: anywhere; }
 .du-review-choice .du-clock { width: min(100%, 90px); }
 .du-review-choice .du-flag { width: min(100%, 112px); height: 62px; }
 .du-review-answer { display: flex; gap: 5px; align-items: center; font-weight: 750; }
 .du-review-answer [data-icon] { display: grid; flex: none; }
+.du-review-wrong { display: grid; gap: 4px; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.du-review-wrong li { display: flex; align-items: center; gap: 6px; padding: 2px 7px; border-radius: 5px; background: var(--vp-blush); overflow-wrap: anywhere; }
+.du-review-wrong [data-icon] { display: grid; flex: none; }
 .du-review-words, .du-review-math { display: grid; justify-items: center; gap: 7px; max-width: 100%; }
 .du-review-label { display: flex; align-items: center; gap: 5px; margin: 0; font-size: .9rem; font-weight: 700; }
 .du-review-label [data-icon] { display: grid; }
