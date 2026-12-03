@@ -38,7 +38,7 @@
 
   function begin(run) {
     if (run.phase !== 'intro' || run.results.length >= run.tasks.length) return;
-    run.step = { elapsed: 0, added: 0, hinted: false, draft: null, message: '' };
+    run.step = { elapsed: 0, added: 0, hints: [], draft: null, message: '' };
     run.phase = 'task';
   }
 
@@ -46,14 +46,16 @@
     return Math.max(0, elapsed - (kind === 'kims' ? STUDY_MS : 0));
   }
 
-  function finish(run, outcome, message, extra = 0) {
+  function finish(run, outcome, message, extra = 0, detail) {
     if (run.phase !== 'task') return;
     const task = run.tasks[run.results.length];
-    run.results.push({
+    const result = {
       kind: task.kind, outcome, message,
       elapsed: Math.round(activeTime(task.kind, run.step.elapsed)),
       added: run.step.added + extra
-    });
+    };
+    if (detail) result.detail = detail;
+    run.results.push(result);
     run.step = null;
     run.phase = 'feedback';
   }
@@ -88,8 +90,17 @@
     return target === value ? 0 : value === null ? 40 : Math.min(40, 10 + Math.ceil(Math.abs(target - value)));
   }
 
+  function nextHint(step, scope, options) {
+    for (const [position, text] of options) {
+      const key = scope + ':' + position;
+      if (step.hints?.includes(key) || (step.hinted && step.message?.startsWith(text + ' +'))) continue;
+      return { key, text };
+    }
+    return null;
+  }
+
   global.DagensRound = {
     APP, STUDY_MS, HINT, RETRY, KIMS_MISS, LETTER_MISS, levels, questionsFor,
-    read, write, create, begin, finish, next, activeTime, totals, result, formatTime, numberPenalty
+    read, write, create, begin, finish, next, activeTime, totals, result, formatTime, numberPenalty, nextHint
   };
 })(globalThis);

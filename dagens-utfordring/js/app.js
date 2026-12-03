@@ -48,11 +48,20 @@
     return sequence[Math.min(run?.results.length ?? 0, sequence.length - 1)];
   }
 
+  function updateHint() {
+    if (!mounted) return;
+    const { actionsReady, control, elements } = mounted;
+    elements.hintButton.disabled = !actionsReady || !control.hint();
+  }
+
   function refreshTimer() {
     if (!mounted || activeSince === null) return;
     const time = elapsed();
     const actionsReady = mounted.control.tick?.(time) ?? true;
-    mounted.elements.hintButton.disabled = !actionsReady || run.step.hinted;
+    if (mounted.actionsReady !== actionsReady) {
+      mounted.actionsReady = actionsReady;
+      updateHint();
+    }
     view.updateTimer(round.totals(run, round.activeTime(mounted.task.kind, time), run.step.added).total);
     if (time - run.step.elapsed >= 1500) {
       checkpoint();
@@ -64,7 +73,8 @@
     const task = part();
     const pace = tasks.info[task.kind];
     const revision = generation;
-    const elements = view.arena(apps.get(task.kind), task.kind, getHint, { cost: pace.skip, activate: skip });
+    const skipLabel = task.kind === 'ordsmia' && round.questionsFor(task).length > 1 ? 'Hopp over ordet' : 'Hopp over';
+    const elements = view.arena(apps.get(task.kind), task.kind, getHint, { cost: pace.skip, activate: skip, label: skipLabel });
     elements.actions.hidden = true;
     elements.task.inert = true;
     elements.feedback.textContent = run.step.message;
@@ -83,28 +93,33 @@
       if (!save()) return;
       if (elements.feedback.textContent !== current.message) elements.feedback.textContent = current.message;
       refreshTimer();
+      updateHint();
       if (added) view.showPenalty(added);
     }
 
-    function finish(outcome, message, extra = 0) {
+    function finish(outcome, message, extra = 0, detail) {
       if (!allowed()) return;
       checkpoint();
       activeSince = null;
-      round.finish(run, outcome, message, extra);
+      round.finish(run, outcome, message, extra, detail);
       if (!save()) return;
       render();
       if (extra) view.showPenalty(extra);
     }
 
     function getHint() {
-      if (!allowed() || current.hinted || elements.hintButton.disabled) return;
+      if (!allowed() || elements.hintButton.disabled) return;
       const hint = control.hint();
-      current.hinted = true;
-      edit(current.draft, round.HINT, hint + ' +' + round.HINT + ' sekund.');
+      if (!hint) return;
+      if (hint.key) current.hints = [...(current.hints ?? []), hint.key];
+      hint.reveal?.();
+      edit(hint.draft ?? current.draft, round.HINT, hint.text);
     }
 
     function skip() {
-      finish('skipped', 'Du gjekk vidare. ' + tasks.solution(task), pace.skip);
+      if (!allowed()) return;
+      if (control.skip) control.skip(pace.skip);
+      else finish('skipped', '', pace.skip);
     }
 
     const control = tasks.mount(task, elements.task, { state: current, edit, finish });
@@ -145,13 +160,17 @@
       }
     }
     round.begin(run);
-    if (save()) render();
+    if (!save()) return;
+    render();
+    window.scrollTo(0, 0);
   }
 
   function advance() {
     if (!holding || run.phase !== 'feedback') return;
     round.next(run);
-    if (save()) render();
+    if (!save()) return;
+    render();
+    if (run.phase === 'intro') window.scrollTo(0, 0);
   }
 
   function render({ resume = false } = {}) {
@@ -160,6 +179,7 @@
     activeSince = null;
     const phase = run?.phase ?? 'intro';
     const count = run?.results.length ?? 0;
+    view.setRound(date, Boolean(run));
     if (phase === 'result' || (resume && count === 6)) {
       const pace = run.tasks.reduce((sum, task) => sum + tasks.referenceTime(task), 0);
       view.setProgress(null, 0, 0);
@@ -179,7 +199,7 @@
     } else {
       const task = part();
       const example = { ...bank.examples[task.kind], kind: task.kind };
-      focus(view.intro(apps.get(task.kind), tasks.info[task.kind].help, count === 0 ? date : null, start, example));
+      focus(view.intro(apps.get(task.kind), tasks.info[task.kind].help, start, example));
     }
   }
 

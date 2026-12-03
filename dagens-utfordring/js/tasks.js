@@ -9,7 +9,7 @@
     ordsmia: { pace: 32, additionalPace: 22, skip: 55, help: 'Bokstavane står i uorden. Bruk alle bokstavane til å finne og skrive ordet.' },
     sudoku: { pace: 85, skip: 110, help: 'Set inn tala 1 til 4 éin gong i kvar rad og kolonne. Bruk rekneteiknet i kvart bur til å treffe talet i buret.' },
     talsmia: { pace: 34, skip: 60, help: 'Plasser talbrikkene slik at reknestykket gjev måltalet. Du får éi innsending.' },
-    vidfaren: { pace: 14, additionalPace: 6, skip: 30, help: 'Du får sjå eit flagg og fire svaralternativ. Klikk på rett land.' },
+    vidfaren: { pace: 14, additionalPace: 6, skip: 30, help: 'Du får sjå eit flagg og fire svaralternativ. Vel rett land.' },
     frodebrett: { pace: 19, additionalPace: 10, skip: 35, help: 'Les spørsmålet og vel rett svar blant dei fire alternativa.' },
     kims: { pace: 28, skip: 50, help: 'Hugs dei ni emojiane på sju sekund. Legg dei tre som forsvinn, attende i rette ruter.' }
   };
@@ -57,11 +57,10 @@
       buttons = question.options.map((option, optionIndex) => {
         const button = el('button', 'vp-button vp-button--tool', option);
         button.type = 'button';
-        button.addEventListener('click', () => {
+        DagensTiles.bindTap(button, () => {
           if (option === question.answer) {
             if (progress.index + 1 === questions.length) {
-              const message = questions.length === 1 ? 'Rett! ' + question.answer + '.' : 'Alle fire oppgåvene er løyste.';
-              api.finish('correct', message);
+              api.finish('correct', '');
               return;
             }
             progress = { index: progress.index + 1, disabled: [] };
@@ -70,7 +69,7 @@
             return;
           }
           progress = { ...progress, disabled: [...progress.disabled, optionIndex] };
-          api.edit(progress, DagensRound.RETRY, 'Prøv eit anna svar. +10 sekund.');
+          api.edit(progress, DagensRound.RETRY, 'Prøv eit anna svar.');
           paint();
           buttons.find(other => !other.disabled)?.focus({ preventScroll: true });
         });
@@ -94,35 +93,44 @@
         const question = questions[progress.index];
         const remove = question.options.flatMap((option, index) =>
           option !== question.answer && !progress.disabled.includes(index) ? [index] : []).slice(0, 2);
-        progress = { ...progress, disabled: [...progress.disabled, ...remove] };
-        paint();
-        api.edit(progress);
-        return remove.length ? 'Dei utgråa svara passar ikkje.' : 'Det attverande alternativet er rett.';
+        if (!remove.length) return null;
+        const draft = { ...progress, disabled: [...progress.disabled, ...remove] };
+        return {
+          text: 'Dei utgråa svara passar ikkje.', draft,
+          reveal: () => {
+            progress = draft;
+            paint();
+          }
+        };
       }
     };
   }
 
+  function clockFace({ time }) {
+    const display = el('div', 'du-clock');
+    const { el: svg } = TidvisClock.analog({ ...time, size: 200, accent: 'du-hand' });
+    const minute = time.m / 5 || 12;
+    const hour = time.h;
+    const hourPosition = time.m ? 'mellom ' + hour + ' og ' + (hour % 12 + 1) : 'på ' + hour;
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Urskive. Den lange visaren står på ' + minute + ', den korte står ' + hourPosition + '.');
+    display.append(svg);
+    return display;
+  }
+
   function tidvis(task, host, api) {
-    return choices(task, host, api, ({ time }) => {
-      const display = el('div', 'du-clock');
-      const { el: svg } = TidvisClock.analog({ ...time, size: 200, accent: 'du-hand' });
-      const minute = time.m / 5 || 12;
-      const hour = time.h;
-      const hourPosition = time.m ? 'mellom ' + hour + ' og ' + (hour % 12 + 1) : 'på ' + hour;
-      svg.setAttribute('role', 'img');
-      svg.setAttribute('aria-label', 'Urskive. Den lange visaren står på ' + minute + ', den korte står ' + hourPosition + '.');
-      display.append(svg);
-      return [el('p', 'du-prompt', 'Kva er klokka?'), display];
-    });
+    return choices(task, host, api, question => [el('p', 'du-prompt', 'Kva er klokka?'), clockFace(question)]);
+  }
+
+  function flag(question) {
+    const image = el('img', 'du-flag');
+    image.alt = question.alt;
+    image.src = new URL(question.image, DagensCalendar.appRoot);
+    return image;
   }
 
   function vidfaren(task, host, api) {
-    const images = questionsFor(task).map(question => {
-      const image = el('img', 'du-flag');
-      image.alt = question.alt;
-      image.src = new URL(question.image, DagensCalendar.appRoot);
-      return image;
-    });
+    const images = questionsFor(task).map(flag);
     const control = choices(task, host, api, (_, index) => [el('p', 'du-prompt', 'Kva land har dette flagget?'), images[index]]);
     return { ...control, ready: Promise.all(images.map(image => image.decode())) };
   }
@@ -131,14 +139,29 @@
     return choices(task, host, api, question => [el('p', 'du-prompt', question.question)]);
   }
 
-  function solution(task) {
-    if (task.questions) return 'Fasitane i rekkjefølgje er ' + task.questions.map(question => question.answer).join(' · ') + '.';
-    if (task.answer) return 'Fasiten er ' + task.answer + '.';
-    if (task.kind === 'talsmia') return 'Ei løysing er ' + DagensPuzzles.fillExpression(task.form, task.used) + ' = ' + task.target + '.';
-    if (task.kind === 'kims') return 'Dei tre var ' + task.hidden.map(index => task.board[index][1]).join(', ') + ' (frå øvst til nedst og frå venstre til høgre).';
-    return 'Fasiten rad for rad er ' + [0, 4, 8, 12].map(index => task.solution.slice(index, index + 4).join(' ')).join(' · ') + '.';
+  function review(task, result) {
+    const { kind } = task;
+    if (['duldord', 'ordaklok', 'ordsmia'].includes(kind)) return DagensWords.review(task, result);
+    if (['kims', 'talsmia', 'sudoku'].includes(kind)) return DagensPuzzles.review(task, result);
+    const group = el('div', 'du-review-choices');
+    group.dataset.kind = kind;
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Fasit');
+    for (const question of questionsFor(task)) {
+      const card = el('div', 'vp-panel vp-panel--plain vp-panel--compact du-review-choice');
+      const illustration = kind === 'tidvis' ? clockFace(question)
+        : kind === 'vidfaren' ? flag(question) : el('p', '', question.question);
+      const answer = el('p', 'du-review-answer', question.answer);
+      const mark = el('span');
+      mark.dataset.icon = 'check';
+      mark.setAttribute('aria-hidden', 'true');
+      answer.prepend(mark);
+      card.append(illustration, answer);
+      group.append(card);
+    }
+    return group;
   }
 
   const handlers = { tidvis, vidfaren, frodebrett, ...DagensWords, ...DagensPuzzles };
-  global.DagensTasks = { info, loadApps, referenceTime, solution, mount: (task, host, api) => handlers[task.kind](task, host, api) };
+  global.DagensTasks = { info, loadApps, referenceTime, review, mount: (task, host, api) => handlers[task.kind](task, host, api) };
 })(globalThis);

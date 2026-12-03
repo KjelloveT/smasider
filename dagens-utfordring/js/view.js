@@ -2,6 +2,8 @@
   'use strict';
 
   const { el } = Vy;
+  const introSign = document.getElementById('du-intro');
+  const dateBadge = document.getElementById('du-date');
   const screen = document.getElementById('du-screen');
   const top = document.getElementById('du-top');
   const progress = document.getElementById('du-progress');
@@ -32,7 +34,7 @@
   function button(text, onClick, role = 'primary') {
     const node = el('button', 'vp-button vp-button--' + role, text);
     node.type = 'button';
-    node.addEventListener('click', onClick);
+    DagensTiles.bindTap(node, onClick);
     return node;
   }
 
@@ -40,8 +42,8 @@
     const image = el('img', 'du-app-logo');
     image.src = app.img;
     image.alt = '';
-    image.width = 64;
-    image.height = 64;
+    image.width = 96;
+    image.height = 96;
     return image;
   }
 
@@ -57,9 +59,22 @@
     const block = el('header', 'du-heading');
     const heading = el('h2', 'vp-heading', text);
     heading.tabIndex = -1;
-    if (app) block.append(logo(app));
+    if (app) {
+      block.classList.add('du-app-heading');
+      block.append(logo(app));
+    }
     block.append(heading);
     return { block, heading };
+  }
+
+  function setRound(date, started) {
+    introSign.classList.toggle('du-sr-only', started);
+    introSign.parentElement.classList.toggle('du-shell--started', started);
+    if (dateBadge.dateTime === date) return;
+    dateBadge.dateTime = date;
+    dateBadge.hidden = false;
+    dateBadge.replaceChildren(icon('calendar', 16), el('span', '', DagensCalendar.label(date)));
+    hydrateIcons(dateBadge);
   }
 
   function updateTimer(time) {
@@ -115,9 +130,9 @@
     updateTimer(time);
   }
 
-  function intro(app, help, date, start, example) {
+  function intro(app, help, start, example) {
     const { block, heading } = title(app.name, app);
-    if (date) block.prepend(el('p', 'du-date', DagensCalendar.label(date)));
+    block.classList.add('du-heading--arrival');
     const instructions = el('p', 'vp-prose du-help', help);
     const actions = el('div', 'du-actions');
     const practice = el('section', 'vp-panel vp-panel--plain du-example');
@@ -151,16 +166,26 @@
 
   function arena(app, kind, hint, skip) {
     const { block, heading } = title(app.name, app);
+    block.classList.add('du-heading--playing');
     const task = el('div', 'du-task');
     task.dataset.kind = kind;
     const actions = el('div', 'du-actions');
     const feedback = el('p', 'du-message');
     feedback.setAttribute('role', 'status');
     const hintButton = button('Hint · +' + DagensRound.HINT + ' s', hint, 'tool');
-    const skipButton = button('Hopp over · +' + skip.cost + ' s', skip.activate, 'quiet');
+    const skipButton = button(skip.label + ' · +' + skip.cost + ' s', skip.activate, 'quiet');
     actions.append(hintButton, skipButton);
     show(block, task, feedback, actions);
     return { heading, task, actions, hintButton, feedback };
+  }
+
+  function outcomeLabel(task, result) {
+    const total = DagensRound.questionsFor(task).length;
+    if (total > 1 && (result.detail?.outcomes || result.outcome === 'correct')) {
+      const count = result.detail?.outcomes?.filter(outcome => outcome === 'correct').length ?? total;
+      return count + ' av ' + total + ' løyste';
+    }
+    return { correct: 'Løyst', skipped: 'Hoppa over', wrong: 'Bom' }[result.outcome];
   }
 
   function sources(task) {
@@ -183,20 +208,18 @@
 
   function feedback(app, task, result, final, advance) {
     const { block, heading } = title(app.name, app);
-    const correct = result.outcome === 'correct';
-    const notice = el('div', 'vp-notice du-feedback ' + (correct ? 'vp-notice--success' : 'vp-notice--warning'));
+    const { outcome } = result;
+    const notice = el('div', 'vp-notice du-feedback ' + (outcome === 'correct' ? 'vp-notice--success' : 'vp-notice--warning'));
     const badge = el('span', 'vp-notice-icon');
-    badge.append(icon(correct ? 'check' : 'alertTriangle', 24));
-    notice.append(badge, el('p', '', result.message));
+    badge.append(icon({ correct: 'check', skipped: 'minus', wrong: 'x' }[outcome], 20));
+    notice.append(badge, el('p', '', outcomeLabel(task, result)));
     const time = el('div', 'vp-panel vp-panel--plain vp-panel--compact du-step-time');
     const clockText = el('div');
     clockText.append(el('p', '', 'Speltid dette steget'), el('strong', '', DagensRound.formatTime(result.elapsed)));
     if (result.added) clockText.append(el('p', '', '+' + result.added + ' s i tillegg'));
     time.append(icon('clock', 30), clockText);
     const links = sources(task);
-    const nodes = [block, notice];
-    if (task.kind === 'kims' && correct) nodes.push(DagensPuzzles.memoryBoard(task, true).grid);
-    nodes.push(time);
+    const nodes = [block, notice, DagensTasks.review(task, result), time];
     if (links) nodes.push(links);
     nodes.push(button(final ? 'Sjå resultatet' : 'Neste steg', advance));
     show(...nodes);
@@ -291,7 +314,7 @@
     const finalContent = el('div', 'vp-content du-final-time-content');
     const label = el('p', '', 'Sluttid');
     label.prepend(icon('clock', 26));
-    finalContent.append(label, el('strong', '', DagensRound.formatTime(summary.total)), el('p', 'du-date', DagensCalendar.label(run.date)));
+    finalContent.append(label, el('strong', '', DagensRound.formatTime(summary.total)));
     finalTime.append(grain, finalContent);
     const { panel, heading, startReveal } = rankPanel(summary.rank);
     const metrics = el('dl', 'du-metrics');
@@ -310,10 +333,7 @@
       const copy = el('div', 'du-result-copy');
       const name = el(app.href ? 'a' : 'span', 'du-app-name', app.name);
       if (app.href) name.href = app.href;
-      const count = run.tasks[index].questions?.length;
-      const outcome = item.outcome === 'correct' && count > 1
-        ? count + ' av ' + count + ' løyste' : { correct: 'Løyst', skipped: 'Hoppa over', wrong: 'Bom' }[item.outcome];
-      copy.append(name, el('span', '', outcome));
+      copy.append(name, el('span', '', outcomeLabel(run.tasks[index], item)));
       row.append(logo(app), copy, el('span', 'du-result-step-time', DagensRound.formatTime(item.elapsed)
         + (item.added ? ' · +' + item.added + ' s' : '')));
       links.append(row);
@@ -345,5 +365,5 @@
     return heading;
   }
 
-  global.DagensView = { updateTimer, showPenalty, setProgress, intro, closeExample, arena, feedback, result, setNewDay, problem };
+  global.DagensView = { setRound, updateTimer, showPenalty, setProgress, intro, closeExample, arena, feedback, result, setNewDay, problem };
 })(globalThis);

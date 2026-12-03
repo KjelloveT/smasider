@@ -11,7 +11,7 @@ require('../../js/vyrdepil-util.js');
 require('../../tidvis/js/time.js');
 require('../../duldord/js/state.js');
 for (const file of ['puzzles', 'constraints', 'search', 'logic']) require('../../sudoku/js/' + file + '.js');
-for (const file of ['calendar', 'round', 'schedule', 'puzzles', 'words']) require('../js/' + file + '.js');
+for (const file of ['calendar', 'round', 'schedule', 'puzzles', 'word-input', 'words']) require('../js/' + file + '.js');
 vm.runInThisContext(readFileSync(resolve(__dirname, '../../talsmia/js/game.js'), 'utf8'));
 
 const bank = require('../data/oppgavebank.json');
@@ -179,6 +179,23 @@ test('Speltid, utfall og tillegg blir samla éin gong per steg', () => {
   assert.equal(DagensWords.insertedErrors('', 'zc', 'abc'), 2);
   assert.equal(DagensWords.insertedErrors('zac', 'zbc', 'abc'), 0);
   assert.equal(DagensWords.insertedErrors('zbc', 'bc', 'abc'), 0);
+});
+
+test('Fleire hint og delutfall kan førast vidare når spelet blir opna att', () => {
+  const run = DagensRound.create(date, DagensSchedule.schedule(date, bank));
+  DagensRound.begin(run);
+  const options = [[0, 'Fyrste bokstav.'], [1, 'Andre bokstav.']];
+  const first = DagensRound.nextHint(run.step, 'ordsmia:0', options);
+  run.step.hints.push(first.key);
+  run.step.added += DagensRound.HINT;
+  const resumed = structuredClone(run);
+  assert.equal(DagensRound.nextHint(resumed.step, 'ordsmia:0', options).key, 'ordsmia:0:1');
+  assert.equal(DagensRound.nextHint(resumed.step, 'ordsmia:1', options).key, 'ordsmia:1:0');
+  assert.equal(DagensRound.nextHint({ hints: ['ordsmia:0:0', 'ordsmia:0:1'] }, 'ordsmia:0', options), null);
+  assert.equal(DagensRound.nextHint({ hinted: true, message: 'Fyrste bokstav. +15 sekund.' }, 'ordsmia:0', options).key, 'ordsmia:0:1');
+  DagensRound.finish(resumed, 'skipped', '', 55, { outcomes: ['skipped', 'correct'] });
+  assert.deepEqual(resumed.results[0].detail.outcomes, ['skipped', 'correct']);
+  assert.equal(resumed.results[0].added, 70);
 });
 
 test('Tid og løyste steg avgjer nivå, og alle ni nivåa har ei illustrasjon', () => {

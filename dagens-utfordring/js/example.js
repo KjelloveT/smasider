@@ -26,17 +26,15 @@
           state.draft = draft;
           if (feedback !== undefined) message.textContent = feedback;
         },
-        finish(outcome, feedback) {
+        finish(outcome, feedback, _extra, detail) {
           if (!open) return;
           stop();
-          task.replaceChildren();
-          if (example.kind === 'kims' && outcome === 'correct') {
-            task.append(DagensPuzzles.memoryBoard(example, true).grid);
-          }
-          message.textContent = feedback;
+          task.replaceChildren(DagensTasks.review(example, { outcome, detail }));
+          hydrateIcons(task);
+          message.textContent = feedback || (outcome === 'correct' ? 'Løyst' : 'Bom');
           const restart = el('button', 'vp-button vp-button--tool', 'Prøv dømet på nytt');
           restart.type = 'button';
-          restart.addEventListener('click', start);
+          DagensTiles.bindTap(restart, start);
           container.append(restart);
           restart.focus({ preventScroll: true });
         }
