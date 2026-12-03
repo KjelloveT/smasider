@@ -7,9 +7,14 @@
   const progress = document.getElementById('du-progress');
   const progressLabel = document.getElementById('du-progress-label');
   const timer = document.getElementById('du-time');
+  const extraTime = document.getElementById('du-time-extra');
+  const timeAnnouncement = document.getElementById('du-time-announcement');
+  let penaltyTimeout;
+  let visiblePenalty = 0;
   let nextDayButton;
   let tomorrowMessage;
   let stopExample;
+  let stopRank;
 
   function closeExample() {
     stopExample?.();
@@ -18,6 +23,8 @@
 
   function show(...nodes) {
     closeExample();
+    stopRank?.();
+    stopRank = null;
     screen.replaceChildren(...nodes);
     hydrateIcons(screen);
   }
@@ -60,8 +67,33 @@
     if (timer.textContent !== formatted) timer.textContent = formatted;
   }
 
+  function clearPenalty() {
+    clearTimeout(penaltyTimeout);
+    extraTime.hidden = true;
+    visiblePenalty = 0;
+    timeAnnouncement.textContent = '';
+  }
+
+  function showPenalty(seconds) {
+    const bounds = timer.parentElement.getBoundingClientRect();
+    const viewportTop = window.visualViewport?.offsetTop ?? 0;
+    const viewportBottom = viewportTop + (window.visualViewport?.height ?? window.innerHeight);
+    const visible = bounds.top >= viewportTop + 12 && bounds.bottom <= viewportBottom;
+    visiblePenalty += seconds;
+    extraTime.textContent = '+' + visiblePenalty + ' s';
+    extraTime.classList.toggle('du-time-extra--floating', !visible);
+    extraTime.hidden = false;
+    extraTime.classList.remove('du-time-extra--show');
+    extraTime.getBoundingClientRect();
+    extraTime.classList.add('du-time-extra--show');
+    timeAnnouncement.replaceChildren(document.createTextNode(visiblePenalty + ' sekund i tillegg'));
+    clearTimeout(penaltyTimeout);
+    penaltyTimeout = setTimeout(clearPenalty, 1500);
+  }
+
   function setProgress(index, count, time, results = []) {
     top.hidden = index === null;
+    if (index === null) clearPenalty();
     progressLabel.textContent = index === null ? '' : 'Steg ' + (index + 1) + ' av ' + count;
     const nodes = Array.from({ length: count }, (_, position) => {
       const outcome = results[position]?.outcome;
@@ -86,8 +118,7 @@
   function intro(app, help, date, start, example) {
     const { block, heading } = title(app.name, app);
     if (date) block.prepend(el('p', 'du-date', DagensCalendar.label(date)));
-    const instructions = el('div', 'vp-prose du-instructions');
-    instructions.append(...help.map(line => el('p', 'du-help', line)));
+    const instructions = el('p', 'vp-prose du-help', help);
     const actions = el('div', 'du-actions');
     const practice = el('section', 'vp-panel vp-panel--plain du-example');
     practice.id = 'du-example';
@@ -132,17 +163,22 @@
     return { heading, task, actions, hintButton, feedback };
   }
 
-  function source(task) {
-    const credit = task.credit ?? task.source;
-    const url = credit?.source ?? credit?.url;
-    if (typeof url !== 'string' || !url.startsWith('https://')) return null;
-    const link = el('a', '', task.credit ? 'Biletkjelde og lisens' : credit.publisher || 'Nyheitskjelde');
-    link.href = url;
-    link.rel = 'noopener noreferrer';
-    link.target = '_blank';
-    const wrapper = el('p', 'du-source');
-    wrapper.append(link);
-    return wrapper;
+  function sources(task) {
+    const links = el('div', 'du-source-links');
+    const seen = new Set();
+    for (const question of DagensRound.questionsFor(task)) {
+      const credit = question.credit ?? question.source;
+      const url = credit?.source ?? credit?.url;
+      if (typeof url !== 'string' || !url.startsWith('https://') || seen.has(url)) continue;
+      seen.add(url);
+      const label = question.credit ? 'Flaggkjelde for ' + question.answer : credit.publisher || 'Nyheitskjelde';
+      const link = el('a', '', label);
+      link.href = url;
+      link.rel = 'noopener noreferrer';
+      link.target = '_blank';
+      links.append(link);
+    }
+    return links.childElementCount ? links : null;
   }
 
   function feedback(app, task, result, final, advance) {
@@ -157,11 +193,11 @@
     clockText.append(el('p', '', 'Speltid dette steget'), el('strong', '', DagensRound.formatTime(result.elapsed)));
     if (result.added) clockText.append(el('p', '', '+' + result.added + ' s i tillegg'));
     time.append(icon('clock', 30), clockText);
-    const link = source(task);
+    const links = sources(task);
     const nodes = [block, notice];
     if (task.kind === 'kims' && correct) nodes.push(DagensPuzzles.memoryBoard(task, true).grid);
     nodes.push(time);
-    if (link) nodes.push(link);
+    if (links) nodes.push(links);
     nodes.push(button(final ? 'Sjå resultatet' : 'Neste steg', advance));
     show(...nodes);
     return heading;
@@ -169,10 +205,10 @@
 
   function rankImage(level, className, lazy = false) {
     const image = el('img', className);
-    image.src = new URL('resources/resultat/' + level.image + '.jpg', DagensCalendar.appRoot);
+    image.src = new URL('resources/resultat/' + level.image + '.png', DagensCalendar.appRoot);
     image.alt = '';
-    image.width = 512;
-    image.height = 512;
+    image.width = 384;
+    image.height = 384;
     image.decoding = 'async';
     if (lazy) image.loading = 'lazy';
     return image;
@@ -180,31 +216,72 @@
 
   function rankPanel(rank) {
     const levels = DagensRound.levels;
-    const { block, heading } = title(levels[rank].name);
+    const level = levels[rank];
+    const { block, heading } = title('Resultatnivå');
     const art = el('div', 'du-rank-art');
-    art.append(rankImage(levels[rank], 'du-rank-illustration'), block);
+    const artFrame = el('div', 'du-rank-art-frame');
+    artFrame.append(icon('timer', 40));
+    const announcement = el('span', 'du-sr-only');
+    announcement.setAttribute('role', 'status');
+    art.append(artFrame, block, announcement);
 
     const thermometer = el('div', 'du-thermometer');
-    thermometer.style.setProperty('--du-rank-progress', (levels.length - rank - 1) / (levels.length - 1));
+    const destination = (levels.length - rank - 1) / (levels.length - 1);
     const tube = el('div', 'du-thermometer-tube');
     tube.setAttribute('aria-hidden', 'true');
-    tube.append(el('span', 'du-thermometer-fill'));
+    const fill = el('span', 'du-thermometer-fill');
+    tube.append(fill);
     const scale = el('ol', 'du-rank-scale');
     scale.setAttribute('aria-label', 'Nivå på resultatskalaen');
-    levels.forEach((level, index) => {
+    const rows = levels.map(entry => {
       const row = el('li', 'du-rank-level');
-      row.append(rankImage(level, 'du-rank-thumb', true), el('span', '', level.name));
-      if (index === rank) {
-        row.setAttribute('aria-current', 'true');
-        row.append(icon('check', 18));
-      }
-      scale.append(row);
+      row.append(rankImage(entry, 'du-rank-thumb', true), el('span', '', entry.name));
+      return row;
     });
+    scale.append(...rows);
     thermometer.append(tube, scale);
     const panel = el('section', 'vp-panel vp-panel--plain du-rank-panel');
     panel.setAttribute('aria-label', 'Resultatnivå');
     panel.append(art, thermometer);
-    return { panel, heading };
+
+    function reveal() {
+      thermometer.style.setProperty('--du-rank-progress', destination);
+      rows[rank].setAttribute('aria-current', 'true');
+      rows[rank].append(icon('check', 18));
+      hydrateIcons(rows[rank]);
+      artFrame.replaceChildren(rankImage(level, 'du-rank-illustration'));
+      heading.textContent = level.name;
+      announcement.textContent = 'Du fekk nivået ' + level.name + '.';
+    }
+
+    function startReveal() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !fill.animate) {
+        reveal();
+        return null;
+      }
+      let animation;
+      function animate() {
+        const rests = [0, .37, .17, Math.min(1, destination + .27), Math.max(.06, destination - .12), destination];
+        animation = fill.animate(rests.map(progress => ({ transform: 'scaleY(' + progress + ')', easing: 'ease-in-out' })), 1550);
+        animation.onfinish = reveal;
+      }
+      if (!global.IntersectionObserver) {
+        animate();
+        return () => animation?.cancel();
+      }
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.intersectionRatio >= 0.25)) return;
+        observer.disconnect();
+        animate();
+      }, { threshold: 0.25 });
+      observer.observe(thermometer);
+      return () => {
+        observer.disconnect();
+        animation?.cancel();
+      };
+    }
+
+    return { panel, heading, startReveal };
   }
 
   function result(run, summary, apps, openToday) {
@@ -216,7 +293,7 @@
     label.prepend(icon('clock', 26));
     finalContent.append(label, el('strong', '', DagensRound.formatTime(summary.total)), el('p', 'du-date', DagensCalendar.label(run.date)));
     finalTime.append(grain, finalContent);
-    const { panel, heading } = rankPanel(summary.rank);
+    const { panel, heading, startReveal } = rankPanel(summary.rank);
     const metrics = el('dl', 'du-metrics');
     for (const [label, value] of [
       ['Speltid', DagensRound.formatTime(summary.elapsed)],
@@ -227,20 +304,23 @@
       metrics.append(metric);
     }
     const links = el('ul', 'du-result-list');
-    for (const item of run.results) {
+    for (const [index, item] of run.results.entries()) {
       const app = apps.get(item.kind);
       const row = el('li', 'vp-panel vp-panel--plain vp-panel--compact du-result-step');
       const copy = el('div', 'du-result-copy');
       const name = el(app.href ? 'a' : 'span', 'du-app-name', app.name);
       if (app.href) name.href = app.href;
-      copy.append(name, el('span', '', { correct: 'Løyst', skipped: 'Hoppa over', wrong: 'Bom' }[item.outcome]));
+      const count = run.tasks[index].questions?.length;
+      const outcome = item.outcome === 'correct' && count > 1
+        ? count + ' av ' + count + ' løyste' : { correct: 'Løyst', skipped: 'Hoppa over', wrong: 'Bom' }[item.outcome];
+      copy.append(name, el('span', '', outcome));
       row.append(logo(app), copy, el('span', 'du-result-step-time', DagensRound.formatTime(item.elapsed)
         + (item.added ? ' · +' + item.added + ' s' : '')));
       links.append(row);
     }
     const home = el('a', 'vp-button vp-button--tool', 'Til framsida');
     home.href = new URL('../', DagensCalendar.appRoot);
-    const solved = el('p', 'du-solved', summary.solved + ' av ' + run.tasks.length + ' oppgåver løyste.');
+    const solved = el('p', 'du-solved', summary.solved + ' av ' + run.tasks.length + ' steg løyste.');
     tomorrowMessage = el('span', '', ' Neste utfordring kjem ved midnatt.');
     solved.append(tomorrowMessage);
     nextDayButton = button('Opne dagens utfordring', openToday);
@@ -248,6 +328,7 @@
     const actions = el('div', 'du-actions');
     actions.append(nextDayButton, home);
     show(finalTime, panel, metrics, solved, links, actions);
+    stopRank = startReveal();
     return heading;
   }
 
@@ -264,5 +345,5 @@
     return heading;
   }
 
-  global.DagensView = { updateTimer, setProgress, intro, closeExample, arena, feedback, result, setNewDay, problem };
+  global.DagensView = { updateTimer, showPenalty, setProgress, intro, closeExample, arena, feedback, result, setNewDay, problem };
 })(globalThis);

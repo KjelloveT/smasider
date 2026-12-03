@@ -6,13 +6,20 @@
   const HINT = 15;
   const RETRY = 10;
   const KIMS_MISS = 5;
+  const LETTER_MISS = 5;
   const levels = Object.freeze([
     { name: 'Pilsnøgg', image: 'pilsnogg' },
     { name: 'Rapp som røyskatten', image: 'royskatt' },
+    { name: 'Lett på labben', image: 'labben' },
+    { name: 'Med vinden i ryggen', image: 'vinden' },
     { name: 'Stø på stigen', image: 'stigen' },
+    { name: 'Godt i siget', image: 'siget' },
     { name: 'Seig som fjellbjørka', image: 'fjellbjorka' },
-    { name: 'Varden er nådd!', image: 'varden' }
+    { name: 'I sniglefart', image: 'sniglefart' },
+    { name: 'Hurtig som ein varde', image: 'varden' }
   ]);
+  const timeLimits = [0.55, 0.72, 0.88, 1.04, 1.2, 1.43, 1.67, 1.96];
+  const questionsFor = task => task.questions ?? [task];
 
   function read(date) {
     const run = VyrdepilStorage.getGameState(APP);
@@ -66,8 +73,9 @@
     const time = totals(run);
     const solved = run.results.filter(step => step.outcome === 'correct').length;
     const ratio = time.total / (benchmark * 1000);
-    const level = [0.65, 0.9, 1.2, 1.65].findIndex(limit => ratio <= limit);
-    const rank = level < 0 ? 4 : Math.max(solved === run.tasks.length ? 0 : 2, level);
+    const level = timeLimits.findIndex(limit => ratio <= limit);
+    const rank = level < 0 ? levels.length - 1
+      : Math.max(solved === run.tasks.length ? 0 : Math.floor(levels.length / 2), level);
     return { ...time, solved, rank };
   }
 
@@ -80,5 +88,8 @@
     return target === value ? 0 : value === null ? 40 : Math.min(40, 10 + Math.ceil(Math.abs(target - value)));
   }
 
-  global.DagensRound = { APP, STUDY_MS, HINT, RETRY, KIMS_MISS, levels, read, write, create, begin, finish, next, activeTime, totals, result, formatTime, numberPenalty };
+  global.DagensRound = {
+    APP, STUDY_MS, HINT, RETRY, KIMS_MISS, LETTER_MISS, levels, questionsFor,
+    read, write, create, begin, finish, next, activeTime, totals, result, formatTime, numberPenalty
+  };
 })(globalThis);

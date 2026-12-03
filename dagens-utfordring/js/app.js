@@ -83,14 +83,17 @@
       if (!save()) return;
       if (elements.feedback.textContent !== current.message) elements.feedback.textContent = current.message;
       refreshTimer();
+      if (added) view.showPenalty(added);
     }
 
-    function finish(outcome, message, extra) {
+    function finish(outcome, message, extra = 0) {
       if (!allowed()) return;
       checkpoint();
       activeSince = null;
       round.finish(run, outcome, message, extra);
-      if (save()) render();
+      if (!save()) return;
+      render();
+      if (extra) view.showPenalty(extra);
     }
 
     function getHint() {
@@ -158,7 +161,7 @@
     const phase = run?.phase ?? 'intro';
     const count = run?.results.length ?? 0;
     if (phase === 'result' || (resume && count === 6)) {
-      const pace = run.tasks.reduce((sum, task) => sum + tasks.info[task.kind].pace, 0);
+      const pace = run.tasks.reduce((sum, task) => sum + tasks.referenceTime(task), 0);
       view.setProgress(null, 0, 0);
       focus(view.result(run, round.result(run, pace), apps, refreshDate));
       window.scrollTo(0, 0);

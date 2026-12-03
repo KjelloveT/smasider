@@ -22,6 +22,7 @@
   ];
 
   const pick = (items, index) => items[((index % items.length) + items.length) % items.length];
+  const questionCount = 4;
 
   function clock(day, random) {
     const times = TidvisTime.levelMinutes(2);
@@ -33,6 +34,25 @@
     } finally {
       TidvisTime.resetRng();
     }
+  }
+
+  function flagQuestion(flags, flag, random) {
+    const other = Vy.shuffle(flags.filter(item => item.name !== flag.name), random).slice(0, 3);
+    return { ...flag, answer: flag.name, options: Vy.shuffle([flag, ...other], random).map(item => item.name) };
+  }
+
+  function quizQuestions(day, pool, newsQuestion, random) {
+    const reserve = pool.filter(question => question.question !== newsQuestion?.question);
+    const questions = newsQuestion ? [newsQuestion] : [];
+    const missing = questionCount - questions.length;
+    for (let index = 0; index < missing; index++) questions.push(pick(reserve, day * 7 + index));
+    return questions.map(question => ({ ...question, options: Vy.shuffle(question.options, random) }));
+  }
+
+  function scrambledWord(answer, random) {
+    let letters = Vy.shuffle([...answer], random);
+    if (letters.join('') === answer) letters = letters.slice(1).concat(letters[0]);
+    return { answer, letters };
   }
 
   function numbers(day, random) {
@@ -66,7 +86,11 @@
       const random = Vy.rng(day * 6337 + index * 97 + 11591);
       let data;
       switch (kind) {
-        case 'tidvis': data = clock(day, random); break;
+        case 'tidvis': {
+          const questions = Array.from({ length: questionCount }, (_, i) => clock(day * questionCount + i, random));
+          data = { questions };
+          break;
+        }
         case 'kims': data = memory(random); break;
         case 'talsmia': data = numbers(day, random); break;
         case 'duldord': data = pick(bank.duldord, day); break;
@@ -77,21 +101,19 @@
           break;
         }
         case 'ordsmia': {
-          const answer = pick(bank.anagrams, day);
-          let letters = Vy.shuffle([...answer], random);
-          if (letters.join('') === answer) letters = [...answer].reverse();
-          data = { letters, answer };
+          const questions = [pick(bank.anagrams, day * 3), pick(bank.anagrams, day * 3 + 1)]
+            .map(answer => scrambledWord(answer, random));
+          data = { questions };
           break;
         }
         case 'vidfaren': {
-          const flag = pick(bank.flags, day);
-          const other = Vy.shuffle(bank.flags.filter(item => item.name !== flag.name), random).slice(0, 3);
-          data = { ...flag, answer: flag.name, options: Vy.shuffle([flag, ...other], random).map(item => item.name) };
+          const questions = Array.from({ length: questionCount }, (_, i) =>
+            flagQuestion(bank.flags, pick(bank.flags, day * 7 + i), random));
+          data = { questions };
           break;
         }
         case 'frodebrett': {
-          const question = news?.[date] || pick(bank.quiz, day);
-          data = { ...question, options: Vy.shuffle(question.options, random) };
+          data = { questions: quizQuestions(day, bank.quiz, news?.[date], random) };
           break;
         }
       }

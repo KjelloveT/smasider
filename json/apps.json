@@ -55,7 +55,7 @@
       "btn": "Spel dagens runde",
       "img": "_resources/vyrdepil-design/vyrde.png",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
-      "desc": ["Seks nye oppgåver frå Vyrdepil kvar dag. Løys dei på tid og finn nye spel å prøve."]
+      "desc": ["Seks steg med nye oppgåver frå Vyrdepil kvar dag. Løys dei på tid og finn nye spel å prøve."]
     },
     {
       "id": "sudoku",

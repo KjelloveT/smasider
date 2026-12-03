@@ -3,44 +3,23 @@
 
   const { el } = Vy;
   const info = {
-    tidvis: { pace: 12, skip: 30, help: [
-      'Sjå på den korte visaren for å finne timen. Den lange visaren syner minutta. Frå eitt tal til det neste er det fem minutt.',
-      'Vel klokkeslettet som passar. Eit feil svar kostar 10 sekund, og du får prøve att.'
-    ] },
-    ordaklok: { pace: 25, skip: 50, help: [
-      'Omset det norske ordet til engelsk. Du får éi rute per bokstav, og kvar bokstav blir sjekka medan du skriv.',
-      'Grønt tyder at bokstaven er rett. Ein raud bokstav kostar 5 sekund. Du kan slette og rette han med ein gong.'
-    ] },
-    duldord: { pace: 43, skip: 70, help: [
-      'Fire gjett er alt utfylte. Ei grøn hake syner rett bokstav på rett plass. Ein gul prikk tyder at bokstaven høyrer heime ein annan stad. Eit grått kryss tyder at ordet ikkje har denne førekomsten av bokstaven.',
-      'Samanlikn dei fire radene. Prøv å tenkje ut eit ord som passar med alle merka. Skriv ordet på fem bokstavar og send inn det siste gjettet.'
-    ] },
-    ordsmia: { pace: 32, skip: 55, help: [
-      'Bokstavane høyrer til eitt ord. Tenk deg kvar bokstav på ein ny plass til du kjenner att ordet. Bruk kvar bokstavbrikke éin gong, også når ein bokstav finst fleire gonger.',
-      'Skriv heile ordet og trykk Svar. Eit bomskot kostar 10 sekund, og du får prøve att.'
-    ] },
-    sudoku: { pace: 85, skip: 110, help: [
-      'Set tala 1 til 4 éin gong i kvar rad og kolonne. I kvart innramma bur skal tala gje måltalet ved hjelp av rekneteiknet. Til dømes kan eit bur merkt 6 × ha tala 2 og 3.',
-      'Bruk det største talet fyrst ved minus og deling. Vel ei rute og skriv eit tal, eller trykk på ein talknapp. Sjekk brettet når alle rutene er fylte.'
-    ] },
-    talsmia: { pace: 34, skip: 60, help: [
-      'Fyll dei tomme plassane med talbrikker. Rekneteikna og parentesane står klare. Rekn ut det som står i parentesen fyrst, og bruk kvar brikke høgst éin gong.',
-      'Dra ei brikke, eller vel henne og trykk på plassen. Du får éi innsending. Eit svar lenger frå måltalet kostar fleire sekund.'
-    ] },
-    vidfaren: { pace: 14, skip: 30, help: [
-      'Sjå etter fargar, striper, krossar eller andre kjenneteikn i flagget. Vel landet flagget høyrer til.',
-      'Eit feil svar kostar 10 sekund. Du kan velje eit av dei attverande landa.'
-    ] },
-    frodebrett: { pace: 19, skip: 35, help: [
-      'Les spørsmålet og vel eitt av dei fire svara. Ved eit bomskot blir det svaret grått, og 10 sekund blir lagde til tida.',
-      'Vel blant dei attverande svara til du finn fasiten.'
-    ] },
-    kims: { pace: 28, skip: 50, help: [
-      'Du får sju sekund til å hugse kva som ligg i kvar av dei ni rutene. Tre ruter blir så tomme, og klokka startar.',
-      'Dra ein emoji til ei tom rute, eller vel emojien og trykk på ruta. Grønt tyder rett plass. Ei raud rute kostar 5 sekund, og du kan flytte eller byte emojien.'
-    ] }
+    tidvis: { pace: 12, additionalPace: 6, skip: 30, help: 'Les av urskiva og vel rett klokkeslett blant dei fire alternativa.' },
+    ordaklok: { pace: 25, skip: 50, help: 'Skriv det engelske ordet. Du ser med ein gong om kvar bokstav er rett.' },
+    duldord: { pace: 43, skip: 70, help: 'Bruk fargane i dei fire gjetta til å finne ordet. Skriv inn bokstavane i den siste rada.' },
+    ordsmia: { pace: 32, additionalPace: 22, skip: 55, help: 'Bokstavane står i uorden. Bruk alle bokstavane til å finne og skrive ordet.' },
+    sudoku: { pace: 85, skip: 110, help: 'Set inn tala 1 til 4 éin gong i kvar rad og kolonne. Bruk rekneteiknet i kvart bur til å treffe talet i buret.' },
+    talsmia: { pace: 34, skip: 60, help: 'Plasser talbrikkene slik at reknestykket gjev måltalet. Du får éi innsending.' },
+    vidfaren: { pace: 14, additionalPace: 6, skip: 30, help: 'Du får sjå eit flagg og fire svaralternativ. Klikk på rett land.' },
+    frodebrett: { pace: 19, additionalPace: 10, skip: 35, help: 'Les spørsmålet og vel rett svar blant dei fire alternativa.' },
+    kims: { pace: 28, skip: 50, help: 'Hugs dei ni emojiane på sju sekund. Legg dei tre som forsvinn, attende i rette ruter.' }
   };
   const registryRoot = new URL('../', DagensCalendar.appRoot);
+  const { questionsFor } = DagensRound;
+
+  function referenceTime(task) {
+    const { pace, additionalPace = 0 } = info[task.kind];
+    return pace + additionalPace * (questionsFor(task).length - 1);
+  }
 
   async function loadApps() {
     const [design, response] = await Promise.all([
@@ -60,71 +39,100 @@
     return list;
   }
 
-  function choices(task, host, api) {
-    const list = el('div', 'du-choices');
-    let disabled = api.state.draft || [];
-    const buttons = task.options.map((option, index) => {
-      const button = el('button', 'vp-button vp-button--tool', option);
-      button.type = 'button';
-      button.addEventListener('click', () => {
-        if (option === task.answer) api.finish('correct', 'Rett! ' + task.answer + '.');
-        else {
-          disabled = [...disabled, index];
-          api.edit(disabled, DagensRound.RETRY, 'Prøv eit anna svar. +10 sekund.');
-          paint();
-          buttons.find(other => !other.disabled)?.focus();
-        }
-      });
-      list.append(button);
-      return button;
-    });
+  function choices(task, host, api, stimulus) {
+    const questions = questionsFor(task);
+    const saved = api.state.draft;
+    let progress = Array.isArray(saved) ? { index: 0, disabled: saved } : (saved ?? { index: 0, disabled: [] });
+    const position = el('p', 'du-question-position');
+    position.setAttribute('role', 'status');
+    const questionView = el('div', 'du-question');
+    let buttons;
 
-    function paint() {
-      buttons.forEach((button, index) => { button.disabled = disabled.includes(index); });
+    function draw(moveFocus = false) {
+      const question = questions[progress.index];
+      const [prompt, ...illustration] = stimulus(question, progress.index);
+      prompt.tabIndex = -1;
+      if (questions.length > 1) position.textContent = 'Oppgåve ' + (progress.index + 1) + ' av ' + questions.length;
+      const list = el('div', 'du-choices');
+      buttons = question.options.map((option, optionIndex) => {
+        const button = el('button', 'vp-button vp-button--tool', option);
+        button.type = 'button';
+        button.addEventListener('click', () => {
+          if (option === question.answer) {
+            if (progress.index + 1 === questions.length) {
+              const message = questions.length === 1 ? 'Rett! ' + question.answer + '.' : 'Alle fire oppgåvene er løyste.';
+              api.finish('correct', message);
+              return;
+            }
+            progress = { index: progress.index + 1, disabled: [] };
+            api.edit(progress, 0, '');
+            draw(true);
+            return;
+          }
+          progress = { ...progress, disabled: [...progress.disabled, optionIndex] };
+          api.edit(progress, DagensRound.RETRY, 'Prøv eit anna svar. +10 sekund.');
+          paint();
+          buttons.find(other => !other.disabled)?.focus({ preventScroll: true });
+        });
+        return button;
+      });
+      list.append(...buttons);
+      questionView.replaceChildren(prompt, ...illustration, list);
+      paint();
+      if (moveFocus) prompt.focus();
     }
 
-    host.append(list);
-    paint();
+    function paint() {
+      buttons.forEach((button, index) => { button.disabled = progress.disabled.includes(index); });
+    }
+
+    if (questions.length > 1) host.append(position);
+    host.append(questionView);
+    draw();
     return {
       hint: () => {
-        const remove = task.options.flatMap((option, index) =>
-          option !== task.answer && !disabled.includes(index) ? [index] : []).slice(0, 2);
-        disabled = [...disabled, ...remove];
+        const question = questions[progress.index];
+        const remove = question.options.flatMap((option, index) =>
+          option !== question.answer && !progress.disabled.includes(index) ? [index] : []).slice(0, 2);
+        progress = { ...progress, disabled: [...progress.disabled, ...remove] };
         paint();
-        api.edit(disabled);
+        api.edit(progress);
         return remove.length ? 'Dei utgråa svara passar ikkje.' : 'Det attverande alternativet er rett.';
       }
     };
   }
 
   function tidvis(task, host, api) {
-    host.append(el('p', 'du-prompt', 'Kva er klokka?'));
-    const display = el('div', 'du-clock');
-    const { el: svg } = TidvisClock.analog({ ...task.time, size: 200, accent: 'du-hand' });
-    const minute = task.time.m / 5 || 12;
-    const hour = task.time.h;
-    const hourPosition = task.time.m ? 'mellom ' + hour + ' og ' + (hour % 12 + 1) : 'på ' + hour;
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Urskive. Den lange visaren står på ' + minute + ', den korte står ' + hourPosition + '.');
-    display.append(svg);
-    host.append(display);
-    return choices(task, host, api);
+    return choices(task, host, api, ({ time }) => {
+      const display = el('div', 'du-clock');
+      const { el: svg } = TidvisClock.analog({ ...time, size: 200, accent: 'du-hand' });
+      const minute = time.m / 5 || 12;
+      const hour = time.h;
+      const hourPosition = time.m ? 'mellom ' + hour + ' og ' + (hour % 12 + 1) : 'på ' + hour;
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Urskive. Den lange visaren står på ' + minute + ', den korte står ' + hourPosition + '.');
+      display.append(svg);
+      return [el('p', 'du-prompt', 'Kva er klokka?'), display];
+    });
   }
 
   function vidfaren(task, host, api) {
-    const image = el('img', 'du-flag');
-    image.alt = task.alt;
-    image.src = new URL(task.image, DagensCalendar.appRoot);
-    host.append(el('p', 'du-prompt', 'Kva land har dette flagget?'), image);
-    return { ...choices(task, host, api), ready: image.decode() };
+    const images = questionsFor(task).map(question => {
+      const image = el('img', 'du-flag');
+      image.alt = question.alt;
+      image.src = new URL(question.image, DagensCalendar.appRoot);
+      return image;
+    });
+    const control = choices(task, host, api, (_, index) => [el('p', 'du-prompt', 'Kva land har dette flagget?'), images[index]]);
+    return { ...control, ready: Promise.all(images.map(image => image.decode())) };
   }
 
   function frodebrett(task, host, api) {
-    host.append(el('p', 'du-prompt', task.question));
-    return choices(task, host, api);
+    return choices(task, host, api, question => [el('p', 'du-prompt', question.question)]);
   }
 
   function solution(task) {
+    if (task.questions) return 'Fasitane i rekkjefølgje er ' + task.questions.map(question => question.answer).join(' · ') + '.';
     if (task.answer) return 'Fasiten er ' + task.answer + '.';
     if (task.kind === 'talsmia') return 'Ei løysing er ' + DagensPuzzles.fillExpression(task.form, task.used) + ' = ' + task.target + '.';
     if (task.kind === 'kims') return 'Dei tre var ' + task.hidden.map(index => task.board[index][1]).join(', ') + ' (frå øvst til nedst og frå venstre til høgre).';
@@ -132,5 +140,5 @@
   }
 
   const handlers = { tidvis, vidfaren, frodebrett, ...DagensWords, ...DagensPuzzles };
-  global.DagensTasks = { info, loadApps, solution, mount: (task, host, api) => handlers[task.kind](task, host, api) };
+  global.DagensTasks = { info, loadApps, referenceTime, solution, mount: (task, host, api) => handlers[task.kind](task, host, api) };
 })(globalThis);

@@ -49,10 +49,15 @@ test('Seks faste oppgåver kvar dag, Frødebrett alltid og alle spel innom kvar 
 test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
   for (const day of days(date, 365)) {
     for (const task of DagensSchedule.schedule(day, bank)) {
-      if (task.options) {
-        assert.equal(task.options.length, 4);
-        assert.equal(new Set(task.options).size, 4);
-        assert.ok(task.options.includes(task.answer));
+      if (['tidvis', 'vidfaren', 'frodebrett'].includes(task.kind)) {
+        assert.equal(task.questions.length, 4);
+        assert.equal(new Set(task.questions.map(question => question.question ?? question.answer)).size, 4);
+        for (const question of task.questions) {
+          assert.equal(question.options.length, 4);
+          assert.equal(new Set(question.options).size, 4);
+          assert.ok(question.options.includes(question.answer));
+          if (task.kind === 'vidfaren') assert.ok(existsSync(resolve(__dirname, '..', question.image)));
+        }
       }
       if (task.kind === 'kims') {
         assert.equal(new Set(task.board.map(tile => tile[0])).size, 9);
@@ -69,10 +74,13 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
         assert.equal(Game.parseAndEvaluate(form, task.tiles).value, task.target);
       }
       if (task.kind === 'ordsmia') {
-        assert.notEqual(task.letters.join(''), task.answer);
-        assert.equal(task.letters.slice().sort().join(''), [...task.answer].sort().join(''));
+        assert.equal(task.questions.length, 2);
+        assert.notEqual(task.questions[0].answer, task.questions[1].answer);
+        for (const { letters, answer } of task.questions) {
+          assert.notEqual(letters.join(''), answer);
+          assert.equal(letters.slice().sort().join(''), [...answer].sort().join(''));
+        }
       }
-      if (task.kind === 'vidfaren') assert.ok(existsSync(resolve(__dirname, '..', task.image)));
     }
   }
 });
@@ -138,11 +146,16 @@ test('Alle oppgåvetypar har eigne prøvedøme', () => {
   for (const index of kims.hidden) assert.ok(kims.tiles.some(tile => tile[0] === kims.board[index][0]));
 });
 
-test('Nyheitsspørsmål går føre reserve for den eine datoen', () => {
+test('Eitt nyheitsspørsmål går fyrst, med tre ulike spørsmål frå banken', () => {
   const question = { question: 'Kva dag er det?', answer: 'Måndag', options: ['Måndag', 'Tysdag', 'Onsdag', 'Torsdag'] };
   const select = (day, news) => DagensSchedule.schedule(day, bank, news).find(task => task.kind === 'frodebrett');
-  assert.equal(select(date, { [date]: question }).question, question.question);
-  assert.equal(select('2026-12-01', { [date]: question }).question, select('2026-12-01').question);
+  const questions = select(date, { [date]: question }).questions;
+  assert.equal(questions.length, 4);
+  assert.equal(questions[0].question, question.question);
+  assert.ok(questions.slice(1).every(item => bank.quiz.some(reserve => reserve.question === item.question)));
+  assert.deepEqual(select('2026-12-01', { [date]: question }), select('2026-12-01'));
+  const duplicate = { ...question, question: select(date).questions[0].question };
+  assert.equal(new Set(select(date, { [date]: duplicate }).questions.map(item => item.question)).size, 4);
 });
 
 test('Speltid, utfall og tillegg blir samla éin gong per steg', () => {
@@ -162,21 +175,24 @@ test('Speltid, utfall og tillegg blir samla éin gong per steg', () => {
   assert.equal(DagensRound.numberPenalty(24, 110), 40);
   assert.equal(DagensRound.numberPenalty(24, null), 40);
   assert.equal(DagensRound.KIMS_MISS, 5);
+  assert.equal(DagensRound.LETTER_MISS, 5);
   assert.equal(DagensWords.insertedErrors('', 'zc', 'abc'), 2);
   assert.equal(DagensWords.insertedErrors('zac', 'zbc', 'abc'), 0);
   assert.equal(DagensWords.insertedErrors('zbc', 'bc', 'abc'), 0);
 });
 
-test('Tid og løyste steg avgjer nivå, og alle nivåa har ei illustrasjon', () => {
+test('Tid og løyste steg avgjer nivå, og alle ni nivåa har ei illustrasjon', () => {
   const run = DagensRound.create(date, DagensSchedule.schedule(date, bank));
-  run.results = run.tasks.map(() => ({ outcome: 'correct', elapsed: 1000, added: 0 }));
-  assert.equal(DagensRound.result(run, 100).rank, 0);
+  run.results = run.tasks.map(() => ({ outcome: 'correct', elapsed: 0, added: 0 }));
+  for (const [rank, seconds] of [50, 60, 80, 100, 118, 135, 150, 180, 210].entries()) {
+    run.results[0].elapsed = seconds * 1000;
+    assert.equal(DagensRound.result(run, 100).rank, rank);
+  }
   run.results[0].outcome = 'wrong';
-  assert.equal(DagensRound.result(run, 100).rank, 2);
-  run.results[0].added = 180;
+  run.results[0].elapsed = 6000;
   assert.equal(DagensRound.result(run, 100).rank, 4);
-  assert.equal(DagensRound.levels.length, 5);
+  assert.equal(DagensRound.levels.length, 9);
   for (const level of DagensRound.levels) {
-    assert.ok(existsSync(resolve(__dirname, '../resources/resultat', level.image + '.jpg')), level.name);
+    assert.ok(existsSync(resolve(__dirname, '../resources/resultat', level.image + '.png')), level.name);
   }
 });
