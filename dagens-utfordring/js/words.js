@@ -197,7 +197,9 @@
 
   function ordaklok(task, host, api) {
     const { editor, control } = typedWord(task, api);
-    host.append(el('p', 'du-prompt', task.prompt), editor.form);
+    const prompt = el('div', 'du-translation');
+    prompt.append(el('p', 'du-translation-label', 'Omset til engelsk'), el('p', 'du-prompt', task.prompt));
+    host.append(prompt, editor.form);
     return control;
   }
 

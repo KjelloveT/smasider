@@ -24,12 +24,17 @@
   const pick = (items, index) => items[((index % items.length) + items.length) % items.length];
   const questionCount = 4;
 
-  function clock(day, random) {
+  function clock(day, afternoon, random) {
     const times = TidvisTime.levelMinutes(2);
-    const time = { h: pick([9, 2, 6, 11, 4, 7, 1, 10, 5, 12, 8, 3], day), m: pick(times, day + Math.floor(day / 12)) };
+    const face = { h: pick([9, 2, 6, 11, 4, 7, 1, 10, 5, 12, 8, 3], day), m: pick(times, day + Math.floor(day / 12)) };
+    const hourOffset = afternoon ? 12 : 0;
+    const inPeriod = ({ h, m }) => ({ h: h % 12 + hourOffset, m });
+    const time = inPeriod(face);
+    const otherPeriod = { ...time, h: (time.h + 12) % 24 };
     TidvisTime.setRng(random);
     try {
-      const options = Vy.shuffle([time, ...TidvisTime.distractorTimes(time, 2, 3)], random).map(TidvisTime.toDigital);
+      const distractors = TidvisTime.distractorTimes(face, 2, 2).map(inPeriod);
+      const options = Vy.shuffle([time, otherPeriod, ...distractors], random).map(TidvisTime.toDigital);
       return { time, options, answer: TidvisTime.toDigital(time) };
     } finally {
       TidvisTime.resetRng();
@@ -87,7 +92,8 @@
       let data;
       switch (kind) {
         case 'tidvis': {
-          const questions = Array.from({ length: questionCount }, (_, i) => clock(day * questionCount + i, random));
+          const periods = Vy.shuffle([false, false, true, true], random);
+          const questions = periods.map((afternoon, index) => clock(day * questionCount + index, afternoon, random));
           data = { questions };
           break;
         }

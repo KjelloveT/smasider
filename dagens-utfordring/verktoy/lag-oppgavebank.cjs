@@ -156,7 +156,7 @@ function examples(sudoku, flag) {
     ['🍂', 'lauv'], ['🐿️', 'ekorn'], ['🍞', 'brød']
   ];
   return {
-    tidvis: { time: { h: 3, m: 15 }, options: ['03:00', '03:15', '04:15', '03:45'], answer: '03:15' },
+    tidvis: { time: { h: 15, m: 15 }, options: ['03:15', '15:15', '15:30', '16:15'], answer: '15:15' },
     ordaklok: { prompt: 'stol', answer: 'chair' },
     duldord,
     ordsmia: { letters: [...'pylapar'], answer: 'paraply' },

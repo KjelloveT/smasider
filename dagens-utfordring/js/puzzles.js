@@ -212,6 +212,29 @@
     };
   }
 
+  function sudokuGuide(example) {
+    const cage = example.clues.find(clue => clue.type === 'cage' && clue.operation === '+' && clue.cells.length === 2
+      && clue.cells.filter(cell => !example.givens[cell]).length === 1);
+    if (!cage) return null;
+
+    const target = cage.cells.find(cell => !example.givens[cell]);
+    const placed = example.solution[target];
+    const values = example.givens.slice();
+    values[target] = placed;
+    const board = Sudoku.draw.render(example, {
+      values, emphasis: cage.cells, target, success: true, showSolution: true,
+      caption: 'Eit 4 × 4-brett med eit framheva reknebur. Den grøne ruta er fylt inn.'
+    });
+    const guide = el('figure', 'vp-panel vp-panel--plain vp-panel--compact du-math-guide');
+    const copy = el('figcaption');
+    const label = Sudoku.draw.cageLabel(cage, example.variant);
+    const equation = cage.cells.map(cell => values[cell]).join(' + ') + ' = ' + cage.total;
+    copy.append(el('p', '', 'I buret merkt «' + label + '» set du inn ' + placed + '.'),
+      el('strong', 'du-guide-equation', equation));
+    guide.append(board, copy);
+    return guide;
+  }
+
   function review(task, result) {
     if (task.kind === 'kims') return memoryBoard(task, true).grid;
     if (task.kind === 'sudoku') {
@@ -234,5 +257,5 @@
     return group;
   }
 
-  global.DagensPuzzles = { talsmia, kims, sudoku, fillExpression, memoryBoard, review };
+  global.DagensPuzzles = { talsmia, kims, sudoku, sudokuGuide, fillExpression, memoryBoard, review };
 })(globalThis);

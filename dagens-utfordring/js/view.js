@@ -166,7 +166,8 @@
     tryIt.setAttribute('aria-expanded', 'false');
     tryIt.setAttribute('aria-controls', practice.id);
     actions.append(button('Vis oppgåva', start), tryIt);
-    show(instructions, actions, practice);
+    const guide = example.kind === 'sudoku' && DagensPuzzles.sudokuGuide(example);
+    show(...[instructions, guide, actions, practice].filter(Boolean));
     return heading;
   }
 

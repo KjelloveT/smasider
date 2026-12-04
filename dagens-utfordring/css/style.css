@@ -150,8 +150,11 @@
 .du-choices .vp-button { min-width: 0; overflow-wrap: anywhere; }
 .du-choices .vp-button[data-wrong] { --vp-button-fill: var(--vp-blush); }
 .du-prompt { margin: 0; font-size: clamp(1.12rem, 3.5vw, 1.5rem); font-weight: 750; }
-.du-clock { --surface: var(--vp-paper); --shadow: var(--vp-shadow); --ink: #000; --du-hand: #ae4f37; max-width: 100%; }
+.du-translation { display: grid; justify-items: center; gap: 3px; }
+.du-translation-label { margin: 0; font-size: .94rem; font-weight: 700; }
+.du-clock { --surface: var(--vp-paper); --shadow: var(--vp-shadow); --ink: #000; --du-hand: #ae4f37; display: grid; justify-items: center; gap: 5px; max-width: 100%; }
 .du-clock svg { display: block; max-width: 100%; height: auto; }
+.du-clock-period { margin: 0; padding: 2px 8px; border-radius: 999px; background: var(--vp-sky); font-size: .84rem; font-weight: 750; white-space: nowrap; }
 .du-flag { display: block; width: min(100%, 230px); height: clamp(104px, 24vw, 150px); object-fit: contain; }
 .du-message { font-weight: 650; margin: 0; }
 .du-message:empty { position: absolute; clip-path: inset(50%); }
@@ -247,6 +250,19 @@
 .du-memory-tray .du-tile { font-size: clamp(1.45rem, 6.5vw, 2.2rem); line-height: 1; }
 .du-math-board.sdk-board, .du-review-board { width: min(100%, 300px); height: auto; }
 .du-number-pad .vp-button { min-width: 44px; }
+.du-math-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 3vw, 18px);
+  width: min(100%, 25rem);
+  margin: 0;
+  padding: clamp(8px, 2vw, 16px);
+  text-align: start;
+}
+.du-math-guide .sdk-rendered-board { display: block; width: 100%; height: auto; }
+.du-math-guide p { margin: 0 0 4px; font-size: .93rem; }
+.du-guide-equation { font-size: clamp(1rem, 3.8vw, 1.4rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .du-review-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(100%, 33rem); }
 .du-review-choices:has(> :only-child) { grid-template-columns: minmax(0, 1fr); width: min(100%, 20rem); }
 .du-review-choice { display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; padding: 8px; }
