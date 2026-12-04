@@ -24,8 +24,8 @@ body.vp-home-page {
 }
 .vp-home-challenge h2 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.55rem); line-height: 1.1; }
 .vp-home-challenge p { margin: 8px 0 14px; }
-.vp-home-challenge-logos { display: grid; justify-items: end; justify-self: end; gap: 3px; }
-.vp-home-challenge-logos img { width: clamp(44px, 10cqi, 72px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.vp-home-challenge-logos { display: grid; grid-template-columns: repeat(3, auto); justify-self: end; gap: clamp(3px, 1cqi, 8px); }
+.vp-home-challenge-logos img { width: clamp(28px, 10cqi, 72px); height: auto; aspect-ratio: 1; object-fit: contain; }
 
 .vp-home-hero-layout {
   display: grid;

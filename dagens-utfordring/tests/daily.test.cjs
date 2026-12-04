@@ -59,6 +59,17 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
           if (task.kind === 'vidfaren') assert.ok(existsSync(resolve(__dirname, '..', question.image)));
         }
       }
+      if (task.kind === 'tidvis') {
+        const hours = task.questions.map(question => question.time.h);
+        assert.ok(hours.every(hour => Number.isInteger(hour) && hour >= 0 && hour < 24));
+        assert.equal(hours.filter(hour => hour < 12).length, 2);
+        assert.equal(hours.filter(hour => hour >= 12).length, 2);
+        assert.ok(hours.some(hour => hour > 12));
+        for (const { time, answer, options } of task.questions) {
+          assert.equal(answer, TidvisTime.toDigital(time));
+          assert.ok(options.includes(TidvisTime.toDigital({ ...time, h: (time.h + 12) % 24 })));
+        }
+      }
       if (task.kind === 'kims') {
         assert.equal(new Set(task.board.map(tile => tile[0])).size, 9);
         assert.equal(new Set(task.hidden).size, 3);
@@ -134,8 +145,14 @@ test('Alle oppgåvetypar har eigne prøvedøme', () => {
   assert.equal(ordsmia.letters.slice().sort().join(''), [...ordsmia.answer].sort().join(''));
   assert.ok(bank.english.every(([, answer]) => answer !== ordaklok.answer));
   assert.equal(tidvis.answer, TidvisTime.toDigital(tidvis.time));
+  assert.ok(tidvis.time.h > 12);
+  assert.ok(tidvis.options.includes(TidvisTime.toDigital({ ...tidvis.time, h: tidvis.time.h - 12 })));
   assert.equal(talsmia.target, Game.parseAndEvaluate('(1 + 5) * 2', talsmia.tiles).value);
   assert.equal(sudoku.givens.filter(value => !value).length, 2);
+  const cage = sudoku.clues.find(clue => clue.type === 'cage' && clue.operation === '+' && clue.cells.length === 2
+    && clue.cells.filter(cell => !sudoku.givens[cell]).length === 1);
+  assert.ok(cage, 'Sudoku-dømet treng eit plussbur med éi tom rute.');
+  assert.equal(cage.cells.reduce((sum, cell) => sum + sudoku.solution[cell], 0), cage.total);
   assert.equal(Sudoku.search.solve(Sudoku.constraints.makeModel(sudoku), sudoku.givens).count, 1);
   assert.ok(!bank.flags.some(flag => flag.name === vidfaren.answer));
   assert.ok(existsSync(resolve(__dirname, '..', vidfaren.image)));

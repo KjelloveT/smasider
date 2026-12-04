@@ -3,7 +3,7 @@
 
   const { el } = Vy;
   const info = {
-    tidvis: { pace: 12, additionalPace: 6, skip: 30, help: 'Les av urskiva og vel rett klokkeslett blant dei fire alternativa.' },
+    tidvis: { pace: 12, additionalPace: 6, skip: 30, help: 'Les av urskiva og bruk tida på dagen til å velje rett klokkeslett i 24-timarsformat.' },
     ordaklok: { pace: 25, skip: 50, help: 'Skriv det engelske ordet. Du ser med ein gong om kvar bokstav er rett.' },
     duldord: { pace: 43, skip: 70, help: 'Bruk fargane i dei fire gjetta til å finne ordet. Skriv inn bokstavane i den siste rada.' },
     ordsmia: { pace: 32, additionalPace: 22, skip: 55, help: 'Bokstavane står i uorden. Bruk alle bokstavane til å finne og skrive ordet.' },
@@ -123,16 +123,16 @@
     const display = el('div', 'du-clock');
     const { el: svg } = TidvisClock.analog({ ...time, size: 200, accent: 'du-hand' });
     const minute = time.m / 5 || 12;
-    const hour = time.h;
+    const hour = time.h % 12 || 12;
     const hourPosition = time.m ? 'mellom ' + hour + ' og ' + (hour % 12 + 1) : 'på ' + hour;
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Urskive. Den lange visaren står på ' + minute + ', den korte står ' + hourPosition + '.');
-    display.append(svg);
+    display.append(el('p', 'du-clock-period', time.h < 12 ? 'Før kl. 12' : 'Frå kl. 12'), svg);
     return display;
   }
 
   function tidvis(task, host, api) {
-    return choices(task, host, api, question => [el('p', 'du-prompt', 'Kva er klokka?'), clockFace(question)]);
+    return choices(task, host, api, question => [el('p', 'du-prompt', 'Kva er klokka i 24-timarsformat?'), clockFace(question)]);
   }
 
   function flag(question) {
