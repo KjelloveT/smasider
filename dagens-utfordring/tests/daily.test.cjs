@@ -11,7 +11,7 @@ require('../../js/vyrdepil-util.js');
 require('../../tidvis/js/time.js');
 require('../../duldord/js/state.js');
 for (const file of ['puzzles', 'constraints', 'search', 'logic']) require('../../sudoku/js/' + file + '.js');
-for (const file of ['calendar', 'round', 'schedule', 'puzzles', 'words']) require('../js/' + file + '.js');
+for (const file of ['calendar', 'round', 'schedule', 'puzzles', 'word-input', 'words']) require('../js/' + file + '.js');
 vm.runInThisContext(readFileSync(resolve(__dirname, '../../talsmia/js/game.js'), 'utf8'));
 
 const bank = require('../data/oppgavebank.json');
@@ -74,8 +74,7 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
         assert.equal(Game.parseAndEvaluate(form, task.tiles).value, task.target);
       }
       if (task.kind === 'ordsmia') {
-        assert.equal(task.questions.length, 2);
-        assert.notEqual(task.questions[0].answer, task.questions[1].answer);
+        assert.deepEqual(task.questions.map(question => question.answer.length), [5, 7]);
         for (const { letters, answer } of task.questions) {
           assert.notEqual(letters.join(''), answer);
           assert.equal(letters.slice().sort().join(''), [...answer].sort().join(''));
@@ -107,7 +106,7 @@ test('Ordsmia-orda er eintydige og Mathdoku-bretta er 4 × 4 med middels vanskeg
   const signature = word => [...word].sort().join('');
   const counts = new Map([...bank.anagrams, bank.examples.ordsmia.answer].map(word => [signature(word), 0]));
   for (const word of new Set(require('../../ordsmia/norsk_ordliste.json').ord.map(word => word.toLowerCase()))) {
-    if (word.length < 6 || word.length > 8) continue;
+    if (word.length !== 5 && word.length !== 7) continue;
     const key = signature(word);
     if (counts.has(key)) counts.set(key, counts.get(key) + 1);
   }
@@ -179,6 +178,23 @@ test('Speltid, utfall og tillegg blir samla éin gong per steg', () => {
   assert.equal(DagensWords.insertedErrors('', 'zc', 'abc'), 2);
   assert.equal(DagensWords.insertedErrors('zac', 'zbc', 'abc'), 0);
   assert.equal(DagensWords.insertedErrors('zbc', 'bc', 'abc'), 0);
+});
+
+test('Fleire hint og delutfall kan førast vidare når spelet blir opna att', () => {
+  const run = DagensRound.create(date, DagensSchedule.schedule(date, bank));
+  DagensRound.begin(run);
+  const options = [[0, 'Fyrste bokstav.'], [1, 'Andre bokstav.']];
+  const first = DagensRound.nextHint(run.step, 'ordsmia:0', options);
+  run.step.hints.push(first.key);
+  run.step.added += DagensRound.HINT;
+  const resumed = structuredClone(run);
+  assert.equal(DagensRound.nextHint(resumed.step, 'ordsmia:0', options).key, 'ordsmia:0:1');
+  assert.equal(DagensRound.nextHint(resumed.step, 'ordsmia:1', options).key, 'ordsmia:1:0');
+  assert.equal(DagensRound.nextHint({ hints: ['ordsmia:0:0', 'ordsmia:0:1'] }, 'ordsmia:0', options), null);
+  assert.equal(DagensRound.nextHint({ hinted: true, message: 'Fyrste bokstav. +15 sekund.' }, 'ordsmia:0', options).key, 'ordsmia:0:1');
+  DagensRound.finish(resumed, 'skipped', '', 55, { outcomes: ['skipped', 'correct'] });
+  assert.deepEqual(resumed.results[0].detail.outcomes, ['skipped', 'correct']);
+  assert.equal(resumed.results[0].added, 70);
 });
 
 test('Tid og løyste steg avgjer nivå, og alle ni nivåa har ei illustrasjon', () => {

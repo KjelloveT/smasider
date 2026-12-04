@@ -62,17 +62,21 @@ function duldordBank() {
 }
 
 function anagramBank() {
+  const short = ('blome brett dokke ferje frukt grøft hamna hjelp hytte klage kloss kvern lomme ' +
+    'mjølk mjuke notat omveg skinn spade stokk storm svolt trapp varmt').split(' ');
   const candidates = ('fotball snømann pingvin elefant jordbær epletre fyrlykt padling nordlys fjellur blåbær rypeegg skogtur solbrun regndag snøball buljong marsvin solkrem månebil måneskin nordavind trollmor poteter symjing kylling kikkert motorar padleåre vasshjul trompet turnips solskin glasruta sandkorn bilhjul skiløypa skiglede turområd sleiv? fosse? ransel termos lommekniv vassflaske armbrots kuldegrad skareføre avokado solbær bjørker bjørnen flaggstong bladlus jordrot snøskav spelkort skeiser valsing lågland høgfjell speidar sykkel hjulspor herding bokstav bokmerke bokhylle bokperm eikeskog vasskraft bjørkeskog orkester teiknar spikrar gitaren leirbål leirplass romskip flygare stjernor rakettar romfart fjordarm steinbit sniglar trylle? snøfnugg skipar? morosam teikne? vaffeljarn august? desember oktober februar tidlaus sommar solhatt tannbørste slåball').split(' ');
   const normalized = new Set(ordsmiaWords.map(word => word.toLowerCase()));
   const signature = word => [...word].sort().join('');
   const bySignature = new Map();
   for (const word of normalized) {
-    if (word.length < 6 || word.length > 8) continue;
+    if (word.length !== 5 && word.length !== 7) continue;
     const key = signature(word);
     bySignature.set(key, (bySignature.get(key) || 0) + 1);
   }
-  const bank = candidates.filter(word => normalized.has(word) && bySignature.get(signature(word)) === 1);
-  assert.ok(bank.length >= 28, 'Finn fleire eintydige ord til Ordsmia.');
+  const bank = [...short, ...candidates].filter(word => normalized.has(word) && bySignature.get(signature(word)) === 1);
+  for (const length of [5, 7]) {
+    assert.ok(bank.filter(word => word.length === length).length >= 24, 'Finn fleire eintydige ord med ' + length + ' bokstavar til Ordsmia.');
+  }
   return bank;
 }
 

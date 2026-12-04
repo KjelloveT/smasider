@@ -6,7 +6,7 @@
   function checkButton(label, onClick) {
     const button = el('button', 'vp-button vp-button--primary', label);
     button.type = 'button';
-    button.addEventListener('click', onClick);
+    DagensTiles.bindTap(button, onClick);
     return button;
   }
 
@@ -15,34 +15,34 @@
     return form.map(token => token === null ? values[index++] : token).join(' ');
   }
 
-  function talsmia(task, host, api) {
-    const slots = [];
+  function expressionView(form, makeNumber) {
     const expression = el('div', 'du-expression');
     expression.setAttribute('role', 'group');
     expression.setAttribute('aria-label', 'Rekneuttrykk');
-    for (const token of task.form) {
-      if (token !== null) {
-        expression.append(el('span', 'du-operation', token));
-        continue;
-      }
+    let index = 0;
+    for (const token of form) expression.append(token === null ? makeNumber(index++) : el('span', 'du-operation', token));
+    return expression;
+  }
+
+  function talsmia(task, host, api) {
+    const slots = [];
+    const expression = expressionView(task.form, () => {
       const button = DagensTiles.slot('Talplass ' + (slots.length + 1));
       slots.push(button);
-      expression.append(button);
-    }
+      return button;
+    });
     const tray = el('div', 'du-tray');
     tray.setAttribute('aria-label', 'Talbrikker');
     tray.setAttribute('role', 'group');
     let values = api.state.draft || slots.map(() => -1);
     const check = checkButton('Svar', () => {
-      const shown = fillExpression(task.form, values.map(index => task.tiles[index]));
+      const numbers = values.map(index => task.tiles[index]);
+      const shown = fillExpression(task.form, numbers);
       const math = shown.replaceAll('×', '*').replaceAll('÷', '/').replaceAll('−', '-');
       const evaluation = Game.parseAndEvaluate(math, task.tiles);
       const number = evaluation.valid ? evaluation.value : null;
       const cost = DagensRound.numberPenalty(task.target, number);
-      const solution = fillExpression(task.form, task.used) + ' = ' + task.target + '.';
-      const response = number === null ? 'Uttrykket gjev ikkje eit gyldig svar.' : 'Uttrykket ditt gjev ' + number + '.';
-      if (cost) api.finish('wrong', response + ' Ei løysing er ' + solution, cost);
-      else api.finish('correct', 'Rett! ' + shown + ' = ' + task.target + '.');
+      api.finish(cost ? 'wrong' : 'correct', '', cost, { numbers, value: number });
     });
     check.disabled = values.includes(-1);
     host.append(el('p', 'du-prompt', 'Måltal ' + task.target), expression, tray, check);
@@ -51,10 +51,11 @@
       check.disabled = values.includes(-1);
       api.edit(values, 0, '');
     });
-    return { hint: () => 'Eit uttrykk som treff målet, har ' + task.used[0] + ' på fyrste talplass.' };
+    return { hint: () => DagensRound.nextHint(api.state, 'talsmia', task.used.flatMap((number, index) =>
+      task.tiles[values[index]] === number ? [] : [[index, 'Prøv ' + number + ' på talplass ' + (index + 1) + '.']])) };
   }
 
-  const memoryPosition = index => 'Rad ' + (Math.floor(index / 3) + 1) + ', kolonne ' + (index % 3 + 1);
+  const positionLabel = (index, columns) => 'Rad ' + (Math.floor(index / columns) + 1) + ', kolonne ' + (index % columns + 1);
 
   function memoryBoard(task, solved = false) {
     const grid = el('div', 'du-memory-grid');
@@ -66,14 +67,14 @@
       const square = el('div', 'du-memory-square');
       const cover = el('span', 'du-memory-cover', icon);
       cover.setAttribute('role', 'img');
-      cover.setAttribute('aria-label', memoryPosition(index) + ', ' + name);
+      cover.setAttribute('aria-label', positionLabel(index, 3) + ', ' + name);
       square.append(cover);
       if (task.hidden.includes(index)) {
         if (solved) {
           cover.dataset.mark = 'correct';
-          cover.setAttribute('aria-label', memoryPosition(index) + ', ' + name + ', rett plassert');
+          cover.setAttribute('aria-label', positionLabel(index, 3) + ', ' + name + ', rett plassert');
         } else {
-          const slot = DagensTiles.slot(memoryPosition(index));
+          const slot = DagensTiles.slot(positionLabel(index, 3));
           square.append(slot);
           covers.push(cover);
           slots.push(slot);
@@ -97,8 +98,13 @@
 
     function finishIfSolved() {
       if (!values.every((tile, index) => classify(tile, index) === 'correct')) return false;
-      api.finish('correct', 'Alle tre emojiane er på rett plass.');
+      api.finish('correct', '');
       return true;
+    }
+
+    function paintHints() {
+      slots.forEach((slot, index) => slot.toggleAttribute('data-hinted',
+        !!api.state.hints?.includes('kims:' + index) && classify(values[index], index) !== 'correct'));
     }
 
     DagensTiles.controls(task.tiles, slots, tray, values, (next, index) => {
@@ -106,8 +112,9 @@
       if (finishIfSolved()) return;
       const mark = classify(next[index], index);
       const cost = mark === 'wrong' ? DagensRound.KIMS_MISS : 0;
-      const message = cost ? 'Galen plassering. +' + cost + ' sekund.' : mark === 'correct' ? 'Rett plassert.' : '';
+      const message = cost ? 'Galen plassering.' : mark === 'correct' ? 'Rett plassert.' : '';
       api.edit(values, cost, message);
+      paintHints();
     }, classify);
 
     let studying;
@@ -124,16 +131,16 @@
       return !preview;
     }
     tick(api.state.elapsed);
+    paintHints();
     return {
       tick,
       resume: () => {
         if (!studying) finishIfSolved();
       },
       hint: () => {
-        const index = values.findIndex((tile, i) => task.tiles[tile]?.[0] !== task.board[task.hidden[i]][0]);
-        if (index < 0) return 'Alle brikkene ligg rett. Sjekk plasseringa.';
-        const cell = task.hidden[index];
-        return memoryPosition(cell) + ' skal ha ' + task.board[cell][1] + '.';
+        const hint = DagensRound.nextHint(api.state, 'kims', task.hidden.flatMap((cell, index) =>
+          classify(values[index], index) === 'correct' ? [] : [[index, positionLabel(cell, 3) + ' skal ha ' + task.board[cell][1] + '.']]));
+        return hint && { ...hint, reveal: paintHints };
       }
     };
   }
@@ -148,22 +155,23 @@
     const control = Sudoku.board.connect(board, task, choose);
     const check = checkButton('Sjekk brettet', () => {
       errors = values.flatMap((value, index) => value !== task.solution[index] ? [index] : []);
-      if (!errors.length) api.finish('correct', 'Heile brettet er rett.');
+      if (!errors.length) api.finish('correct', '');
       else {
-        api.edit({ values, selected }, DagensRound.RETRY, 'Sjå over dei markerte rutene. +10 sekund.');
+        api.edit({ values, selected }, DagensRound.RETRY, 'Sjå over dei markerte rutene.');
         paint();
       }
     });
     const padButtons = [1, 2, 3, 4, 0].map(number => {
       const button = el('button', 'vp-button vp-button--tool', number ? String(number) : 'Tøm ruta');
       button.type = 'button';
-      button.addEventListener('click', () => setValue(number));
+      DagensTiles.bindTap(button, () => setValue(number));
       pad.append(button);
       return button;
     });
 
     function paint() {
-      control.update({ values, notes: empty, marks: empty }, { selected, errors });
+      const hint = values.flatMap((value, index) => value !== task.solution[index] && api.state.hints?.includes('sudoku:' + index) ? [index] : []);
+      control.update({ values, notes: empty, marks: empty }, { selected, errors, hint });
       check.disabled = values.includes(0);
       padButtons.forEach(button => { button.disabled = !!task.givens[selected]; });
     }
@@ -197,12 +205,34 @@
     paint();
     return {
       hint: () => {
-        const index = values.findIndex((value, i) => value !== task.solution[i]);
-        if (index < 0) return 'Alle tala står rett. Sjekk brettet.';
-        return 'Rad ' + (Math.floor(index / 4) + 1) + ', kolonne ' + (index % 4 + 1) + ', skal ha ' + task.solution[index] + '.';
+        const hint = DagensRound.nextHint(api.state, 'sudoku', values.flatMap((value, index) => value === task.solution[index]
+          ? [] : [[index, positionLabel(index, 4) + ', skal ha ' + task.solution[index] + '.']]));
+        return hint && { ...hint, reveal: paint };
       }
     };
   }
 
-  global.DagensPuzzles = { talsmia, kims, sudoku, fillExpression, memoryBoard };
+  function review(task, result) {
+    if (task.kind === 'kims') return memoryBoard(task, true).grid;
+    if (task.kind === 'sudoku') {
+      const rows = [0, 4, 8, 12].map(index => task.solution.slice(index, index + 4).join(', '));
+      const board = Sudoku.draw.render(task, { values: task.solution, showSolution: true, caption: 'Fasit. ' + rows.map((row, index) => 'Rad ' + (index + 1) + ': ' + row).join('. ') });
+      board.classList.add('du-review-board');
+      return board;
+    }
+    const group = el('div', 'du-review-math');
+    function show(numbers, value, label, mark) {
+      const line = expressionView(task.form, index => el('span', 'du-letter du-result-number', String(numbers[index])));
+      const total = el('strong', 'du-review-total', value === null ? 'Ugyldig' : String(value));
+      total.dataset.mark = mark;
+      line.append(el('span', 'du-operation', '='), total);
+      group.append(el('p', 'du-review-label', label), line);
+    }
+    const attempt = result.detail;
+    if (attempt?.numbers) show(attempt.numbers, attempt.value, 'Ditt svar', result.outcome === 'correct' ? 'correct' : 'wrong');
+    if (!attempt?.numbers || result.outcome !== 'correct') show(task.used, task.target, 'Ei løysing', 'correct');
+    return group;
+  }
+
+  global.DagensPuzzles = { talsmia, kims, sudoku, fillExpression, memoryBoard, review };
 })(globalThis);
