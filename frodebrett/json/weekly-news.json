@@ -685,7 +685,7 @@
               "url": "https://phys.org/news/2026-12-rare-polar-triplets-born-danish.html",
               "published": "2026-12-04",
               "story": "isbjorntrillingar-danmark",
-              "importance": "minor"
+              "importance": "major"
             }
           },
           {
@@ -739,21 +739,21 @@
           },
           {
             "points": 1000,
-            "question": "Kva heiter sjiraffhannen som San Francisco Zoo ønskte velkomen denne veka?",
-            "answer": "Ja Raffe",
+            "question": "Kva slags celler studerte astronautane på romstasjonen 4. desember, i tillegg til stamceller?",
+            "answer": "Muskelceller",
             "options": [
-              "Langa",
-              "Baraka",
-              "Rafiki",
-              "Ja Raffe"
+              "Hudceller",
+              "Nerveceller",
+              "Muskelceller",
+              "Blodceller"
             ],
             "source": {
-              "title": "SF Zoo Welcomes New Animal Residents",
-              "publisher": "San Francisco Zoo & Gardens",
-              "url": "https://www.sfzoo.org/sf-zoo-welcomes-new-animal-residents/",
-              "published": "2026-12-03",
-              "story": "san-francisco-zoo-sjiraff",
-              "importance": "minor"
+              "title": "Stem and Muscle Cell Observations on Station Advancing Human Health",
+              "publisher": "NASA",
+              "url": "https://www.nasa.gov/blogs/spacestation/2026/12/04/stem-and-muscle-cell-observations-on-station-advancing-human-health/",
+              "published": "2026-12-04",
+              "story": "iss-muskelceller",
+              "importance": "major"
             }
           }
         ]
