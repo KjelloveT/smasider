@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -343,4 +344,46 @@ test('redaktøren kan leggje til eit vurdert pressefoto med opphav og bruksgrunn
   assert.equal(question.imageCredit.license, 'Løyve frå fotograf');
   assert.equal(question.imageAlt, 'Ein bygning');
   assert.match(question.image, /^data:image\/png;base64,/);
+});
+
+test('Azure-førehandsvising blir berre hoppa over for generator eller avgrensa vekefrøde', t => {
+  const jq = spawnSync('jq', ['--version'], { encoding: 'utf8' });
+  if (jq.error?.code === 'ENOENT' && !process.env.GITHUB_ACTIONS) return t.skip('jq er ikkje installert lokalt');
+  assert.equal(jq.status, 0, jq.error?.message ?? jq.stderr);
+  const workflow = readFileSync(new URL('../workflows/azure-static-web-apps-icy-water-0487ac303.yml', import.meta.url), 'utf8');
+  const safe = workflow.match(/safe_paths='([^']+)'/)?.[1];
+  const filter = workflow.match(/--arg head_ref "\$PR_HEAD_REF" '([^']+)'/)?.[1];
+  assert.ok(safe && filter, 'Fann ikkje den same regelen som Azure-jobben bruker');
+  const repo = 'KjelloveT/smasider';
+  const weekly = 'feat/frodebrett-veke-2026-12-05';
+  const board = { filename: 'frodebrett/json/weekly-news.json', status: 'modified' };
+  const assets = [
+    { filename: 'frodebrett/json/weekly-archive/index.json' },
+    { filename: 'frodebrett/json/weekly-archive/2026-11-28.json' },
+    { filename: 'frodebrett/json/weekly-daily/2026-12-07.json' },
+    { filename: 'frodebrett/json/weekly-media/1234abcd1234abcd1234abcd.png' }
+  ];
+  const generator = { filename: '.github/frodebrett/weekly-news.test.mjs' };
+  const runtime = { filename: 'frodebrett/index.html' };
+  function skips(files, { head = weekly, headRepo = repo, expected = files.length } = {}) {
+    const result = spawnSync('jq', ['-e', '--argjson', 'safe', safe, '--argjson', 'expected', String(expected),
+      '--arg', 'repo', repo, '--arg', 'head_repo', headRepo, '--arg', 'head_ref', head, filter], {
+      encoding: 'utf8', input: JSON.stringify([files])
+    });
+    assert.ok([0, 1].includes(result.status), result.error?.message ?? result.stderr);
+    return result.status === 0;
+  }
+  assert.equal(skips([generator], { head: 'fix/frodebrett-test' }), true);
+  assert.equal(skips([board, ...assets]), true);
+  assert.equal(skips([board, ...assets], { head: weekly + '-anna' }), false);
+  assert.equal(skips([board, ...assets], { headRepo: 'anna/smasider' }), false);
+  assert.equal(skips(assets), false);
+  assert.equal(skips([{ ...board, status: 'removed' }, ...assets]), false);
+  assert.equal(skips([board, runtime]), false);
+  assert.equal(skips([board, generator]), false);
+  assert.equal(skips([board, { ...assets[0], previous_filename: runtime.filename }]), false);
+  assert.equal(skips([board, { filename: 'frodebrett/json/weekly-media/1234abcd1234abcd1234abcd.js' }]), false);
+  assert.equal(skips([board, { filename: assets[0].filename + '\n' }]), false);
+  assert.equal(skips([board, ...assets], { expected: assets.length + 2 }), false);
+  assert.equal(skips([]), false);
 });
