@@ -19,24 +19,39 @@ jobs:
     outputs:
       skip_azure: ${{ steps.scope.outputs.skip_azure }}
     steps:
-      - name: Identify generator-only changes
+      - name: Identify generator-only or weekly quiz changes
         id: scope
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
-          # Keep Azure previews for runtime, quiz data, mixed and unknown changes.
-          # Only an exact, complete generator-only file list can skip deployment.
+          # The dedicated Frødebrett site handles generated weekly quiz review.
+          # Keep production previews for all other runtime, mixed or unknown changes.
           safe_paths='[".github/frodebrett/README.md",".github/frodebrett/news-images.mjs",".github/frodebrett/news-research.mjs",".github/frodebrett/news-review.mjs",".github/frodebrett/weekly-news-prompt.md",".github/frodebrett/weekly-news.mjs",".github/frodebrett/weekly-news.schema.json",".github/frodebrett/weekly-news.test.mjs",".github/workflows/frodebrett-weekly-news.yml",".github/workflows/azure-static-web-apps-icy-water-0487ac303.yml",".github/workflows/frodebrett-tests.yml"]'
           if files=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100") &&
             live_head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .head.sha) &&
             [[ "$live_head" == "$PR_HEAD_SHA" ]] &&
-            jq -e --argjson safe "$safe_paths" --argjson expected "$CHANGED_FILES" '
-              add | length == $expected and length > 0 and all(.[];
-                (.filename as $name | $safe | index($name) != null) and
-                (.previous_filename as $old | $old == null or ($safe | index($old) != null)))
+            jq -e --argjson safe "$safe_paths" --argjson expected "$CHANGED_FILES" \
+              --arg repo "$GITHUB_REPOSITORY" --arg head_repo "$PR_HEAD_REPO" --arg head_ref "$PR_HEAD_REF" '
+              def generated_quiz_path:
+                test("^frodebrett/json/(weekly-news\\.json|weekly-archive/(index|[0-9]{4}-[0-9]{2}-[0-9]{2})\\.json|weekly-daily/[0-9]{4}-[0-9]{2}-[0-9]{2}\\.json|weekly-media/[0-9a-f]{24}\\.(jpg|png|webp))\\z");
+              def generator_path($paths): . as $name | $paths | index($name) != null;
+              def allowed_generator_file($paths):
+                (.filename | generator_path($paths)) and
+                (.previous_filename | . == null or generator_path($paths));
+              def allowed_quiz_file:
+                (.filename | generated_quiz_path) and
+                (.previous_filename | . == null or generated_quiz_path);
+              add | length == $expected and length > 0 and (
+                all(.[]; allowed_generator_file($safe)) or (
+                  $head_repo == $repo and
+                  ($head_ref | test("^feat/frodebrett-veke-[0-9]{4}-[0-9]{2}-[0-9]{2}\\z")) and
+                  any(.[]; .filename == "frodebrett/json/weekly-news.json" and .status != "removed") and
+                  all(.[]; allowed_quiz_file)))
             ' <<< "$files" >/dev/null; then
             echo 'skip_azure=true' >> "$GITHUB_OUTPUT"
           else
