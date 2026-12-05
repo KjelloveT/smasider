@@ -10,8 +10,45 @@ on:
       - main
 
 jobs:
+  preview_scope:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    name: Decide if Azure preview is needed
+    permissions:
+      pull-requests: read
+    outputs:
+      skip_azure: ${{ steps.scope.outputs.skip_azure }}
+    steps:
+      - name: Identify generator-only changes
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Keep Azure previews for runtime, quiz data, mixed and unknown changes.
+          # Only an exact, complete generator-only file list can skip deployment.
+          safe_paths='[".github/frodebrett/README.md",".github/frodebrett/news-images.mjs",".github/frodebrett/news-research.mjs",".github/frodebrett/news-review.mjs",".github/frodebrett/weekly-news-prompt.md",".github/frodebrett/weekly-news.mjs",".github/frodebrett/weekly-news.schema.json",".github/frodebrett/weekly-news.test.mjs",".github/workflows/frodebrett-weekly-news.yml",".github/workflows/azure-static-web-apps-icy-water-0487ac303.yml",".github/workflows/frodebrett-tests.yml"]'
+          if files=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100") &&
+            live_head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .head.sha) &&
+            [[ "$live_head" == "$PR_HEAD_SHA" ]] &&
+            jq -e --argjson safe "$safe_paths" --argjson expected "$CHANGED_FILES" '
+              add | length == $expected and length > 0 and all(.[];
+                (.filename as $name | $safe | index($name) != null) and
+                (.previous_filename as $old | $old == null or ($safe | index($old) != null)))
+            ' <<< "$files" >/dev/null; then
+            echo 'skip_azure=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'skip_azure=false' >> "$GITHUB_OUTPUT"
+          fi
+
   build_and_deploy_job:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    needs: preview_scope
+    if: >-
+      always() && !cancelled() && (github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && github.event.action != 'closed' &&
+       needs.preview_scope.outputs.skip_azure != 'true'))
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     permissions:

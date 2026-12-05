@@ -3,9 +3,9 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { newsPeriod, validateDraft, attachSources, archivePrevious, buildQuiz, reviewEmail } from './weekly-news.mjs';
+import { newsPeriod, validateDraft, attachSources, archivePrevious, buildQuiz, checkBoardImages, reviewEmail } from './weekly-news.mjs';
 import { supernyttTopics } from './supernytt.mjs';
-import { readResearch } from './news-research.mjs';
+import { applyEventGroups, readResearch } from './news-research.mjs';
 import { licensedImage, publisherImage, storeWeeklyImages, weeklyImageFile } from './news-images.mjs';
 import { quizQuestions, reviewImages } from './news-review.mjs';
 import { addReviewedPhoto } from './add-reviewed-photo.mjs';
@@ -175,7 +175,7 @@ test('utkastet får lenkje, dato og biletkreditt frå den valde kjelda', () => {
 
 test('store konfliktsaker er tillatne og grensene for småsaker og gjentaking gjeld heile brettet', () => {
   const draft = exampleDraft();
-  const [first, second, third] = draft.categories[0].questions;
+  const [first, second] = draft.categories[0].questions;
   first.source.title = 'Ny runde med forhandlingar om krigen';
   first.question = 'I kva land fann våpenkvilesamtalane om krigen stad?';
   first.source.importance = second.source.importance = 'minor';
@@ -183,8 +183,62 @@ test('store konfliktsaker er tillatne og grensene for småsaker og gjentaking gj
   draft.final.entry.source.importance = 'minor';
   assert.throws(() => validateDraft(draft, period), /høgst to småsaker/);
   draft.final.entry.source.importance = 'major';
-  second.source.story = third.source.story = first.source.story;
-  assert.throws(() => validateDraft(draft, period), /Meir enn to spørsmål frå same hending/);
+  draft.final.entry.source.story = first.source.story;
+  assert.throws(() => validateDraft(draft, period), /Meir enn eitt spørsmål frå same hending/);
+  draft.final.entry.source.story = 'ny-kode';
+  draft.final.entry.source.url = first.source.url + '?utm_source=test';
+  assert.throws(() => validateDraft(draft, period), /Meir enn eitt spørsmål frå same hending/);
+});
+
+test('grupperer same hending på tvers av ulike sakskodar og tek vare på kjeldene', () => {
+  const draft = exampleDraft();
+  const items = [...draft.categories.flatMap(category => category.questions), draft.final.entry];
+  const sources = items.map(({ source }, index) => ({ ...source, id: 'kjelde-' + index }));
+  const groups = sources.slice(1, -1).map(({ id }) => [id]);
+  groups.push([sources[0].id, sources.at(-1).id]);
+  const grouped = applyEventGroups(sources, groups);
+  assert.equal(grouped[0].story, grouped.at(-1).story);
+  assert.equal(grouped.at(-1).url, sources.at(-1).url);
+  items.forEach((item, index) => { item.sourceId = sources[index].id; });
+  assert.throws(() => validateDraft(attachSources(draft, grouped), period, grouped), /Meir enn eitt spørsmål frå same hending/);
+  assert.throws(() => applyEventGroups(sources, groups.slice(1)), /manglar kjelder/);
+  assert.throws(() => applyEventGroups(sources, [...groups, [sources[0].id]]), /gjenteken kjelde/);
+});
+
+test('biletkravet tel berre brettet og krev minst elleve kjeldefoto og høgst fire illustrasjonar', () => {
+  function quiz(press, illustrations) {
+    const image = (index, illustration) => ({
+      image: 'json/weekly-media/' + String(index).padStart(24, '0') + '.png',
+      imageCredit: illustration ? { license: 'CC BY 4.0', illustration: true } : { license: 'Pressefoto' }
+    });
+    const questions = Array.from({ length: press + illustrations }, (_, i) => image(i, i >= press));
+    return { categories: [{ questions }], final: image(99, false) };
+  }
+  assert.deepEqual(checkBoardImages(quiz(11, 4)), { total: 15, press: 11, illustrations: 4 });
+  assert.deepEqual(checkBoardImages(quiz(15, 0)), { total: 15, press: 15, illustrations: 0 });
+  assert.throws(() => checkBoardImages(quiz(10, 4)), /Fann 14 bilete/);
+  assert.throws(() => checkBoardImages(quiz(6, 19)), /6 kjeldefoto og 19 illustrasjonar/);
+  assert.throws(() => checkBoardImages(quiz(12, 5)), /12 kjeldefoto og 5 illustrasjonar/);
+});
+
+test('vel kjeldefoto før reservebilete og stoppar ved fire illustrasjonar', async () => {
+  const draft = exampleDraft();
+  const items = draft.categories.flatMap(category => category.questions);
+  for (const [i, item] of items.entries()) {
+    item.imageAlt = 'Ein open plass';
+    item.imageSearch = 'open place ' + i;
+    if (i < 11) item.pressPhoto = { url: item.source.url, description: 'Ein open plass', credit: 'Foto Eigar' };
+  }
+  const makePhoto = (key, license) => ({
+    image: 'json/weekly-media/' + String(key).padStart(24, '0') + '.png',
+    imageCredit: { title: 'Open plass', license }
+  });
+  let lookup = 0;
+  const board = await buildQuiz(draft, period, () => assert.fail('Inga Commons-lenkje'),
+    source => makePhoto(source.url.split('/').at(-1), 'Pressefoto'),
+    () => makePhoto(100 + ++lookup, 'CC BY 4.0'));
+  assert.equal(lookup, 4);
+  assert.deepEqual(checkBoardImages(board.quiz), { total: 15, press: 11, illustrations: 4 });
 });
 
 test('berre eit bilete med kjent Wikimedia-kjelde, opphav og støtta lisens blir lagt inn', async () => {
