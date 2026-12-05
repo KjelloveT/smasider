@@ -1,0 +1,119 @@
+{
+  "app": "dagens-utfordring",
+  "version": 1,
+  "week": "2026-12-07",
+  "questions": {
+    "2026-12-07": {
+      "question": "Kven utlikna for Noreg etter pause i VM-kvalifiseringskampen mot Wales?",
+      "answer": "Caroline Graham-Hansen",
+      "options": [
+        "Caroline Graham-Hansen",
+        "Signe Gaupset",
+        "Ada Hegerberg",
+        "Guro Reiten"
+      ],
+      "source": {
+        "title": "Sykdomsdrama for matchvinneren: – Fikk litt smertestillende før kamp",
+        "publisher": "VG",
+        "url": "https://www.vg.no/sport/i/vkAkXV/norge-slo-tilbake-etter-historisk-kalddusj",
+        "published": "2026-12-01"
+      }
+    },
+    "2026-12-08": {
+      "question": "Kva dato i februar skal MGP-finalen i 2027 haldast?",
+      "answer": "13. februar",
+      "options": [
+        "13. februar",
+        "6. februar",
+        "20. februar",
+        "27. februar"
+      ],
+      "source": {
+        "title": "Nye «MGP»-programledere: – Svarte før de offisielt hadde spurt",
+        "publisher": "VG",
+        "url": "https://www.vg.no/rampelys/i/oMALMa/disse-tre-skal-lede-mgp-finalen",
+        "published": "2026-11-30"
+      }
+    },
+    "2026-12-09": {
+      "question": "Kva konsoll er Petit Planet planlagt for i 2027?",
+      "answer": "Switch 2",
+      "options": [
+        "Switch 2",
+        "PlayStation 5",
+        "Xbox Series X",
+        "Xbox Series S"
+      ],
+      "source": {
+        "title": "Petit Planet Launches For Free Today on Mobile and PC; Switch 2 Coming Later",
+        "publisher": "Insider Gaming",
+        "url": "https://insider-gaming.com/petit-planet-launches-for-free-today-pc-mobile/",
+        "published": "2026-12-04"
+      }
+    },
+    "2026-12-10": {
+      "question": "Kva heitte den fyrste store innhaldsoppdateringa til Subnautica 2?",
+      "answer": "Tar Trek",
+      "options": [
+        "Tar Trek",
+        "Deep Current",
+        "Reef Run",
+        "Delta Dive"
+      ],
+      "source": {
+        "title": "Subnautica 2 Early Access 2.0 - Tar Trek Update",
+        "publisher": "SteamDB",
+        "url": "https://steamdb.info/patchnotes/26494769/",
+        "published": "2026-12-01"
+      }
+    },
+    "2026-12-11": {
+      "question": "Kva år skal Europa Clipper etter planen kome fram til Jupiter?",
+      "answer": "2030",
+      "options": [
+        "2030",
+        "2028",
+        "2029",
+        "2031"
+      ],
+      "source": {
+        "title": "NASA's Europa Clipper buzzes Earth on its way to Jupiter and its icy moon",
+        "publisher": "Associated Press / ABC News",
+        "url": "https://abcnews.com/Technology/wireStory/nasas-europa-clipper-buzzes-earth-jupiter-icy-moon-138646184",
+        "published": "2026-12-03"
+      }
+    },
+    "2026-12-12": {
+      "question": "Kor mange mål leidde Noreg med til pause i EM-opninga mot Romania?",
+      "answer": "7 mål",
+      "options": [
+        "7 mål",
+        "5 mål",
+        "6 mål",
+        "8 mål"
+      ],
+      "source": {
+        "title": "Håndballjentene rotet bort stor ledelse mot Romania – slet seg til dramatisk åpningsseier i EM",
+        "publisher": "Radio Haugaland / NTB",
+        "url": "https://radioh.no/handballjentene-rotet-bort-stor-ledelse-mot-romania-slet-seg-til-dramatisk-apningsseier-i-em/",
+        "published": "2026-12-04"
+      }
+    },
+    "2026-12-13": {
+      "question": "Kva by var med på å forme korleis elevar kan få hjelp gjennom det nye skuletiltaket i Bangsamoro?",
+      "answer": "Cotabato",
+      "options": [
+        "Cotabato",
+        "Davao",
+        "Marawi",
+        "Zamboanga"
+      ],
+      "source": {
+        "title": "MBHTE, UNICEF strengthen partnership to make Bangsamoro schools safer for children",
+        "publisher": "UNICEF Filippinane",
+        "url": "https://www.unicef.org/philippines/press-releases/mbhte-unicef-strengthen-partnership-make-bangsamoro-schools-safer-children",
+        "published": "2026-12-02"
+      }
+    }
+  }
+}
