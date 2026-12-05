@@ -1,6 +1,902 @@
 {
   "app": "frodebrett",
   "version": 1,
-  "period": null,
-  "quiz": null
+  "period": {
+    "edition": "2026-12-05",
+    "from": "2026-11-28",
+    "through": "2026-12-04"
+  },
+  "quiz": {
+    "title": "Vekas nyheitsfrøde · 28. nov.–4. des. 2026",
+    "categories": [
+      {
+        "name": "Idrett og kultur",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kva lag møtte dei norske handballjentene i opningskampen i EM?",
+            "answer": "Romania",
+            "options": [
+              "Ungarn",
+              "Romania",
+              "Polen",
+              "Kroatia"
+            ],
+            "source": {
+              "title": "Håndballjentene rotet bort stor ledelse mot Romania – slet seg til dramatisk åpningsseier i EM",
+              "publisher": "Radio Haugaland / NTB",
+              "url": "https://radioh.no/handballjentene-rotet-bort-stor-ledelse-mot-romania-slet-seg-til-dramatisk-apningsseier-i-em/",
+              "published": "2026-12-04",
+              "story": "handball-noreg-romania",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/1d98a033fc774c210848b950.jpg",
+            "imageAlt": "Henny Ella Reistad under EM-opninga.",
+            "imageCredit": {
+              "title": "Henny Ella Reistad under EM-opninga.",
+              "author": "Beate Oma Dahle / NTB",
+              "publisher": "Radio Haugaland / NTB",
+              "source": "https://radioh.no/handballjentene-rotet-bort-stor-ledelse-mot-romania-slet-seg-til-dramatisk-apningsseier-i-em/",
+              "imageUrl": "https://radioh.no/wp-content/uploads/2026/12/ntb-1301311-cXr67t6esIg-925-925x600.jpg",
+              "license": "Pressefoto",
+              "preserved": true
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kvar i Oslo opna dei marokkanske kulturdagane med handverksmarknad?",
+            "answer": "Østbanehallen",
+            "options": [
+              "Mathallen",
+              "Østbanehallen",
+              "Deichman Bjørvika",
+              "Oslo Spektrum"
+            ],
+            "source": {
+              "title": "Marokkansk håndverksutstilling og marked kommer til Østbanehallen fra 4. til 12. desember",
+              "publisher": "Dansk Marokkansk Råd",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/19158337/marokkansk-handverksutstilling-og-marked-kommer-til-ostbanehallen-fra-4-til-12-desember?lang=no&publisherId=17855485",
+              "published": "2026-11-30",
+              "story": "marokkansk-handverk-oslo",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kva musikal vart avlyst då selskapet bak framsyninga på Chateau Neuf melde oppbod?",
+            "answer": "Chicago",
+            "options": [
+              "Chicago",
+              "Cats",
+              "Cabaret",
+              "Annie"
+            ],
+            "source": {
+              "title": "Underholdningsselskap konkurs: «Chicago» avlyses",
+              "publisher": "Dagsavisen / NTB",
+              "url": "https://www.dagsavisen.no/kultur/underholdningsselskap-konkurs-chicago-avlyses/10668183",
+              "published": "2026-12-04",
+              "story": "chicago-avlyst",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/d6daaacfcf1e4190f82c0fc9.jpg",
+            "imageAlt": "Ein av skodespelarane frå framsyninga.",
+            "imageCredit": {
+              "title": "Ein av skodespelarane frå framsyninga.",
+              "author": "Heiko Junge / NTB",
+              "publisher": "Dagsavisen / NTB",
+              "source": "https://www.dagsavisen.no/kultur/underholdningsselskap-konkurs-chicago-avlyses/10668183",
+              "imageUrl": "https://image.dagsavisen.no/10668182.jpg?imageId=10668182&panox=0&panoy=0&panow=0&panoh=0&width=1200&height=683",
+              "license": "Pressefoto"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva distanse vann Merel Conijn då ho tok sin fyrste individuelle verdscupsiger på skeiser?",
+            "answer": "5000 meter",
+            "options": [
+              "5000 meter",
+              "1500 meter",
+              "3000 meter",
+              "4000 meter"
+            ],
+            "source": {
+              "title": "Merel Conijn tok sin første individuelle verdenscupseier",
+              "publisher": "Amoledo Norge",
+              "url": "https://amoledo.com/nb/news/104565-6334-merel-conijn-tok-sin-forste-individuelle-verdenscupseier",
+              "published": "2026-12-04",
+              "story": "conijn-fyrste-verdscupsiger",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kor mange barn og unge deltok på fotballskulen til IL Holeværingen, som denne veka vann ein nasjonal pris?",
+            "answer": "180",
+            "options": [
+              "180",
+              "200",
+              "140",
+              "160"
+            ],
+            "source": {
+              "title": "IL Holeværingen kåret til Årets TINE Fotballskole: - En ære",
+              "publisher": "Norges Fotballforbund",
+              "url": "https://cms12.supporterklubben.no/barn-og-ungdom/tine-fotballskole/2026/il-holevaringen-karet-til-arets-tine-fotballskole/",
+              "published": "2026-11-30",
+              "story": "arets-fotballskole",
+              "importance": "minor"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kvar skal MGP-finalen i 2027 haldast, ifølgje kunngjeringa om dei nye programleiarane?",
+            "answer": "Oslo Spektrum",
+            "options": [
+              "Drammenshallen",
+              "Håkons Hall",
+              "Oslo Spektrum",
+              "Unity Arena"
+            ],
+            "source": {
+              "title": "Nye «MGP»-programledere: – Svarte før de offisielt hadde spurt",
+              "publisher": "VG",
+              "url": "https://www.vg.no/rampelys/i/oMALMa/disse-tre-skal-lede-mgp-finalen",
+              "published": "2026-11-30",
+              "story": "mgp-programleiarar",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/eb450f1a8ec9de0ecd81be80.jpg",
+            "imageAlt": "Dei tre programleiarane for MGP-finalen.",
+            "imageCredit": {
+              "title": "Dei tre programleiarane for MGP-finalen.",
+              "author": "Celina Øier/NRK",
+              "publisher": "VG",
+              "source": "https://www.vg.no/rampelys/i/oMALMa/disse-tre-skal-lede-mgp-finalen",
+              "imageUrl": "https://akamai.vgc.no/v2/images/8fab1b63-8f64-364f-9705-1338bace7798?format=auto&w=1080&s=74894d2f4beef0ca6152bfd72edf4b2eb1c5f534",
+              "license": "Pressefoto",
+              "preserved": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Spel og teknologi",
+        "questions": [
+          {
+            "points": 100,
+            "question": "I tillegg til PC, kva vart Petit Planet lansert for denne veka?",
+            "answer": "Mobil",
+            "options": [
+              "PS5",
+              "Mobil",
+              "Xbox",
+              "Switch"
+            ],
+            "source": {
+              "title": "Petit Planet Launches For Free Today on Mobile and PC; Switch 2 Coming Later",
+              "publisher": "Insider Gaming",
+              "url": "https://insider-gaming.com/petit-planet-launches-for-free-today-pc-mobile/",
+              "published": "2026-12-04",
+              "story": "petit-planet-lansering",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/1c25d0881764bf4b17ee2ec7.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. Dual monitor setup in a gaming room with keyboard and mouse in focus",
+            "imageCredit": {
+              "title": "Dual monitor setup in a gaming room with keyboard and mouse in focus.jpg",
+              "author": "Shixart1985",
+              "source": "https://commons.wikimedia.org/wiki/File:Dual_monitor_setup_in_a_gaming_room_with_keyboard_and_mouse_in_focus.jpg",
+              "license": "CC BY 2.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+              "illustration": true
+            }
+          },
+          {
+            "points": 200,
+            "question": "Tar Trek-oppdateringa til Subnautica 2 opna eit nytt område. Kva heiter det?",
+            "answer": "Tar Delta",
+            "options": [
+              "Tar Delta",
+              "Tar Reef",
+              "Tar Basin",
+              "Tar Trench"
+            ],
+            "source": {
+              "title": "Subnautica 2 Early Access 2.0 - Tar Trek Update",
+              "publisher": "SteamDB",
+              "url": "https://steamdb.info/patchnotes/26494769/",
+              "published": "2026-12-01",
+              "story": "subnautica-tar-trek",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "BMW, Siemens og Mistral AI kunngjorde eit samarbeid om kunstig intelligens. Kva skal modellane deira hjelpe til med å utforme?",
+            "answer": "Bilar",
+            "options": [
+              "Bilar",
+              "Skip",
+              "Fly",
+              "Tog"
+            ],
+            "source": {
+              "title": "France promotes a 'European AI team' to counter US and Chinese dominance",
+              "publisher": "Le Monde",
+              "url": "https://www.lemonde.fr/en/economy/article/2026/12/03/france-promotes-a-european-ai-team-to-counter-us-and-chinese-dominance_6793877_19.html",
+              "published": "2026-12-03",
+              "story": "europeisk-ki-samarbeid",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/0a2b1f6c9d4c8288b56e5a9a.jpg",
+            "imageAlt": "Fire deltakarar under arbeidsmøtet om kunstig intelligens i Paris.",
+            "imageCredit": {
+              "title": "Fire deltakarar under arbeidsmøtet om kunstig intelligens i Paris.",
+              "author": "LUDOVIC MARIN / LUDOVIC MARIN/POOL AFP VIA AP",
+              "publisher": "Le Monde",
+              "source": "https://www.lemonde.fr/en/economy/article/2026/12/03/france-promotes-a-european-ai-team-to-counter-us-and-chinese-dominance_6793877_19.html",
+              "imageUrl": "https://img.lemde.fr/2026/12/02/1/0/8192/5461/1440/960/60/0/667e473_ftp-1-dm4xston3j4e-4e155100e666423e9a9fafca325c10dd-0-50858952c5724393b7089fd7bb4ebeb9.jpg",
+              "license": "Pressefoto",
+              "preserved": true
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva av desse konsollane fekk den nye utgåva Rayman Legends Retold 3. desember?",
+            "answer": "Switch 2",
+            "options": [
+              "Wii U",
+              "PS Vita",
+              "Nintendo 3DS",
+              "Switch 2"
+            ],
+            "source": {
+              "title": "Rayman Legends Retold for Nintendo Switch 2",
+              "publisher": "Nintendo",
+              "url": "https://www.nintendo.com/us/store/products/rayman-legends-retold-switch-2/",
+              "published": "2026-12-03",
+              "story": "rayman-legends-retold",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kven er den andre monstertrenaren ved sida av Bianca i det nye Dragon Quest Monsters-spelet?",
+            "answer": "Nera",
+            "options": [
+              "Veronica",
+              "Erik",
+              "Nera",
+              "Jade"
+            ],
+            "source": {
+              "title": "DRAGON QUEST MONSTERS: The Withered World",
+              "publisher": "Nintendo / Square Enix",
+              "url": "https://www.nintendo.com/us/store/products/dragon-quest-monsters-the-withered-world-switch/",
+              "published": "2026-12-03",
+              "story": "dragon-quest-withered-world",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva vil NASA dempe med prøveflyet X-59 når det flyg fortare enn lyden?",
+            "answer": "Lydsmellet",
+            "options": [
+              "Lysblinket",
+              "Lydsmellet",
+              "Radioforstyrringa",
+              "Varmetapet"
+            ],
+            "source": {
+              "title": "NASA X-59 Explainer: Science Behind X-59’s Quiet Supersonic Shape",
+              "publisher": "NASA",
+              "url": "https://www.nasa.gov/blogs/quesst/2026/12/03/nasa-x-59-explainer-science-behind-x-59s-quiet-supersonic-shape/",
+              "published": "2026-12-03",
+              "story": "nasa-x59-stille-fly",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/2f9be110345dda69c7e44943.jpg",
+            "imageAlt": "Foto frå ein vindtunneltest med ein flymodell.",
+            "imageCredit": {
+              "title": "Foto frå ein vindtunneltest med ein flymodell.",
+              "author": "NASA",
+              "publisher": "NASA",
+              "source": "https://www.nasa.gov/blogs/quesst/2026/12/03/nasa-x-59-explainer-science-behind-x-59s-quiet-supersonic-shape/",
+              "imageUrl": "https://images-assets.nasa.gov/image/GRC-2021-C-03367/GRC-2021-C-03367~large.jpg",
+              "license": "Pressefoto"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ute i verda",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kor mange representantar røysta ja då den svenske Riksdagen godkjende Ulf Kristersson som statsminister?",
+            "answer": "127",
+            "options": [
+              "63",
+              "127",
+              "158",
+              "175"
+            ],
+            "source": {
+              "title": "Sweden’s parliament hands Kristersson a new term after the Center Party switches sides",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/sweden-government-4f34d81527cdd5419b84eca32bc09f17",
+              "published": "2026-11-30",
+              "story": "statsminister-sverige",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/9ac9475a72dd804bee9dda79.jpg",
+            "imageAlt": "Representantar i den svenske Riksdagen.",
+            "imageCredit": {
+              "title": "Representantar i den svenske Riksdagen.",
+              "author": "Christine Olsson/TT News Agency via AP",
+              "publisher": "Associated Press",
+              "source": "https://apnews.com/article/sweden-government-4f34d81527cdd5419b84eca32bc09f17",
+              "imageUrl": "https://dims.apnews.com/dims4/default/6c945ab/2147483647/strip/true/crop/8256x5504+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fbf%2F10%2F5f4f09458f962ef8853a0fe58736%2F43d9bee7e3ba4265813b6dcaa63af91c",
+              "license": "Pressefoto"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva land drog Nord-Koreas leiar på statsbesøk til denne veka?",
+            "answer": "Kina",
+            "options": [
+              "Kina",
+              "Russland",
+              "Mongolia",
+              "Vietnam"
+            ],
+            "source": {
+              "title": "North Korean leader’s visit to China is his latest bid to expand regional influence",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/north-korea-china-kim-xi-diplomacy-0a0ccbe7ca3e66bbf68f5d5aa83c35e7",
+              "published": "2026-12-01",
+              "story": "kina-nordkorea-besok",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Estland varsla at dei siste opne grenseovergangane for reisande til eitt naboland skulle stengje 1. desember. Kva land gjaldt det?",
+            "answer": "Russland",
+            "options": [
+              "Finland",
+              "Latvia",
+              "Sverige",
+              "Russland"
+            ],
+            "source": {
+              "title": "Mor og datter splittes av stengt grense mot Russland",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/KL3Q4M/mor-og-datter-splittes-av-stengt-grense-mot-russland",
+              "published": "2026-11-29",
+              "story": "estland-russland-grense",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva land ligg Bangsamoro-regionen i, der UNICEF var med på å lansere eit tiltak for tryggare skular?",
+            "answer": "Filippinane",
+            "options": [
+              "Vietnam",
+              "Filippinane",
+              "Indonesia",
+              "Malaysia"
+            ],
+            "source": {
+              "title": "MBHTE, UNICEF strengthen partnership to make Bangsamoro schools safer for children",
+              "publisher": "UNICEF Filippinane",
+              "url": "https://www.unicef.org/philippines/press-releases/mbhte-unicef-strengthen-partnership-make-bangsamoro-schools-safer-children",
+              "published": "2026-12-02",
+              "story": "tryggare-skular-filippinane",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kva parti fekk flest plassar i det spanske parlamentsvalet 29. november?",
+            "answer": "Folkepartiet",
+            "options": [
+              "Sosialistpartiet",
+              "Vox",
+              "Folkepartiet",
+              "Sumar"
+            ],
+            "source": {
+              "title": "Spanish conservatives' election victory paves way for far-right Vox to enter government",
+              "publisher": "Le Monde",
+              "url": "https://www.lemonde.fr/en/international/article/2026/11/30/spanish-conservatives-election-victory-paves-the-way-for-far-right-vox-to-enter-power_6791743_4.html",
+              "published": "2026-11-30",
+              "story": "val-spania",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/848212642fa0e2d15b863e47.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. Congreso de los Diputados - Madrid 03",
+            "imageCredit": {
+              "title": "Congreso de los Diputados - Madrid 03.jpg",
+              "author": "Javier Perez Montes",
+              "source": "https://commons.wikimedia.org/wiki/File:Congreso_de_los_Diputados_-_Madrid_03.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "illustration": true
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva land kom FN-ambassadøren frå som lova å leggje til rette for samtalar om valet av ein ny generalsekretær?",
+            "answer": "Liberia",
+            "options": [
+              "Ghana",
+              "Liberia",
+              "Sierra Leone",
+              "Senegal"
+            ],
+            "source": {
+              "title": "UN still hasn't agreed on its next secretary-general as Dec. 31 deadline nears",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/un-secretary-general-security-council-guterres-b842a4f55059c60a5853507c109ad259",
+              "published": "2026-12-04",
+              "story": "fn-ny-leiar",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/4207c1b71c4901c0d7cbe7cf.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. UN Security Council Nov 16 2023",
+            "imageCredit": {
+              "title": "UN Security Council Nov 16 2023.jpg",
+              "author": "Wikiweeki",
+              "source": "https://commons.wikimedia.org/wiki/File:UN_Security_Council_Nov_16_2023.jpg",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+              "illustration": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Kvardag og samfunn",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Restaurantar i Oslo åtvara gjestene mot falske meldingar om bordbestilling. Kva bad meldingane gjestene om å gjere?",
+            "answer": "Betale påførehands",
+            "options": [
+              "Velje meny",
+              "Endre tidspunkt",
+              "Byte bord",
+              "Betale påførehands"
+            ],
+            "source": {
+              "title": "Oslo-restauranter utsatt for datainnbrudd – advarer gjestene",
+              "publisher": "Aftenposten",
+              "url": "https://www.aftenposten.no/oslo/i/0vKkmG/oslo-restauranter-utsatt-for-datainnbrudd-advarer-gjestene",
+              "published": "2026-12-04",
+              "story": "restaurantar-datainnbrudd",
+              "importance": "minor"
+            },
+            "image": "json/weekly-media/9196bf1a943cb07ca7c2bc67.jpg",
+            "imageAlt": "Eit serveringslokale sett frå gata.",
+            "imageCredit": {
+              "title": "Eit serveringslokale sett frå gata.",
+              "author": "Dan P. Neegaard",
+              "publisher": "Aftenposten",
+              "source": "https://www.aftenposten.no/oslo/i/0vKkmG/oslo-restauranter-utsatt-for-datainnbrudd-advarer-gjestene",
+              "imageUrl": "https://premium.vgc.no/v2/images/9abed767-ccc2-3c38-a4f4-988029c01243?fit=crop&format=auto&h=1365&w=2048&s=6dec4552b5a21e6ee4a8de5dfbc0eede84619cd8",
+              "license": "Pressefoto"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva sjukdom melde Verdshelseorganisasjonen 4. desember at framleis spreidde seg i Den demokratiske republikken Kongo?",
+            "answer": "Ebola",
+            "options": [
+              "Ebola",
+              "Kolera",
+              "Denguefeber",
+              "Meslingar"
+            ],
+            "source": {
+              "title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+              "publisher": "Verdshelseorganisasjonen",
+              "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+              "published": "2026-12-04",
+              "story": "ebola-kongo",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/65531e77e64cd3c17da0beaa.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. Laboratory microcentrifuge tubes and pipette tips 02",
+            "imageCredit": {
+              "title": "Laboratory microcentrifuge tubes and pipette tips 02.jpg",
+              "author": "Gannu03",
+              "source": "https://commons.wikimedia.org/wiki/File:Laboratory_microcentrifuge_tubes_and_pipette_tips_02.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "illustration": true
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kor mange skogområde verna regjeringa i Trøndelag og Nordland 4. desember?",
+            "answer": "16",
+            "options": [
+              "16",
+              "12",
+              "18",
+              "24"
+            ],
+            "source": {
+              "title": "Vernar 16 skogområde i Trøndelag og Nordland",
+              "publisher": "Klima- og miljødepartementet",
+              "url": "https://www.regjeringen.no/no/aktuelt/vernar-16-skogomrade-i-trondelag-og-nordland/id3195836/",
+              "published": "2026-12-04",
+              "story": "skogvern-trondelag-nordland",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva prosjekt peika kommunerevisjonen på svakheiter i oppfølginga av i ein ny rapport 4. desember?",
+            "answer": "Fornebubanen",
+            "options": [
+              "Follobanen",
+              "Fornebubanen",
+              "Bybanen",
+              "Ringeriksbanen"
+            ],
+            "source": {
+              "title": "Kommunerevisjonen: Prosjekt til nær 35 milliarder kroner følges opp av én person i byrådsavdelingen",
+              "publisher": "Aftenposten",
+              "url": "https://www.aftenposten.no/oslo/i/Xo8pGo/kommunerevisjonen-prosjekt-til-naer-35-milliarder-kroner-foelges-opp-av-en-person-i-byraadsavdelingen",
+              "published": "2026-12-04",
+              "story": "fornebubanen-rapport",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/0453263c71fc0a4c6f67a29b.jpg",
+            "imageAlt": "Ein stasjon under bygging, sett ovanfrå.",
+            "imageCredit": {
+              "title": "Ein stasjon under bygging, sett ovanfrå.",
+              "author": "Cornelius Poppe / NTB",
+              "publisher": "Aftenposten",
+              "source": "https://www.aftenposten.no/oslo/i/Xo8pGo/kommunerevisjonen-prosjekt-til-naer-35-milliarder-kroner-foelges-opp-av-en-person-i-byraadsavdelingen",
+              "imageUrl": "https://premium.vgc.no/v2/images/00413381-f4e2-3507-9c4d-a97d7de04f2e?fit=crop&format=auto&h=1365&w=2048&s=8da0502bf263cfeaf864ff3c5e8bd0590e3d6626",
+              "license": "Pressefoto"
+            }
+          },
+          {
+            "points": 500,
+            "question": "I kva ukrainsk by arbeidde dei to offentleg tilsette som styresmaktene denne veka sa var mistenkte for å ha teke imot bestikkingar?",
+            "answer": "Kyiv",
+            "options": [
+              "Kharkiv",
+              "Lviv",
+              "Odesa",
+              "Kyiv"
+            ],
+            "source": {
+              "title": "Kyiv officials charged over kickbacks from reconstruction of Russian-damaged facilities, anti-corruption agencies say",
+              "publisher": "The Kyiv Independent",
+              "url": "https://kyivindependent.com/kyiv-officials-charged-over-kickbacks-from-reconstruction-of-russian-damaged-facilities-anti-corruption-agencies-say/",
+              "published": "2026-12-03",
+              "story": "korrupsjon-kyiv",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kven skal få betre høve til å planleggje bruken av togskinnene fram i tid, ifølgje lovframlegget?",
+            "answer": "Bane NOR",
+            "options": [
+              "Vy",
+              "Entur",
+              "Jernbanedirektoratet",
+              "Bane NOR"
+            ],
+            "source": {
+              "title": "Høring: Togskinnene skal brukes bedre",
+              "publisher": "Samferdselsdepartementet",
+              "url": "https://www.regjeringen.no/no/aktuelt/horing-togskinnene-skal-brukes-bedre/id3195685/",
+              "published": "2026-12-03",
+              "story": "norsk-jernbanelov-hoyring",
+              "importance": "major"
+            }
+          }
+        ]
+      },
+      {
+        "name": "snodige nyheiter",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Frå kva land kom sumatratigeren Limba då han vart flytta til Ueno Zoo i Tokyo?",
+            "answer": "Frankrike",
+            "options": [
+              "Tyskland",
+              "Nederland",
+              "Frankrike",
+              "Storbritannia"
+            ],
+            "source": {
+              "title": "Sumatran Tiger have arrived from France",
+              "publisher": "Ueno Zoo",
+              "url": "https://www.tokyo-zoo.net/en/ueno/news/14368/index.html",
+              "published": "2026-12-04",
+              "story": "limba-tiger-ueno",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/2d6364b5adc2d685a9f555c2.jpg",
+            "imageAlt": "Ein sumatratiger i dyreparken.",
+            "imageCredit": {
+              "title": "Ein sumatratiger i dyreparken.",
+              "author": "Tokyo Zoological Park Society / Ueno Zoo",
+              "publisher": "Ueno Zoo",
+              "source": "https://www.tokyo-zoo.net/en/ueno/news/14368/index.html",
+              "imageUrl": "https://www.tokyo-zoo.net/image/ueno/news/14368_01.jpg",
+              "license": "Pressefoto"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva satellitt tok biletet av haustfargane og den tidlege snøen i Japan som NASA viste fram denne veka?",
+            "answer": "Landsat 9",
+            "options": [
+              "Landsat 8",
+              "Landsat 9",
+              "Sentinel-2",
+              "Terra"
+            ],
+            "source": {
+              "title": "Shades of Autumn and Winter in Japan",
+              "publisher": "NASA Earth Observatory",
+              "url": "https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/",
+              "published": "2026-12-02",
+              "story": "nasa-haust-vinter-japan",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/33b9ca962f4e1c6989e145c2.jpg",
+            "imageAlt": "Satellittbilete av fjell, skog og eit snødekt område.",
+            "imageCredit": {
+              "title": "Satellittbilete av fjell, skog og eit snødekt område.",
+              "author": "Lauren Dauphin / NASA Earth Observatory; Landsat-data frå USGS",
+              "publisher": "NASA Earth Observatory",
+              "source": "https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/",
+              "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/shades-of-autumn-and-winter-in-japan/autumnjapan_oli2_20261123_th.jpg?w=1024&h=682&fit=clip",
+              "license": "Pressefoto"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kor mange isbjørnungar fekk isbjørnen Nuno i ein dansk dyrepark, ifølgje meldinga denne veka?",
+            "answer": "Tre",
+            "options": [
+              "Tre",
+              "Éin",
+              "To",
+              "Fire"
+            ],
+            "source": {
+              "title": "Rare polar bear triplets born in Danish zoo",
+              "publisher": "AFP / Phys.org",
+              "url": "https://phys.org/news/2026-12-rare-polar-triplets-born-danish.html",
+              "published": "2026-12-04",
+              "story": "isbjorntrillingar-danmark",
+              "importance": "minor"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva månad i 2027 venta Verdsmeteorologiorganisasjonen at rekordsterke El Niño skulle vare minst til?",
+            "answer": "Mars",
+            "options": [
+              "Mars",
+              "Mai",
+              "Februar",
+              "April"
+            ],
+            "source": {
+              "title": "Record-breaking El Niño set to continue until at least March 2027",
+              "publisher": "Verdsmeteorologiorganisasjonen",
+              "url": "https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027",
+              "published": "2026-12-03",
+              "story": "el-nino-rekord",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kor nær jordoverflata kom Europa Clipper då romsonden passerte jorda denne veka? Svar i kilometer.",
+            "answer": "3200 km",
+            "options": [
+              "3200 km",
+              "2400 km",
+              "5200 km",
+              "4200 km"
+            ],
+            "source": {
+              "title": "NASA's Europa Clipper buzzes Earth on its way to Jupiter and its icy moon",
+              "publisher": "Associated Press / ABC News",
+              "url": "https://abcnews.com/Technology/wireStory/nasas-europa-clipper-buzzes-earth-jupiter-icy-moon-138646184",
+              "published": "2026-12-03",
+              "story": "europa-clipper-jorda",
+              "importance": "major"
+            },
+            "image": "json/weekly-media/2acceab6194e459815e1221f.jpg",
+            "imageAlt": "Jupiters isdekte måne Europa, sett saman av bilete frå romsonden Galileo.",
+            "imageCredit": {
+              "title": "Jupiters isdekte måne Europa, sett saman av bilete frå romsonden Galileo.",
+              "author": "NASA/JPL-Caltech/SETI Institute via AP",
+              "publisher": "Associated Press / ABC News",
+              "source": "https://abcnews.com/Technology/wireStory/nasas-europa-clipper-buzzes-earth-jupiter-icy-moon-138646184",
+              "imageUrl": "https://i.abcnewsfe.com/a/a9f00772-da5e-47f9-9eac-e7f5ab44a928/wirestory_33476f10ab30449e6bba85449be33cf1_16x9.jpg?w=1600",
+              "license": "Pressefoto",
+              "preserved": true
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva heiter sjiraffhannen som San Francisco Zoo ønskte velkomen denne veka?",
+            "answer": "Ja Raffe",
+            "options": [
+              "Langa",
+              "Baraka",
+              "Rafiki",
+              "Ja Raffe"
+            ],
+            "source": {
+              "title": "SF Zoo Welcomes New Animal Residents",
+              "publisher": "San Francisco Zoo & Gardens",
+              "url": "https://www.sfzoo.org/sf-zoo-welcomes-new-animal-residents/",
+              "published": "2026-12-03",
+              "story": "san-francisco-zoo-sjiraff",
+              "importance": "minor"
+            }
+          }
+        ]
+      }
+    ],
+    "final": {
+      "category": "Vegen til fotball-VM",
+      "hint": "Noreg og Wales møttest i Cardiff 1. desember.",
+      "question": "Kven skåra vinnarmålet for Noreg i VM-kvalifiseringskampen mot Wales?",
+      "answer": "Signe Gaupset",
+      "options": [
+        "Signe Gaupset",
+        "Frida Maanum",
+        "Ada Hegerberg",
+        "Guro Reiten"
+      ],
+      "source": {
+        "title": "Sykdomsdrama for matchvinneren: – Fikk litt smertestillende før kamp",
+        "publisher": "VG",
+        "url": "https://www.vg.no/sport/i/vkAkXV/norge-slo-tilbake-etter-historisk-kalddusj",
+        "published": "2026-12-01",
+        "story": "norge-wales-vm",
+        "importance": "major"
+      }
+    }
+  },
+  "dailyWeek": {
+    "app": "dagens-utfordring",
+    "version": 1,
+    "week": "2026-12-07",
+    "questions": {
+      "2026-12-07": {
+        "question": "Kven utlikna for Noreg etter pause i VM-kvalifiseringskampen mot Wales?",
+        "answer": "Caroline Graham-Hansen",
+        "options": [
+          "Caroline Graham-Hansen",
+          "Signe Gaupset",
+          "Ada Hegerberg",
+          "Guro Reiten"
+        ],
+        "source": {
+          "title": "Sykdomsdrama for matchvinneren: – Fikk litt smertestillende før kamp",
+          "publisher": "VG",
+          "url": "https://www.vg.no/sport/i/vkAkXV/norge-slo-tilbake-etter-historisk-kalddusj",
+          "published": "2026-12-01"
+        }
+      },
+      "2026-12-08": {
+        "question": "Kva dato i februar skal MGP-finalen i 2027 haldast?",
+        "answer": "13. februar",
+        "options": [
+          "13. februar",
+          "6. februar",
+          "20. februar",
+          "27. februar"
+        ],
+        "source": {
+          "title": "Nye «MGP»-programledere: – Svarte før de offisielt hadde spurt",
+          "publisher": "VG",
+          "url": "https://www.vg.no/rampelys/i/oMALMa/disse-tre-skal-lede-mgp-finalen",
+          "published": "2026-11-30"
+        }
+      },
+      "2026-12-09": {
+        "question": "Kva konsoll er Petit Planet planlagt for i 2027?",
+        "answer": "Switch 2",
+        "options": [
+          "Switch 2",
+          "PlayStation 5",
+          "Xbox Series X",
+          "Xbox Series S"
+        ],
+        "source": {
+          "title": "Petit Planet Launches For Free Today on Mobile and PC; Switch 2 Coming Later",
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/petit-planet-launches-for-free-today-pc-mobile/",
+          "published": "2026-12-04"
+        }
+      },
+      "2026-12-10": {
+        "question": "Kva heitte den fyrste store innhaldsoppdateringa til Subnautica 2?",
+        "answer": "Tar Trek",
+        "options": [
+          "Tar Trek",
+          "Deep Current",
+          "Reef Run",
+          "Delta Dive"
+        ],
+        "source": {
+          "title": "Subnautica 2 Early Access 2.0 - Tar Trek Update",
+          "publisher": "SteamDB",
+          "url": "https://steamdb.info/patchnotes/26494769/",
+          "published": "2026-12-01"
+        }
+      },
+      "2026-12-11": {
+        "question": "Kva år skal Europa Clipper etter planen kome fram til Jupiter?",
+        "answer": "2030",
+        "options": [
+          "2030",
+          "2028",
+          "2029",
+          "2031"
+        ],
+        "source": {
+          "title": "NASA's Europa Clipper buzzes Earth on its way to Jupiter and its icy moon",
+          "publisher": "Associated Press / ABC News",
+          "url": "https://abcnews.com/Technology/wireStory/nasas-europa-clipper-buzzes-earth-jupiter-icy-moon-138646184",
+          "published": "2026-12-03"
+        }
+      },
+      "2026-12-12": {
+        "question": "Kor mange mål leidde Noreg med til pause i EM-opninga mot Romania?",
+        "answer": "7 mål",
+        "options": [
+          "7 mål",
+          "5 mål",
+          "6 mål",
+          "8 mål"
+        ],
+        "source": {
+          "title": "Håndballjentene rotet bort stor ledelse mot Romania – slet seg til dramatisk åpningsseier i EM",
+          "publisher": "Radio Haugaland / NTB",
+          "url": "https://radioh.no/handballjentene-rotet-bort-stor-ledelse-mot-romania-slet-seg-til-dramatisk-apningsseier-i-em/",
+          "published": "2026-12-04"
+        }
+      },
+      "2026-12-13": {
+        "question": "Kva by var med på å forme korleis elevar kan få hjelp gjennom det nye skuletiltaket i Bangsamoro?",
+        "answer": "Cotabato",
+        "options": [
+          "Cotabato",
+          "Davao",
+          "Marawi",
+          "Zamboanga"
+        ],
+        "source": {
+          "title": "MBHTE, UNICEF strengthen partnership to make Bangsamoro schools safer for children",
+          "publisher": "UNICEF Filippinane",
+          "url": "https://www.unicef.org/philippines/press-releases/mbhte-unicef-strengthen-partnership-make-bangsamoro-schools-safer-children",
+          "published": "2026-12-02"
+        }
+      }
+    }
+  }
 }
