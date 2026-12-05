@@ -2,7 +2,7 @@ name: Frødebrett · Vekas nyheitsfrøde
 
 on:
   schedule:
-    - cron: '15 8 * * 6'
+    - cron: '15 0 * * 6'
       timezone: Europe/Oslo
   workflow_dispatch:
     inputs:

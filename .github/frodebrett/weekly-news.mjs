@@ -9,6 +9,10 @@ import { quizQuestions, reviewEmail, reviewImages } from './news-review.mjs';
 import { packDailyQuestions, writeDailyWeek } from './daily-news.mjs';
 export { reviewEmail } from './news-review.mjs';
 
+const minBoardImages = 15;
+const maxBoardIllustrations = 4;
+const minBoardPressPhotos = minBoardImages - maxBoardIllustrations;
+
 const points = [100, 200, 300, 400, 500, 1000];
 const oddNews = 'snodige nyheiter';
 const quizPath = 'frodebrett/json/weekly-news.json';
@@ -114,7 +118,8 @@ export function validateDraft(draft, period, sources, keepBoardOnDailyError = fa
   }
   const names = new Set();
   const questions = new Set();
-  const storyCounts = new Map();
+  const boardStories = new Set();
+  const boardArticles = new Set();
   const evidence = sources && new Map(sources.map(source => [articleKey(source.url), source]));
   let minorCount = 0;
 
@@ -140,9 +145,12 @@ export function validateDraft(draft, period, sources, keepBoardOnDailyError = fa
       throw Error(context + ' brukar kjeldeopplysningar som manglar i kjeldegrunnlaget.');
     }
     if (daily) return;
-    const count = (storyCounts.get(source.story) ?? 0) + 1;
-    storyCounts.set(source.story, count);
-    if (count > 2) throw Error('Meir enn to spørsmål frå same hending: ' + source.story + '.');
+    const article = articleKey(source.url);
+    if (boardStories.has(source.story) || boardArticles.has(article)) {
+      throw Error('Meir enn eitt spørsmål frå same hending: ' + source.story + '.');
+    }
+    boardStories.add(source.story);
+    boardArticles.add(article);
     if (source.importance === 'minor' && ++minorCount > 2) {
       throw Error('Frøda kan ha høgst to småsaker.');
     }
@@ -190,34 +198,40 @@ export async function buildQuiz(draft, period, loadPhoto = licensedImage, loadPr
   validateDraft(draft, period);
   const items = draftQuestions(draft);
   const photos = new Map();
-  const picturedImages = new Map();
+  const picturedImages = new Set();
 
-  async function getPhoto(item) {
-    let photo;
+  async function getPressPhoto(item) {
     const press = item.pressPhoto;
-    if (publicArticle(press?.url) && safeText(press.description, 200) && !revealsAnswer(press.description, item.answer)) {
-      photo = await loadPressPhoto(item.source, { ...press, credit: safeText(press.credit, 180) ? press.credit : '' });
-    }
-    if (photo || !safeText(item.imageAlt, 160) || revealsAnswer(item.imageAlt, item.answer)) return photo;
-    if (commonsFile(item.imagePage)) photo = await loadPhoto(item.imagePage, item.imageAlt);
+    if (!publicArticle(press?.url) || !safeText(press.description, 200)
+      || !safeText(press.credit, 180) || revealsAnswer(press.description, item.answer)) return null;
+    const photo = await loadPressPhoto(item.source, press);
+    return photo?.imageCredit?.license === 'Pressefoto' && !photo.imageCredit.illustration ? photo : null;
+  }
+
+  function addPhoto(item, photo) {
+    if (!photo || picturedImages.has(photo.image)) return false;
+    picturedImages.add(photo.image);
+    photos.set(item, photo);
+    return true;
+  }
+
+  // Reserve all source photos before choosing illustrations.
+  for (let index = 0; index < items.length; index += 6) {
+    const batch = items.slice(index, index + 6);
+    const results = await Promise.all(batch.map(getPressPhoto));
+    for (const [offset, photo] of results.entries()) addPhoto(batch[offset], photo);
+  }
+
+  let illustrations = 0;
+  for (const item of draft.categories.flatMap(category => category.questions)) {
+    if (illustrations >= maxBoardIllustrations) break;
+    if (photos.has(item) || !safeText(item.imageAlt, 160) || revealsAnswer(item.imageAlt, item.answer)) continue;
+    let photo = commonsFile(item.imagePage) ? await loadPhoto(item.imagePage, item.imageAlt) : null;
     if (!photo && safeText(item.imageSearch, 110) && !revealsAnswer(item.imageSearch, item.answer)) {
       photo = await searchPhoto(item.imageSearch, item.imageAlt);
     }
-    if (photo?.imageCredit?.illustration && revealsAnswer(photo.imageCredit.title, item.answer)) return null;
-    return photo;
-  }
-
-  for (let index = 0; index < items.length; index += 6) {
-    const batch = items.slice(index, index + 6);
-    const results = await Promise.all(batch.map(getPhoto));
-    for (const [offset, photo] of results.entries()) {
-      if (!photo) continue;
-      const item = batch[offset];
-      const prior = picturedImages.get(photo.image);
-      if (prior && prior !== item.source.story) continue;
-      picturedImages.set(photo.image, item.source.story);
-      photos.set(item, photo);
-    }
+    if (!photo?.imageCredit || revealsAnswer(photo.imageCredit.title, item.answer)) continue;
+    if (addPhoto(item, { ...photo, imageCredit: { ...photo.imageCredit, illustration: true } })) illustrations++;
   }
 
   function makeQuestion(item) {
@@ -245,6 +259,18 @@ export async function buildQuiz(draft, period, loadPhoto = licensedImage, loadPr
     },
     ...(draft.daily ? { dailyWeek: packDailyQuestions(period.edition, draft.daily) } : {})
   };
+}
+
+export function checkBoardImages(quiz) {
+  const board = quiz.categories.flatMap(category => category.questions);
+  const images = board.filter(item => weeklyImageFile(item.image));
+  const press = images.filter(item => item.imageCredit?.license === 'Pressefoto' && !item.imageCredit.illustration).length;
+  const illustrations = images.length - press;
+  if (images.length < minBoardImages || press < minBoardPressPhotos || illustrations > maxBoardIllustrations) {
+    throw Error('Frøda treng minst 15 bilete på brettet, av dei minst 11 kjeldefoto og høgst 4 illustrasjonar. Fann '
+      + images.length + ' bilete: ' + press + ' kjeldefoto og ' + illustrations + ' illustrasjonar.');
+  }
+  return { total: images.length, press, illustrations };
 }
 
 function formatPeriod(period) {
@@ -301,11 +327,10 @@ async function run(mode) {
         if (/^\d{1,3}$/.test(WEEKLY_TEST_LABEL ?? '')) board.testLabel = WEEKLY_TEST_LABEL;
       }
       const items = quizQuestions(board.quiz).map(({ item }) => item);
+      const counts = checkBoardImages(board.quiz);
       storeWeeklyImages(items, 'frodebrett');
-      const count = items.slice(0, -1).filter(item => weeklyImageFile(item.image)).length;
-      console.log('Frøda har ' + count + ' brettspørsmål med bilete, av dei '
-        + items.filter(item => item.imageCredit?.license === 'Pressefoto').length + ' pressefoto.');
-      if (count < 15) throw Error('Frøda treng minst 15 brettspørsmål med bilete. Fann ' + count + '.');
+      console.log('Frøda har ' + counts.total + ' brettspørsmål med bilete, av dei '
+        + counts.press + ' kjeldefoto og ' + counts.illustrations + ' illustrasjonar.');
       if (!WEEKLY_TEST_DATE) archivePrevious(readJson(quizPath), 'frodebrett');
       if (!WEEKLY_TEST_DATE && board.dailyWeek) writeDailyWeek(board.dailyWeek, 'frodebrett');
       writeFileSync(quizPath, JSON.stringify(board, null, 2) + '\n');

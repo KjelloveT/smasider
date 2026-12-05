@@ -1,8 +1,8 @@
 # Vekas nyheitsfrøde
 
-GitHub Actions startar Codex laurdag klokka 08.15 norsk tid. Frøda dekkjer sju heile kalenderdøgn frå førre laurdag til og med fredag. Ho har fem kategoriar med seks spørsmål kvar og ein finale, laga for 5.–10. trinn. Den faste kategorien heiter «snodige nyheiter». Kvart spørsmål har fire svaralternativ bak «Vis hint».
+GitHub Actions startar Codex laurdag klokka 00.15 norsk tid. Frøda dekkjer sju heile kalenderdøgn frå førre laurdag til og med fredag. Ho har fem kategoriar med seks spørsmål kvar og ein finale, laga for 5.–10. trinn. Den faste kategorien heiter «snodige nyheiter». Kvart spørsmål har fire svaralternativ bak «Vis hint».
 
-Fem nettsøk finn hovudsaker i Noreg og verda, vurderer kor store dei er og hentar daterte kjelder. Codex får kjeldene og [redaksjonsinstruksen](weekly-news-prompt.md). Valideringa sjekkar fem kategoriar, kjelder, datoperiode, fasitlengd, høgst to spørsmål per hending og høgst to spørsmål frå småsaker på heile brettet. Ein eigen jobb lagar ein PR mot main med quizfila og tilhøyrande biletfiler. E-posten inneheld spørsmåla, fasitane, artikkellenkjene, bileta og PR-lenkja. Redaktøren godkjenner og flettar inn PR-en manuelt.
+Nettsøka finn hovudsaker i Noreg og verda, vurderer kor store dei er og hentar daterte kjelder. Eit eige steg grupperer artiklar om same hending på tvers av søka. Codex får kjeldene og [redaksjonsinstruksen](weekly-news-prompt.md). Valideringa sjekkar fem kategoriar, kjelder, datoperiode, fasitlengd, eitt spørsmål per hending på brettet og i finalen samla og høgst to spørsmål frå småsaker på heile brettet. Ein eigen jobb lagar ein PR mot main med quizfila og tilhøyrande biletfiler. E-posten inneheld spørsmåla, fasitane, artikkellenkjene, bileta og PR-lenkja. Redaktøren godkjenner og flettar inn PR-en manuelt.
 
 ## Aktivering på GitHub
 
@@ -23,9 +23,9 @@ Bruk [Google sitt oppsett for app-passord](https://support.google.com/accounts/a
 
 ## Bilete og godkjenning
 
-Jobben hentar relevante, krediterte pressefoto frå den oppgjevne kjeldeartikkelen når biletet er tilgjengeleg i eit støtta format og innanfor storleiksgrensa. Han kan òg ta inn bilete frå Wikimedia Commons med oppgjeve opphav og støtta open lisens. PR-skildringa viser bileta frå commiten, og e-posten har dei same bileta bygde inn. I spelet kjem kjelde og kreditering fram saman med fasiten.
+Jobben hentar relevante, krediterte pressefoto frå den oppgjevne kjeldeartikkelen når biletet er tilgjengeleg i eit støtta format og innanfor storleiksgrensa. Wikimedia Commons kan gje inntil fire relevante reservebilete, etter at kjeldefotoa er valde. Redaktøren kan leggje inn vurderte bilete manuelt. PR-skildringa viser bileta frå commiten, og e-posten har dei same bileta bygde inn. I spelet kjem kjelde og kreditering fram saman med fasiten.
 
-Minst 15 brettspørsmål må ha nedlasta biletfiler for at jobben skal opprette ein PR og sende e-post. Bruk gjerne eit fritt Wikimedia-illustrasjonsbilete når saka manglar eit eigna pressefoto. GitHub-PR-en og Azure-førehandsvisinga er offentlege. Redaktøren vurderer kvart pressefoto før merge.
+Jobben krev minst 15 bilete på dei 30 rutene, av dei minst 11 kjeldefoto og høgst fire illustrasjonar. Finalebiletet tel ikkje. Er det for få eigna bilete, stoppar jobben med ei tydeleg melding før PR og e-post. GitHub-PR-en og Azure-førehandsvisinga er offentlege. Redaktøren vurderer kvart pressefoto før merge.
 
 Tittel og kort omtale frå Supernytt hjelper nettsøket å prioritere saker for born og ungdom. Fasiten kjem frå daterte artiklar. Når ei ny frøde blir publisert, ligg den førre i arkivet med bileta sine.
 
