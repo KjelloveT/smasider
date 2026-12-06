@@ -1,9 +1,7 @@
 name: Frødebrett · Vekas nyheitsfrøde
 
 on:
-  schedule:
-    - cron: '15 0 * * 6'
-      timezone: Europe/Oslo
+  # Laurdagsutkastet blir laga av Dot; denne jobben er berre manuell reserve.
   workflow_dispatch:
     inputs:
       saturday:
@@ -64,7 +62,7 @@ jobs:
 
   pull-request:
     needs: draft
-    if: needs.draft.outputs.payload != '' && (github.event_name == 'schedule' || inputs.dry_run == false)
+    if: needs.draft.outputs.payload != '' && inputs.dry_run == false
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
