@@ -3,7 +3,7 @@
 
   const { el } = Vy;
   const info = {
-    tidvis: { pace: 12, additionalPace: 6, skip: 30, help: 'Les av urskiva og vel rett klokkeslett blant dei fire alternativa.' },
+    tidvis: { pace: 12, additionalPace: 6, skip: 30, help: 'Sjå på urskiva og vel klokkeslettet ho viser.' },
     ordaklok: { pace: 25, skip: 50, help: 'Skriv det engelske ordet. Du ser med ein gong om kvar bokstav er rett.' },
     duldord: { pace: 43, skip: 70, help: 'Bruk fargane i dei fire gjetta til å finne ordet. Skriv inn bokstavane i den siste rada.' },
     ordsmia: { pace: 32, additionalPace: 22, skip: 55, help: 'Bokstavane står i uorden. Bruk alle bokstavane til å finne og skrive ordet.' },

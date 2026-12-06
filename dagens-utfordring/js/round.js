@@ -23,7 +23,7 @@
 
   function read(date) {
     const run = VyrdepilStorage.getGameState(APP);
-    return run?.version === 1 && run.date === date && run.tasks?.length === 6
+    return run?.version === 1 && (date === undefined || run.date === date) && run.tasks?.length === 6
       && Array.isArray(run.results) ? run : null;
   }
 
