@@ -350,7 +350,7 @@ test('Azure-førehandsvising blir berre hoppa over for generator eller avgrensa 
   const jq = spawnSync('jq', ['--version'], { encoding: 'utf8' });
   if (jq.error?.code === 'ENOENT' && !process.env.GITHUB_ACTIONS) return t.skip('jq er ikkje installert lokalt');
   assert.equal(jq.status, 0, jq.error?.message ?? jq.stderr);
-  const workflow = readFileSync(new URL('../workflows/azure-static-web-apps-icy-water-0487ac303.yml', import.meta.url), 'utf8');
+  const workflow = readFileSync(new URL('../workflows/azure-static-web-apps-icy-water-0487ac303.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const safe = workflow.match(/safe_paths='([^']+)'/)?.[1];
   const filter = workflow.match(/--arg head_ref "\$PR_HEAD_REF" '([^']+)'/)?.[1];
   assert.ok(safe && filter, 'Fann ikkje den same regelen som Azure-jobben bruker');
