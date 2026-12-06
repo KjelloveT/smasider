@@ -13,6 +13,9 @@ Lag eitt Frødebrett for 5.–10. trinn. Skriv på nynorsk og lever JSON i det g
 
 ## Spør etter det som hende denne veka
 
+- **Spørsmålet skal stå på eigne bein.** Les spørsmålet utan kategori, bilete, svaralternativ, fasit eller kjeldelenkje. Ein elev som har følgt med på nyheitene, skal skjøne kva konkret sak det gjeld, sjølv om eleven ikkje veit svaret. Nemn spelet, staden, undersøkinga, aktøren eller hendinga ved namn når det trengst. Vage uttrykk som «eit nytt spel», «ein forskar» og «ein bestemt dag» er ikkje nok åleine.
+- Spør etter éin konkret detalj som kjelda stadfestar, og gje nok samanheng til å skilje saka frå liknande saker utan å røpe fasiten. Skriv om eller byt ut spørsmålet om eleven må gjette kva sak du meiner, eller kan finne fasiten frå formuleringa, biletet eller svaralternativa åleine.
+
 - Beløn elevar som har følgt med på nyheitene. Gje kort samanheng slik at eleven skjønar kva hending spørsmålet gjeld. Spør etter ei konkret opplysning om sjølve hendinga, til dømes kven som vann, kvar noko hende, kva som vart avgjort eller kva resultatet vart. Opplysninga skal stå uttrykkeleg i kjelda.
 - Utelat opplysningar som gjev bort fasiten. Spør direkte om kor mange mål ein spelar skåra, med talet stadfesta i kjelda. Dersom kampresultatet og ein del av måla står i spørsmålet, blir det ei rekneoppgåve. Skriv om spørsmål som kan svarast på med rekning, svaralternativ, ei definisjon eller allmennkunnskap åleine.
 - På heile brettet kan høgst to spørsmål oppgje ein hovudstad som hint til landet. Bruk slike hint berre når staden har ei sentral rolle i hendinga. For andre geografispørsmål kan du spørje direkte om byen eller landet der noko hende. Hald stadnamnet i fasiten attende.
@@ -39,6 +42,6 @@ Skriv i tillegg sju korte fleirvalsspørsmål i `daily`, eitt for kvar dag frå 
 - Fyll ut `pressPhotoAlt` berre når det finst eit relevant kjeldefoto med tydeleg kreditt. Skildre det faktiske motivet utan å røpe fasiten. Utelat identifiserbare barn og skremmande motiv.
 - Lat `pressPhotoAlt` stå tomt om eit slikt foto manglar. For høgst fire ruter kan du då føreslå eit relevant, fritt bilete frå Wikimedia Commons: skriv biletskildringa i `imageAlt` og 2–4 presise søkjeord i `imageSearch`. Lat begge felta stå tomme for andre spørsmål. Bruk aldri generiske illustrasjonar berre for å fylle opp. Finalen kan ha eit kjeldefoto, men tel ikkje med i biletkravet.
 
-Les gjennom alle 31 spørsmåla utan fasiten. Skriv om kvart spørsmål der eleven kan finne svaret utan å vite noko frå nyheitshendinga, med unntak av dei høgst to avtalte hovudstadshinta. Sjekk at kjelda oppgjev svaret direkte, at norske saker har breidde, og at heile brettet speglar det viktigaste som hende denne veka.
+Ta stå-på-eigne-bein-testen på alle 30 rutene, finalen og dei sju dagsoppgåvene før levering. Skriv om kvart spørsmål der eleven kan finne svaret utan å vite noko frå nyheitshendinga, med unntak av dei høgst to avtalte hovudstadshinta. Sjekk at kjelda oppgjev svaret direkte, at norske saker har breidde, og at heile brettet speglar det viktigaste som hende denne veka.
 
 Tel spelspørsmåla før du leverer. Samanlikn alle rutene og finalen etter nyheitssak. Byt ut kvart ekstra spørsmål frå ei hending som går igjen.
