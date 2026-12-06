@@ -21,15 +21,51 @@
     ['🚀', 'rakett'], ['🦔', 'piggsvin'], ['🔑', 'nykel'], ['🧩', 'puslebrikke']
   ];
 
+  const v2Start = '2026-12-07';
+  const moreSymbols = [
+    ['🐧', 'pingvin'], ['👑', 'krone'], ['🍍', 'ananas'], ['🎻', 'fiolin'],
+    ['🛶', 'kano'], ['🦀', 'krabbe'], ['🍕', 'pizza'], ['⏰', 'vekkjarklokke'],
+    ['🐙', 'blekksprut'], ['🌵', 'kaktus'], ['🥨', 'kringle'], ['🔔', 'bjølle'],
+    ['🦒', 'sjiraff'], ['🍒', 'kirsebær'], ['🥾', 'støvel'], ['🧁', 'muffins']
+  ];
+
+  function bankFor(date, original, extra) {
+    if (date < v2Start) return original;
+    if (extra?.version !== 2) throw Error('Oppgåvebank versjon 2 manglar.');
+    const bank = { ...original, version: 2 };
+    for (const key of ['duldord', 'anagrams', 'sudoku', 'flags', 'english', 'quiz']) {
+      bank[key] = original[key].concat(extra[key]);
+    }
+    return bank;
+  }
+
   const pick = (items, index) => items[((index % items.length) + items.length) % items.length];
   const questionCount = 4;
 
-  function clock(day, random) {
+  function analogChoices(time, distractors) {
+    const choices = [time];
+    function add(candidate) {
+      const samePosition = other => other.h % 12 === candidate.h % 12 && other.m === candidate.m;
+      if (!choices.some(samePosition)) choices.push(candidate);
+    }
+    for (const candidate of distractors) {
+      add(candidate);
+      if (choices.length === 4) return choices;
+    }
+    for (let offset = 5; choices.length < 4; offset += 5) {
+      add({ h: time.h, m: (time.m + offset) % 60 });
+    }
+    return choices;
+  }
+
+  function clock(day, random, expanded) {
     const times = TidvisTime.levelMinutes(2);
-    const time = { h: pick([9, 2, 6, 11, 4, 7, 1, 10, 5, 12, 8, 3], day), m: pick(times, day + Math.floor(day / 12)) };
+    const time = { h: pick([9, 2, 6, 11, 4, 7, 1, 10, 5, 12, 8, 3], day), m: expanded ? pick(times, Math.floor(random() * times.length)) : pick(times, day + Math.floor(day / 12)) };
     TidvisTime.setRng(random);
     try {
-      const options = Vy.shuffle([time, ...TidvisTime.distractorTimes(time, 2, 3)], random).map(TidvisTime.toDigital);
+      const distractors = TidvisTime.distractorTimes(time, 2, 3);
+      const choices = expanded ? analogChoices(time, distractors) : [time, ...distractors];
+      const options = Vy.shuffle(choices, random).map(TidvisTime.toDigital);
       return { time, options, answer: TidvisTime.toDigital(time) };
     } finally {
       TidvisTime.resetRng();
@@ -55,7 +91,7 @@
     return { answer, letters };
   }
 
-  function numbers(day, random) {
+  function numbers(day, random, expanded) {
     const choices = Vy.shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], random);
     const [a, b, c, d] = choices;
     const addend = c === a * b ? d : c;
@@ -67,34 +103,42 @@
       { form: [null, '÷', null, '+', null], used: [a * b, a, addend], target: b + addend },
       { form: [null, '+', null, '×', null], used: [a, b, c], target: a + b * c }
     ];
+    if (expanded) {
+      templates.push(
+        { form: [null, '+', null, '+', null], used: [a, b, c], target: a + b + c },
+        { form: [null, '+', null, '−', null], used: [largest, middle, smallest], target: largest + middle - smallest }
+      );
+    }
     const task = pick(templates, day);
     const decoys = choices.filter(number => !task.used.includes(number)).slice(0, 2);
     return { form: task.form, target: task.target, tiles: Vy.shuffle([...task.used, ...decoys], random), used: task.used };
   }
 
-  function memory(random) {
-    const selected = Vy.shuffle(symbols, random).slice(0, 12);
+  function memory(random, expanded) {
+    const selected = Vy.shuffle(expanded ? symbols.concat(moreSymbols) : symbols, random).slice(0, 12);
     const board = selected.slice(0, 9);
     const hidden = Vy.shuffle(board.map((_, index) => index), random).slice(0, 3).sort((a, b) => a - b);
     const tiles = Vy.shuffle([...hidden.map(index => board[index]), ...selected.slice(9)], random);
     return { board, hidden, tiles };
   }
 
-  function schedule(date, bank, news = {}) {
+  function schedule(date, original, news = {}, extra) {
+    const bank = bankFor(date, original, extra);
+    const expanded = bank.version === 2;
     const day = DagensCalendar.ordinal(date) - DagensCalendar.ordinal('2026-11-30');
     return pick(plans, day + Math.floor(day / 7)).map((kind, index) => {
       const random = Vy.rng(day * 6337 + index * 97 + 11591);
       let data;
       switch (kind) {
         case 'tidvis': {
-          const questions = Array.from({ length: questionCount }, (_, i) => clock(day * questionCount + i, random));
+          const questions = Array.from({ length: questionCount }, (_, i) => clock(day * questionCount + i, random, expanded));
           data = { questions };
           break;
         }
-        case 'kims': data = memory(random); break;
-        case 'talsmia': data = numbers(day, random); break;
+        case 'kims': data = memory(random, expanded); break;
+        case 'talsmia': data = numbers(day, random, expanded); break;
         case 'duldord': data = pick(bank.duldord, day); break;
-        case 'sudoku': data = pick(bank.sudoku, day + Math.floor(day / 7)); break;
+        case 'sudoku': data = pick(bank.sudoku, expanded ? day : day + Math.floor(day / 7)); break;
         case 'ordaklok': {
           const [prompt, answer] = pick(bank.english, day);
           data = { prompt, answer };
@@ -122,5 +166,5 @@
     });
   }
 
-  global.DagensSchedule = { schedule };
+  global.DagensSchedule = { schedule, bankFor, v2Start };
 })(globalThis);

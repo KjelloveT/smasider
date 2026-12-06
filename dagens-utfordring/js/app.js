@@ -5,7 +5,7 @@
   const round = DagensRound;
   const view = DagensView;
   const tasks = DagensTasks;
-  let bank, apps, news, date, daily, run;
+  let bank, extra, apps, news, newsDate, date, daily, run;
   let booting = false;
   let requesting = false;
   let retryLease = false;
@@ -15,6 +15,7 @@
   let mounted = null;
   let generation = 0;
   let rollover = false;
+  let finishedDateLeft = null;
 
   function elapsed() {
     return run.step.elapsed + (activeSince === null ? 0 : performance.now() - activeSince);
@@ -173,14 +174,14 @@
     if (run.phase === 'intro') window.scrollTo(0, 0);
   }
 
-  function render({ resume = false } = {}) {
+  function render() {
     generation++;
     mounted = null;
     activeSince = null;
     const phase = run?.phase ?? 'intro';
     const count = run?.results.length ?? 0;
     view.setRound(date, Boolean(run));
-    if (phase === 'result' || (resume && count === 6)) {
+    if (phase === 'result') {
       const pace = run.tasks.reduce((sum, task) => sum + tasks.referenceTime(task), 0);
       view.setProgress(null, 0, 0);
       focus(view.result(run, round.result(run, pace), apps, refreshDate));
@@ -205,20 +206,24 @@
 
   function enter() {
     const today = calendar.today();
-    const stored = round.read(today);
-    const previous = run && run.date !== today && run.results.length < run.tasks.length ? round.read(run.date) : null;
-    run = stored || previous;
+    const stored = round.read();
+    // Keep the saved snapshot across reloads, including the last feedback screen.
+    run = stored?.phase === 'result' && stored.date === finishedDateLeft ? null : stored;
     date = run?.date ?? today;
     if (VyrdepilStorage.getStatus().mode !== 'persistent') {
       focus(view.problem('Dagsforsøket treng lokal lagring i nettlesaren.', () => location.reload()));
+      return;
+    }
+    if (!run && newsDate !== today) {
+      refreshDate();
       return;
     }
     if (!run && news === null) {
       focus(view.problem('Klarte ikkje å hente oppgåvesettet for i dag.', refreshDate));
       return;
     }
-    daily = run?.tasks ?? DagensSchedule.schedule(date, bank, news);
-    render({ resume: true });
+    daily = run?.tasks ?? DagensSchedule.schedule(date, bank, news, extra);
+    render();
   }
 
   function acquire() {
@@ -272,24 +277,37 @@
   async function refreshDate() {
     if (rollover || !holding) return;
     rollover = true;
+    const requestedDate = calendar.today();
     news = await calendar.loadNews(true);
+    newsDate = requestedDate;
     rollover = false;
-    if (holding) enter();
+    if (!holding) return;
+    if (news === null) {
+      focus(view.problem('Klarte ikkje å hente oppgåvesettet for i dag.', refreshDate));
+      return;
+    }
+    if (run?.phase === 'result') finishedDateLeft = run.date;
+    enter();
   }
 
   function changeDate() {
     if (date === calendar.today()) return;
-    if (!run) refreshDate();
-    else if (run.results.length === run.tasks.length) view.setNewDay(true);
+    if (run?.phase === 'result') view.setNewDay(true);
+    else if (!run && news !== null) refreshDate();
   }
 
   async function boot() {
     if (booting) return;
     booting = true;
     try {
-      [bank, apps, news] = await Promise.all([
+      newsDate = calendar.today();
+      [bank, extra, apps, news] = await Promise.all([
         fetch(new URL('data/oppgavebank.json?v=3', calendar.appRoot)).then(response => {
           if (!response.ok) throw Error('Oppgåvebanken kunne ikkje lastast.');
+          return response.json();
+        }),
+        fetch(new URL('data/tillegg-v2.json', calendar.appRoot)).then(response => {
+          if (!response.ok) throw Error('Tilleggsbanken kunne ikkje lastast.');
           return response.json();
         }),
         tasks.loadApps(),
