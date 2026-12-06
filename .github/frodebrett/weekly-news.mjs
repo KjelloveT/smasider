@@ -327,8 +327,9 @@ async function run(mode) {
         if (/^\d{1,3}$/.test(WEEKLY_TEST_LABEL ?? '')) board.testLabel = WEEKLY_TEST_LABEL;
       }
       const items = quizQuestions(board.quiz).map(({ item }) => item);
-      const counts = checkBoardImages(board.quiz);
+      // Local image paths are assigned by storeWeeklyImages; count only after saving.
       storeWeeklyImages(items, 'frodebrett');
+      const counts = checkBoardImages(board.quiz);
       console.log('Frøda har ' + counts.total + ' brettspørsmål med bilete, av dei '
         + counts.press + ' kjeldefoto og ' + counts.illustrations + ' illustrasjonar.');
       if (!WEEKLY_TEST_DATE) archivePrevious(readJson(quizPath), 'frodebrett');
