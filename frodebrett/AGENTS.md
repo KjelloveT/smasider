@@ -14,7 +14,7 @@ Dette er standardprompt for å lage forhåndsgenererte frøder (spørsmålssett)
 
 - Bruk kvart spørsmål og/eller svar berre éin gong pr frøde. Samanlikn alle 30 rutene og finalen på tvers når alle er laga for å sjekke. To spørsmål er gjentakingar dersom dei ber om same opplysning om same hending, sjølv om ordlyden eller vinkelen er ulik. Byt ut gjentakingar før du leverer. Dersom du bruker ei hending to gonger, skal spørsmåla handle om to tydeleg ulike opplysningar. Vel eit anna spørsmål dersom den rette fasiten treng meir enn to ord.
 
-- Skriv tre truverdige, gale `distractors` til kvart spørsmål, òg finalen og legg det inn under «Hint». Bruk same type svar, omfang og språk som fasiten. Når fasiten er ein norsk by, skal alternativa vere andre relevante norske byar. Når fasiten er eit tal, skal alternativa vere rimelege tal med same eining. Vel tre ulike svar som kan forvekslast med fasiten, men som ikkje kan vere riktig svar. Merk de med a) b) c) og d) Hald alternativa korte, utan forklaring, tullesvar, «alle» eller «ingen». Legg de inn i tilfeldig rekkefølge.
+- Skriv tre truverdige, gale `distractors` til kvart spørsmål, òg finalen. Lagre dei saman med fasiten i `options` («Svaralternativ»), aldri som hinttekst. Bruk `hint` i vanlege ruter og `questionHint` i finalen berre til valfri leietråd; `final.hint` er leietråden før innsats. Bruk same type svar, omfang og språk som fasiten. Når fasiten er ein norsk by, skal alternativa vere andre relevante norske byar. Når fasiten er eit tal, skal alternativa vere rimelege tal med same eining. Vel tre ulike svar som kan forvekslast med fasiten, men som ikkje kan vere riktig svar. Merk de med a) b) c) og d) Hald alternativa korte, utan forklaring, tullesvar, «alle» eller «ingen». Legg de inn i tilfeldig rekkefølge.
 
 - Hald spørsmål, fasitar og bilete fri for drap, tal på drepne eller skadde, skildringar av vald og detaljar om korleis åtak vart gjennomførte. Utelat saker om mishandling, overgrep, sjølvmord, rus, pengespel, rasisme og anna vaksent eller skremmande innhald. Dette er spesielt viktig i frøder merket for 1. til 4. trinn, men elever på alle trinn har tilgang til frødene, så vi kan ikkje ha innhald i frødene som er upassende for de.
 
@@ -30,7 +30,7 @@ Dette er standardprompt for å lage forhåndsgenererte frøder (spørsmålssett)
 - I ei fagfrøde er ei rute lagra som `[spørsmål, fasit, detaljar]`. Bruk `options` i detaljane og direkte i finalen. Lista inneheld fire alternativ med fasiten éin gong. Frødebrett set bokstavane framfor alternativa ved vising.
 - Bruk minst 16 bilete blant dei 31 spørsmåla. Lagre dei i `json/standard-media/` med 24 små heksadesimale teikn i filnamnet. Før opp `image`, `imageAlt`, `imageKeywords` og `imageCredit` på illustrerte spørsmål. Biletkreditten viser originalfila på Wikimedia Commons, opphavspersonen og lisensen. Bruk verk med ein lisens som tillet gjenbruk, og merk eventuell tilskjering.
 - Gje fagfrøda ein `thumbnail`-nøkkel og registrer miniatyren med `image`, `imageAlt` og `imageCredit` under `boards` i `json/thumbnails.json`. Temafrøder brukar filnamnet som nøkkel under `themes`. Komprimer miniatyren for bibliotekvising.
-- Køyr `node --test frodebrett/tests/standard-quizzes.test.cjs` og prøv frøda i nettlesaren. Sjekk filter, start, «Vis hint», bilete og finale.
+- Køyr `node --test frodebrett/tests/standard-quizzes.test.cjs` og prøv frøda i nettlesaren. Sjekk filter, start, «Vis svaralternativ», eventuelle teksthint, bilete og finale.
 
 ## Saker i vekas nyheitsfrøde
 
