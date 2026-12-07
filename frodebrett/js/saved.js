@@ -86,9 +86,13 @@
     const start = action('Start spel', 'vp-button--positive', 'play', quiz, useQuiz(data => FB.Board.selectQuiz(data), true));
     start.setAttribute('aria-haspopup', 'dialog');
     start.setAttribute('aria-controls', 'team-setup');
+    // Some standard frøder are fetched only when a card action is used.
+    const booklet = action('Quizhefte', '', 'printer', quiz, useQuiz(FB.Booklet.open, true));
+    booklet.setAttribute('aria-haspopup', 'dialog');
+    booklet.setAttribute('aria-controls', 'fb-booklet-dialog');
     const actions = Vy.el('div', 'vp-actions');
     actions.append(
-      start,
+      start, booklet,
       action(standard ? 'Rediger kopi' : 'Rediger', 'vp-button--tool', 'pencil', quiz,
         useQuiz(standard ? FB.Editor.editCopy : FB.Editor.editQuiz, true))
     );
