@@ -71,7 +71,9 @@
 }
 
 @media print {
-  @page { size: A4 portrait; margin: 10mm 12mm 18mm; }
+  /* Margen ligg i sjølve arket, så «Ingen» i utskriftsdialogen
+     ikkje kan trekkje spørsmålsrutene ut til kanten. */
+  @page frodebrett-booklet { size: A4 portrait; margin: 0; }
 
   body:has(> #fb-booklet-dialog.open) {
     display: block;
@@ -101,6 +103,7 @@
     background: white;
     color: black;
   }
+  #fb-booklet-dialog.open #fb-booklet-pages { page: frodebrett-booklet; }
   #fb-booklet-dialog.open :is(.modal-header, .fb-booklet-controls, .modal-footer) { display: none; }
   .fb-booklet-question, .fb-booklet-answers li { break-inside: avoid; }
   .fb-booklet-category h2 { break-after: avoid; }
@@ -110,8 +113,11 @@
   .fb-booklet-sheet {
     display: flex;
     flex-direction: column;
-    min-height: 267mm;
-    margin: 0;
+    box-sizing: border-box;
+    min-height: 295mm; /* Litt slingringsmon for avrunding av A4. */
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 10mm 12mm 18mm;
   }
   .fb-booklet-brand {
     flex: 0 0 auto;
