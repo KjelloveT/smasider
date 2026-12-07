@@ -27,7 +27,7 @@
 .fb-hint-options { margin-block: .375rem 0; padding-inline-start: 1.75rem; }
 .fb-hint-options li + li { margin-block-start: .25rem; }
 .fb-hint-text { margin: 0; white-space: pre-wrap; }
-#weekly-news-archive[hidden], .fb-question-hint[hidden], button[id$="-hint-button"][hidden] { display: none; }
+#weekly-news-archive[hidden], .fb-question-hint[hidden], button:is([id$="-hint-button"], [id$="-options-button"])[hidden] { display: none; }
 
 @media (max-width: 520px) {
   .fb-weekly-layout { grid-template-columns: minmax(0, 1fr); }
