@@ -61,3 +61,12 @@ test('omits untrusted image URLs and has no empty groups or unused finale', () =
   assert.equal(booklet.groups[0].questions.length, 1);
   assert.equal(booklet.groups[0].questions[0].image, '');
 });
+
+test('writes Snodige nyheiter with a capital S for both legacy spellings', () => {
+  for (const name of ['snodige nyheiter', 'snodige nyheter', 'Snodige nyheiter']) {
+    const { groups } = collect({ categories: [
+      { name, questions: [{ points: 100, question: 'Eit spørsmål?', answer: 'Eit svar' }] }
+    ] });
+    assert.equal(groups[0].title, 'Snodige nyheiter');
+  }
+});
