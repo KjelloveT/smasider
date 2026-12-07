@@ -20,7 +20,7 @@
   function readQuiz(board) {
     if (board.app !== 'frodebrett' || board.version !== 1 || board.quiz?.categories?.length !== 5) return null;
     for (const category of board.quiz.categories) {
-      if (category.name === 'snodige nyheter') category.name = 'snodige nyheiter';
+      category.name = FB.categoryTitle(category.name);
     }
     return board.quiz;
   }
