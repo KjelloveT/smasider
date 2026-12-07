@@ -1,0 +1,86 @@
+/* Papirvisinga er den same i førehandsvisinga og ved utskrift. */
+#fb-booklet-dialog .vp-modal-panel { width: min(820px, calc(100vw - 32px)); }
+#fb-booklet-dialog .modal-header { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+#fb-booklet-dialog .modal-header h2 { margin: 0; }
+#fb-booklet-modes { min-width: 0; margin: 0; padding: 0; border: 0; }
+#fb-booklet-modes legend { margin-block-end: .25rem; font-weight: 700; }
+#fb-booklet-modes label { display: inline-flex; align-items: center; gap: .3rem; margin-inline-end: .75rem; }
+#fb-booklet-dialog .fb-booklet-controls { padding: .75rem 1rem; }
+#fb-booklet-status:empty { display: none; }
+#fb-booklet-pages { background: white; color: black; overflow-wrap: anywhere; }
+#fb-booklet-pages :is(h1, h2, p) { margin: 0; }
+#fb-booklet-pages h1 { font-size: 1.55em; }
+#fb-booklet-pages h2 { font-size: 1.2em; }
+.fb-booklet-name, .fb-booklet-instructions { padding-top: .6em; }
+.fb-booklet-category { margin-block-start: 1.1em; }
+.fb-booklet-questions, .fb-booklet-answers { padding-inline-start: 2em; margin-block: .5em 0; }
+.fb-booklet-question { margin-block-end: .85em; }
+.fb-booklet-question-content > p { white-space: pre-wrap; }
+.fb-booklet-question::marker { font-weight: 700; }
+.fb-booklet-options { list-style: none; padding: 0; margin: .45em 0 0; }
+.fb-booklet-options li { display: flex; align-items: baseline; gap: .45em; margin-block: .2em; }
+.fb-booklet-tick {
+  flex: 0 0 .85em;
+  height: .85em;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+}
+.fb-booklet-answer-box { min-height: 12mm; border: 1px solid #444; padding: .3em .45em; margin-top: .45em; }
+.fb-booklet-figure { margin: .5em 0; }
+.fb-booklet-figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 45mm; }
+.fb-booklet-figure img[hidden] { display: none; }
+.fb-booklet-figure figcaption { font-size: .8em; margin-top: .25em; }
+.fb-booklet-key { border-top: 2px solid; margin-top: 1.25em; padding-top: 1em; }
+.fb-booklet-answers li { margin-block-end: .2em; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+
+  body:has(> #fb-booklet-dialog.open) {
+    display: block;
+    background: white !important;
+    margin: 0;
+    padding: 0;
+    overflow: visible !important;
+    min-height: 0;
+  }
+  body:has(> #fb-booklet-dialog.open) > :not(#fb-booklet-dialog) { display: none !important; }
+  #fb-booklet-dialog.open,
+  #fb-booklet-dialog.open .vp-modal-panel,
+  #fb-booklet-dialog.open #fb-booklet-pages {
+    display: block;
+    position: static;
+    float: none;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: white;
+    color: black;
+  }
+  #fb-booklet-dialog.open :is(.modal-header, .fb-booklet-controls, .modal-footer) { display: none; }
+  #fb-booklet-pages { font: 11pt/1.34 Arial, sans-serif; }
+  .fb-booklet-question, .fb-booklet-answers li { break-inside: avoid; }
+  .fb-booklet-with-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 50mm;
+    align-items: start;
+    gap: 5mm;
+  }
+  .fb-booklet-figure { margin: 0; }
+  .fb-booklet-figure img { max-height: 37mm; }
+  .fb-booklet-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4mm;
+  }
+  .fb-booklet-category h2 { break-after: avoid; }
+  .fb-booklet-key { break-before: page; border: 0; padding: 0; margin: 0; }
+  .fb-booklet-answers { columns: 2; column-gap: 12mm; column-fill: balance; }
+}
