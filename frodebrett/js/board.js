@@ -487,7 +487,7 @@
     FB.show('final-question');
     FB.el('final-question-display').textContent = S.currentQuiz.final.question;
     FB.Images.show('final-question-image', S.currentQuiz.final);
-    FB.Hints.prepare('final-question', S.currentQuiz.final, S.currentQuiz.final.questionHint || '');
+    FB.Hints.prepare('final-question', S.currentQuiz.final, true);
     FB.el('final-answer-display').textContent = S.currentQuiz.final.answer;
     FB.hide('final-answer');
     FB.show('btn-reveal-final');
