@@ -32,7 +32,7 @@
     }
     for (const category of quiz?.categories || []) {
       const questions = FB.POINTS.map(points => add(category.questions.find(q => q?.points === points))).filter(Boolean);
-      if (questions.length) groups.push({ title: clean(category.name) || 'Spørsmål', questions });
+      if (questions.length) groups.push({ title: FB.categoryTitle(clean(category.name)) || 'Spørsmål', questions });
     }
     const final = add(quiz?.final, true);
     if (final) {
@@ -72,7 +72,9 @@
     row.value = question.number;
     const layout = el('div', 'fb-booklet-question-layout');
     const content = el('div', 'fb-booklet-question-content');
-    content.append(el('p', '', question.prompt || 'Sjå på biletet.'));
+    const prompt = el('p', 'fb-booklet-prompt');
+    prompt.append(el('strong', '', question.number + '. '), question.prompt || 'Sjå på biletet.');
+    layout.append(prompt);
     if (withChoices && question.options.length) {
       const choices = el('ol', 'fb-booklet-options');
       question.options.forEach((option, i) => {
@@ -105,19 +107,22 @@
     const print = FB.el('fb-booklet-print');
     const pending = [];
     const worksheet = el('div', 'fb-booklet-student');
-    worksheet.append(
+    const intro = el('header', 'fb-booklet-intro');
+    intro.append(
       el('h1', '', booklet.title),
       el('p', 'fb-booklet-name', 'Namn: ____________________________________'),
       el('p', 'fb-booklet-instructions', withChoices
         ? 'Set kryss ved eitt rett svar. Skriv svaret i ruta der du ikkje får alternativ.'
         : 'Skriv svaret i ruta under kvart spørsmål.')
     );
-    const answerKey = el('section', 'fb-booklet-key');
+    const answerKey = el('section', 'fb-booklet-key fb-booklet-sheet');
     answerKey.append(el('h2', '', 'Fasit'), el('p', 'fb-booklet-teacher', 'Til læraren · ' + booklet.title));
     const answers = el('ol', 'fb-booklet-answers');
 
-    for (const group of booklet.groups) {
-      const section = el('section', 'fb-booklet-category');
+    const footer = () => FB.el('fb-booklet-footer').content.cloneNode(true);
+    for (const [index, group] of booklet.groups.entries()) {
+      const section = el('section', 'fb-booklet-category fb-booklet-sheet');
+      if (index === 0) section.append(intro);
       section.append(el('h2', '', group.title));
       const list = el('ol', 'fb-booklet-questions');
       list.start = group.questions[0].number;
@@ -126,12 +131,14 @@
         const letter = withChoices ? question.options.findIndex(option => key(option) === key(question.answer)) : -1;
         answers.append(el('li', '', (letter < 0 ? '' : 'ABCD'[letter] + '. ') + question.answer));
       }
-      section.append(list);
+      section.append(list, footer());
       worksheet.append(section);
     }
-    answerKey.append(answers);
+    answerKey.append(answers, footer());
     body.replaceChildren(worksheet, answerKey);
     body.scrollTop = 0;
+    const brand = body.querySelector('.fb-booklet-brand img');
+    pending.push(brand.decode().then(() => true, () => false));
     print.disabled = pending.length > 0;
     status.textContent = pending.length ? 'Lastar bileta…' : '';
     Promise.all(pending).then(results => {
