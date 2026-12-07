@@ -14,7 +14,7 @@ const maxBoardIllustrations = 4;
 const minBoardPressPhotos = minBoardImages - maxBoardIllustrations;
 
 const points = [100, 200, 300, 400, 500, 1000];
-const oddNews = 'snodige nyheiter';
+const oddNews = 'Snodige nyheiter';
 const quizPath = 'frodebrett/json/weekly-news.json';
 const day = 86_400_000;
 const iso = date => date.toISOString().slice(0, 10);
