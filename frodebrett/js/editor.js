@@ -12,6 +12,7 @@
   };
   let baseline;
   let editingQuiz;
+  let previewFinal;
 
   Editor.bind = function () {
     FB.el('btn-add-category').addEventListener('click', addCategory);
@@ -33,6 +34,9 @@
     FB.el('btn-close-preview').addEventListener('click', () => FB.closeOverlay('preview-modal'));
     FB.Hints.bind('preview-question');
     Vy.bindOverlayClose(FB.el('preview-modal'));
+    FB.el('btn-preview-final').addEventListener('click', () => {
+      if (previewFinal) Editor.showPreviewQuestion(previewFinal, true);
+    });
     FB.el('btn-preview-reveal').addEventListener('click', () => {
       FB.show('preview-answer');
       FB.el('preview-answer-text').scrollIntoView({ block: 'nearest' });
@@ -40,6 +44,7 @@
     FB.el('btn-preview-back').addEventListener('click', () => {
       FB.hide('preview-question');
       FB.show('preview-board');
+      if (previewFinal) FB.show('btn-preview-final');
     });
   };
 
@@ -50,9 +55,12 @@
   function makeCategory(category) {
     return {
       name: category?.name || '',
-      questions: FB.POINTS.map(points => ({
-        ...emptyQuestion(points), ...category?.questions.find(q => q.points === points)
-      }))
+      questions: FB.POINTS.map(points => {
+        const question = category?.questions.find(q => q.points === points);
+        if (!question) return emptyQuestion(points);
+        const { options, hint } = FB.Hints.parts(question);
+        return { ...question, hint, options: options || undefined };
+      })
     };
   }
 
@@ -75,7 +83,7 @@
     input.id = id;
     if (multiline) input.rows = 3;
     else input.type = 'text';
-    input.value = value;
+    input.value = value ?? '';
     label.append(Vy.el('strong', '', text), input);
     return { label, input };
   }
@@ -158,9 +166,11 @@
     const fields = Vy.el('div', 'fb-question-fields');
     const questionField = field('editor-question-' + question.points, 'Spørsmål', question.question, true);
     const answerField = field('editor-answer-' + question.points, 'Fasitsvar', question.answer, true);
-    const hintField = field('editor-hint-' + question.points, 'Hint (valfritt)',
-      question.hint || FB.Hints.formatOptions(question), true);
-    hintField.input.placeholder = 'Eit teksthint eller eitt svaralternativ på kvar linje';
+    const hintField = field('editor-hint-' + question.points, 'Hinttekst (valfritt)', question.hint, true);
+    hintField.input.placeholder = 'Ein leietråd utan å røpe fasiten';
+    const optionsField = field('editor-options-' + question.points, 'Svaralternativ (valfritt)', question.options?.join('\n'), true);
+    optionsField.input.rows = 4;
+    optionsField.input.placeholder = 'Fire ulike alternativ, eitt per linje, med fasitsvaret blant dei';
     function update() {
       const hasImage = FB.Images.valid(question.image);
       prompt.textContent = question.question || (hasImage ? 'Biletspørsmål' : '');
@@ -179,15 +189,17 @@
       update();
     });
     hintField.input.addEventListener('input', () => {
-      const hint = hintField.input.value.trim();
-      const options = FB.Hints.readOptions(hint);
-      question.hint = options ? '' : hint;
-      if (options) question.options = options;
+      question.hint = hintField.input.value.trim();
+      update();
+    });
+    optionsField.input.addEventListener('input', () => {
+      const text = optionsField.input.value.trim();
+      if (text) question.options = FB.Hints.lines(text);
       else delete question.options;
       update();
     });
     fields.append(questionField.label, answerField.label);
-    body.append(fields, hintField.label, editImage(question, question.points + ' poeng', update));
+    body.append(fields, optionsField.label, hintField.label, editImage(question, question.points + ' poeng', update));
     details.append(summary, body);
     return details;
   }
@@ -242,11 +254,8 @@
     const final = { ...S.editorFinalImage };
     if (editingQuiz?.final?.source) final.source = editingQuiz.final.source;
     Object.entries(finalFields).forEach(([key, id]) => { final[key] = FB.el(id).value.trim(); });
-    const options = FB.Hints.readOptions(final.questionHint);
-    if (options) {
-      final.options = options;
-      final.questionHint = '';
-    }
+    const options = FB.el('editor-final-options').value.trim();
+    if (options) final.options = FB.Hints.lines(options);
     return final;
   }
 
@@ -291,6 +300,7 @@
       if (!category.name) errors.push(name + ' manglar namn.');
       if (!category.questions.some(isComplete)) errors.push(name + ' treng minst eitt ferdig spørsmål.');
       category.questions.forEach(q => {
+        if (q.options && !FB.Hints.choices(q)) errors.push(name + ', ' + q.points + ' poeng: Skriv fire ulike svaralternativ, med fasiten blant dei.');
         if (hasQuestion(q) && !q.answer) errors.push(name + ', ' + q.points + ' poeng, manglar fasitsvar.');
         if (!hasQuestion(q) && q.answer) errors.push(name + ', ' + q.points + ' poeng, manglar spørsmål eller bilete.');
       });
@@ -301,6 +311,7 @@
       if (!final.category) errors.push('Finalerunden manglar kategori.');
       if (!hasQuestion(final)) errors.push('Finalerunden manglar spørsmål eller bilete.');
       if (!final.answer) errors.push('Finalerunden manglar fasitsvar.');
+      if (final.options && !FB.Hints.choices(final)) errors.push('Finalerunden treng fire ulike svaralternativ, med fasiten blant dei.');
     }
 
     if (errors.length) {
@@ -348,6 +359,9 @@
     board.style.setProperty('--cols', categories.length);
     FB.show('preview-board');
     FB.hide('preview-question');
+    const final = FB.el('final-round-toggle').checked ? readFinal() : null;
+    previewFinal = final && isComplete(final) ? final : null;
+    FB.el('btn-preview-final').classList.toggle('hidden', !previewFinal);
 
     categories.forEach((cat, ci) => {
       const color = FB.CAT_COLORS[ci % FB.CAT_COLORS.length];
@@ -383,12 +397,13 @@
     FB.openOverlay('preview-modal');
   };
 
-  Editor.showPreviewQuestion = function (q) {
+  Editor.showPreviewQuestion = function (q, final = false) {
     FB.hide('preview-board');
+    FB.hide('btn-preview-final');
     FB.show('preview-question');
-    FB.el('preview-question-text').textContent = q.points + ' poeng: ' + q.question;
+    FB.el('preview-question-text').textContent = (final ? 'Finale: ' : q.points + ' poeng: ') + q.question;
     FB.Images.show('preview-question-image', q);
-    FB.Hints.prepare('preview-question', q);
+    FB.Hints.prepare('preview-question', q, final);
     FB.el('preview-answer-text').textContent = q.answer;
     FB.hide('preview-answer');
     FB.el('preview-modal').querySelector('.preview-modal').scrollTop = 0;
@@ -414,7 +429,9 @@
     S.editorFinalImage = { image: final?.image, imageAlt: final?.imageAlt, imageCredit: final?.imageCredit };
     FB.el('editor-final-image').replaceChildren(editImage(S.editorFinalImage, 'finalspørsmålet'));
     Object.entries(finalFields).forEach(([key, id]) => { FB.el(id).value = final?.[key] || ''; });
-    if (!final?.questionHint) FB.el('editor-final-hint').value = FB.Hints.formatOptions(final);
+    const { options, hint } = FB.Hints.parts(final, true);
+    FB.el('editor-final-hint').value = hint;
+    FB.el('editor-final-options').value = options?.join('\n') || '';
     FB.el('final-round-toggle').checked = Boolean(final);
     showFinalFields();
     updateSaveLabel();

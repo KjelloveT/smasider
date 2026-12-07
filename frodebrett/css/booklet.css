@@ -55,6 +55,7 @@
 .fb-booklet-key { border-top: 2px solid; margin-top: 1.15em; padding-top: .8em; }
 .fb-booklet-answers { padding-inline-start: 1.75em; margin-block: .5em 0; }
 .fb-booklet-answers li { margin-block-end: .12em; }
+.fb-booklet-key-hint { white-space: pre-wrap; padding-inline-start: .45em; }
 .fb-booklet-brand {
   display: flex;
   align-items: center;

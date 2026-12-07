@@ -70,3 +70,17 @@ test('writes Snodige nyheiter with a capital S for both legacy spellings', () =>
     assert.equal(groups[0].title, 'Snodige nyheiter');
   }
 });
+
+test('booklet keeps independent options, hint text and final pre-wager clue', () => {
+  const quiz = { categories: [{ name: 'Test', questions: [
+    { points: 100, question: 'Kvar?', answer: 'Haram', hint: 'Ein kommune', options: ['Stord','Haram','Hitra','Frøya'] },
+    { points: 200, question: 'Kven?', answer: 'Per', hint: 'Svaralternativ:\r\nA) Per\r\nB) Ola\r\nC) Mari\r\nD) Ada' },
+    { points: 300, question: 'Kva?', answer: 'sju', hint: 'Det kjem etter seks.' }
+  ] }], final: { question: 'Kva kjem sist?', answer: 'Mai', hint: 'Månader', questionHint: 'Før sommaren', options: ['Mai','Juni','Juli','August'] } };
+  const booklet = plain(collect(quiz));
+  assert.deepEqual(booklet.groups[0].questions.map(q => [q.options.length, q.hint]), [
+    [4, 'Ein kommune'], [4, ''], [0, 'Det kjem etter seks.']
+  ]);
+  const final = booklet.groups[1].questions[0];
+  assert.deepEqual([final.options.length, final.preClue, final.hint], [4, 'Månader', 'Før sommaren']);
+});

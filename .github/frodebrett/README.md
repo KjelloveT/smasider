@@ -1,6 +1,6 @@
 # Vekas nyheitsfrøde
 
-GitHub Actions startar Codex laurdag klokka 00.15 norsk tid. Frøda dekkjer sju heile kalenderdøgn frå førre laurdag til og med fredag. Ho har fem kategoriar med seks spørsmål kvar og ein finale, laga for 5.–10. trinn. Den faste kategorien heiter «Snodige nyheiter». Kvart spørsmål har fire svaralternativ bak «Vis hint».
+GitHub Actions startar Codex laurdag klokka 00.15 norsk tid. Frøda dekkjer sju heile kalenderdøgn frå førre laurdag til og med fredag. Ho har fem kategoriar med seks spørsmål kvar og ein finale, laga for 5.–10. trinn. Den faste kategorien heiter «Snodige nyheiter». Kvart spørsmål har fire svaralternativ bak «Vis svaralternativ».
 
 Nettsøka finn hovudsaker i Noreg og verda, vurderer kor store dei er og hentar daterte kjelder. Eit eige steg grupperer artiklar om same hending på tvers av søka. Codex får kjeldene og [redaksjonsinstruksen](weekly-news-prompt.md). Valideringa sjekkar fem kategoriar, kjelder, datoperiode, fasitlengd, eitt spørsmål per hending på brettet og i finalen samla og høgst to spørsmål frå småsaker på heile brettet. Ein eigen jobb lagar ein PR mot main med quizfila og tilhøyrande biletfiler. E-posten inneheld spørsmåla, fasitane, artikkellenkjene, bileta og PR-lenkja. Redaktøren godkjenner og flettar inn PR-en manuelt.
 

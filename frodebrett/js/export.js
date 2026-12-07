@@ -55,14 +55,13 @@
     return { game: game.outerHTML, modals: setup.outerHTML + question.outerHTML + winner.outerHTML, css, scripts };
   }
 
-  function questionData(question) {
+  function questionData(question, final = false) {
     const data = {
       question: question.question || '',
       answer: question.answer || ''
     };
-    if (typeof question.hint === 'string' && question.hint.trim()) data.hint = question.hint;
-    if (typeof question.questionHint === 'string' && question.questionHint.trim()) data.questionHint = question.questionHint;
-    const options = FB.Hints.choices(question);
+    const { options, hint } = FB.Hints.parts(question, final);
+    if (hint) data[final ? 'questionHint' : 'hint'] = hint;
     if (options) data.options = options;
     if (FB.Images.valid(question.image)) {
       data.image = question.image;
@@ -81,7 +80,7 @@
       }))
     }));
     const final = quiz.final && {
-      category: quiz.final.category, hint: quiz.final.hint || '', ...questionData(quiz.final)
+      category: quiz.final.category, hint: quiz.final.hint || '', ...questionData(quiz.final, true)
     };
     return JSON.stringify({ app: 'frodebrett', version: 1, quiz: { title: quiz.title, categories, final } })
       .replace(/</g, '\\u003c');
@@ -193,7 +192,7 @@ ${code}
   function downloadTemplate() {
     const emptyCategory = () => ({
       name: '',
-      questions: FB.POINTS.map(points => ({ points, question: '', answer: '', hint: '' }))
+      questions: FB.POINTS.map(points => ({ points, question: '', answer: '', options: [], hint: '' }))
     });
     Vy.downloadJson({
       app: 'frodebrett',
@@ -203,14 +202,14 @@ ${code}
         'Fyll ut tittel og 2–6 kategoriar med ulike namn. Kvar kategori skal ha seks spørsmål, eitt for kvar av poengverdiane 100, 200, 300, 400, 500 og 1000.',
         'Lat spørsmåla bli vanskelegare med poengverdien. Kvart spørsmål skal peike på eitt tydeleg fasitsvar utan å røpe det.',
         'Skriv fasitsvar på eitt eller to ord, eller eit tal med eventuell eining. Gje svar utan forklaringar.',
-        'Hint i kvar rute er valfritt. Skriv eit teksthint eller eitt svaralternativ på kvar linje i feltet hint.',
-        'Fyll ut finalen med kategori, valfritt hint, spørsmål og kort fasitsvar. Set final til null om brukaren vil spele utan finale.',
+        'Legg eventuelle svaralternativ i options: fire ulike strengar med fasiten éin gong. Skriv eventuelt eit eige teksthint i hint.',
+        'I finalen er hint ein leietråd før innsatsen. Bruk questionHint for valfri hinttekst til spørsmålet og options for svaralternativ. Set final til null om brukaren vil spele utan finale.',
         'Behald app, version og quiz samt feltnamna i malen. Fjern _instruksar. Lever berre gyldig JSON utan Markdown eller kodegjerde.'
       ],
       quiz: {
         title: '',
         categories: [emptyCategory(), emptyCategory()],
-        final: { category: '', hint: '', question: '', answer: '', questionHint: '' }
+        final: { category: '', hint: '', question: '', answer: '', options: [], questionHint: '' }
       }
     }, 'frodebrett_tom_mal.json');
   }

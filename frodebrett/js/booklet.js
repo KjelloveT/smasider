@@ -5,15 +5,7 @@
   const FB = root.FB;
   const el = (tag, className, text) => Vy.el(tag, className || '', text);
   const clean = value => typeof value === 'string' ? value.trim() : '';
-  const key = value => clean(value).normalize('NFC').toLocaleLowerCase('nn');
-
-  function alternatives(question, answer, final) {
-    const source = FB.Hints.choices(question)
-      || FB.Hints.readOptions(clean(final ? question.questionHint : question.hint));
-    const values = source?.map(clean);
-    if (!values || new Set(values.map(key)).size !== 4 || !values.some(value => key(value) === key(answer))) return [];
-    return values;
-  }
+  const key = FB.Hints.answerKey;
 
   function collect(quiz) {
     const groups = [];
@@ -23,11 +15,13 @@
       const image = FB.Images.valid(question?.image) ? question.image : '';
       const prompt = clean(question?.question);
       if (!answer || (!prompt && !image)) return null;
+      const { options, hint } = FB.Hints.parts(question, final);
       return {
         number: ++number, prompt, answer, image,
         alt: clean(question.imageAlt) || 'Bilete til spørsmålet',
         credit: question.imageCredit,
-        options: alternatives(question, answer, final)
+        options: options || [],
+        hint, preClue: final ? clean(question.hint) : ''
       };
     }
     for (const category of quiz?.categories || []) {
@@ -102,6 +96,7 @@
 
   function render() {
     const withChoices = FB.el('fb-booklet-choice').checked;
+    const withHints = FB.el('fb-booklet-hints').checked;
     const body = FB.el('fb-booklet-pages');
     const status = FB.el('fb-booklet-status');
     const print = FB.el('fb-booklet-print');
@@ -129,7 +124,10 @@
       for (const question of group.questions) {
         list.append(questionRow(question, withChoices, pending));
         const letter = withChoices ? question.options.findIndex(option => key(option) === key(question.answer)) : -1;
-        answers.append(el('li', '', (letter < 0 ? '' : 'ABCD'[letter] + '. ') + question.answer));
+        const answer = el('li', '', (letter < 0 ? '' : 'ABCD'[letter] + '. ') + question.answer);
+        if (withHints && question.preClue) answer.append(el('p', 'fb-booklet-key-hint', 'Hint før innsats: ' + question.preClue));
+        if (withHints && question.hint) answer.append(el('p', 'fb-booklet-key-hint', 'Hint: ' + question.hint));
+        answers.append(answer);
       }
       section.append(list, footer());
       worksheet.append(section);
@@ -155,6 +153,9 @@
       return;
     }
     FB.el('fb-booklet-written').checked = true;
+    const hintToggle = FB.el('fb-booklet-hints');
+    hintToggle.checked = false;
+    hintToggle.disabled = !booklet.groups.some(group => group.questions.some(q => q.hint || q.preClue));
     render();
     FB.openOverlay('fb-booklet-dialog');
   }
@@ -164,6 +165,7 @@
     Vy.bindOverlayClose(dialog);
     FB.el('fb-booklet-close').addEventListener('click', () => FB.closeOverlay(dialog.id));
     FB.el('fb-booklet-modes').addEventListener('change', render);
+    FB.el('fb-booklet-hints').addEventListener('change', render);
     FB.el('fb-booklet-print').addEventListener('click', () => root.print());
   }
 
