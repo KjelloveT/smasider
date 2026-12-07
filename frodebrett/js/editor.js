@@ -21,6 +21,10 @@
       if (quiz) FB.App.playFromEditor(quiz);
     });
     FB.Export.bindEditor(prepareQuiz);
+    FB.el('btn-editor-booklet').addEventListener('click', () => {
+      const quiz = prepareQuiz();
+      if (quiz) FB.Booklet.open(quiz);
+    });
     FB.el('btn-preview').addEventListener('click', () => Editor.previewQuiz());
     FB.el('btn-final-tab').addEventListener('click', () => selectTab('final'));
     FB.el('final-round-toggle').addEventListener('change', showFinalFields);

@@ -27,7 +27,7 @@ function exampleDraft() {
     imageAlt: ''
   });
   return {
-    categories: ['snodige nyheiter', 'Natur', 'Idrett', 'Kultur og språk', 'Teknologi'].map((name, index) => ({
+    categories: ['Snodige nyheiter', 'Natur', 'Idrett', 'Kultur og språk', 'Teknologi'].map((name, index) => ({
       name,
       questions: Array.from({ length: 6 }, (_, number) => make(1 + index * 6 + number))
     })),
@@ -57,8 +57,8 @@ test('utkastet må ha rett fast kategori, korte fasitar og kjelder innanfor peri
   tooLong.categories[0].questions[0].answer = 'Dette er Oslo';
   assert.throws(() => validateDraft(tooLong, period), /høgst to ord/);
   const wrongCategory = exampleDraft();
-  wrongCategory.categories[0].name = 'Snodige nyheiter';
-  assert.throws(() => validateDraft(wrongCategory, period), /snodige nyheiter/);
+  wrongCategory.categories[0].name = 'snodige nyheiter';
+  assert.throws(() => validateDraft(wrongCategory, period), /Snodige nyheiter/);
 });
 
 test('fire svaralternativ er ulike, og fasiten er med éin gong i alle rutene', async () => {
@@ -323,7 +323,7 @@ test('eit verifisert pressefoto ligg i quizmappa, PR-en og e-posten med same kre
   assert.match(mail, /Content-ID: <frodebrett-1\.1@vyrdepil>/);
   const htmlPayload = mail.match(/Content-Type: text\/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n([A-Za-z0-9+/=\r\n]+)\r\n--/);
   const html = Buffer.from(htmlPayload[1], 'base64').toString('utf8');
-  assert.match(html, /<h2[^>]*>snodige nyheiter<\/h2>/);
+  assert.match(html, /<h2[^>]*>Snodige nyheiter<\/h2>/);
   assert.match(html, /<ol type="A"/);
   assert.match(html, /<strong>Fasit:<\/strong> Oslo/);
   const attachment = mail.match(/Content-Disposition: inline[^\r]+\r\n\r\n([A-Za-z0-9+/=\r\n]+)\r\n--/);

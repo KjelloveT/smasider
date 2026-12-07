@@ -9,6 +9,7 @@
     <link rel="apple-touch-icon" href="/_resources/vyrde-ikon-180.png">
 <link rel="stylesheet" href="css/style.css?v=16">
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
+<link rel="stylesheet" href="css/booklet.css?v=2">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
 </head>
 <body data-vp-app="frodebrett" data-vp-layout="expanded" data-vp-open-shell data-vp-site-footer>
@@ -55,6 +56,7 @@
             <div class="vp-actions hidden" id="weekly-news-actions">
               <button class="vp-button vp-button--primary" id="btn-start-weekly-news" type="button" aria-haspopup="dialog" aria-controls="team-setup">Spel nyheitsfrøda</button>
               <button class="vp-button vp-button--tool" id="btn-copy-weekly-news" type="button"><span data-icon="pencil" aria-hidden="true"></span>Rediger kopi</button>
+              <button class="vp-button" id="btn-print-weekly-news" type="button" aria-haspopup="dialog" aria-controls="fb-booklet-dialog"><span data-icon="printer" aria-hidden="true"></span>Quizhefte</button>
             </div>
           </div>
           <img class="fb-weekly-art" src="resources/vekanyheiter.webp" alt="" width="720" height="480">
@@ -187,6 +189,7 @@
           <button class="vp-button vp-button--primary" id="btn-save-quiz" type="button"><span data-icon="save" aria-hidden="true"></span><span id="editor-save-label">Lagre frøde</span></button>
           <button class="vp-button vp-button--positive" id="btn-editor-start" type="button" aria-haspopup="dialog" aria-controls="team-setup"><span data-icon="play" aria-hidden="true"></span>Start spel</button>
           <button class="vp-button" id="btn-preview" type="button">Førehandsvis</button>
+          <button class="vp-button" id="btn-editor-booklet" type="button" aria-haspopup="dialog" aria-controls="fb-booklet-dialog"><span data-icon="printer" aria-hidden="true"></span>Quizhefte</button>
           <div class="fb-download-action">
             <button class="vp-button vp-button--tool" id="btn-editor-export" type="button"><span data-icon="download" aria-hidden="true"></span><span>Last ned heile spelet som køyrbar fil</span></button>
             <button class="vp-button vp-button--tool vp-button--icon" type="button" data-fb-download-help="html" aria-label="Om den køyrbare spelefila" aria-haspopup="dialog" aria-controls="download-help-dialog"><span data-icon="helpCircle" aria-hidden="true"></span></button>
@@ -280,6 +283,35 @@
   <p id="download-help-text" class="vp-prose"></p>
 </dialog>
 
+<!-- Utskriftshefte -->
+<template id="fb-booklet-footer">
+  <footer class="fb-booklet-brand">
+    <img src="../_resources/vyrdepil-design/vyrde.png" alt="Vyrde" width="36" height="36">
+    <span>Laga på Vyrdepil</span>
+  </footer>
+</template>
+<div id="fb-booklet-dialog" class="vp-modal-backdrop">
+  <div class="vp-modal-panel vp-modal-panel--structured" role="dialog" aria-modal="true" aria-labelledby="fb-booklet-title">
+    <div class="modal-header fb-section-head">
+      <h2 id="fb-booklet-title">Quizhefte</h2>
+      <button class="vp-button vp-button--quiet vp-button--compact" id="fb-booklet-close" type="button">Lukk</button>
+    </div>
+    <div class="fb-booklet-controls vp-stack">
+      <fieldset id="fb-booklet-modes">
+        <legend>Slik svarar elevane</legend>
+        <label><input id="fb-booklet-written" type="radio" name="fb-booklet-mode" checked> Svarruter</label>
+        <label><input id="fb-booklet-choice" type="radio" name="fb-booklet-mode"> Avkryssing</label>
+      </fieldset>
+      <p class="vp-help">Fasiten startar på ei eiga side til slutt. Hald denne sida att når du deler ut heftet.</p>
+      <p class="vp-help" id="fb-booklet-status" role="status"></p>
+    </div>
+    <div class="modal-body" id="fb-booklet-pages" tabindex="0" aria-label="Førehandsvising av quizheftet"></div>
+    <div class="modal-footer">
+      <button class="vp-button vp-button--primary" id="fb-booklet-print" type="button"><span data-icon="printer" aria-hidden="true"></span>Skriv ut / lagre som PDF</button>
+    </div>
+  </div>
+</div>
+
 <!-- Spørsmål -->
 <div id="question-modal" class="modal-overlay vp-modal-backdrop" data-vp-modal-escape="local" aria-labelledby="question-category">
   <div class="question-modal vp-modal-panel vp-modal-panel--structured">
@@ -362,22 +394,23 @@
 <script src="../js/vyrdepil-icons.js?v=1"></script>
 <script src="../js/vyrdepil-util.js?v=1.2"></script>
 <script src="js/storage.js?v=9"></script>
-<script src="js/state.js?v=9"></script>
+<script src="js/state.js?v=10"></script>
 <script src="js/images.js?v=9"></script>
 <script src="js/team-setup.js?v=1"></script>
 <script src="js/hints.js?v=2"></script>
+<script src="js/booklet.js?v=2"></script>
 <script src="js/board.js?v=16"></script>
 <script src="js/session.js?v=1"></script>
-<script src="js/editor.js?v=17"></script>
+<script src="js/editor.js?v=18"></script>
 <script src="js/export.js?v=7"></script>
-<script src="js/saved.js?v=15"></script>
+<script src="js/saved.js?v=16"></script>
 <script src="js/standard-quizzes.js?v=14"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/app.js?v=13"></script>
 
 
 <script src="../js/vyrdepil-design.js?v=1.1"></script>
 <script src="../js/vyrdepil-app-shell.js?v=6"></script>
 <script src="../js/vyrdepil-menu.js"></script>
-<script src="js/weekly-news.js?v=5"></script>
+<script src="js/weekly-news.js?v=7"></script>
 </body>
 </html>
