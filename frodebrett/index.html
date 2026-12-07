@@ -7,9 +7,9 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/_resources/vyrde-ikon.png" sizes="384x384">
     <link rel="apple-touch-icon" href="/_resources/vyrde-ikon-180.png">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
-<link rel="stylesheet" href="css/booklet.css?v=2">
+<link rel="stylesheet" href="css/booklet.css?v=3">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
 </head>
 <body data-vp-app="frodebrett" data-vp-layout="expanded" data-vp-open-shell data-vp-site-footer>
@@ -153,6 +153,7 @@
             <div id="final-question-display"></div>
             <img id="final-question-image" class="fb-question-image hidden" alt="Bilete til finalspørsmålet">
           </div>
+          <div id="final-question-options" class="vp-panel vp-panel--inset fb-question-hint" hidden></div>
           <div id="final-question-hint" class="vp-panel vp-panel--inset fb-question-hint" hidden></div>
           <div id="final-answer" class="fb-answer hidden">
             <div class="question-answer">
@@ -163,6 +164,7 @@
           </div>
           <div id="final-point-controls" class="point-controls hidden"></div>
           <div class="fb-controls">
+            <button class="vp-button vp-button--tool" id="final-question-options-button" type="button" aria-controls="final-question-options" aria-expanded="false" hidden>Vis svaralternativ</button>
             <button class="vp-button vp-button--tool" id="final-question-hint-button" type="button" aria-controls="final-question-hint" aria-expanded="false" hidden>Vis hint</button>
             <button class="btn btn-accent" id="btn-reveal-final">Vis svar</button>
             <button class="btn btn-accent" id="btn-final-points">Fordel poeng</button>
@@ -248,6 +250,11 @@
               <strong>Hint til spørsmålet (valfritt)</strong>
               <textarea class="vp-input" id="editor-final-hint" rows="3"></textarea>
             </label>
+            <label class="vp-field" for="editor-final-options">
+              <strong>Svaralternativ (valfritt)</strong>
+              <textarea class="vp-input" id="editor-final-options" rows="4" aria-describedby="editor-final-options-help"></textarea>
+              <span class="vp-help" id="editor-final-options-help">Skriv fire ulike alternativ, eitt per linje, med fasitsvaret blant dei.</span>
+            </label>
             <div id="editor-final-image"></div>
           </div>
         </section>
@@ -302,6 +309,7 @@
         <label><input id="fb-booklet-written" type="radio" name="fb-booklet-mode" checked> Svarruter</label>
         <label><input id="fb-booklet-choice" type="radio" name="fb-booklet-mode"> Avkryssing</label>
       </fieldset>
+      <label class="vp-choice"><input type="checkbox" id="fb-booklet-hints"> Ta med hint på fasitarket</label>
       <p class="vp-help">Fasiten startar på ei eiga side til slutt. Hald denne sida att når du deler ut heftet.</p>
       <p class="vp-help" id="fb-booklet-status" role="status"></p>
     </div>
@@ -326,6 +334,7 @@
         <div id="question-text" class="question-text"></div>
         <img id="question-image" class="fb-question-image hidden" alt="Bilete til spørsmålet">
         <div class="fb-question-details">
+          <div id="question-options" class="vp-panel vp-panel--inset fb-question-hint" hidden></div>
           <div id="question-hint" class="vp-panel vp-panel--inset fb-question-hint" hidden></div>
           <div id="question-answer" class="fb-answer hidden">
             <div class="question-answer">
@@ -339,6 +348,7 @@
       </div>
     </div>
     <div class="modal-footer">
+      <button class="vp-button vp-button--tool" id="question-options-button" type="button" aria-controls="question-options" aria-expanded="false" hidden>Vis svaralternativ</button>
       <button class="vp-button vp-button--tool" id="question-hint-button" type="button" aria-controls="question-hint" aria-expanded="false" hidden>Vis hint</button>
       <button class="btn btn-accent" id="btn-reveal-modal">Vis svar</button>
       <button class="btn btn-accent" id="btn-confirm-award">Stadfest poeng</button>
@@ -354,9 +364,11 @@
     <button class="btn btn-icon modal-close" id="btn-close-preview" aria-label="Lukk">×</button>
     <h2 id="preview-title" class="heading4 no-mt">Førehandsvising</h2>
     <div id="preview-board" class="jeopardy-grid"></div>
+    <button class="vp-button vp-button--compact hidden" id="btn-preview-final" type="button">Førehandsvis finalen</button>
     <div id="preview-question" class="preview-question hidden">
       <div id="preview-question-text" class="question-text"></div>
       <img id="preview-question-image" class="fb-question-image hidden" alt="Bilete til spørsmålet">
+      <div id="preview-question-options" class="vp-panel vp-panel--inset fb-question-hint" hidden></div>
       <div id="preview-question-hint" class="vp-panel vp-panel--inset fb-question-hint" hidden></div>
       <div id="preview-answer" class="fb-answer hidden">
         <div class="question-answer">
@@ -366,6 +378,7 @@
         <p class="vp-help fb-image-credit" id="preview-question-image-credit" hidden></p>
       </div>
       <div class="fb-controls">
+        <button class="vp-button vp-button--tool vp-button--compact" id="preview-question-options-button" type="button" aria-controls="preview-question-options" aria-expanded="false" hidden>Vis svaralternativ</button>
         <button class="vp-button vp-button--tool vp-button--compact" id="preview-question-hint-button" type="button" aria-controls="preview-question-hint" aria-expanded="false" hidden>Vis hint</button>
         <button class="btn btn-small btn-accent" id="btn-preview-reveal">Vis svar</button>
         <button class="btn btn-small" id="btn-preview-back">Tilbake til brett</button>
@@ -397,12 +410,12 @@
 <script src="js/state.js?v=10"></script>
 <script src="js/images.js?v=9"></script>
 <script src="js/team-setup.js?v=1"></script>
-<script src="js/hints.js?v=2"></script>
-<script src="js/booklet.js?v=2"></script>
-<script src="js/board.js?v=16"></script>
+<script src="js/hints.js?v=3"></script>
+<script src="js/booklet.js?v=3"></script>
+<script src="js/board.js?v=17"></script>
 <script src="js/session.js?v=1"></script>
-<script src="js/editor.js?v=18"></script>
-<script src="js/export.js?v=7"></script>
+<script src="js/editor.js?v=19"></script>
+<script src="js/export.js?v=8"></script>
 <script src="js/saved.js?v=16"></script>
 <script src="js/standard-quizzes.js?v=14"></script>
 <script src="js/app.js?v=13"></script>
