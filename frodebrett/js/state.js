@@ -37,4 +37,5 @@
   FB.closeOverlay = (id) => { const e = FB.el(id); if (e) Vy.closeModal(e); };
   FB.isOverlayOpen = (id) => Vy.modalOpen(FB.el(id));
   FB.escapeHtml = Vy.escapeHtml;
+  FB.categoryTitle = name => /^snodige nyh(?:eiter|eter)$/i.test(name) ? 'Snodige nyheiter' : name;
 })(window);
