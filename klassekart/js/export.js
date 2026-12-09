@@ -7,7 +7,7 @@ const Export = (() => {
 
     function toPNG() {
         const source = document.getElementById('canvas');
-        const w = source.offsetWidth;
+        const w = Grid.getPlanWidth();
         const h = source.offsetHeight;
         const padding = 20;
 

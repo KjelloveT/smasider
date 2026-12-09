@@ -23,7 +23,7 @@ const Tabs = (() => {
             });
             activeTabId = id;
         } else {
-            activeTabId = tabs[0].id;
+            activeTabId = (tabs.find(tab => tab.active) || tabs[0]).id;
         }
 
         render();
@@ -37,12 +37,29 @@ const Tabs = (() => {
     }
 
     function bindEvents() {
-        document.getElementById('btn-new-tab').addEventListener('click', createNewTab);
+        const modal = document.getElementById('modal-new-tab');
+        const nameInput = document.getElementById('new-tab-name');
+        document.getElementById('btn-new-tab').addEventListener('click', () => {
+            nameInput.value = 'Ny fane';
+            nameInput.setCustomValidity('');
+            Vy.openModal(modal);
+            nameInput.select();
+        });
+        nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+        document.getElementById('new-tab-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = nameInput.value.trim();
+            if (!name) {
+                nameInput.setCustomValidity('Skriv inn eit namn på oppsettet.');
+                nameInput.reportValidity();
+                return;
+            }
+            Vy.closeModal(modal);
+            createNewTab(name);
+        });
     }
 
-    function createNewTab() {
-        const name = prompt('Gje namn til det nye oppsettet:', 'Ny fane');
-        if (!name) return;
+    function createNewTab(name) {
 
         // Save current state to active tab before switching
         saveCurrentState();
@@ -60,6 +77,7 @@ const Tabs = (() => {
         render();
         persist();
         Storage.pushHistory();
+        document.querySelector('#tabs-list .active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
 
     function saveCurrentState() {
@@ -154,7 +172,7 @@ const Tabs = (() => {
 
     function persist() {
         const currentState = VyrdepilStorage.getGameState('klassekart') || {};
-        currentState.tabs = tabs;
+        currentState.tabs = getAllTabs();
         VyrdepilStorage.setGameState('klassekart', currentState);
     }
 

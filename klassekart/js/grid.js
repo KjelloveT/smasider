@@ -4,6 +4,7 @@
 
 const Grid = (() => {
     const CELL = 40;
+    const BASE_PLAN_WIDTH = 1200;
     let canvas = null;
     let selectedEl = null;
     let dragEl = null;
@@ -29,6 +30,38 @@ const Grid = (() => {
         canvas.addEventListener('mouseleave', onCanvasMouseUp);
         document.addEventListener('keydown', onKeyDown);
         canvas.addEventListener('click', onCanvasClick);
+
+        // If the viewport shrinks (or a wide plan is loaded), keep placed
+        // objects reachable through horizontal scrolling instead of rescaling them.
+        let sizingFrame = 0;
+        new MutationObserver((changes) => {
+            const affectsSize = changes.some(change =>
+                (change.target === canvas && change.type === 'childList') ||
+                (change.type === 'attributes' && change.target.parentElement === canvas)
+            );
+            if (affectsSize && !sizingFrame) {
+                sizingFrame = requestAnimationFrame(() => {
+                    sizingFrame = 0;
+                    canvas.parentElement.style.setProperty('--plan-min-width', getPlanWidth() + 'px');
+                });
+            }
+        }).observe(canvas, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'data-rotation'] });
+    }
+
+    // Keep the original export frame unless the layout actually needs more room.
+    function getPlanWidth() {
+        let rightEdge = 0;
+        for (const el of canvas.querySelectorAll('.desk, .furniture')) {
+            const w = el.offsetWidth;
+            const h = el.offsetHeight;
+            const rotation = Number(el.dataset.rotation) % 180;
+            const visualWidth = rotation === 90 ? h : w;
+            // The chair marker on a rotated desk adds 12 px to its visual bounds.
+            const chair = el.classList.contains('desk') && rotation === 90 ? 12 : 0;
+            const borderWidth = canvas.offsetWidth - canvas.clientWidth;
+            rightEdge = Math.max(rightEdge, (parseFloat(el.style.left) || 0) + (w + visualWidth) / 2 + chair + borderWidth);
+        }
+        return Math.max(BASE_PLAN_WIDTH, Math.ceil(rightEdge / CELL) * CELL);
     }
 
     function snap(val) {
@@ -398,7 +431,7 @@ const Grid = (() => {
         init, snap, snapPos, clamp, selectElement, deselectAll, getSelected,
         createDesk, createFurniture, updateFurnLayout,
         getDesks, getFurniture,
-        clearCanvas, clearDesks, getCanvasSize, getCell, getCanvas,
+        clearCanvas, clearDesks, getCanvasSize, getPlanWidth, getCell, getCanvas,
         getCanvasRect
     };
 })();

@@ -7,7 +7,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/_resources/vyrde-ikon.png" sizes="384x384">
     <link rel="apple-touch-icon" href="/_resources/vyrde-ikon-180.png">
-    <link rel="stylesheet" href="css/klassekart.css?v=4">
+    <link rel="stylesheet" href="css/klassekart.css?v=5">
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
 </head>
@@ -89,11 +89,31 @@
                 <div id="tabs-list">
                     <!-- Tabs injected here -->
                 </div>
-                <button id="btn-new-tab" class="tab-btn-add" title="Nytt klasseoppsett">+</button>
+                <button id="btn-new-tab" type="button" class="tab-btn-add" title="Nytt klasseoppsett" aria-label="Nytt klasseoppsett" aria-haspopup="dialog">+</button>
             </div>
             <div id="canvas" class="show-grid">
             </div>
         </div>
+    </div>
+
+    <!-- ── MODAL: Nytt klasseoppsett ── -->
+    <div id="modal-new-tab" class="modal-overlay hidden vp-modal-backdrop" role="dialog"
+         aria-modal="true" aria-labelledby="new-tab-title" aria-hidden="true">
+        <form id="new-tab-form" class="modal vp-modal-panel vp-modal-panel--structured">
+            <div class="modal-header">
+                <h2 id="new-tab-title">Nytt klasseoppsett</h2>
+                <button type="button" class="modal-close vp-button vp-button--icon vp-button--quiet" data-close="modal-new-tab" aria-label="Lukk"><span data-icon="x"></span></button>
+            </div>
+            <div class="modal-body">
+                <label for="new-tab-name">Namn på oppsettet</label>
+                <input id="new-tab-name" class="neo-input" type="text" maxlength="500" required autofocus>
+                <p>Det nye oppsettet startar som ein kopi av det du har ope.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="tb-btn c-green">Lag oppsett</button>
+                <button type="button" class="tb-btn" data-close="modal-new-tab">Avbryt</button>
+            </div>
+        </form>
     </div>
 
     <!-- ── MODAL: Legg til elevar ── -->
@@ -261,11 +281,11 @@
     <script src="../js/vyrdepil-storage.js"></script>
     <script src="../js/vyrdepil-icons.js"></script>
     <script src="js/icons.js"></script>
-    <script src="js/grid.js"></script>
+    <script src="js/grid.js?v=2"></script>
     <script src="js/layouts.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/tabs.js"></script>
-    <script src="js/export.js"></script>
+    <script src="js/storage.js?v=2"></script>
+    <script src="js/tabs.js?v=2"></script>
+    <script src="js/export.js?v=2"></script>
     <script src="js/app.js"></script>
     <script src="../js/vyrdepil-util.js?v=1.2"></script>
     <script src="../js/vyrdepil-elevgrupper.js"></script>
