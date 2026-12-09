@@ -328,7 +328,7 @@ body {
     align-items: flex-end;
     gap: 5px;
     height: 40px;
-    width: 1200px;
+    width: max(100%, var(--plan-min-width));
     z-index: 5;
     position: relative;
     padding-left: 10px;
@@ -407,6 +407,7 @@ body {
     border-bottom: none;
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
     font-size: 1.4rem;
     font-weight: 900;
     cursor: pointer;
@@ -460,7 +461,9 @@ body {
 
 /* ── CANVAS ── */
 #canvas-wrap {
+    --plan-min-width: 1200px;
     flex: 1;
+    min-width: 0;
     overflow: auto;
     background: var(--bg);
     display: flex;
@@ -472,7 +475,7 @@ body {
 
 #canvas {
     position: relative;
-    width: 1200px;
+    width: max(100%, var(--plan-min-width));
     height: 800px;
     flex: 0 0 auto;
     background: #fff;

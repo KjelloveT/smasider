@@ -13,8 +13,9 @@ const Storage = (() => {
     const MAX_FURNITURE = 100;
     const MAX_TABS = 100;
     const MAX_TEXT_LENGTH = 500;
-    // The canvas is 1200 × 800; allow twice its size for transformed objects, but reject extreme positions.
-    const MAX_COORDINATE_X = 2400;
+    // The canvas is at least 1200 × 800 and can grow to a wide desktop viewport.
+    // Keep import bounds finite while accepting plans saved on common ultrawide and 8K displays.
+    const MAX_COORDINATE_X = 8192;
     const MAX_COORDINATE_Y = 1600;
     const FURNITURE_TYPES = new Set(['kateter', 'tavle', 'dor', 'vindu', 'hylle', 'tekst']);
     const VALID_ROTATIONS = new Set([0, 90, 180, 270]);
