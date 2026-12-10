@@ -20,6 +20,22 @@
    eiga lesbare breidd. */
 .rv-about p { max-width: 78ch; }
 
+/* Det felles appskalet flyttar introen etter at appkatalogen er lasta. */
+.rv-hero:not(.vp-migrated-hero) {
+  display: grid;
+  grid-template-columns: clamp(64px, 12vw, 144px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px;
+}
+
+.rv-hero > .hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ──────────────── Overskrift og verktøyrad ──────────────── */
 
 .rv-section-head {
@@ -33,6 +49,8 @@
 
 .rv-section-actions {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.5rem;
 }
 
@@ -514,12 +532,17 @@
 /* To kolonnar med tal — X/Y over B/H. */
 .rv-prop-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.35rem 0.5rem;
 }
 
-.rv-prop-grid .rv-prop-row { margin-bottom: 0; }
-.rv-prop-grid .rv-prop-label { flex-basis: 2.6rem; }
+.rv-prop-grid .rv-prop-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+  margin-bottom: 0;
+}
+.rv-prop-grid .rv-prop-label { flex-basis: auto; }
 
 /* ──────────────── Skjemaelement ──────────────── */
 
@@ -963,10 +986,7 @@ kbd {
   .rv-btn-group-end { margin-left: 0; }
 }
 
-@media (max-width: 640px) {
-  .rv-side { flex-direction: column; }
-  .rv-stage { min-height: 60vh; }
-
+@media (max-width: 980px), (max-height: 650px) {
   /* Ei rad som rullar, ikkje seks rader som brytar. Med berøringsvennlege
      knappar ville ein brytande verktøyrad teke ein tredjedel av skjermen
      og skuve sjølve teikneflata ut av synet. */
@@ -984,6 +1004,63 @@ kbd {
   .rv-zoom-label { min-width: 3.4rem; }
 
   .rv-icon-btn { min-width: 2.4rem; min-height: 2.4rem; }
+}
+
+@media (max-width: 640px), (max-height: 650px) {
+  .rv-section-head { gap: 0.35rem; margin-bottom: 0.5rem; }
+  .rv-section-head #editorHeading { margin: 0; }
+  .rv-toolbar { margin-bottom: 0.5rem; }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .vp-migrated-intro {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 8px 12px;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .vp-migrated-intro-board {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 8px;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero.vp-migrated-hero {
+    padding: 0;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero h1 {
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .vp-migrated-mascot {
+    display: none;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 641px) {
+  body.vp-migrated-page[data-vp-app="rissverk"] main.vp-migrated-main { padding: 12px; }
+}
+
+@media (max-width: 640px) {
+  .rv-section-actions { gap: 0.35rem; }
+  body.vp-migrated-page[data-vp-app="rissverk"] .rv-section-actions > .rv-btn-small {
+    min-height: 44px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.85rem;
+  }
+  .rv-side { flex-direction: column; align-items: stretch; }
+  .rv-side > .rv-panel { flex: 0 0 auto; }
+  .rv-stage { min-height: 60vh; }
   .rv-empty { font-size: 0.82rem; bottom: 0.75rem; }
   .rv-prop-label { flex-basis: 4.4rem; }
 }
