@@ -7,16 +7,19 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/_resources/vyrde-ikon.png" sizes="384x384">
     <link rel="apple-touch-icon" href="/_resources/vyrde-ikon-180.png">
-    <link rel="stylesheet" href="css/klassekart.css?v=5">
+    <link rel="stylesheet" href="css/klassekart.css?v=8">
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
 </head>
-<body data-vp-app="klassekart" data-vp-layout="expanded" data-vp-site-footer>
+<body data-vp-app="klassekart" data-vp-layout="expanded" data-vp-fullscreen="true" data-vp-site-footer>
     <!-- ── TOOLBAR ── -->
     <div id="toolbar">
         <div class="toolbar-left">
             <span class="toolbar-logo" id="logo-icon"></span>
-            <h1 class="toolbar-title">Klassekart</h1>
+            <div>
+                <h1 class="toolbar-title">Klassekart</h1>
+                <p id="draft-status" role="status"></p>
+            </div>
         </div>
         <div class="toolbar-center">
             <button id="btn-undo" class="tb-btn tb-small" title="Angre (Ctrl+Z)"><span class="tb-icon" data-icon="undo"></span></button>
@@ -26,9 +29,11 @@
             <button id="btn-layout" class="tb-btn c-green" title="Vel møbleringsmal"><span class="tb-icon" data-icon="layout-grid"></span> Oppsett</button>
             <button id="btn-shuffle" class="tb-btn c-orange" title="Plasser elevar tilfeldig"><span class="tb-icon" data-icon="shuffle"></span> Bland</button>
             <button id="btn-swap" class="tb-btn c-purple" title="Klikk to elevar for å byte plass"><span class="tb-icon" data-icon="arrow-left-right"></span> Byt</button>
-            <button id="btn-export-png" class="tb-btn c-peach" title="Last ned som bilete"><span class="tb-icon" data-icon="printer"></span> Skriv ut</button>
+            <button id="btn-export-png" class="tb-btn c-peach"><span class="tb-icon" data-icon="download"></span> Last ned PNG</button>
+            <button id="btn-print-a4" class="tb-btn c-peach"><span class="tb-icon" data-icon="printer"></span> Skriv ut på A4</button>
         </div>
         <div class="toolbar-right">
+            <button id="btn-fit-plan" class="tb-btn" type="button" aria-label="Tilpass kartet til skjermen" title="Tilpass kartet til skjermen" aria-pressed="false"><span class="tb-icon" data-icon="maximize"></span> Tilpass kartet</button>
             <button id="btn-grid-toggle" class="tb-btn tb-small" title="Vis/skjul rutenett"><span class="tb-icon" data-icon="grid-3x3"></span></button>
             <button id="btn-clear" class="tb-btn tb-small c-red" title="Tøm alt"><span class="tb-icon" data-icon="trash-2"></span></button>
         </div>
@@ -44,6 +49,7 @@
                     <h2><span class="sh-icon" data-icon="users"></span> Elevar</h2>
                     <button id="btn-add-students" class="sb-btn" title="Legg til elevar"><span class="tb-icon" data-icon="user-plus"></span> Legg til</button>
                 </div>
+                <p id="placement-help">Trykk på ein elev eller eit møbel, og deretter på kartet. Med mus kan du òg dra frå lista.</p>
                 <div id="student-list" class="item-list">
                     <p class="placeholder-text">Ingen elevar lagt til enno.</p>
                 </div>
@@ -55,30 +61,30 @@
                     <h2><span class="sh-icon" data-icon="armchair"></span> Møblar</h2>
                 </div>
                 <div id="furniture-palette" class="item-list furniture-grid">
-                    <div class="furniture-item" data-type="kateter" draggable="true">
+                    <button type="button" class="furniture-item" data-type="kateter" draggable="true">
                         <span class="fi-icon" data-icon="monitor"></span>
                         <span class="fi-label">Kateter</span>
-                    </div>
-                    <div class="furniture-item" data-type="tavle" draggable="true">
+                    </button>
+                    <button type="button" class="furniture-item" data-type="tavle" draggable="true">
                         <span class="fi-icon" data-icon="presentation"></span>
                         <span class="fi-label">Tavle</span>
-                    </div>
-                    <div class="furniture-item" data-type="dor" draggable="true">
+                    </button>
+                    <button type="button" class="furniture-item" data-type="dor" draggable="true">
                         <span class="fi-icon" data-icon="door-open"></span>
                         <span class="fi-label">Dør</span>
-                    </div>
-                    <div class="furniture-item" data-type="vindu" draggable="true">
+                    </button>
+                    <button type="button" class="furniture-item" data-type="vindu" draggable="true">
                         <span class="fi-icon" data-icon="grid-2x2"></span>
                         <span class="fi-label">Vindauge</span>
-                    </div>
-                    <div class="furniture-item" data-type="hylle" draggable="true">
+                    </button>
+                    <button type="button" class="furniture-item" data-type="hylle" draggable="true">
                         <span class="fi-icon" data-icon="library"></span>
                         <span class="fi-label">Hylle</span>
-                    </div>
-                    <div class="furniture-item" data-type="tekst" draggable="true">
+                    </button>
+                    <button type="button" class="furniture-item" data-type="tekst" draggable="true">
                         <span class="fi-icon" data-icon="type"></span>
                         <span class="fi-label">Tekst</span>
-                    </div>
+                    </button>
                 </div>
             </div>
         </div>
@@ -91,7 +97,8 @@
                 </div>
                 <button id="btn-new-tab" type="button" class="tab-btn-add" title="Nytt klasseoppsett" aria-label="Nytt klasseoppsett" aria-haspopup="dialog">+</button>
             </div>
-            <div id="canvas" class="show-grid">
+            <p id="placement-status" class="neo-box swap-toast hidden" role="status"></p>
+            <div id="canvas" class="show-grid" tabindex="0" aria-label="Klasseromskart" aria-describedby="placement-help">
             </div>
         </div>
     </div>
@@ -99,15 +106,15 @@
     <!-- ── MODAL: Nytt klasseoppsett ── -->
     <div id="modal-new-tab" class="modal-overlay hidden vp-modal-backdrop" role="dialog"
          aria-modal="true" aria-labelledby="new-tab-title" aria-hidden="true">
-        <form id="new-tab-form" class="modal vp-modal-panel vp-modal-panel--structured">
+        <form id="new-tab-form" novalidate class="modal vp-modal-panel vp-modal-panel--structured">
             <div class="modal-header">
                 <h2 id="new-tab-title">Nytt klasseoppsett</h2>
                 <button type="button" class="modal-close vp-button vp-button--icon vp-button--quiet" data-close="modal-new-tab" aria-label="Lukk"><span data-icon="x"></span></button>
             </div>
             <div class="modal-body">
                 <label for="new-tab-name">Namn på oppsettet</label>
-                <input id="new-tab-name" class="neo-input" type="text" maxlength="500" required autofocus>
-                <p>Det nye oppsettet startar som ein kopi av det du har ope.</p>
+                <input id="new-tab-name" class="neo-input" type="text" required autofocus>
+                <p id="tab-copy-info">Det nye oppsettet startar som ein kopi av det du har ope.</p>
             </div>
             <div class="modal-footer">
                 <button type="submit" class="tb-btn c-green">Lag oppsett</button>
@@ -125,7 +132,8 @@
             </div>
             <div class="modal-body">
                 <p>Skriv eitt elevnamn per linje:</p>
-                <textarea id="student-input" rows="12" placeholder="Ola Nordmann&#10;Kari Hansen&#10;Per Olsen&#10;..."></textarea>
+                <textarea id="student-input" rows="12" aria-describedby="student-feedback" placeholder="Ola Nordmann&#10;Kari Hansen&#10;Per Olsen&#10;..."></textarea>
+                <p id="student-feedback" class="field-feedback" role="alert"></p>
             </div>
             <div class="modal-footer">
                 <button id="btn-students-ok" class="tb-btn c-green">Legg til</button>
@@ -225,13 +233,14 @@
                 <!-- Lagre i nettlesar -->
                 <div class="file-section file-section-green">
                     <h3 class="file-section-title"><span data-icon="hard-drive-download"></span> Lagre i nettlesaren</h3>
-                    <p class="file-section-desc">Oppsettet blir lagra lokalt i denne nettlesaren. Du må bruke <strong>same PC og same nettlesar</strong> for å hente det opp att. Sletting av nettlesardata vil fjerne lagra oppsett.</p>
+                    <p class="file-section-desc">Det opne arbeidsutkastet blir hugsa automatisk i denne nettlesaren. Bruk Lagre for å ta vare på ein namngjeven kopi. Oppsetta blir lagra lokalt. Du må bruke <strong>same PC og same nettlesar</strong> for å hente det opp att. Sletting av nettlesardata vil fjerne lagra oppsett.</p>
                     <div class="file-section-actions">
                         <div class="file-save-row">
-                            <input id="save-name" type="text" placeholder="Namn på oppsettet, t.d. 7A Vanleg" class="neo-input">
+                            <input id="save-name" type="text" aria-label="Namn på lagra kopi" aria-describedby="save-feedback" placeholder="Namn på oppsettet, t.d. 7A Vanleg" class="neo-input">
                             <button id="btn-save-ok" class="tb-btn c-teal"><span data-icon="save"></span> Lagre</button>
                         </div>
                     </div>
+                    <p id="save-feedback" class="field-feedback" role="status"></p>
                     <div id="load-list" class="load-list"></div>
                 </div>
 
@@ -243,6 +252,7 @@
                         <button id="btn-export-json" class="tb-btn c-teal"><span data-icon="upload"></span> Eksporter til fil</button>
                         <button id="btn-import-json" class="tb-btn c-teal"><span data-icon="download"></span> Importer frå fil</button>
                     </div>
+                    <p id="import-feedback" class="field-feedback" role="alert"></p>
                 </div>
 
                 <!-- Hent elevliste frå Flokkdeilar -->
@@ -281,16 +291,16 @@
     <script src="../js/vyrdepil-storage.js"></script>
     <script src="../js/vyrdepil-icons.js"></script>
     <script src="js/icons.js"></script>
-    <script src="js/grid.js?v=2"></script>
-    <script src="js/layouts.js"></script>
-    <script src="js/storage.js?v=2"></script>
-    <script src="js/tabs.js?v=2"></script>
-    <script src="js/export.js?v=2"></script>
-    <script src="js/app.js"></script>
+    <script src="js/grid.js?v=5"></script>
+    <script src="js/layouts.js?v=2"></script>
+    <script src="js/storage.js?v=4"></script>
+    <script src="js/tabs.js?v=4"></script>
+    <script src="js/export.js?v=4"></script>
+    <script src="js/app.js?v=3"></script>
     <script src="../js/vyrdepil-util.js?v=1.2"></script>
     <script src="../js/vyrdepil-elevgrupper.js"></script>
     <script src="../js/vyrdepil-elevgrupper-ui.js"></script>
-    <script src="js/library.js"></script>
+    <script src="js/library.js?v=2"></script>
 <script src="../js/vyrdepil-design.js?v=1.1"></script>
 <script src="../js/vyrdepil-app-shell.js?v=6"></script>
 <script src="../js/vyrdepil-menu.js"></script>

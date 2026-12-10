@@ -5,17 +5,20 @@
 
 const Export = (() => {
 
-    function toPNG() {
+    function renderPlan() {
         const source = document.getElementById('canvas');
-        const w = Grid.getPlanWidth();
-        const h = source.offsetHeight;
+        const { x: offsetX, y: offsetY, w, h } = Grid.getPlanFrame();
         const padding = 20;
 
         const c = document.createElement('canvas');
-        c.width = (w + padding * 2) * 2;
-        c.height = (h + padding * 2) * 2;
+        const paddedWidth = w + padding * 2;
+        const paddedHeight = h + padding * 2;
+        const scale = Math.min(2, 8192 / Math.max(paddedWidth, paddedHeight),
+            Math.sqrt(16000000 / (paddedWidth * paddedHeight)));
+        c.width = Math.ceil(paddedWidth * scale);
+        c.height = Math.ceil(paddedHeight * scale);
         const ctx = c.getContext('2d');
-        ctx.scale(2, 2);
+        ctx.scale(scale, scale);
 
         // Fill background
         ctx.fillStyle = '#fff';
@@ -49,8 +52,8 @@ const Export = (() => {
         });
 
         items.forEach(el => {
-            const x = parseInt(el.style.left) || 0;
-            const y = parseInt(el.style.top) || 0;
+            const x = (parseFloat(el.style.left) || 0) + offsetX;
+            const y = (parseFloat(el.style.top) || 0) + offsetY;
             const ew = el.offsetWidth;
             const eh = el.offsetHeight;
 
@@ -70,11 +73,74 @@ const Export = (() => {
         ctx.lineWidth = 3;
         ctx.strokeRect(0, 0, w, h);
 
-        const dataUrl = c.toDataURL('image/png');
+        return c;
+    }
+
+    function toPNG() {
         const a = document.createElement('a');
-        a.href = dataUrl;
+        a.href = renderPlan().toDataURL('image/png');
         a.download = 'klassekart.png';
         a.click();
+    }
+
+    async function printA4() {
+        if (document.getElementById('print-sheet')) return;
+        const sheet = document.createElement('div');
+        sheet.id = 'print-sheet';
+        const image = document.createElement('img');
+        image.alt = 'Klasseromskart';
+        sheet.append(image);
+        document.body.append(sheet);
+        try {
+            image.src = renderPlan().toDataURL('image/png');
+            await image.decode();
+            window.addEventListener('afterprint', () => sheet.remove(), { once: true });
+            window.print();
+        } catch {
+            sheet.remove();
+            Vy.toast('Kunne ikkje førebu kartet til utskrift.');
+        }
+    }
+
+    function drawLabel(ctx, text, x, y, w, h, rotation, fontSize) {
+        const vertical = rotation % 180 === 90;
+        const width = (vertical ? h : w) - 8;
+        const height = (vertical ? w : h) - 8;
+        const lineHeight = fontSize + 2;
+        const maxLines = Math.max(1, Math.floor(height / lineHeight));
+
+        ctx.save();
+        ctx.translate(x + w / 2, y + h / 2);
+        ctx.rotate(-rotation * Math.PI / 180);
+        ctx.fillStyle = '#000';
+        ctx.font = 'bold ' + fontSize + 'px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const lines = [];
+        let remaining = text.trim().replace(/\s+/g, ' ');
+        while (remaining && lines.length < maxLines) {
+            const chars = Array.from(remaining);
+            let count = 1;
+            while (count < chars.length && ctx.measureText(chars.slice(0, count + 1).join('')).width <= width) {
+                count++;
+            }
+            if (count === chars.length) {
+                lines.push(remaining);
+                break;
+            }
+            if (lines.length + 1 === maxLines) {
+                while (count > 0 && ctx.measureText(chars.slice(0, count).join('') + '…').width > width) count--;
+                lines.push(chars.slice(0, count).join('').trimEnd() + '…');
+                break;
+            }
+            const space = chars.lastIndexOf(' ', count);
+            if (space > 0) count = space;
+            lines.push(chars.slice(0, count).join(''));
+            remaining = chars.slice(count).join('').trimStart();
+        }
+        lines.forEach((line, i) => ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * lineHeight, width));
+        ctx.restore();
     }
 
     function drawBox(ctx, x, y, w, h, el, rotation = 0) {
@@ -91,29 +157,7 @@ const Export = (() => {
         ctx.setLineDash([]);
 
         if (el.classList.contains('desk')) {
-            const name = el.dataset.studentName || '';
-            ctx.save();
-            // Counter-rotate text so it stays horizontal
-            if (rotation) {
-                ctx.translate(x + w / 2, y + h / 2);
-                ctx.rotate(-rotation * Math.PI / 180);
-                ctx.translate(-(x + w / 2), -(y + h / 2));
-            }
-            
-            ctx.fillStyle = '#000';
-            ctx.font = 'bold 11px Arial, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const maxW = w - 6;
-            let displayName = name;
-            if (ctx.measureText(name).width > maxW) {
-                while (displayName.length > 1 && ctx.measureText(displayName + '…').width > maxW) {
-                    displayName = displayName.slice(0, -1);
-                }
-                displayName += '…';
-            }
-            ctx.fillText(displayName, x + w / 2, y + h / 2);
-            ctx.restore();
+            drawLabel(ctx, el.dataset.studentName || '', x, y, w, h, rotation, 11);
 
             /* Chair marker — now using CSS style (pseudo-element style) */
             ctx.fillStyle = '#8B4513';
@@ -136,27 +180,11 @@ const Export = (() => {
         }
 
         if (el.classList.contains('furniture')) {
-            const lbl = el.querySelector('.furn-label');
-            ctx.save();
-            // Counter-rotate text for furniture too
-            if (rotation) {
-                ctx.translate(x + w / 2, y + h / 2);
-                ctx.rotate(-rotation * Math.PI / 180);
-                ctx.translate(-(x + w / 2), -(y + h / 2));
-            }
-            
-            ctx.fillStyle = '#000';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            if (lbl) {
-                const fontSize = Math.max(7, Math.min(Math.min(w, h) * 0.3, 12));
-                ctx.font = 'bold ' + fontSize + 'px Arial, sans-serif';
-                ctx.fillText(lbl.textContent, x + w / 2, y + h / 2);
-            }
-            ctx.restore();
+            const label = el.querySelector('.furn-label');
+            const fontSize = Math.max(7, Math.min(Math.min(w, h) * 0.3, 12));
+            if (label) drawLabel(ctx, label.textContent, x, y, w, h, rotation, fontSize);
         }
     }
 
-    return { toPNG };
+    return { toPNG, printA4 };
 })();

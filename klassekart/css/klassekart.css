@@ -167,6 +167,35 @@ body {
     overflow: hidden;
 }
 
+/* Set av plass til sjølve kartet òg når vindauget er lågt eller zooma.
+   Resten av sida kan rulle, medan store kart framleis kan rulle i kartpanelet. */
+@media screen {
+    body.vp-page.vp-migrated-page[data-vp-app="klassekart"] {
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+    }
+
+    body.vp-page.vp-migrated-page[data-vp-app="klassekart"] #main.vp-migrated-main {
+        flex: 0 0 auto;
+        height: max(520px, 80vh) !important;
+        height: max(520px, 80dvh) !important;
+        padding: clamp(8px, 1vw, 14px);
+    }
+
+    #toolbar .toolbar-title {
+        margin: 0;
+    }
+
+    #toolbar .tb-btn {
+        min-height: 42px;
+        padding: 5px 9px;
+        font-size: 0.875rem;
+    }
+}
+
 /* ── SIDEBAR ── */
 #sidebar {
     width: 220px;
@@ -327,7 +356,7 @@ body {
     display: flex;
     align-items: flex-end;
     gap: 5px;
-    height: 40px;
+    flex: 0 0 40px;
     width: max(100%, var(--plan-min-width));
     z-index: 5;
     position: relative;
@@ -379,7 +408,27 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    pointer-events: none;
+    min-width: 0;
+}
+
+.tab-name, .tab-menu, .tab-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.tab-menu, .tab-close {
+    flex: none;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+.tab-name:focus-visible, .tab-menu:focus-visible, .tab-close:focus-visible, #canvas:focus-visible {
+    outline: 2px solid #142820;
+    outline-offset: -2px;
 }
 
 .tab-close {
@@ -387,7 +436,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.4;
+    opacity: 0.65;
     transition: all 0.1s;
     width: 18px;
     height: 18px;
@@ -470,18 +519,48 @@ body {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 20px;
+    padding: 12px;
 }
 
 #canvas {
+    --plan-border: 3px;
     position: relative;
     width: max(100%, var(--plan-min-width));
-    height: 800px;
+    height: var(--plan-min-height, 800px);
     flex: 0 0 auto;
     background: #fff;
-    border: 3px solid var(--border);
+    border: var(--plan-border) solid var(--border);
     box-shadow: 6px 6px 0 var(--shadow);
     overflow: hidden;
+}
+
+#canvas.fit-plan {
+    width: var(--fit-width);
+    zoom: var(--fit-scale);
+}
+
+#toolbar #draft-status {
+    max-width: 25ch;
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#placement-help {
+    margin: 0;
+    padding: 0 10px 6px;
+    font-size: 0.8rem;
+}
+
+.field-feedback:not(:empty) {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.field-feedback:empty {
+    margin: 0;
 }
 
 #canvas.show-grid {
@@ -489,6 +568,20 @@ body {
         linear-gradient(to right, #eee 1px, transparent 1px),
         linear-gradient(to bottom, #eee 1px, transparent 1px);
     background-size: 40px 40px;
+}
+
+.desk, .furniture {
+    translate: var(--plan-offset-x, 0px) var(--plan-offset-y, 0px);
+    touch-action: none;
+}
+
+.placement-source {
+    outline: 3px solid #142820;
+    outline-offset: -3px;
+}
+
+#canvas.placing-item {
+    cursor: crosshair;
 }
 
 /* ── DESKS (on canvas) ── */
@@ -1147,44 +1240,48 @@ textarea:focus, .neo-input:focus {
     color: #1a1a1a;
 }
 
+/* Let all the tools share the same rows before the middle group gets narrow. */
+@media screen and (max-width: 1180px) {
+    body.vp-migrated-page[data-vp-app="klassekart"] #toolbar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    #toolbar .toolbar-center,
+    #toolbar .toolbar-right {
+        display: contents;
+    }
+
+    #toolbar .tb-divider {
+        display: none;
+    }
+}
+
+@media screen and (max-height: 650px) {
+    body[data-vp-app="klassekart"] .vp-migrated-header .vp-header-row {
+        min-height: 52px;
+        padding-block: 4px;
+    }
+
+    body[data-vp-app="klassekart"] .vp-migrated-header .vp-brand img {
+        width: 34px;
+        height: 32px;
+    }
+}
+
 /* On small screens, stack the palette above the horizontally scrollable plan. */
-@media (max-width: 760px) {
-    body.vp-migrated-page[data-vp-app="klassekart"] {
-        height: 100vh !important;
-        height: 100dvh !important;
-        overflow: hidden !important;
-    }
-
-    body.vp-migrated-page[data-vp-app="klassekart"] > .vp-migrated-header {
-        flex: 0 0 auto;
-    }
-
-    body.vp-migrated-page[data-vp-app="klassekart"] > .vp-migrated-intro,
+@media screen and (max-width: 760px) {
     body.vp-migrated-page[data-vp-app="klassekart"] > .vp-site-footer {
         display: none !important;
     }
 
-    body.vp-migrated-page[data-vp-app="klassekart"] #toolbar {
-        flex: 0 0 auto;
-        flex-wrap: wrap;
-        gap: 6px;
-        padding: 6px 8px;
-    }
-
-    #toolbar .toolbar-left {
-        flex: 1 1 auto;
-        min-width: 0;
-    }
-
-    #toolbar .toolbar-center {
-        order: 2;
-        flex: 1 0 100%;
-        justify-content: flex-start;
+    body.vp-page.vp-migrated-page[data-vp-app="klassekart"] #toolbar {
         gap: 4px;
+        padding-inline: 8px;
     }
 
-    #toolbar .toolbar-right {
-        margin-left: auto;
+    #toolbar .toolbar-logo {
+        display: none;
     }
 
     #toolbar .tb-btn {
@@ -1193,24 +1290,27 @@ textarea:focus, .neo-input:focus {
         font-size: 0.74rem;
     }
 
+    #toolbar .tb-btn:not(.tb-small) .tb-icon {
+        display: none;
+    }
+
     #toolbar .tb-small {
         min-width: 40px;
         min-height: 40px;
         padding: 4px;
     }
 
-    body.vp-migrated-page[data-vp-app="klassekart"] :is(main, #main).vp-migrated-main {
-        flex: 1 1 0;
-        min-width: 0;
-        min-height: 0;
+    body.vp-page.vp-migrated-page[data-vp-app="klassekart"] #main.vp-migrated-main {
+        height: max(555px, 72vh) !important;
+        height: max(555px, 72dvh) !important;
         flex-direction: column;
-        overflow: hidden !important;
     }
 
     #sidebar {
         width: 100%;
-        height: clamp(150px, 25vh, 210px);
-        flex: 0 0 clamp(150px, 25vh, 210px);
+        height: clamp(130px, 22vh, 190px);
+        height: clamp(130px, 22dvh, 190px);
+        flex: 0 0 auto;
         flex-direction: row;
         overflow: hidden;
         border-right: 0;
@@ -1246,8 +1346,41 @@ textarea:focus, .neo-input:focus {
         touch-action: pan-x pan-y;
     }
 
-    #tabs-bar {
-        flex: 0 0 40px;
+}
+
+#print-sheet {
+    display: none;
+}
+
+@media print {
+    @page { size: A4 landscape; margin: 8mm; }
+
+    html, body[data-vp-app="klassekart"]:has(> #print-sheet) {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
     }
 
+    body[data-vp-app="klassekart"]:has(> #print-sheet) > :not(#print-sheet) {
+        display: none !important;
+    }
+
+    #print-sheet {
+        display: block;
+        width: 280mm;
+        height: 193mm;
+        margin: 0 auto;
+        break-inside: avoid;
+    }
+
+    #print-sheet img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
 }
