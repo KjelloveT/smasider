@@ -5,6 +5,25 @@
    blir fylt med var(--accent)/var(--accent2) med tekst oppå.
    ══════════════════════════════════════════════ */
 
+body.bl-page .vp-site-main { grid-template-columns: minmax(0, 1fr); }
+
+body.bl-page .bl-intro {
+  background: var(--vp-paper);
+  color: var(--vp-ink);
+  margin-bottom: 0;
+}
+
+.bl-intro > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 0.4rem;
+}
+
+.bl-intro > p {
+  max-width: 78ch;
+  margin: 0.5rem 0 0;
+}
+
 /* ──────────────── Arbeidsflata ──────────────── */
 
 /* KLOSSANE STÅR VED SIDA AV BANEN, IKKJE OVER HAN. Med 166 klossar over
@@ -25,10 +44,13 @@
   align-items: start;
 }
 
+.bl-teikn,
+.bl-sidestolpe { min-width: 0; }
+
 .bl-sidestolpe {
   position: sticky;
   top: 12px;
-  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
   overflow-y: auto;
   /* Rulling i stolpen skal ikkje halde fram i sida når ein når botnen. */
   overscroll-behavior: contain;
@@ -48,6 +70,15 @@
   }
 }
 
+/* I korte, breie vindauge må ein kunne nå paletten frå bana. */
+@media (min-width: 680px) and (max-width: 900px) and (orientation: landscape) {
+  .bl-arbeidsflate { grid-template-columns: minmax(0, 1fr) 240px; }
+  .bl-sidestolpe {
+    position: sticky;
+    max-height: calc(100dvh - 24px);
+  }
+}
+
 /* ──────────────── Palett ──────────────── */
 
 /* 166 klossar i ei rad er inga meny. Dei ligg i grupper som kan foldast
@@ -59,7 +90,7 @@
 .bl-gruppe {
   border: 3px solid var(--border);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--vp-paper);
   margin-bottom: 8px;
   padding: 0 8px;
 }
@@ -72,7 +103,7 @@
      kva ein ser på. */
   position: sticky;
   top: 0;
-  background: var(--surface);
+  background: var(--vp-paper);
   z-index: 2;
   /* Store nok å treffe med ein finger. */
   min-height: 44px;
@@ -247,6 +278,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   font-weight: 700;
 }
 .bl-felt input[type="text"], .bl-felt input[type="search"], .bl-felt select {
@@ -258,7 +290,14 @@
   background: var(--surface);
   color: var(--text);
   min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
 }
+
+@media (max-width: 480px) {
+  .bl-felt:not(.bl-sok) { flex-wrap: wrap; }
+}
+
 .bl-felt .ljod-hint { font-weight: 400; font-size: 0.8rem; }
 .bl-knappar { gap: 10px; }
 
