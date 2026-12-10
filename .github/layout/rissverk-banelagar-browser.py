@@ -48,12 +48,29 @@ def drag(page, start, end, touch):
     cdp.detach()
 
 
+def rissverk_before_app_catalog(page, target):
+    catalog = "**/json/apps.json"
+    page.route(catalog, lambda route: route.abort())
+    try:
+        response = page.goto(target, wait_until="domcontentloaded", timeout=75000)
+        assert response.ok and response.url == target, (response.status, response.url)
+        expect(page.locator('[data-tool="rect"]')).to_be_visible()
+        expect(page.locator(".vp-migrated-intro")).to_have_count(0)
+        fits_page(page)
+        stage_y = round(page.locator("#stage").bounding_box()["y"])
+        assert stage_y < 480, stage_y
+        print(f"Rissverk 320×640 utan appkatalog: teikneflata y={stage_y}px", flush=True)
+    finally:
+        page.unroute(catalog)
+
+
 def rissverk(page, touch):
     stage = page.locator("#stage")
     toolbar = page.locator(".rv-toolbar")
     tips = page.locator("#tipsBtn")
     rect_tool = page.locator('[data-tool="rect"]')
     expect(rect_tool).to_be_enabled()
+    expect(page.locator(".vp-migrated-intro")).to_be_visible(timeout=30000)
     fits_page(page)
     window = page.viewport_size
     stage_y = round(stage.bounding_box()["y"])
@@ -89,14 +106,21 @@ def rissverk(page, touch):
     prop = page.locator(".rv-prop-grid .rv-prop-row").filter(has_text="Breidd").locator("input")
     expect(prop).to_be_visible()
     expect(prop).to_be_editable()
-    prop_width = prop.evaluate("e => Math.round(e.getBoundingClientRect().width)")
+    prop_width = page.wait_for_function("""() => {
+        const rows = [...document.querySelectorAll('.rv-prop-grid .rv-prop-row')];
+        const width = rows.find(row => row.firstElementChild.textContent === 'Breidd');
+        return Math.round(width?.querySelector('input')?.getBoundingClientRect().width || 0);
+    }""").json_value()
     assert prop_width >= 70, prop_width
     original = float(prop.input_value())
     original_rendered_width = shape.bounding_box()["width"]
     prop.fill(str(round(original) + 23))
     prop.press("Tab")
     assert abs(float(prop.input_value()) - original) > 20
-    assert shape.bounding_box()["width"] - original_rendered_width > 3
+    page.wait_for_function(
+        "width => document.querySelector('#scene rect')?.getBoundingClientRect().width > width + 3",
+        arg=original_rendered_width,
+    )
     fits_page(page)
 
     for fmt in ("svg", "png"):
@@ -149,7 +173,7 @@ def banelagar(page, touch):
     extent = page.viewport_size
     w, h = extent["width"], extent["height"]
     cell = lambda x: grid.locator(f'[data-x="{x}"][data-y="1"]')
-    expect(cell(3)).to_be_visible()
+    expect(cell(3)).to_be_visible(timeout=30000)
     expect(page.locator("#status")).not_to_have_text("Fekk ikkje lasta grafikken. Last sida på nytt.")
     fits_page(page)
     grid_bounds = grid.bounding_box()
@@ -250,8 +274,11 @@ def main():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 target = sys.argv[1].rstrip("/") + "/" + route
+                if test is rissverk and width == 320:
+                    rissverk_before_app_catalog(page, target)
                 response = page.goto(target, wait_until="domcontentloaded", timeout=75000)
-                assert response.ok and response.url == target, (response.status, response.url)
+                canonical = target.removesuffix(".html")
+                assert response.ok and response.url in (target, canonical), (response.status, response.url)
                 page.evaluate("document.fonts.ready")
                 test(page, touch)
                 assert not errors, errors

@@ -20,6 +20,22 @@
    eiga lesbare breidd. */
 .rv-about p { max-width: 78ch; }
 
+/* Det felles appskalet flyttar introen etter at appkatalogen er lasta. */
+.rv-hero:not(.vp-migrated-hero) {
+  display: grid;
+  grid-template-columns: clamp(64px, 12vw, 144px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px;
+}
+
+.rv-hero > .hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ──────────────── Overskrift og verktøyrad ──────────────── */
 
 .rv-section-head {
@@ -1006,18 +1022,21 @@ kbd {
     padding: 8px;
   }
 
-  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .vp-migrated-hero--has-logo {
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 8px;
+  }
+
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero.vp-migrated-hero {
     padding: 0;
   }
 
-  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .vp-migrated-hero h1 {
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero h1 {
     font-size: 1.4rem;
     margin: 0 0 4px;
   }
 
-  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .vp-migrated-hero p {
+  body.vp-migrated-page[data-vp-app="rissverk"]:not([data-vp-preserve]) .rv-hero p {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.4;
