@@ -29,6 +29,7 @@ const Grid = (() => {
             }
         }).observe(canvas, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'data-rotation'] });
         new ResizeObserver(updateFit).observe(canvas.parentElement);
+        window.addEventListener('resize', updateFit);
     }
 
     function visualBounds(w, h, rotation, chair = 0) {
@@ -94,8 +95,9 @@ const Grid = (() => {
         const wrap = canvas.parentElement;
         const style = getComputedStyle(wrap);
         const width = wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-        const height = wrap.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-        const header = document.getElementById('tabs-bar').offsetHeight + document.getElementById('draft-status').offsetHeight;
+        const height = Math.min(wrap.clientHeight, window.innerHeight) -
+            parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        const header = document.getElementById('tabs-bar').offsetHeight;
         const scale = Math.max(0.1, Math.min(1, (width - 8) / frame.w, (height - header - 8) / frame.h));
         canvas.style.setProperty('--fit-width', frame.w + 'px');
         canvas.style.setProperty('--fit-scale', String(scale));
