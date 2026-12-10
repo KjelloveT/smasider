@@ -7,6 +7,7 @@ const App = (() => {
     let swapMode = false;
     let swapFirst = null;
     let selectedLayout = null;
+    let placement = null;
 
     function init() {
         Grid.init();
@@ -70,11 +71,12 @@ const App = (() => {
     }
 
     function setStudentList(list) {
-        students = [...list];
+        students = list.map(student => ({ ...student }));
     }
 
     function refreshStudentPanel() {
         const container = document.getElementById('student-list');
+        if (placement?.data.type === 'student') cancelPlacement();
         container.innerHTML = '';
 
         if (students.length === 0) {
@@ -90,6 +92,12 @@ const App = (() => {
             if (placedIds.has(s.id)) chip.classList.add('placed');
             chip.dataset.studentId = s.id;
             chip.draggable = !placedIds.has(s.id);
+
+            chip.addEventListener('click', e => {
+                if (e.pointerType === 'touch' && !chip.classList.contains('placed')) {
+                    selectPlacement(chip, { type: 'student', id: s.id });
+                }
+            });
 
             const dot = document.createElement('span');
             dot.className = 'chip-color';
@@ -154,15 +162,41 @@ const App = (() => {
                 btn.className = 'tb-btn';
                 btn.style.cssText = 'display:block;width:100%;margin-bottom:6px;text-align:left;';
                 btn.textContent = `${liste.name} (${students.length} elevar)`;
-                btn.addEventListener('click', () => {
-                    App.setStudentList(students.map(s => ({ name: s.name, id: s.id, color: '#ffffff' })));
-                    App.refreshStudentPanel();
-                    Storage.pushHistory();
-                    container.innerHTML = '<p style="color:green;font-weight:700;">✓ Elevliste henta!</p><p style="font-size:0.85rem;color:#555;margin-top:6px;">Merk: Lista er ikkje kopla til Flokkdeilar. Endringar i den eine appen oppdaterer ikkje den andre.</p>';
+                btn.addEventListener('click', async () => {
+                    if (await replaceStudentList(liste.name, students)) {
+                        container.textContent = 'Elevlista er henta som ein sjølvstendig kopi. Du kan angre importen.';
+                    }
                 });
                 container.appendChild(btn);
             });
         });
+    }
+
+    async function replaceStudentList(name, incoming) {
+        const state = Storage.captureState();
+        if ((state.students.length || state.desks.length) && !await Vy.confirmAction(
+            'Byt elevlista med «' + name + '»? Pultar for elevar som ikkje er i den nye lista blir tekne bort. Du kan angre i Klassekart.',
+            'Hent elevliste', 'Hent lista'
+        )) return false;
+
+        const previous = new Map(state.students.map(student => [student.id, student]));
+        const byId = new Map();
+        for (const student of incoming) {
+            if (student.id && byId.has(student.id)) continue;
+            const id = student.id || crypto.randomUUID();
+            byId.set(id, { id, name: student.name, color: previous.get(id)?.color || '#ffffff' });
+        }
+
+        state.students = [...byId.values()];
+        const placed = new Set();
+        state.desks = state.desks.filter(desk => {
+            if (!byId.has(desk.id) || placed.has(desk.id)) return false;
+            placed.add(desk.id);
+            return true;
+        }).map(desk => ({ ...desk, name: byId.get(desk.id).name }));
+        Storage.restoreState(state);
+        Vy.toast('Elevlista er henta');
+        return true;
     }
 
     function toggleGrid() {
@@ -228,6 +262,7 @@ const App = (() => {
        ════════════════════════════════ */
 
     function toggleSwapMode() {
+        cancelPlacement();
         swapMode = !swapMode;
         swapFirst = null;
         document.getElementById('btn-swap').classList.toggle('active', swapMode);
@@ -240,9 +275,9 @@ const App = (() => {
                 toast = document.createElement('div');
                 toast.id = 'swap-toast';
                 toast.className = 'neo-box swap-toast';
-                toast.textContent = 'Klikk på den første eleven du vil byte...';
                 document.body.appendChild(toast);
             }
+            toast.textContent = 'Klikk på den første eleven du vil byte...';
             toast.classList.remove('hidden');
             Grid.getCanvas().addEventListener('click', onSwapClick);
         } else {
@@ -475,43 +510,79 @@ const App = (() => {
        SIDEBAR — Drop on canvas
        ════════════════════════════════ */
 
+    function selectPlacement(source, data) {
+        const alreadySelected = placement?.source === source;
+        cancelPlacement();
+        if (alreadySelected) return;
+
+        exitSwapMode();
+        placement = { source, data };
+        source.classList.add('placement-source');
+        Grid.getCanvas().classList.add('placing-item');
+        const status = document.getElementById('placement-status');
+        status.textContent = 'Trykk på kartet for å plassere. Trykk på valet att for å avbryte.';
+        status.classList.remove('hidden');
+    }
+
+    function cancelPlacement() {
+        if (!placement) return;
+        placement.source.classList.remove('placement-source');
+        Grid.getCanvas().classList.remove('placing-item');
+        const status = document.getElementById('placement-status');
+        status.classList.add('hidden');
+        status.textContent = '';
+        placement = null;
+    }
+
+    function placeOnCanvas(data, clientX, clientY) {
+        const { x, y } = Grid.pointOnPlan(clientX, clientY);
+        if (data.type === 'student') {
+            const student = students.find(s => s.id === data.id);
+            if (!student || Grid.getDesks().some(desk => desk.dataset.studentId === data.id)) return;
+            const desk = Grid.createDesk(student.name, x - 40, y - 20, student.color, false, student.id);
+            Grid.positionItem(desk, x - desk.offsetWidth / 2, y - desk.offsetHeight / 2);
+            refreshStudentPanel();
+        } else if (data.type === 'furniture') {
+            const furniture = Grid.createFurniture(data.furnitureType, x - 40, y - 20, 0);
+            Grid.positionItem(furniture, x - 40, y - 20);
+        } else {
+            return;
+        }
+        Storage.pushHistory();
+    }
+
     function bindSidebar() {
         const canvas = Grid.getCanvas();
-
-        canvas.addEventListener('dragover', (e) => {
+        canvas.addEventListener('dragover', e => {
             e.preventDefault();
             e.dataTransfer.dropEffect = 'copy';
         });
 
-        canvas.addEventListener('drop', (e) => {
+        canvas.addEventListener('drop', e => {
             e.preventDefault();
-            const canvasRect = Grid.getCanvasRect();
-            const x = e.clientX - canvasRect.left;
-            const y = e.clientY - canvasRect.top;
-
-            const raw = e.dataTransfer.getData('text/plain');
-
+            let data;
             try {
-                const data = JSON.parse(raw);
-                if (data.type === 'student') {
-                    const existing = Grid.getDesks().find(d => d.dataset.studentId === data.id);
-                    if (existing) return;
-                    Grid.createDesk(data.name, x - 40, y - 20, data.color, false, data.id);
-                    refreshStudentPanel();
-                    Storage.pushHistory();
-                } else if (data.type === 'furniture') {
-                    Grid.createFurniture(data.furnitureType, x - 40, y - 20, 0);
-                    Storage.pushHistory();
-                }
+                data = JSON.parse(e.dataTransfer.getData('text/plain'));
             } catch {
-                /* ignore */
+                return;
             }
+            if (data) placeOnCanvas(data, e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('click', e => {
+            if (!placement || e.target !== canvas) return;
+            const { data } = placement;
+            cancelPlacement();
+            placeOnCanvas(data, e.clientX, e.clientY);
         });
 
         document.querySelectorAll('.furniture-item').forEach(item => {
-            item.addEventListener('dragstart', (e) => {
-                const type = item.dataset.type;
-                e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'furniture', furnitureType: type }));
+            const data = { type: 'furniture', furnitureType: item.dataset.type };
+            item.addEventListener('click', e => {
+                if (e.pointerType === 'touch') selectPlacement(item, data);
+            });
+            item.addEventListener('dragstart', e => {
+                e.dataTransfer.setData('text/plain', JSON.stringify(data));
                 item.classList.add('drag-ghost');
             });
             item.addEventListener('dragend', () => item.classList.remove('drag-ghost'));
@@ -671,10 +742,7 @@ const App = (() => {
     }
 
     function removeElement(el) {
-        if (el.classList.contains('desk')) {
-            const sid = el.dataset.studentId;
-            /* Student remains in list, just unplaced */
-        }
+        if (el === swapFirst) exitSwapMode();
         el.remove();
         Grid.deselectAll();
         refreshStudentPanel();
@@ -689,6 +757,6 @@ const App = (() => {
 
     return {
         showElementTools, hideElementTools, removeElement, exitSwapMode,
-        getStudentList, setStudentList, refreshStudentPanel
+        getStudentList, setStudentList, refreshStudentPanel, replaceStudentList, cancelPlacement
     };
 })();

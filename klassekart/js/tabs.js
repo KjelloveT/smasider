@@ -75,7 +75,6 @@ const Tabs = (() => {
         activeTabId = id;
         
         render();
-        persist();
         Storage.pushHistory();
         document.querySelector('#tabs-list .active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
@@ -99,7 +98,6 @@ const Tabs = (() => {
         }
 
         render();
-        persist();
         Storage.pushHistory(); // Push history on tab switch
     }
 
@@ -122,7 +120,6 @@ const Tabs = (() => {
         }
 
         render();
-        persist();
         Storage.pushHistory();
     }
 
@@ -135,7 +132,6 @@ const Tabs = (() => {
         if (newName && newName.trim()) {
             tab.name = newName.trim();
             render();
-            persist();
             Storage.pushHistory();
         }
     }
@@ -170,9 +166,9 @@ const Tabs = (() => {
         });
     }
 
-    function persist() {
+    function persist(snapshot = getAllTabs()) {
         const currentState = VyrdepilStorage.getGameState('klassekart') || {};
-        currentState.tabs = getAllTabs();
+        currentState.tabs = snapshot;
         VyrdepilStorage.setGameState('klassekart', currentState);
     }
 
@@ -182,7 +178,8 @@ const Tabs = (() => {
 
     // When loading a whole file, we might want to replace all tabs or just add one
     function setAllTabs(newTabs, skipHistory = false) {
-        tabs = newTabs;
+        // History and named copies own their snapshots. Editing a tab replaces its data.
+        tabs = newTabs.map(tab => ({ ...tab }));
         if (tabs.length > 0) {
             // Find if there was an active tab before, otherwise use first
             const active = tabs.find(t => t.active) || tabs[0];
@@ -190,8 +187,8 @@ const Tabs = (() => {
             Storage.restoreState(active.data, true);
         }
         render();
-        persist();
-        if (!skipHistory) Storage.pushHistory();
+        if (skipHistory) persist();
+        else Storage.pushHistory();
     }
 
     function getAllTabs() {
@@ -207,6 +204,7 @@ const Tabs = (() => {
         init,
         getActiveTab,
         saveCurrentState,
+        persist,
         getAllTabs,
         setAllTabs
     };

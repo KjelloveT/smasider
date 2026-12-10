@@ -476,7 +476,7 @@ body {
 #canvas {
     position: relative;
     width: max(100%, var(--plan-min-width));
-    height: 800px;
+    height: var(--plan-min-height, 800px);
     flex: 0 0 auto;
     background: #fff;
     border: 3px solid var(--border);
@@ -489,6 +489,20 @@ body {
         linear-gradient(to right, #eee 1px, transparent 1px),
         linear-gradient(to bottom, #eee 1px, transparent 1px);
     background-size: 40px 40px;
+}
+
+.desk, .furniture {
+    translate: var(--plan-offset-x, 0px) var(--plan-offset-y, 0px);
+    touch-action: none;
+}
+
+.placement-source {
+    outline: 3px solid #142820;
+    outline-offset: -3px;
+}
+
+#canvas.placing-item {
+    cursor: crosshair;
 }
 
 /* ── DESKS (on canvas) ── */

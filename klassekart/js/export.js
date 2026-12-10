@@ -7,15 +7,18 @@ const Export = (() => {
 
     function toPNG() {
         const source = document.getElementById('canvas');
-        const w = Grid.getPlanWidth();
-        const h = source.offsetHeight;
+        const { x: offsetX, y: offsetY, w, h } = Grid.getPlanFrame();
         const padding = 20;
 
         const c = document.createElement('canvas');
-        c.width = (w + padding * 2) * 2;
-        c.height = (h + padding * 2) * 2;
+        const paddedWidth = w + padding * 2;
+        const paddedHeight = h + padding * 2;
+        const scale = Math.min(2, 8192 / Math.max(paddedWidth, paddedHeight),
+            Math.sqrt(16000000 / (paddedWidth * paddedHeight)));
+        c.width = Math.ceil(paddedWidth * scale);
+        c.height = Math.ceil(paddedHeight * scale);
         const ctx = c.getContext('2d');
-        ctx.scale(2, 2);
+        ctx.scale(scale, scale);
 
         // Fill background
         ctx.fillStyle = '#fff';
@@ -49,8 +52,8 @@ const Export = (() => {
         });
 
         items.forEach(el => {
-            const x = parseInt(el.style.left) || 0;
-            const y = parseInt(el.style.top) || 0;
+            const x = (parseFloat(el.style.left) || 0) + offsetX;
+            const y = (parseFloat(el.style.top) || 0) + offsetY;
             const ew = el.offsetWidth;
             const eh = el.offsetHeight;
 

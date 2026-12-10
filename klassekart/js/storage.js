@@ -13,10 +13,8 @@ const Storage = (() => {
     const MAX_FURNITURE = 100;
     const MAX_TABS = 100;
     const MAX_TEXT_LENGTH = 500;
-    // The canvas is at least 1200 × 800 and can grow to a wide desktop viewport.
-    // Keep import bounds finite while accepting plans saved on common ultrawide and 8K displays.
-    const MAX_COORDINATE_X = 8192;
-    const MAX_COORDINATE_Y = 1600;
+    // Allow both axes to grow for large templates while keeping file input bounded.
+    const MAX_COORDINATE = 16384;
     const FURNITURE_TYPES = new Set(['kateter', 'tavle', 'dor', 'vindu', 'hylle', 'tekst']);
     const VALID_ROTATIONS = new Set([0, 90, 180, 270]);
 
@@ -57,6 +55,7 @@ const Storage = (() => {
         }
         
         history.push(state);
+        Tabs.persist(state.tabs);
         if (history.length > MAX_HISTORY) history.shift();
         redoStack.length = 0; // Clear redo on new action
         updateHistoryButtons();
@@ -83,7 +82,8 @@ const Storage = (() => {
         if (state.tabs && typeof Tabs !== 'undefined') {
             Tabs.setAllTabs(state.tabs, true); // true = skip push history
         } else {
-            restoreState(state, true); // true = skip push history
+            restoreState(state, true);
+            Tabs.persist();
         }
     }
 
@@ -99,8 +99,8 @@ const Storage = (() => {
         const desks = Grid.getDesks().map(d => ({
             id: d.dataset.studentId,
             name: d.dataset.studentName,
-            x: parseInt(d.style.left),
-            y: parseInt(d.style.top),
+            x: parseFloat(d.style.left),
+            y: parseFloat(d.style.top),
             w: d.offsetWidth,
             h: d.offsetHeight,
             color: d.dataset.color || '#ffffff',
@@ -112,8 +112,8 @@ const Storage = (() => {
             const lbl = f.querySelector('.furn-label');
             return {
                 type: f.dataset.type,
-                x: parseInt(f.style.left),
-                y: parseInt(f.style.top),
+                x: parseFloat(f.style.left),
+                y: parseFloat(f.style.top),
                 w: f.offsetWidth,
                 h: f.offsetHeight,
                 rotation: parseInt(f.dataset.rotation) || 0,
@@ -121,7 +121,7 @@ const Storage = (() => {
             };
         });
 
-        const students = App.getStudentList();
+        const students = App.getStudentList().map(student => ({ ...student }));
         
         const state = { students, desks, furniture };
         
@@ -138,17 +138,13 @@ const Storage = (() => {
         App.setStudentList(data.students || []);
 
         (data.furniture || []).forEach(f => {
-            Grid.createFurniture(f.type, f.x, f.y, f.rotation, f.label, f.w, f.h);
+            Grid.createFurniture(f.type, f.x, f.y, f.rotation, f.label, f.w, f.h, true);
         });
 
         (data.desks || []).forEach(d => {
-            Grid.createDesk(d.name, d.x, d.y, d.color, d.locked, d.id, d.rotation);
-            // Size is handled by CSS/defaults, but we can set it if stored
-            const el = Grid.getDesks().find(el => el.dataset.studentId === d.id);
-            if (el) {
-                if (d.w) el.style.width = d.w + 'px';
-                if (d.h) el.style.height = d.h + 'px';
-            }
+            const el = Grid.createDesk(d.name, d.x, d.y, d.color, d.locked, d.id, d.rotation, true);
+            if (d.w) el.style.width = d.w + 'px';
+            if (d.h) el.style.height = d.h + 'px';
         });
 
         App.refreshStudentPanel();
@@ -215,7 +211,7 @@ const Storage = (() => {
         const deskIds = new Set();
         for (const desk of state.desks) {
             if (!isRecord(desk) || !isId(desk.id) || !isText(desk.name, MAX_TEXT_LENGTH) ||
-                !isCoordinate(desk.x, MAX_COORDINATE_X) || !isCoordinate(desk.y, MAX_COORDINATE_Y)) {
+                !isCoordinate(desk.x, MAX_COORDINATE) || !isCoordinate(desk.y, MAX_COORDINATE)) {
                 throw new Error('Fila har ein ugyldig elevplass.');
             }
             if (deskIds.has(desk.id)) throw new Error('Fila har duplikate ID-ar for elevplassar.');
@@ -229,7 +225,7 @@ const Storage = (() => {
 
         for (const furniture of state.furniture) {
             if (!isRecord(furniture) || !FURNITURE_TYPES.has(furniture.type) ||
-                !isCoordinate(furniture.x, MAX_COORDINATE_X) || !isCoordinate(furniture.y, MAX_COORDINATE_Y)) {
+                !isCoordinate(furniture.x, MAX_COORDINATE) || !isCoordinate(furniture.y, MAX_COORDINATE)) {
                 throw new Error('Fila har eit ugyldig møbel.');
             }
             if (furniture.rotation != null && !VALID_ROTATIONS.has(furniture.rotation)) throw new Error('Fila har ein ugyldig møbelrotasjon.');

@@ -5,63 +5,82 @@
 const Grid = (() => {
     const CELL = 40;
     const BASE_PLAN_WIDTH = 1200;
-    let canvas = null;
+    const BASE_PLAN_HEIGHT = 800;
+    const CHAIR_DEPTH = 12;
+    let canvas;
     let selectedEl = null;
-    let dragEl = null;
-    let dragStartMouseX = 0;
-    let dragStartMouseY = 0;
-    let dragStartLeft = 0;
-    let dragStartTop = 0;
-    let isDragging = false;
-    let movedDuringDrag = false;
-
-    let resizeEl = null;
-    let resizeStartMouseX = 0;
-    let resizeStartMouseY = 0;
-    let resizeStartW = 0;
-    let resizeStartH = 0;
-    let isResizing = false;
+    let gesture = null;
+    let frame = { x: 0, y: 0, w: BASE_PLAN_WIDTH, h: BASE_PLAN_HEIGHT };
 
     function init() {
         canvas = document.getElementById('canvas');
-        canvas.addEventListener('mousedown', onCanvasMouseDown);
-        canvas.addEventListener('mousemove', onCanvasMouseMove);
-        canvas.addEventListener('mouseup', onCanvasMouseUp);
-        canvas.addEventListener('mouseleave', onCanvasMouseUp);
-        document.addEventListener('keydown', onKeyDown);
+        canvas.addEventListener('pointerdown', startGesture);
+        canvas.addEventListener('pointermove', moveGesture);
+        canvas.addEventListener('pointerup', finishGesture);
+        canvas.addEventListener('pointercancel', finishGesture);
+        canvas.addEventListener('lostpointercapture', finishGesture);
         canvas.addEventListener('click', onCanvasClick);
+        document.addEventListener('keydown', onKeyDown);
 
-        // If the viewport shrinks (or a wide plan is loaded), keep placed
-        // objects reachable through horizontal scrolling instead of rescaling them.
-        let sizingFrame = 0;
-        new MutationObserver((changes) => {
-            const affectsSize = changes.some(change =>
-                (change.target === canvas && change.type === 'childList') ||
-                (change.type === 'attributes' && change.target.parentElement === canvas)
-            );
-            if (affectsSize && !sizingFrame) {
-                sizingFrame = requestAnimationFrame(() => {
-                    sizingFrame = 0;
-                    canvas.parentElement.style.setProperty('--plan-min-width', getPlanWidth() + 'px');
-                });
+        new MutationObserver(changes => {
+            if (!gesture && changes.some(change => change.target === canvas || change.target.parentElement === canvas)) {
+                updatePlanFrame();
             }
         }).observe(canvas, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'data-rotation'] });
     }
 
-    // Keep the original export frame unless the layout actually needs more room.
-    function getPlanWidth() {
-        let rightEdge = 0;
+    function visualBounds(w, h, rotation, chair = 0) {
+        const vertical = rotation === 90 || rotation === 270;
+        const x = vertical ? (w - h) / 2 : 0;
+        const y = vertical ? (h - w) / 2 : 0;
+        return {
+            left: x - (rotation === 90 ? chair : 0),
+            top: y - (rotation === 180 ? chair : 0),
+            right: w - x + (rotation === 270 ? chair : 0),
+            bottom: h - y + (rotation === 0 ? chair : 0)
+        };
+    }
+
+    function itemBounds(el) {
+        return visualBounds(el.offsetWidth, el.offsetHeight, Number(el.dataset.rotation),
+            el.classList.contains('desk') ? CHAIR_DEPTH : 0);
+    }
+
+    function getPlanFrame() {
+        let left = 0, top = 0, right = 0, bottom = 0;
         for (const el of canvas.querySelectorAll('.desk, .furniture')) {
-            const w = el.offsetWidth;
-            const h = el.offsetHeight;
-            const rotation = Number(el.dataset.rotation) % 180;
-            const visualWidth = rotation === 90 ? h : w;
-            // The chair marker on a rotated desk adds 12 px to its visual bounds.
-            const chair = el.classList.contains('desk') && rotation === 90 ? 12 : 0;
-            const borderWidth = canvas.offsetWidth - canvas.clientWidth;
-            rightEdge = Math.max(rightEdge, (parseFloat(el.style.left) || 0) + (w + visualWidth) / 2 + chair + borderWidth);
+            const bounds = itemBounds(el);
+            const x = parseFloat(el.style.left) || 0;
+            const y = parseFloat(el.style.top) || 0;
+            left = Math.min(left, x + bounds.left);
+            top = Math.min(top, y + bounds.top);
+            right = Math.max(right, x + bounds.right);
+            bottom = Math.max(bottom, y + bounds.bottom);
         }
-        return Math.max(BASE_PLAN_WIDTH, Math.ceil(rightEdge / CELL) * CELL);
+
+        // A display offset keeps older negative positions reachable without rewriting them.
+        const x = -Math.floor(left / CELL) * CELL;
+        const y = -Math.floor(top / CELL) * CELL;
+        const w = Math.ceil((x + right + canvas.offsetWidth - canvas.clientWidth) / CELL) * CELL;
+        const h = Math.ceil((y + bottom + canvas.offsetHeight - canvas.clientHeight) / CELL) * CELL;
+        return { x, y, w: Math.max(BASE_PLAN_WIDTH, w), h: Math.max(BASE_PLAN_HEIGHT, h) };
+    }
+
+    function updatePlanFrame() {
+        frame = getPlanFrame();
+        const style = canvas.parentElement.style;
+        style.setProperty('--plan-min-width', frame.w + 'px');
+        style.setProperty('--plan-min-height', frame.h + 'px');
+        style.setProperty('--plan-offset-x', frame.x + 'px');
+        style.setProperty('--plan-offset-y', frame.y + 'px');
+    }
+
+    function pointOnPlan(clientX, clientY) {
+        const rect = getCanvasRect();
+        return {
+            x: clientX - rect.left - canvas.clientLeft - frame.x,
+            y: clientY - rect.top - canvas.clientTop - frame.y
+        };
     }
 
     function snap(val) {
@@ -125,125 +144,77 @@ const Grid = (() => {
         }
     }
 
-    function onCanvasMouseDown(e) {
-        if (e.button !== 0) return;
-
-        if (e.target.closest('#element-tools')) return;
-
-        const handle = e.target.closest('.resize-handle');
-        if (handle) {
-            resizeEl = handle.closest('.furniture');
-            if (!resizeEl) return;
-            selectElement(resizeEl);
-            resizeStartMouseX = e.clientX;
-            resizeStartMouseY = e.clientY;
-            resizeStartW = resizeEl.offsetWidth;
-            resizeStartH = resizeEl.offsetHeight;
-            isResizing = true;
-            App.hideElementTools();
-            e.preventDefault();
-            return;
-        }
-
-        if (e.target.closest('.furn-label[contenteditable="true"]')) return;
+    function startGesture(e) {
+        if (gesture || !e.isPrimary || e.button !== 0 ||
+            e.target.closest('.furn-label[contenteditable="true"]')) return;
 
         const el = e.target.closest('.desk, .furniture');
         if (!el) return;
 
         selectElement(el);
-        dragEl = el;
-        dragStartMouseX = e.clientX;
-        dragStartMouseY = e.clientY;
-        dragStartLeft = parseInt(el.style.left) || 0;
-        dragStartTop = parseInt(el.style.top) || 0;
-        isDragging = true;
-        movedDuringDrag = false;
-        el.style.zIndex = 50;
-        el.style.cursor = 'grabbing';
-        App.hideElementTools();
-        e.preventDefault();
-    }
-
-    function onCanvasMouseMove(e) {
-        if (isResizing && resizeEl) {
-            const dx = e.clientX - resizeStartMouseX;
-            const dy = e.clientY - resizeStartMouseY;
-            const newW = Math.max(40, snap(resizeStartW + dx));
-            const newH = Math.max(40, snap(resizeStartH + dy));
-            resizeEl.style.width = newW + 'px';
-            resizeEl.style.height = newH + 'px';
-            updateFurnLayout(resizeEl);
-            e.preventDefault();
-            return;
-        }
-
-        if (!isDragging || !dragEl) return;
-        const dx = e.clientX - dragStartMouseX;
-        const dy = e.clientY - dragStartMouseY;
-
-        let x = dragStartLeft + dx;
-        let y = dragStartTop + dy;
-
-        const rot = (parseInt(dragEl.dataset.rotation) || 0) % 360;
-        const w = dragEl.offsetWidth;
-        const h = dragEl.offsetHeight;
-        const snapped = snapPos(x, y, rot, w, h);
-        x = snapped.x;
-        y = snapped.y;
-
-        const bounds = getElementBoundsForClamp(dragEl);
-        x = clamp(x, bounds.minLeft, bounds.maxLeft);
-        y = clamp(y, bounds.minTop, bounds.maxTop);
-
-        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) movedDuringDrag = true;
-
-        dragEl.style.left = x + 'px';
-        dragEl.style.top = y + 'px';
-    }
-
-    function onCanvasMouseUp() {
-        if (isResizing && resizeEl) {
-            App.showElementTools(resizeEl);
-            Storage.pushHistory();
-        }
-        resizeEl = null;
-        isResizing = false;
-
-        if (dragEl) {
-            dragEl.style.zIndex = '';
-            dragEl.style.cursor = 'grab';
-            if (dragEl.classList.contains('desk')) dragEl.style.zIndex = 10;
-            if (dragEl.classList.contains('furniture')) dragEl.style.zIndex = 5;
-            App.showElementTools(dragEl);
-            if (movedDuringDrag) {
-                Storage.pushHistory();
-            }
-        }
-        dragEl = null;
-        isDragging = false;
-    }
-
-    function getElementBoundsForClamp(el) {
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
-        const rot = (parseInt(el.dataset.rotation) || 0) % 360;
-        const cw = canvas.offsetWidth;
-        const ch = canvas.offsetHeight;
-
-        if (rot === 90 || rot === 270) {
-            const minLeft = (h - w) / 2;
-            const maxLeft = cw - (h + w) / 2;
-            const minTop = (w - h) / 2;
-            const maxTop = ch - (h + w) / 2;
-            return { minLeft, maxLeft, minTop, maxTop };
-        }
-
-        return {
-            minLeft: 0,
-            maxLeft: cw - w,
-            minTop: 0,
-            maxTop: ch - h
+        const resizing = !!e.target.closest('.resize-handle');
+        gesture = {
+            el, resizing, pointerId: e.pointerId, start: pointOnPlan(e.clientX, e.clientY),
+            x: parseFloat(el.style.left), y: parseFloat(el.style.top),
+            width: el.style.width, height: el.style.height,
+            w: el.offsetWidth, h: el.offsetHeight, moved: false
         };
+        e.target.setPointerCapture(e.pointerId);
+        // Keep touch tap/click behaviour, including selection and Byt.
+        if (e.pointerType === 'mouse') e.preventDefault();
+    }
+
+    function moveGesture(e) {
+        if (!gesture || e.pointerId !== gesture.pointerId) return;
+        const { el, start } = gesture;
+        const point = pointOnPlan(e.clientX, e.clientY);
+        const dx = point.x - start.x;
+        const dy = point.y - start.y;
+        if (!gesture.moved && Math.abs(dx) <= 2 && Math.abs(dy) <= 2) return;
+        gesture.moved = true;
+
+        if (gesture.resizing) {
+            el.style.width = Math.max(CELL, snap(gesture.w + dx)) + 'px';
+            el.style.height = Math.max(CELL, snap(gesture.h + dy)) + 'px';
+            updateFurnLayout(el);
+        } else {
+            el.style.zIndex = 50;
+            el.style.cursor = 'grabbing';
+            positionItem(el, gesture.x + dx, gesture.y + dy);
+        }
+    }
+
+    function finishGesture(e) {
+        if (!gesture || e.pointerId !== gesture.pointerId) return;
+        const { el, moved } = gesture;
+        const cancelled = e.type !== 'pointerup';
+        if (cancelled && moved) {
+            el.style.left = gesture.x + 'px';
+            el.style.top = gesture.y + 'px';
+            el.style.width = gesture.width;
+            el.style.height = gesture.height;
+            if (gesture.resizing) updateFurnLayout(el);
+        }
+
+        gesture = null;
+        el.style.zIndex = '';
+        el.style.cursor = '';
+        if (el.parentElement !== canvas) return;
+        updatePlanFrame();
+        App.showElementTools(el);
+        if (moved && !cancelled) Storage.pushHistory();
+    }
+
+    function positionItem(el, x, y) {
+        const snapped = snapPos(x, y, Number(el.dataset.rotation), el.offsetWidth, el.offsetHeight);
+        const bounds = itemBounds(el);
+        const { x: xOffset, y: yOffset } = snapPos(0, 0, Number(el.dataset.rotation), el.offsetWidth, el.offsetHeight);
+        const minX = Math.ceil((-bounds.left - frame.x - xOffset) / CELL) * CELL + xOffset;
+        const minY = Math.ceil((-bounds.top - frame.y - yOffset) / CELL) * CELL + yOffset;
+        const maxX = Math.floor((canvas.clientWidth - frame.x - bounds.right - xOffset) / CELL) * CELL + xOffset;
+        const maxY = Math.floor((canvas.clientHeight - frame.y - bounds.bottom - yOffset) / CELL) * CELL + yOffset;
+        el.style.left = clamp(snapped.x, minX, maxX) + 'px';
+        el.style.top = clamp(snapped.y, minY, maxY) + 'px';
     }
 
     /* ── Keyboard ── */
@@ -255,13 +226,14 @@ const Grid = (() => {
             selectedEl = null;
         }
         if (e.key === 'Escape') {
+            App.cancelPlacement();
             deselectAll();
             App.exitSwapMode();
         }
     }
 
     /* ── Create desk ── */
-    function createDesk(name, x, y, color, locked, id, rotation) {
+    function createDesk(name, x, y, color, locked, id, rotation, restoring = false) {
         const d = document.createElement('div');
         d.className = 'desk';
         d.dataset.studentId = id || crypto.randomUUID();
@@ -271,7 +243,7 @@ const Grid = (() => {
         const rot = rotation || 0;
         d.dataset.rotation = rot;
         
-        const snapped = snapPos(x, y, rot % 360, 80, 40);
+        const snapped = restoring ? { x, y } : snapPos(x, y, rot % 360, 80, 40);
         d.style.left = snapped.x + 'px';
         d.style.top = snapped.y + 'px';
         d.style.width = '80px';
@@ -311,7 +283,7 @@ const Grid = (() => {
     };
 
     /* ── Create furniture ── */
-    function createFurniture(type, x, y, rotation, labelText, w, h) {
+    function createFurniture(type, x, y, rotation, labelText, w, h, restoring = false) {
         const f = document.createElement('div');
         f.className = 'furniture';
         f.dataset.type = type;
@@ -322,7 +294,7 @@ const Grid = (() => {
         const initialW = w || 120; // Default fallback
         const initialH = h || 40;
         
-        const snapped = snapPos(x, y, rot % 360, initialW, initialH);
+        const snapped = restoring ? { x, y } : snapPos(x, y, rot % 360, initialW, initialH);
         f.style.left = snapped.x + 'px';
         f.style.top = snapped.y + 'px';
         if (w) f.style.width = w + 'px';
@@ -341,11 +313,12 @@ const Grid = (() => {
 
         const lbl = document.createElement('span');
         lbl.className = 'furn-label';
-        lbl.textContent = labelText || FURN_LABELS[type] || type;
+        lbl.textContent = labelText ?? FURN_LABELS[type] ?? type;
         if (type === 'tekst') {
             lbl.contentEditable = true;
             let oldText = lbl.textContent;
             lbl.addEventListener('focus', () => { oldText = lbl.textContent; });
+            lbl.addEventListener('input', () => Tabs.persist());
             lbl.addEventListener('blur', () => {
                 if (lbl.textContent !== oldText) {
                     Storage.pushHistory();
@@ -406,17 +379,29 @@ const Grid = (() => {
     }
 
     function clearCanvas() {
+        App.exitSwapMode();
+        App.cancelPlacement();
+        gesture = null;
         canvas.querySelectorAll('.desk, .furniture').forEach(el => el.remove());
         deselectAll();
     }
 
     function clearDesks() {
+        App.exitSwapMode();
+        App.cancelPlacement();
         canvas.querySelectorAll('.desk').forEach(el => el.remove());
         deselectAll();
     }
 
     function getCanvasSize() {
-        return { w: canvas.offsetWidth, h: canvas.offsetHeight };
+        const wrap = canvas.parentElement;
+        const style = getComputedStyle(wrap);
+        const available = wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        return { w: Math.max(BASE_PLAN_WIDTH, Math.floor(available / CELL) * CELL), h: BASE_PLAN_HEIGHT };
+    }
+
+    function getChairDepth() {
+        return CHAIR_DEPTH;
     }
 
     function getCell() {
@@ -431,7 +416,7 @@ const Grid = (() => {
         init, snap, snapPos, clamp, selectElement, deselectAll, getSelected,
         createDesk, createFurniture, updateFurnLayout,
         getDesks, getFurniture,
-        clearCanvas, clearDesks, getCanvasSize, getPlanWidth, getCell, getCanvas,
-        getCanvasRect
+        clearCanvas, clearDesks, getCanvasSize, getPlanFrame, getCell, getChairDepth, getCanvas,
+        getCanvasRect, visualBounds, pointOnPlan, positionItem
     };
 })();
