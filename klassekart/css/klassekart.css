@@ -379,7 +379,27 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    pointer-events: none;
+    min-width: 0;
+}
+
+.tab-name, .tab-menu, .tab-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.tab-menu, .tab-close {
+    flex: none;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+.tab-name:focus-visible, .tab-menu:focus-visible, .tab-close:focus-visible, #canvas:focus-visible {
+    outline: 2px solid #142820;
+    outline-offset: -2px;
 }
 
 .tab-close {
@@ -387,7 +407,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.4;
+    opacity: 0.65;
     transition: all 0.1s;
     width: 18px;
     height: 18px;
@@ -474,14 +494,44 @@ body {
 }
 
 #canvas {
+    --plan-border: 3px;
     position: relative;
     width: max(100%, var(--plan-min-width));
     height: var(--plan-min-height, 800px);
     flex: 0 0 auto;
     background: #fff;
-    border: 3px solid var(--border);
+    border: var(--plan-border) solid var(--border);
     box-shadow: 6px 6px 0 var(--shadow);
     overflow: hidden;
+}
+
+#canvas.fit-plan {
+    width: var(--fit-width);
+    zoom: var(--fit-scale);
+}
+
+#draft-status {
+    flex: none;
+    margin: 0;
+    padding: 4px 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+#placement-help {
+    margin: 0;
+    padding: 0 10px 6px;
+    font-size: 0.8rem;
+}
+
+.field-feedback:not(:empty) {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.field-feedback:empty {
+    margin: 0;
 }
 
 #canvas.show-grid {
@@ -1264,4 +1314,41 @@ textarea:focus, .neo-input:focus {
         flex: 0 0 40px;
     }
 
+}
+
+#print-sheet {
+    display: none;
+}
+
+@media print {
+    @page { size: A4 landscape; margin: 8mm; }
+
+    html, body[data-vp-app="klassekart"]:has(> #print-sheet) {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    body[data-vp-app="klassekart"]:has(> #print-sheet) > :not(#print-sheet) {
+        display: none !important;
+    }
+
+    #print-sheet {
+        display: block;
+        width: 280mm;
+        height: 193mm;
+        margin: 0 auto;
+        break-inside: avoid;
+    }
+
+    #print-sheet img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
 }

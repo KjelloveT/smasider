@@ -15,6 +15,17 @@ const Storage = (() => {
     const MAX_TEXT_LENGTH = 500;
     // Allow both axes to grow for large templates while keeping file input bounded.
     const MAX_COORDINATE = 16384;
+    const limits = Object.freeze({ students: MAX_STUDENTS, furniture: MAX_FURNITURE, tabs: MAX_TABS,
+        text: MAX_TEXT_LENGTH, coordinate: MAX_COORDINATE, width: 1200, height: 800 });
+
+    function studentListIssue(names, existing = 0) {
+        if (!names.length) return 'Skriv inn minst eitt elevnamn.';
+        if (names.length + existing > limits.students) return 'Eit kart kan ha høgst ' + limits.students + ' elevar.';
+        if (names.some(name => !isText(name, limits.text))) {
+            return 'Eit elevnamn må ha mellom 1 og ' + limits.text + ' teikn.';
+        }
+        return '';
+    }
     const FURNITURE_TYPES = new Set(['kateter', 'tavle', 'dor', 'vindu', 'hylle', 'tekst']);
     const VALID_ROTATIONS = new Set([0, 90, 180, 270]);
 
@@ -48,10 +59,17 @@ const Storage = (() => {
 
     function pushHistory() {
         const state = captureState(true);
+        const previous = history.at(-1);
+        const serialized = JSON.stringify(state);
+        if (previous && !hasFileCapacity(state)) {
+            restoreGlobalState(previous);
+            Vy.toast('Kartet er for stort til ei Klassekart-fil. Endringa vart ikkje lagd til.');
+            return false;
+        }
         // Only push if different from last state
         if (history.length > 0) {
             const last = JSON.stringify(history[history.length - 1]);
-            if (last === JSON.stringify(state)) return;
+            if (last === serialized) return true;
         }
         
         history.push(state);
@@ -59,6 +77,7 @@ const Storage = (() => {
         if (history.length > MAX_HISTORY) history.shift();
         redoStack.length = 0; // Clear redo on new action
         updateHistoryButtons();
+        return true;
     }
 
     function undo() {
@@ -149,19 +168,26 @@ const Storage = (() => {
 
         App.refreshStudentPanel();
         
-        if (!isUndoRedo) {
-            pushHistory();
-        }
+        return isUndoRedo || pushHistory();
     }
 
     /* ── JSON file export ── */
+    function serializeFile(state) {
+        return JSON.stringify({ app: GAME, version: EXPORT_VERSION, ...state });
+    }
+
+    function hasFileCapacity(state = captureState(true)) {
+        const file = serializeFile(state);
+        return file.length <= MAX_IMPORT_BYTES / 3 || new TextEncoder().encode(file).length <= MAX_IMPORT_BYTES;
+    }
+
     function exportJSON() {
-        const payload = {
-            app: GAME,
-            version: EXPORT_VERSION,
-            ...captureState(true)
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const file = serializeFile(captureState(true));
+        const blob = new Blob([file], { type: 'application/json' });
+        if (blob.size > MAX_IMPORT_BYTES) {
+            Vy.toast('Kartet er for stort til ei Klassekart-fil.');
+            return;
+        }
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -184,6 +210,10 @@ const Storage = (() => {
 
     function isColor(value) {
         return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+    }
+
+    function isFurnitureType(type) {
+        return FURNITURE_TYPES.has(type);
     }
 
     function isCoordinate(value, max) {
@@ -219,18 +249,18 @@ const Storage = (() => {
             if (desk.color != null && !isColor(desk.color)) throw new Error('Fila har ein ugyldig plassfarge.');
             if (desk.locked != null && typeof desk.locked !== 'boolean') throw new Error('Fila har ein ugyldig låsestatus.');
             if (desk.rotation != null && !VALID_ROTATIONS.has(desk.rotation)) throw new Error('Fila har ein ugyldig rotasjon.');
-            if (desk.w != null && (!Number.isFinite(desk.w) || desk.w < 40 || desk.w > 1200)) throw new Error('Fila har ei ugyldig plassbreidd.');
-            if (desk.h != null && (!Number.isFinite(desk.h) || desk.h < 40 || desk.h > 800)) throw new Error('Fila har ei ugyldig plasshøgd.');
+            if (desk.w != null && (!Number.isFinite(desk.w) || desk.w < 40 || desk.w > limits.width)) throw new Error('Fila har ei ugyldig plassbreidd.');
+            if (desk.h != null && (!Number.isFinite(desk.h) || desk.h < 40 || desk.h > limits.height)) throw new Error('Fila har ei ugyldig plasshøgd.');
         }
 
         for (const furniture of state.furniture) {
-            if (!isRecord(furniture) || !FURNITURE_TYPES.has(furniture.type) ||
+            if (!isRecord(furniture) || !isFurnitureType(furniture.type) ||
                 !isCoordinate(furniture.x, MAX_COORDINATE) || !isCoordinate(furniture.y, MAX_COORDINATE)) {
                 throw new Error('Fila har eit ugyldig møbel.');
             }
             if (furniture.rotation != null && !VALID_ROTATIONS.has(furniture.rotation)) throw new Error('Fila har ein ugyldig møbelrotasjon.');
-            if (furniture.w != null && (!Number.isFinite(furniture.w) || furniture.w < 40 || furniture.w > 1200)) throw new Error('Fila har ei ugyldig møbelbreidd.');
-            if (furniture.h != null && (!Number.isFinite(furniture.h) || furniture.h < 40 || furniture.h > 800)) throw new Error('Fila har ei ugyldig møbelhøgd.');
+            if (furniture.w != null && (!Number.isFinite(furniture.w) || furniture.w < 40 || furniture.w > limits.width)) throw new Error('Fila har ei ugyldig møbelbreidd.');
+            if (furniture.h != null && (!Number.isFinite(furniture.h) || furniture.h < 40 || furniture.h > limits.height)) throw new Error('Fila har ei ugyldig møbelhøgd.');
             if (furniture.label != null && !isText(furniture.label, MAX_TEXT_LENGTH, true)) throw new Error('Fila har ein ugyldig møbeletekst.');
         }
 
@@ -288,12 +318,18 @@ const Storage = (() => {
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
-                    const data = validateImportPayload(JSON.parse(e.target.result));
+                    let json;
+                    try {
+                        json = JSON.parse(e.target.result);
+                    } catch {
+                        throw new Error('Fila har ugyldig JSON. Vel ei Klassekart-fil som er eksportert på nytt.');
+                    }
+                    const data = validateImportPayload(json);
                     if (data.tabs) {
                         if (typeof Tabs === 'undefined') throw new Error('Denne utgåva av Klassekart kan ikkje opne fanene i fila.');
-                        Tabs.setAllTabs(data.tabs);
-                    } else {
-                        restoreState(data);
+                        if (!Tabs.setAllTabs(data.tabs)) throw new Error('Oppsettet er for stort saman med dei opne fanene.');
+                    } else if (!restoreState(data)) {
+                        throw new Error('Oppsettet er for stort saman med dei opne fanene.');
                     }
                     resolve(data);
                 } catch (err) {
@@ -308,6 +344,6 @@ const Storage = (() => {
     return {
         getAll, saveSetup, deleteSetup, loadSetup,
         captureState, restoreState, restoreGlobalState, exportJSON, importJSON,
-        pushHistory, undo, redo
+        pushHistory, undo, redo, hasFileCapacity, limits, studentListIssue, isFurnitureType
     };
 })();

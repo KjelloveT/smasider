@@ -26,14 +26,15 @@ const App = (() => {
 
     function bindKeyboard() {
         window.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.key.toLowerCase() === 'z') {
+            if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable=false])')) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
                 e.preventDefault();
                 if (e.shiftKey) {
                     Storage.redo();
                 } else {
                     Storage.undo();
                 }
-            } else if (e.ctrlKey && e.key.toLowerCase() === 'y') {
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
                 e.preventDefault();
                 Storage.redo();
             }
@@ -87,17 +88,15 @@ const App = (() => {
         const placedIds = new Set(Grid.getDesks().map(d => d.dataset.studentId));
 
         students.forEach(s => {
-            const chip = document.createElement('div');
+            const chip = document.createElement('button');
+            chip.type = 'button';
             chip.className = 'student-chip';
             if (placedIds.has(s.id)) chip.classList.add('placed');
             chip.dataset.studentId = s.id;
-            chip.draggable = !placedIds.has(s.id);
+            chip.disabled = placedIds.has(s.id);
+            chip.draggable = !chip.disabled;
 
-            chip.addEventListener('click', e => {
-                if (e.pointerType === 'touch' && !chip.classList.contains('placed')) {
-                    selectPlacement(chip, { type: 'student', id: s.id });
-                }
-            });
+            chip.addEventListener('click', () => selectPlacement(chip, { type: 'student', id: s.id }));
 
             const dot = document.createElement('span');
             dot.className = 'chip-color';
@@ -131,20 +130,34 @@ const App = (() => {
         document.getElementById('btn-swap').addEventListener('click', toggleSwapMode);
         document.getElementById('btn-file').addEventListener('click', openFileModal);
         document.getElementById('btn-export-png').addEventListener('click', () => Export.toPNG());
+        document.getElementById('btn-print-a4').addEventListener('click', () => Export.printA4());
+        document.getElementById('btn-fit-plan').addEventListener('click', () => Grid.toggleFit());
         document.getElementById('btn-undo').addEventListener('click', () => Storage.undo());
         document.getElementById('btn-redo').addEventListener('click', () => Storage.redo());
         document.getElementById('btn-grid-toggle').addEventListener('click', toggleGrid);
         document.getElementById('btn-clear').addEventListener('click', clearAll);
 
         document.getElementById('btn-export-json').addEventListener('click', () => Storage.exportJSON());
-        document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('import-file').click());
+        const importButton = document.getElementById('btn-import-json');
+        const importField = document.getElementById('import-file');
+        importButton.addEventListener('click', () => importField.click());
 
-        document.getElementById('import-file').addEventListener('change', (e) => {
-            if (e.target.files[0]) {
-                Storage.importJSON(e.target.files[0]).then(() => {
-                    e.target.value = '';
-                    refreshLoadList();
-                }).catch(err => alert('Kunne ikkje importere fila: ' + err.message));
+        importField.addEventListener('change', async e => {
+            const [file] = e.target.files;
+            e.target.value = '';
+            if (!file || importButton.disabled) return;
+            importButton.disabled = true;
+            const feedback = document.getElementById('import-feedback');
+            feedback.textContent = '';
+            try {
+                await Storage.importJSON(file);
+                refreshLoadList();
+                feedback.textContent = 'Oppsettet er henta frå fila.';
+            } catch (error) {
+                feedback.textContent = 'Kunne ikkje importere fila. ' +
+                    (error.message || 'Kontroller at fila kan lesast.');
+            } finally {
+                importButton.disabled = false;
             }
         });
 
@@ -188,13 +201,18 @@ const App = (() => {
         }
 
         state.students = [...byId.values()];
+        const issue = Storage.studentListIssue(state.students.map(student => student.name));
+        if (issue) {
+            Vy.toast(issue);
+            return false;
+        }
         const placed = new Set();
         state.desks = state.desks.filter(desk => {
             if (!byId.has(desk.id) || placed.has(desk.id)) return false;
             placed.add(desk.id);
             return true;
         }).map(desk => ({ ...desk, name: byId.get(desk.id).name }));
-        Storage.restoreState(state);
+        if (!Storage.restoreState(state)) return false;
         Vy.toast('Elevlista er henta');
         return true;
     }
@@ -277,7 +295,7 @@ const App = (() => {
                 toast.className = 'neo-box swap-toast';
                 document.body.appendChild(toast);
             }
-            toast.textContent = 'Klikk på den første eleven du vil byte...';
+            toast.textContent = 'Vel den første eleven som skal byte plass.';
             toast.classList.remove('hidden');
             Grid.getCanvas().addEventListener('click', onSwapClick);
         } else {
@@ -300,12 +318,12 @@ const App = (() => {
         if (!swapFirst) {
             swapFirst = desk;
             desk.classList.add('swap-target');
-            if (toast) toast.textContent = 'Klikk på eleven som skal byte plass med ' + desk.dataset.studentName + '...';
+            if (toast) toast.textContent = 'Vel eleven som skal byte plass med ' + desk.dataset.studentName + '.';
         } else {
             if (desk === swapFirst) {
                 swapFirst.classList.remove('swap-target');
                 swapFirst = null;
-                if (toast) toast.textContent = 'Klikk på den første eleven du vil byte...';
+                if (toast) toast.textContent = 'Vel den første eleven som skal byte plass.';
                 return;
             }
 
@@ -369,25 +387,34 @@ const App = (() => {
     }
 
     /* ── Add students modal ── */
-    function addStudents() {
+    async function addStudents() {
         const input = document.getElementById('student-input');
-        const names = input.value.split('\n').map(n => n.trim()).filter(n => n.length > 0);
-        if (names.length === 0) return;
+        const feedback = document.getElementById('student-feedback');
+        const names = input.value.split('\n').map(name => name.trim()).filter(Boolean);
+        feedback.textContent = Storage.studentListIssue(names, students.length);
+        if (feedback.textContent) return;
 
-        names.forEach(name => {
-            if (!students.find(s => s.name === name)) {
-                students.push({
-                    id: crypto.randomUUID(),
-                    name,
-                    color: '#ffffff'
-                });
-            }
-        });
+        const seen = new Set(students.map(student => nameKey(student.name)));
+        const duplicates = new Set();
+        for (const name of names) {
+            const key = nameKey(name);
+            if (seen.has(key)) duplicates.add(name);
+            seen.add(key);
+        }
+        if (duplicates.size && !await Vy.confirmAction(
+            'Fleire elevar har same namn: ' + [...duplicates].join(', ') + '. Skal dei leggjast til som eigne elevar?',
+            'Like elevnamn', 'Legg til som eigne elevar'
+        )) return;
 
+        students.push(...names.map(name => ({ id: crypto.randomUUID(), name, color: '#ffffff' })));
+        refreshStudentPanel();
+        if (!Storage.pushHistory()) return;
         input.value = '';
         closeModal('modal-students');
-        refreshStudentPanel();
-        Storage.pushHistory();
+    }
+
+    function nameKey(name) {
+        return name.normalize().trim().toLocaleLowerCase('nn');
     }
 
     /* ── Layout modal ── */
@@ -441,12 +468,29 @@ const App = (() => {
 
     /* ── File modal (combined save/load/export/import) ── */
     function bindFileModal() {
+        const input = document.getElementById('save-name');
+        const feedback = document.getElementById('save-feedback');
+        input.addEventListener('input', () => { feedback.textContent = ''; });
+        document.getElementById('student-input').addEventListener('input', () => {
+            document.getElementById('student-feedback').textContent = '';
+        });
         document.getElementById('btn-save-ok').addEventListener('click', () => {
-            const name = document.getElementById('save-name').value.trim();
-            if (!name) { alert('Skriv inn eit namn for oppsettet.'); return; }
-            const data = Storage.captureState(true); // Include tabs when saving to list
-            Storage.saveSetup(name, data);
-            document.getElementById('save-name').value = '';
+            const name = input.value.trim();
+            if (!name) {
+                feedback.textContent = 'Skriv inn eit namn for oppsettet.';
+                return;
+            }
+            if (name.length > Storage.limits.text) {
+                feedback.textContent = 'Namnet kan ha høgst ' + Storage.limits.text + ' teikn.';
+                return;
+            }
+            if (Storage.getAll().some(item => nameKey(item.name) === nameKey(name))) {
+                feedback.textContent = 'Det finst alt ein lagra kopi med dette namnet. Vel eit anna namn.';
+                return;
+            }
+            Storage.saveSetup(name, Storage.captureState(true));
+            feedback.textContent = Tabs.storageMessage();
+            input.value = '';
             refreshLoadList();
         });
     }
@@ -518,15 +562,18 @@ const App = (() => {
         exitSwapMode();
         placement = { source, data };
         source.classList.add('placement-source');
+        source.setAttribute('aria-pressed', 'true');
         Grid.getCanvas().classList.add('placing-item');
         const status = document.getElementById('placement-status');
-        status.textContent = 'Trykk på kartet for å plassere. Trykk på valet att for å avbryte.';
+        status.textContent = 'Plasser «' + source.textContent.trim() +
+            '» ved å trykkje på kartet. Trykk på valet att for å avbryte.';
         status.classList.remove('hidden');
     }
 
     function cancelPlacement() {
         if (!placement) return;
         placement.source.classList.remove('placement-source');
+        placement.source.setAttribute('aria-pressed', 'false');
         Grid.getCanvas().classList.remove('placing-item');
         const status = document.getElementById('placement-status');
         status.classList.add('hidden');
@@ -535,6 +582,7 @@ const App = (() => {
     }
 
     function placeOnCanvas(data, clientX, clientY) {
+        if (!Grid.containsPoint(clientX, clientY)) return;
         const { x, y } = Grid.pointOnPlan(clientX, clientY);
         if (data.type === 'student') {
             const student = students.find(s => s.id === data.id);
@@ -542,7 +590,11 @@ const App = (() => {
             const desk = Grid.createDesk(student.name, x - 40, y - 20, student.color, false, student.id);
             Grid.positionItem(desk, x - desk.offsetWidth / 2, y - desk.offsetHeight / 2);
             refreshStudentPanel();
-        } else if (data.type === 'furniture') {
+        } else if (data.type === 'furniture' && Storage.isFurnitureType(data.furnitureType)) {
+            if (Grid.getFurniture().length >= Storage.limits.furniture) {
+                Vy.toast('Eit kart kan ha høgst ' + Storage.limits.furniture + ' møblar og tekstfelt.');
+                return;
+            }
             const furniture = Grid.createFurniture(data.furnitureType, x - 40, y - 20, 0);
             Grid.positionItem(furniture, x - 40, y - 20);
         } else {
@@ -576,11 +628,21 @@ const App = (() => {
             placeOnCanvas(data, e.clientX, e.clientY);
         });
 
+        canvas.addEventListener('keydown', e => {
+            if (!placement || e.target !== canvas || !['Enter', ' '].includes(e.key)) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const wrap = canvas.parentElement.getBoundingClientRect();
+            const x = (Math.max(rect.left, wrap.left) + Math.min(rect.right, wrap.right)) / 2;
+            const y = (Math.max(rect.top, wrap.top) + Math.min(rect.bottom, wrap.bottom)) / 2;
+            const { data } = placement;
+            cancelPlacement();
+            placeOnCanvas(data, x, y);
+        });
+
         document.querySelectorAll('.furniture-item').forEach(item => {
             const data = { type: 'furniture', furnitureType: item.dataset.type };
-            item.addEventListener('click', e => {
-                if (e.pointerType === 'touch') selectPlacement(item, data);
-            });
+            item.addEventListener('click', () => selectPlacement(item, data));
             item.addEventListener('dragstart', e => {
                 e.dataTransfer.setData('text/plain', JSON.stringify(data));
                 item.classList.add('drag-ghost');
@@ -607,7 +669,7 @@ const App = (() => {
         tools.innerHTML = [
             '<button class="tool-btn" data-action="rotate" title="Roter"></button>',
             '<button class="tool-btn" data-action="color" title="Farge"></button>',
-            '<button class="tool-btn" data-action="lock" title="Lås"></button>',
+            '<button class="tool-btn" data-action="lock" aria-pressed="false" title="Lås plasseringa ved Bland" aria-label="Lås plasseringa ved Bland"></button>',
             '<button class="tool-btn" data-action="remove" title="Fjern"></button>'
         ].join('');
 
@@ -633,6 +695,7 @@ const App = (() => {
         const colorBtn = tools.querySelector('[data-action="color"]');
 
         lockBtn.classList.toggle('hidden', !isDesk);
+        lockBtn.setAttribute('aria-pressed', String(el.dataset.locked === '1'));
         colorBtn.classList.toggle('hidden', !isDesk);
 
         tools.style.left = (Math.max(canvasRect.left + 8, rect.right - 8)) + 'px';
@@ -669,8 +732,9 @@ const App = (() => {
                     const w = contextTarget.offsetWidth;
                     const h = contextTarget.offsetHeight;
                     const snapped = Grid.snapPos(x, y, rot, w, h);
-                    contextTarget.style.left = snapped.x + 'px';
-                    contextTarget.style.top = snapped.y + 'px';
+                    const limit = Storage.limits.coordinate;
+                    contextTarget.style.left = Grid.clamp(snapped.x, -limit, limit) + 'px';
+                    contextTarget.style.top = Grid.clamp(snapped.y, -limit, limit) + 'px';
                 }
 
                 if (contextTarget.classList.contains('furniture')) {
@@ -694,6 +758,7 @@ const App = (() => {
                 }
                 if (isLocked && lockIcon) lockIcon.remove();
                 Storage.pushHistory();
+                Vy.toast(isLocked ? 'Eleven kan flyttast ved Bland.' : 'Eleven held plassen sin ved Bland.');
             }
 
             if (action === 'color' && contextTarget.classList.contains('desk')) {
@@ -757,6 +822,6 @@ const App = (() => {
 
     return {
         showElementTools, hideElementTools, removeElement, exitSwapMode,
-        getStudentList, setStudentList, refreshStudentPanel, replaceStudentList, cancelPlacement
+        getStudentList, setStudentList, refreshStudentPanel, replaceStudentList, cancelPlacement, nameKey
     };
 })();

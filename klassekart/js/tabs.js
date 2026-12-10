@@ -5,6 +5,7 @@
 const Tabs = (() => {
     let tabs = [];
     let activeTabId = null;
+    let editedId = null;
 
     function init() {
         const savedState = VyrdepilStorage.getGameState('klassekart');
@@ -36,47 +37,95 @@ const Tabs = (() => {
         }
     }
 
+    function openEditor(tab) {
+        const modal = document.getElementById('modal-new-tab');
+        const form = document.getElementById('new-tab-form');
+        const nameInput = document.getElementById('new-tab-name');
+        editedId = tab?.id || null;
+        document.getElementById('new-tab-title').textContent = tab ? 'Endre namn' : 'Nytt klasseoppsett';
+        document.getElementById('tab-copy-info').hidden = !!tab;
+        form.querySelector('[type=submit]').textContent = tab ? 'Lagre namn' : 'Lag oppsett';
+        nameInput.value = tab ? tab.name : nextName('Ny fane');
+        nameInput.setCustomValidity('');
+        Vy.openModal(modal);
+        nameInput.select();
+    }
+
     function bindEvents() {
         const modal = document.getElementById('modal-new-tab');
+        const form = document.getElementById('new-tab-form');
         const nameInput = document.getElementById('new-tab-name');
         document.getElementById('btn-new-tab').addEventListener('click', () => {
-            nameInput.value = 'Ny fane';
-            nameInput.setCustomValidity('');
-            Vy.openModal(modal);
-            nameInput.select();
+            if (canAddTab()) openEditor();
         });
         nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
-        document.getElementById('new-tab-form').addEventListener('submit', (event) => {
+        form.addEventListener('submit', event => {
             event.preventDefault();
             const name = nameInput.value.trim();
-            if (!name) {
-                nameInput.setCustomValidity('Skriv inn eit namn på oppsettet.');
+            let issue = '';
+            if (!name) issue = 'Skriv inn eit namn på oppsettet.';
+            else if (name.length > Storage.limits.text) issue = 'Namnet kan ha høgst ' + Storage.limits.text + ' teikn.';
+            else if (hasName(name, editedId)) issue = 'Det finst alt ei fane med dette namnet.';
+            if (issue) {
+                nameInput.setCustomValidity(issue);
                 nameInput.reportValidity();
                 return;
             }
             Vy.closeModal(modal);
-            createNewTab(name);
+            if (editedId) {
+                const tab = tabs.find(item => item.id === editedId);
+                if (!tab) return;
+                tab.name = name;
+                render();
+                Storage.pushHistory();
+                focusTab(tab.id);
+            } else {
+                createNewTab(name);
+            }
         });
     }
 
-    function createNewTab(name) {
+    function hasName(name, except) {
+        const key = App.nameKey(name);
+        return tabs.some(tab => tab.id !== except && App.nameKey(tab.name) === key);
+    }
 
-        // Save current state to active tab before switching
+    function nextName(base) {
+        let name = base;
+        for (let i = 2; hasName(name); i++) {
+            const suffix = ' ' + i;
+            name = base.slice(0, Storage.limits.text - suffix.length) + suffix;
+        }
+        return name;
+    }
+
+    function canAddTab() {
+        if (tabs.length < Storage.limits.tabs) return true;
+        Vy.toast('Du kan ha høgst ' + Storage.limits.tabs + ' faner i eit oppsett.');
+        return false;
+    }
+
+    function focusTab(id) {
+        document.querySelectorAll('#tabs-list .tab-item').forEach(el => {
+            if (el.dataset.id === id) el.querySelector('.tab-name').focus({ preventScroll: true });
+        });
+    }
+
+    function createNewTab(name, sourceId = activeTabId) {
+        if (!canAddTab()) return;
         saveCurrentState();
-
+        App.exitSwapMode();
+        App.cancelPlacement();
+        const data = tabs.find(tab => tab.id === sourceId).data;
         const id = crypto.randomUUID();
-        const newTab = {
-            id,
-            name,
-            data: Storage.captureState() // Copy current state as starting point
-        };
-
-        tabs.push(newTab);
+        tabs.push({ id, name, data });
         activeTabId = id;
-        
+        Storage.restoreState(data, true);
         render();
-        Storage.pushHistory();
-        document.querySelector('#tabs-list .active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (Storage.pushHistory()) {
+            document.querySelector('#tabs-list .active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            focusTab(id);
+        }
     }
 
     function saveCurrentState() {
@@ -97,8 +146,12 @@ const Tabs = (() => {
             Storage.restoreState(activeTab.data, true);
         }
 
-        render();
-        Storage.pushHistory(); // Push history on tab switch
+        document.querySelectorAll('#tabs-list .tab-item').forEach(el => {
+            const active = el.dataset.id === activeTabId;
+            el.classList.toggle('active', active);
+            el.querySelector('.tab-name').setAttribute('aria-current', String(active));
+        });
+        Storage.pushHistory();
     }
 
     function deleteTab(id, e) {
@@ -123,17 +176,25 @@ const Tabs = (() => {
         Storage.pushHistory();
     }
 
-    function renameTab(id, e) {
-        if (e) e.stopPropagation();
-        const tab = tabs.find(t => t.id === id);
-        if (!tab) return;
-
-        const newName = prompt('Endre namn på oppsettet:', tab.name);
-        if (newName && newName.trim()) {
-            tab.name = newName.trim();
-            render();
-            Storage.pushHistory();
+    function openTabMenu(tab) {
+        const dialog = Vy.createDialog('Faneval for «' + tab.name + '»');
+        const rename = Vy.el('button', 'vp-button', 'Endre namn');
+        const duplicate = Vy.el('button', 'vp-button', 'Dupliser');
+        rename.type = duplicate.type = 'button';
+        function afterClose(action) {
+            // Give the shared dialog time to restore focus before opening the next editor.
+            dialog.addEventListener('close', action, { once: true });
+            Vy.closeModal(dialog);
         }
+        rename.addEventListener('click', () => afterClose(() => openEditor(tab)));
+        duplicate.addEventListener('click', () => afterClose(() => {
+            const suffix = ' – kopi';
+            createNewTab(nextName(tab.name.slice(0, Storage.limits.text - suffix.length) + suffix), tab.id);
+        }));
+        const actions = Vy.el('div', 'vp-toolbar-group');
+        actions.append(rename, duplicate);
+        dialog.append(actions);
+        Vy.openModal(dialog);
     }
 
     function render() {
@@ -146,21 +207,37 @@ const Tabs = (() => {
             el.className = `tab-item ${tab.id === activeTabId ? 'active' : ''}`;
             el.dataset.id = tab.id;
             
-            const name = document.createElement('span');
+            const name = document.createElement('button');
+            name.type = 'button';
             name.className = 'tab-name';
             name.textContent = tab.name;
+            name.setAttribute('aria-current', String(tab.id === activeTabId));
             name.title = 'Dobbeltklikk for å endre namn';
-            name.addEventListener('dblclick', (e) => renameTab(tab.id, e));
+            name.addEventListener('dblclick', () => openEditor(tab));
 
-            const close = document.createElement('span');
+            const menu = document.createElement('button');
+            menu.type = 'button';
+            menu.className = 'tab-menu';
+            menu.textContent = '⋯';
+            menu.setAttribute('aria-label', 'Faneval for ' + tab.name);
+            menu.setAttribute('aria-haspopup', 'dialog');
+            menu.addEventListener('click', e => { e.stopPropagation(); openTabMenu(tab); });
+
+            const close = document.createElement('button');
+            close.type = 'button';
             close.className = 'tab-close';
-            close.innerHTML = Icons.html('x', 14); // Use Lucide icon
+            close.innerHTML = Icons.html('x', 14);
+            close.setAttribute('aria-label', 'Slett fane ' + tab.name);
             close.title = 'Slett fane';
-            close.addEventListener('click', (e) => deleteTab(tab.id, e));
+            close.addEventListener('click', e => deleteTab(tab.id, e));
 
-            el.appendChild(name);
-            el.appendChild(close);
-            el.addEventListener('click', () => switchTab(tab.id));
+            el.append(name, menu, close);
+            el.addEventListener('click', () => {
+                if (tab.id !== activeTabId) {
+                    switchTab(tab.id);
+                    focusTab(tab.id);
+                }
+            });
 
             container.appendChild(el);
         });
@@ -170,6 +247,15 @@ const Tabs = (() => {
         const currentState = VyrdepilStorage.getGameState('klassekart') || {};
         currentState.tabs = snapshot;
         VyrdepilStorage.setGameState('klassekart', currentState);
+        const status = document.getElementById('draft-status');
+        const message = storageMessage();
+        if (status.textContent !== message) status.textContent = message;
+    }
+
+    function storageMessage() {
+        return VyrdepilStorage.getStatus().mode === 'persistent'
+            ? 'Lagra på denne eininga'
+            : 'Berre i denne fana. Last ned JSON for å ta vare på endringane.';
     }
 
     function getActiveTab() {
@@ -187,8 +273,9 @@ const Tabs = (() => {
             Storage.restoreState(active.data, true);
         }
         render();
-        if (skipHistory) persist();
-        else Storage.pushHistory();
+        if (!skipHistory) return Storage.pushHistory();
+        persist();
+        return true;
     }
 
     function getAllTabs() {
@@ -205,6 +292,7 @@ const Tabs = (() => {
         getActiveTab,
         saveCurrentState,
         persist,
+        storageMessage,
         getAllTabs,
         setAllTabs
     };

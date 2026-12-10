@@ -9,6 +9,7 @@ const Grid = (() => {
     const CHAIR_DEPTH = 12;
     let canvas;
     let selectedEl = null;
+    let fitted = false;
     let gesture = null;
     let frame = { x: 0, y: 0, w: BASE_PLAN_WIDTH, h: BASE_PLAN_HEIGHT };
 
@@ -27,6 +28,7 @@ const Grid = (() => {
                 updatePlanFrame();
             }
         }).observe(canvas, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'data-rotation'] });
+        new ResizeObserver(updateFit).observe(canvas.parentElement);
     }
 
     function visualBounds(w, h, rotation, chair = 0) {
@@ -61,8 +63,9 @@ const Grid = (() => {
         // A display offset keeps older negative positions reachable without rewriting them.
         const x = -Math.floor(left / CELL) * CELL;
         const y = -Math.floor(top / CELL) * CELL;
-        const w = Math.ceil((x + right + canvas.offsetWidth - canvas.clientWidth) / CELL) * CELL;
-        const h = Math.ceil((y + bottom + canvas.offsetHeight - canvas.clientHeight) / CELL) * CELL;
+        const border = 2 * parseFloat(getComputedStyle(canvas).getPropertyValue('--plan-border'));
+        const w = Math.ceil((x + right + border) / CELL) * CELL;
+        const h = Math.ceil((y + bottom + border) / CELL) * CELL;
         return { x, y, w: Math.max(BASE_PLAN_WIDTH, w), h: Math.max(BASE_PLAN_HEIGHT, h) };
     }
 
@@ -73,13 +76,44 @@ const Grid = (() => {
         style.setProperty('--plan-min-height', frame.h + 'px');
         style.setProperty('--plan-offset-x', frame.x + 'px');
         style.setProperty('--plan-offset-y', frame.y + 'px');
+        updateFit();
+    }
+
+    function toggleFit() {
+        fitted = !fitted;
+        const button = document.getElementById('btn-fit-plan');
+        button.setAttribute('aria-pressed', String(fitted));
+        canvas.classList.toggle('fit-plan', fitted);
+        updateFit();
+        canvas.parentElement.scrollTo(0, 0);
+        App.hideElementTools();
+    }
+
+    function updateFit() {
+        if (!fitted) return;
+        const wrap = canvas.parentElement;
+        const style = getComputedStyle(wrap);
+        const width = wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const height = wrap.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        const header = document.getElementById('tabs-bar').offsetHeight + document.getElementById('draft-status').offsetHeight;
+        const scale = Math.max(0.1, Math.min(1, (width - 8) / frame.w, (height - header - 8) / frame.h));
+        canvas.style.setProperty('--fit-width', frame.w + 'px');
+        canvas.style.setProperty('--fit-scale', String(scale));
+    }
+
+    function containsPoint(x, y) {
+        const rect = getCanvasRect();
+        const wrap = canvas.parentElement.getBoundingClientRect();
+        return x >= Math.max(rect.left, wrap.left) && x < Math.min(rect.right, wrap.right) &&
+            y >= Math.max(rect.top, wrap.top) && y < Math.min(rect.bottom, wrap.bottom);
     }
 
     function pointOnPlan(clientX, clientY) {
         const rect = getCanvasRect();
+        const scale = rect.width / canvas.offsetWidth;
         return {
-            x: clientX - rect.left - canvas.clientLeft - frame.x,
-            y: clientY - rect.top - canvas.clientTop - frame.y
+            x: (clientX - rect.left) / scale - canvas.clientLeft - frame.x,
+            y: (clientY - rect.top) / scale - canvas.clientTop - frame.y
         };
     }
 
@@ -174,8 +208,8 @@ const Grid = (() => {
         gesture.moved = true;
 
         if (gesture.resizing) {
-            el.style.width = Math.max(CELL, snap(gesture.w + dx)) + 'px';
-            el.style.height = Math.max(CELL, snap(gesture.h + dy)) + 'px';
+            el.style.width = clamp(snap(gesture.w + dx), CELL, Storage.limits.width) + 'px';
+            el.style.height = clamp(snap(gesture.h + dy), CELL, Storage.limits.height) + 'px';
             updateFurnLayout(el);
         } else {
             el.style.zIndex = 50;
@@ -213,8 +247,9 @@ const Grid = (() => {
         const minY = Math.ceil((-bounds.top - frame.y - yOffset) / CELL) * CELL + yOffset;
         const maxX = Math.floor((canvas.clientWidth - frame.x - bounds.right - xOffset) / CELL) * CELL + xOffset;
         const maxY = Math.floor((canvas.clientHeight - frame.y - bounds.bottom - yOffset) / CELL) * CELL + yOffset;
-        el.style.left = clamp(snapped.x, minX, maxX) + 'px';
-        el.style.top = clamp(snapped.y, minY, maxY) + 'px';
+        const limit = Storage.limits.coordinate;
+        el.style.left = clamp(snapped.x, Math.max(-limit, minX), Math.min(limit, maxX)) + 'px';
+        el.style.top = clamp(snapped.y, Math.max(-limit, minY), Math.min(limit, maxY)) + 'px';
     }
 
     /* ── Keyboard ── */
@@ -315,15 +350,7 @@ const Grid = (() => {
         lbl.className = 'furn-label';
         lbl.textContent = labelText ?? FURN_LABELS[type] ?? type;
         if (type === 'tekst') {
-            lbl.contentEditable = true;
-            let oldText = lbl.textContent;
-            lbl.addEventListener('focus', () => { oldText = lbl.textContent; });
-            lbl.addEventListener('input', () => Tabs.persist());
-            lbl.addEventListener('blur', () => {
-                if (lbl.textContent !== oldText) {
-                    Storage.pushHistory();
-                }
-            });
+            bindTextEditor(lbl);
         }
         inner.appendChild(lbl);
 
@@ -336,6 +363,42 @@ const Grid = (() => {
         canvas.appendChild(f);
         updateFurnLayout(f);
         return f;
+    }
+
+    function bindTextEditor(label) {
+        label.contentEditable = 'plaintext-only';
+        label.setAttribute('role', 'textbox');
+        label.setAttribute('aria-label', 'Tekst på kartet');
+        let initial = label.textContent;
+        let accepted = initial;
+        label.addEventListener('focus', () => { initial = label.textContent; });
+        label.addEventListener('beforeinput', event => {
+            if (event.inputType === 'insertParagraph' || event.inputType === 'insertLineBreak') {
+                event.preventDefault();
+                label.blur();
+                return;
+            }
+            const text = event.data ?? event.dataTransfer?.getData('text/plain');
+            const selection = window.getSelection();
+            const selected = label.contains(selection?.anchorNode) && label.contains(selection?.focusNode)
+                ? selection.toString().length : 0;
+            if (text && label.textContent.length - selected + text.length > Storage.limits.text) {
+                event.preventDefault();
+                Vy.toast('Tekstfelt kan ha høgst ' + Storage.limits.text + ' teikn.');
+            }
+        });
+        label.addEventListener('input', () => {
+            if (label.textContent.length > Storage.limits.text || !Storage.hasFileCapacity()) {
+                label.textContent = accepted;
+                Vy.toast('Teksten er for lang for kartet.');
+                return;
+            }
+            accepted = label.textContent;
+            Tabs.persist();
+        });
+        label.addEventListener('blur', () => {
+            if (label.textContent !== initial) Storage.pushHistory();
+        });
     }
 
     /* ── Adaptive layout: horizontal vs vertical, auto-size icon+text ── */
@@ -417,6 +480,6 @@ const Grid = (() => {
         createDesk, createFurniture, updateFurnLayout,
         getDesks, getFurniture,
         clearCanvas, clearDesks, getCanvasSize, getPlanFrame, getCell, getChairDepth, getCanvas,
-        getCanvasRect, visualBounds, pointOnPlan, positionItem
+        getCanvasRect, visualBounds, pointOnPlan, positionItem, containsPoint, toggleFit
     };
 })();
