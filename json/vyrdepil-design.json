@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-11",
   "appCatalog": "json/apps.json",
   "policy": {
     "allocation": "random-unused-on-creation",
@@ -517,7 +517,7 @@
         1672,
         941
       ],
-      "assignedTo": null
+      "assignedTo": "boksmakaren"
     },
     {
       "id": "vidde-sommar-natt",
@@ -2560,6 +2560,9 @@
     },
     "dagens-utfordring": {
       "backgroundId": "vidde-var-morgon"
+    },
+    "boksmakaren": {
+      "backgroundId": "myr-sommar-morgon"
     }
   },
   "siteBackgroundSets": {

@@ -1,0 +1,64 @@
+(function(root){
+  'use strict';
+  const fontMap=new Map(), cache=new WeakMap();
+  const parseBuffer=(bytes)=>root.opentype.parse(bytes);
+  const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+  for(const [id,base64] of window.BoxFontData||[]){
+    fontMap.set(id,{id,name:id==='DejaVuSans'?'DejaVu Sans':'DejaVu Serif Bold',base64,font:null});
+  }
+  function resolve(id){
+    const f=fontMap.get(id||'DejaVuSans');
+    if(f && !f.font)f.font=parseBuffer(decode(f.base64));
+    return f?.font;
+  }
+  function add(buffer, preferred){
+    if(buffer.byteLength>8000000)throw Error('Skriftfila er for stor.');
+    const font=parseBuffer(buffer);
+    const names=font.names||{}, family=names.preferredFamily?.en||names.fontFamily?.en;
+    const full=names.fullName?.en || family || Object.values(names.fullName||{})[0];
+    const id='local:'+ (names.postScriptName?.en||full||preferred);
+    const name=full||preferred;
+    if(!name||!font.supported)throw Error('Ukjend eller ustøtta skrift.');
+    fontMap.set(id,{font,id,name:String(name).slice(0,90)});return id;
+  }
+  function commands(item){
+    if(!Number.isFinite(item.size)||item.size<=0)return null;
+    const font=resolve(item.font);
+    const text=item.text.trim();
+    if(!font||!text||Array.from(text).some(c=>c!==' '&&(!font.charToGlyphIndex(c)||/\p{C}/u.test(c))))return null;
+    let records=cache.get(font);
+    if(!records){records=new Map();cache.set(font,records);}
+    const key=item.size+'|'+text;
+    if(records.has(key))return records.get(key);
+    let raw,rect;
+    try {
+      const path=font.getPath(text,0,0,item.size,{kerning:true,features:{liga:false,rlig:false}});
+      raw=path.commands;
+      rect=path.getBoundingBox();
+    } catch { return null; }
+    const {x1,y1,x2,y2}=rect;
+    if(!raw.length||![x1,y1,x2,y2].every(Number.isFinite)||x2<=x1||y2<=y1)return null;
+    const cx=(x1+x2)/2,cy=(y1+y2)/2;
+    const paths=[];
+    let path=[];
+    for(const cmd of raw){
+      const {type,x,y,x1,y1,x2,y2}=cmd;
+      if(type==='M'){path=[];paths.push(path);}
+      if(type==='Q')path.push(['Q',x1-cx,y1-cy,x-cx,y-cy]);
+      else if(type==='C')path.push(['C',x1-cx,y1-cy,x2-cx,y2-cy,x-cx,y-cy]);
+      else if(type==='Z')path.push(['Z']);
+      else if(type==='M'||type==='L')path.push([type,x-cx,y-cy]);
+    }
+    if(records.size>100)records.clear();
+    const result={w:x2-x1,h:y2-y1,paths};
+    records.set(key,result);
+    return result;
+  }
+  const map=(paths,m)=>paths.map(path=>path.map(([op,...v])=>[op,...v.flatMap((a,i)=>i%2?[]:m(a,v[i+1]))]));
+  const svg=paths=>paths.flat().map(([op,...v])=>op+v.map(n=>Math.round(n*1e4)/1e4).join(' ')).join(' ');
+  const onPanel=o=>{
+    const r=commands(o);
+    return r?map(r.paths,(x,y)=>[x+o.x,y+o.y]):[];
+  };
+  root.BoxFonts={commands,map,svg,onPanel,add,options:()=>[...fontMap.values()].map(({id,name})=>({id,name}))};
+})(globalThis);

@@ -403,3 +403,7 @@ Han skriv og les zip-filer heilt lokalt; ingenting blir lasta opp.
 
 Godkjend av brukaren — opphavleg under arbeidet med Bildebehandling, og på
 nytt under planlegginga av Vitjingsruta då han vart flytta hit.
+
+### Boksmakaren
+
+Boksmakaren brukar OpenType.js 1.3.4 lokalt for å lese skrifter og lage vektorbanar. Den pinna fila og MIT-lisensen følgjer med i `_libs/boksmakaren/`. Dei innebygde DejaVu-skriftene blir brukte til å få førehandsvising og eksport med same bokstavformer. Lisens og opphav står i `_libs/boksmakaren/fonts-data.js`.

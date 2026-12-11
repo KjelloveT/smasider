@@ -399,6 +399,21 @@
       ]
     },
     {
+      "id": "boksmakaren",
+      "name": "Boksmakaren",
+      "href": "boksmakaren/index.html",
+      "cat": "skaping_media",
+      "btn": "Opne →",
+      "img": "_resources/vyrdepil-design/vyrde.png",
+      "audience": [
+        "Ungdomstrinn",
+        "Lærar"
+      ],
+      "desc": [
+        "Lag ei fingerfuga boks, prøv lokk og mønster i 3D og last ned dei valde delane som PDF eller SVG."
+      ]
+    },
+    {
       "id": "rissverk",
       "name": "Rissverk",
       "href": "rissverk/index.html",
