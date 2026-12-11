@@ -27,15 +27,16 @@
       locate, move: move.map(value => value * spread), wood, art
     });
     // Keep the joint profiles in place and orient the design as seen from the engraved face.
-    const uprightWall = { flipX: true, flipY: true };
+    const rotateHalfTurn = { flipX: true, flipY: true };
     const flipVertical = { flipY: true };
     switch (part.id) {
       case 'base': return spec((u,v,d) => [u,v,thickness-d], [0,0,-.85], '#edc88f', { back: true });
-      case 'front': return spec((u,v,d) => [d,u,v], [-1.3,0,0], '#edc38a', uprightWall);
-      case 'back': return spec((u,v,d) => [x-d,y-u,v], [1.3,0,0], '#edc38a', uprightWall);
-      case 'side-a': return spec((u,v,d) => [x-u,d,v], [0,-1.12,0], '#e0ae75', uprightWall);
+      // The sheet layout already rotates the decoration on the four body walls by 180°.
+      case 'front': return spec((u,v,d) => [d,u,v], [-1.3,0,0], '#edc38a');
+      case 'back': return spec((u,v,d) => [x-d,y-u,v], [1.3,0,0], '#edc38a');
+      case 'side-a': return spec((u,v,d) => [x-u,d,v], [0,-1.12,0], '#e0ae75');
       // The identical long sides face in opposite directions when fitted around the box.
-      case 'side-b': return spec((u,v,d) => [x-u,y-d,v], [0,1.12,0], '#e0ae75', flipVertical);
+      case 'side-b': return spec((u,v,d) => [x-u,y-d,v], [0,1.12,0], '#e0ae75', { flipX: true });
       case 'lid':
         if (model.cap) {
           return spec((u,v,d) => [u-capExtension,v-capExtension,capHeight-d], [0,0,1.55], '#f6d6a0', flipVertical);
@@ -43,11 +44,11 @@
         return spec((u,v,d) => [u+model.clearance,v+thickness+model.clearance/2,support+model.rail+thickness-d],
           [-.28,0,1.22], '#f6d6a0', flipVertical);
       case 'rail-1': return spec((u,v,d) => [u+thickness,thickness+d,support+v], [.34,-.53,.14], '#dfad73', flipVertical);
-      case 'rail-2': return spec((u,v,d) => [u+thickness,y-thickness-d,support+v], [.34,.53,.14], '#dfad73', uprightWall);
+      case 'rail-2': return spec((u,v,d) => [u+thickness,y-thickness-d,support+v], [.34,.53,.14], '#dfad73', rotateHalfTurn);
       case 'rail-3':
         return spec((u,v,d) => [u+thickness,thickness+d,support+model.rail+model.gap+v], [.52,-.67,.62], '#dfad73', flipVertical);
       case 'rail-4':
-        return spec((u,v,d) => [u+thickness,y-thickness-d,support+model.rail+model.gap+v], [.52,.67,.62], '#dfad73', uprightWall);
+        return spec((u,v,d) => [u+thickness,y-thickness-d,support+model.rail+model.gap+v], [.52,.67,.62], '#dfad73', rotateHalfTurn);
       case 'cap-1': return spec((u,v,d) => [u-capExtension,d-capExtension,capHeight-v], [0,-.75,.75], '#e6b67f');
       case 'cap-2': return spec((u,v,d) => [x+capExtension-u,y+capExtension-d,capHeight-v], [0,.75,.75], '#e6b67f');
       case 'cap-3': return spec((u,v,d) => [d-capExtension,y+capExtension-u,capHeight-v], [-.78,0,.75], '#ebc18b');
