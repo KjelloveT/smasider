@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-11",
   "appCatalog": "json/apps.json",
   "policy": {
     "allocation": "random-unused-on-creation",
@@ -16,6 +16,7 @@
       "fykefuga": "fykefuga/assets/logo.png",
       "duldord": "_resources/vyrdepil-design/logos/duldord-mala.png",
       "klassekart": "_resources/vyrdepil-design/logos/klassekart-mala.png",
+      "boksmakaren": "_resources/vyrdepil-design/logos/boksmakaren-mala.png",
       "rissverk": "_resources/vyrdepil-design/logos/rissverk-mala.png",
       "vegamot": "_resources/vyrdepil-design/logos/vegamot-mala.png",
       "vidfaren": "_resources/vyrdepil-design/logos/vidfaren-mala.png",
@@ -517,7 +518,7 @@
         1672,
         941
       ],
-      "assignedTo": null
+      "assignedTo": "boksmakaren"
     },
     {
       "id": "vidde-sommar-natt",
@@ -2560,6 +2561,9 @@
     },
     "dagens-utfordring": {
       "backgroundId": "vidde-var-morgon"
+    },
+    "boksmakaren": {
+      "backgroundId": "myr-sommar-morgon"
     }
   },
   "siteBackgroundSets": {

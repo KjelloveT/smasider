@@ -10,11 +10,12 @@
   const isSitePage = body.dataset.vpSitePage === 'true';
   if (!appId && !isHome && !isSitePage) return;
 
+  const nativeHeader = Boolean(document.querySelector('header[data-vp-native-header]'));
   const semanticMain = document.querySelector('main');
   const protectedApps = new Set(['heimsank']);
   const preserveDesign = protectedApps.has(appId) || body.hasAttribute('data-vp-preserve');
   // Nye appar med ei eiga standardintro brukar felleskomponentane direkte.
-  const nativeIntro = !preserveDesign && Boolean(semanticMain?.querySelector(':scope > .vp-app-intro'));
+  const nativeIntro = !preserveDesign && (nativeHeader || Boolean(semanticMain?.querySelector(':scope > .vp-app-intro')));
   if (isHome) body.classList.add('vp-home-page');
   else if (isSitePage) body.classList.add('vp-site-page');
   else if (!nativeIntro) body.classList.add('vp-migrated-page');
@@ -52,7 +53,7 @@
     '<p class="vp-small vp-menu-count" id="menuCount" aria-live="polite">Lastar appoversikta …</p>' +
     '<nav id="menuApps" aria-label="Spel og verktøy"></nav>';
   body.insertBefore(menu, body.firstChild);
-  body.insertBefore(header, body.firstChild);
+  if (!nativeHeader) body.insertBefore(header, body.firstChild);
   header.querySelector('.vp-brand img').dataset.vpMascot = '';
   menu.querySelector('.vp-menu-heading img').dataset.vpMascot = '';
 
