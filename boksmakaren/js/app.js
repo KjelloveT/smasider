@@ -2,6 +2,8 @@
   'use strict';
 
   const G = root.BoxGeometry;
+  const projects = root.BoxProject;
+  const storage = VyrdepilStorage;
   const preview = root.BoxPreview;
   const $ = id => document.getElementById(id);
   const number = value => String(Math.round(value * 100) / 100).replace('.', ',');
@@ -39,6 +41,8 @@
   let chosen = new Set();
   let omitted = new Set();
   let snapshot;
+  let autosave;
+  let savedProject;
 
   function updateAssembly() {
     $('explode').disabled = !model;
@@ -226,7 +230,6 @@
 
   function updatePartChoices() {
     const list = $('export-parts-list');
-    $('export-parts').hidden = !model;
     $('parts-lid').hidden = !model?.parts.some(lidPart);
     list.replaceChildren();
     for (const part of model?.parts ?? []) {
@@ -311,6 +314,42 @@
     };
   }
 
+  function captureProject() {
+    return projects.create(capture(), editor.projectMotifs());
+  }
+
+  function writeDraft() {
+    clearTimeout(autosave);
+    autosave = null;
+    const project = captureProject();
+    const serialized = JSON.stringify(project);
+    if (serialized === savedProject) return;
+    storage.setGameState(projects.id, project);
+    savedProject = serialized;
+    const status = $('autosave-status');
+    status.hidden = false;
+    status.textContent = storage.getStatus().mode === 'persistent'
+      ? 'Boksen er lagra i denne nettlesaren.'
+      : 'Nettlesaren kunne ikkje lagre boksen. Last ned ei prosjektfil for å ta vare på han.';
+  }
+
+  function scheduleAutosave() {
+    clearTimeout(autosave);
+    autosave = setTimeout(writeDraft, 250);
+  }
+
+  function apply(project) {
+    for (const [id, value] of Object.entries(project.settings)) $(id).value = value;
+    omitted = new Set(project.omitted);
+    refresh(project.edits);
+  }
+
+  function showProjectStatus(message) {
+    const status = $('project-status');
+    status.hidden = false;
+    status.textContent = message;
+  }
+
   function syncHistory() {
     $('undo').disabled = !past.length;
     $('redo').disabled = !future.length;
@@ -326,6 +365,7 @@
     snapshot = next;
     future.length = 0;
     syncHistory();
+    scheduleAutosave();
   }
 
   function stepHistory(from, to) {
@@ -334,10 +374,9 @@
     if (!next) return;
     to.push(snapshot);
     snapshot = next;
-    for (const [id, value] of Object.entries(next.settings)) $(id).value = value;
-    omitted = new Set(next.omitted);
-    refresh(next.edits);
+    apply(next);
     syncHistory();
+    scheduleAutosave();
   }
 
   function download(pages, name) {
@@ -386,7 +425,12 @@
     event.preventDefault();
     if (!event.repeat) editor.place();
   });
-  $('box-settings').addEventListener('input', () => refresh());
+  $('box-settings').addEventListener('input', () => {
+    refresh();
+    scheduleAutosave();
+  });
+  $('mark-adjustments').addEventListener('input', scheduleAutosave);
+  $('mark-text').addEventListener('input', scheduleAutosave);
   $('box-settings').addEventListener('change', commit);
   $('box-settings').addEventListener('submit', event => event.preventDefault());
   $('sheet').addEventListener('change', updatePreview);
@@ -435,12 +479,62 @@
   $('parts-body').addEventListener('click', () => choose(part => !lidPart(part)));
   $('parts-lid').addEventListener('click', () => choose(lidPart));
 
+  $('download-project').addEventListener('click', () => {
+    root.Vy.downloadJson(captureProject(), 'Boksmakaren_prosjekt.json');
+  });
+  const projectFile = $('project-file');
+  $('open-project').addEventListener('click', () => projectFile.click());
+  projectFile.addEventListener('change', async () => {
+    const file = projectFile.files[0];
+    projectFile.value = '';
+    if (!file) return;
+    try {
+      if (file.size > projects.maxFileSize) throw Error('Prosjektfila er større enn 24 MB.');
+      let data;
+      try {
+        data = JSON.parse(await file.text());
+      } catch {
+        throw Error('Kunne ikkje lese prosjektfila som JSON.');
+      }
+      const project = projects.read(data, editor.builtinMotifs);
+      commit();
+      editor.addProjectMotifs(project.motifs);
+      apply(project);
+      commit();
+      writeDraft();
+      showProjectStatus('Prosjektfila er opna. Du kan angre for å gå tilbake til førre boks.');
+    } catch (error) {
+      showProjectStatus(error.message);
+    }
+  });
+  function flushDraft() {
+    if (autosave) writeDraft();
+  }
+  root.addEventListener('pagehide', flushDraft);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushDraft();
+  });
+
   const footer = document.querySelector('body > .vp-site-footer');
   if (footer) {
     $('help-body').append(footer);
   }
   setSettings(false);
   refresh();
+  const stored = storage.getGameState(projects.id);
+  if (stored) {
+    try {
+      const draft = projects.read(stored, editor.builtinMotifs);
+      editor.addProjectMotifs(draft.motifs);
+      apply(draft);
+      savedProject = JSON.stringify(captureProject());
+      const status = $('autosave-status');
+      status.hidden = false;
+      status.textContent = 'Opna den sist lagra boksen i denne nettlesaren.';
+    } catch {
+      showProjectStatus('Kunne ikkje opne utkastet som var lagra i nettlesaren.');
+    }
+  }
   showView('sheet');
-  commit();
+  snapshot = capture();
 })(window);

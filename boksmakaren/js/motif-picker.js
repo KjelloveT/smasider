@@ -75,6 +75,18 @@
       });
       grid.append(button);
     }
+    function addMotifs(entries) {
+      for (const motif of entries) {
+        if (motifsByKey.has(motif.key)) continue;
+        motifsByKey.set(motif.key, motif);
+        addTile(motif);
+      }
+      categories = [...new Set([...motifsByKey.values()].map(categoryOf))].sort((a,b) => a.localeCompare(b,'nn-NO'));
+      category.replaceChildren(new Option('Alle kategoriar',''), ...categories.map(name => new Option(name)));
+      search.value = '';
+      root.VyrdepilDesign.initSelections(grid);
+      renderBank();
+    }
     for (const motif of motifs) addTile(motif);
     root.VyrdepilDesign.initSelections(grid);
     const file = $('motif-file');
@@ -100,15 +112,7 @@
           return {key: root.Vy.uuid('motiv'), name: entry.name.trim(), w: entry.w, h: entry.h,
             points: entry.points, holes: entry.holes ?? []};
         });
-        for (const motif of added) {
-          motifsByKey.set(motif.key, motif);
-          addTile(motif);
-        }
-        categories = [...new Set([...motifsByKey.values()].map(categoryOf))].sort((a,b) => a.localeCompare(b,'nn-NO'));
-        category.replaceChildren(new Option('Alle kategoriar',''), ...categories.map(name => new Option(name)));
-        search.value = '';
-        root.VyrdepilDesign.initSelections(grid);
-        renderBank();
+        addMotifs(added);
         status.textContent = added.length + ' motiv lagde til i denne økta.';
       } catch {
         status.textContent = 'Kunne ikkje lese motivfila. Bruk ei gyldig JSON-fil med normaliserte motiv.';
@@ -161,6 +165,7 @@
 
     return {
       find: key => motifsByKey.get(key),
+      addMotifs,
       remember(motif) {
         const index = recent.indexOf(motif);
         if (index >= 0) recent.splice(index, 1);

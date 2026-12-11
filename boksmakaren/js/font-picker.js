@@ -51,7 +51,7 @@
 
     function show(id) {
       active = id || 'DejaVuSans';
-      current.textContent = F.options().find(font => font.id === active)?.name ?? '';
+      current.textContent = F.options().find(font => font.id === active)?.name ?? active.replace(/^local:/, '');
       current.dataset.fontId = active;
       if (picker.open) renderFonts();
     }

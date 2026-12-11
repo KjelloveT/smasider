@@ -25,6 +25,10 @@
     if(!Number.isFinite(item.size)||item.size<=0)return null;
     const font=resolve(item.font);
     const text=item.text.trim();
+    if(!font && item.outline?.font===item.font && item.outline.text===text){
+      const {size,shape}=item.outline, scale=item.size/size;
+      return {w:shape.w*scale,h:shape.h*scale,paths:map(shape.paths,(x,y)=>[x*scale,y*scale])};
+    }
     if(!font||!text||Array.from(text).some(c=>c!==' '&&(!font.charToGlyphIndex(c)||/\p{C}/u.test(c))))return null;
     let records=cache.get(font);
     if(!records){records=new Map();cache.set(font,records);}

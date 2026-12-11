@@ -38,6 +38,7 @@
     });
     const fontsPicker = root.createBoxFontPicker(id => {
       if (!selected || selected.motif) return;
+      if (selected.font !== id) delete selected.outline;
       selected.font = id;
       update({ checkpoint: true });
     });
@@ -337,6 +338,11 @@
         if (selected?.part !== part?.id) selected = items.find(item => item.part === part?.id);
         update({ notify: false });
       },
+      builtinMotifs: motifs.map(motif => motif.key),
+      projectMotifs() {
+        return [...new Set(items.map(item => item.motif).filter(motif => motif && !motifs.includes(motif)))];
+      },
+      addProjectMotifs: motifsPicker.addMotifs,
       snapshot() {
         return {
           decor: items.map(({ motif, ...item }) => ({ ...item, motifKey: motif?.key })),
@@ -344,7 +350,9 @@
         };
       },
       restore(saved) {
-        items.splice(0, items.length, ...saved.decor.map(({ motifKey, ...item }) => ({ ...item, motif: motifsPicker.find(motifKey) })));
+        items.splice(0, items.length, ...saved.decor.map(({ motifKey, ...item }) => ({
+          ...item, x: item.x ?? NaN, y: item.y ?? NaN, size: item.size ?? NaN, motif: motifsPicker.find(motifKey)
+        })));
         for (const id of Object.keys(patterns)) delete patterns[id];
         Object.assign(patterns, structuredClone(saved.patterns));
         pattern.reset();

@@ -7,6 +7,7 @@
   <link rel="icon" href="../_resources/vyrdepil-design/vyrde.png" type="image/png">
   <link rel="stylesheet" href="../css/vyrdepil-design.css">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="../js/vyrdepil-storage.js"></script>
   <script defer src="../js/vyrdepil-icons.js"></script>
   <script defer src="../js/vyrdepil-util.js"></script>
   <script defer src="../js/vyrdepil-design.js"></script>
@@ -29,6 +30,7 @@
   <script defer src="js/editor.js"></script>
   <script defer src="../js/vyrdepil-app-shell.js"></script>
   <script defer src="../js/vyrdepil-menu.js"></script>
+  <script defer src="js/project.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body class="vp-page bm-page" data-vp-design data-vp-app="boksmakaren" data-vp-layout="expanded" data-vp-site-footer data-vp-open-shell>
@@ -159,6 +161,14 @@
             <button class="vp-button vp-button--compact vp-button--quiet" id="download-svg" data-export="svg" type="button" aria-describedby="export-error">SVG alle bitar i ei fil</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="download-svg-parts" data-export="svg-parts" type="button" aria-describedby="export-error" title="Éi SVG-fil per del i ein ZIP">SVG i ulike filer</button>
           </div>
+          <div class="bm-actions" role="group" aria-label="Prosjektfil for heile boksen">
+            <button id="download-project" class="vp-button vp-button--compact" type="button">Last ned prosjekt (JSON)</button>
+            <button id="open-project" class="vp-button vp-button--compact" type="button">Opne prosjekt (JSON)</button>
+            <input id="project-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p class="vp-help">Prosjektfila inneheld heile boksen. Tekst frå eigne skrifter blir med som konturar. Opne skriftfila att for å endre bokstavane.</p>
+          <p id="project-status" role="status" hidden></p>
+          <p id="autosave-status" hidden></p>
         </div>
       </details>
 
