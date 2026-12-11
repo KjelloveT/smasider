@@ -38,6 +38,9 @@
       // The identical long sides face in opposite directions when fitted around the box.
       case 'side-b': return spec((u,v,d) => [x-u,y-d,v], [0,1.12,0], '#e0ae75', { flipX: true });
       case 'lid':
+        if (model.hinged) {
+          return spec((u,v,d) => [u,v,capHeight-d], [0,0,1.55], '#f6d6a0', flipVertical);
+        }
         if (model.cap) {
           return spec((u,v,d) => [u-capExtension,v-capExtension,capHeight-d], [0,0,1.55], '#f6d6a0', flipVertical);
         }

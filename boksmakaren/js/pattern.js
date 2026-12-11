@@ -353,6 +353,57 @@
   }
 
   const composers={fish:fishbone,weave:woven,rosette:flowers};
+  const cells = [
+    ['dots','Prikkar',12,1,0],
+    ['diamond','Ruter',4,1,0],
+    ['honeycomb','Bikake',6,1,Math.PI/6],
+    ['triangles','Trekantar',3,1,-Math.PI/2],
+    ['slots','Avlange hol',12,.50,0],
+    ['squares','Kvadratar',4,1,Math.PI/4],
+    ['eyes','Auge',8,.68,0]
+  ];
+  for (const [key,name,sides,aspect,angle] of cells) {
+    families[key]={
+      name,detailLabel:'Holstorleik (%)',sizeLabel:'Avstand mellom hola (mm)',size:18,detail:78,
+      variants:['Jamt','Tett','Forskuve','Brei','Smal','Vekslande'].map((name,index)=>({name,index}))
+    };
+    composers[key]=(w,h,s,v)=>{
+      const pitch=s.size*(v.index===1?.90:1);
+      const rows=Math.floor(h/pitch), cols=Math.floor(w/pitch);
+      if (rows*cols<6) return [];
+      const holes=[];
+      const clearance=s.bridge+s.kerf;
+      const radius=Math.min(pitch*s.detail/200,(pitch-clearance)/2-.05);
+      for(let row=0;row<rows;row++) for(let col=0;col<cols;col++) {
+        const offset=v.index===2 && row%2 ? pitch/2 : 0;
+        if (offset && col===cols-1) continue;
+        const skew=v.index===3?.83:v.index===4?.68:1;
+        const size=radius*(v.index===5 && (row+col)%2?.78:1);
+        const turn=angle+(key==='triangles'&&(row+col)%2?Math.PI:0);
+        holes.push(Array.from({length:sides},(_,i)=>{
+          const theta=turn+2*Math.PI*i/sides;
+          return [col*pitch+offset+size*Math.cos(theta),row*pitch+size*aspect*skew*Math.sin(theta)];
+        }));
+      }
+      return holes;
+    };
+  }
+
+  function denseDefault(family) {
+    const defaults=familyDefault(family);
+    return { ...defaults, size: Math.max(14, Math.round(defaults.size*.92)), bridge: 2, opening: 1.6 };
+  }
+
+  function anySurprise(current, valid, seed) {
+    const next = random(seed);
+    const choices = Object.entries(families).flatMap(([family,spec]) =>
+      spec.variants.map((_,variant)=>({ ...denseDefault(family), variant, seed })));
+    for (let i=choices.length-1;i>0;i--) {
+      const j=Math.floor(next()*(i+1));
+      [choices[i],choices[j]]=[choices[j],choices[i]];
+    }
+    return choices.find(choice => (choice.family!==current?.family || choice.variant!==current?.variant) && valid(choice));
+  }
 
   function clearDistance(a,b,required) {
     let apart=false;
@@ -454,7 +505,7 @@
     return null;
   }
 
-  const api={familyDefault,familyLimits,families,familySurprise,defaults,limits,supported,generate,hasCutConflict,surprise,disjoint};
+  const api={familyDefault,denseDefault,anySurprise,familyLimits,families,familySurprise,defaults,limits,supported,generate,hasCutConflict,surprise,disjoint};
   if(typeof module==='object') module.exports=api;
   else root.BoxPattern=api;
 })(globalThis);

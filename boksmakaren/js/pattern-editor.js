@@ -12,29 +12,32 @@
     const panel = $('pattern-panel');
     const family = $('pattern-family');
     const variant = $('pattern-variant');
+    const inputs = $('pattern-values');
     let model;
     let part;
     let items = [];
-    let draft = P.familyDefault();
-    let hasDraft = false;
-    let preview = null;
-    let previewIsDraft = false;
+    let draft;
+    let preview;
     let notice = '';
 
-    const applied = id => state[id]?.settings ?? null;
+    family.replaceChildren(new Option('Ingen mønster', ''), ...Object.entries(P.families)
+      .map(([key, spec]) => new Option(spec.name, key)));
 
+    const applied = id => state[id]?.settings ?? null;
     function decorations(id, cutsThrough) {
       return items.filter(item => item.part === id && D.cutsThrough(item) === cutsThrough)
         .map(D.bounds).filter(rect => rect.every(Number.isFinite));
     }
 
-    function generate(piece, settings, keepouts) {
+    function generate(piece, settings, keepouts = settings.keepouts) {
       return P.generate(piece, model, settings, D.zone(piece, model), keepouts, D.wall(piece));
     }
 
     function syncControls() {
+      family.value = draft?.family ?? '';
+      inputs.hidden = !draft;
+      if (!draft) return;
       const spec = P.families[draft.family];
-      family.value = draft.family;
       variant.replaceChildren(...spec.variants.map((entry, index) => new Option(entry.name, index)));
       variant.value = String(draft.variant);
       for (const [key, { input, range }] of Object.entries(controls)) {
@@ -47,57 +50,60 @@
       }
     }
 
-    function syncDraft() {
-      const saved = applied(part?.id);
-      draft = saved?.family ? { ...P.familyDefault(saved.family), ...saved } : P.familyDefault();
-      hasDraft = false;
-      notice = '';
-      syncControls();
-    }
-
     function calculateApplied() {
       results.clear();
       for (const piece of model?.parts ?? []) {
         const settings = applied(piece.id);
-        if (settings && P.supported(piece.id)) {
-          results.set(piece.id, generate(piece, settings, settings.keepouts));
-        }
+        if (settings && P.supported(piece.id)) results.set(piece.id, generate(piece, settings));
       }
     }
 
     function reset() {
-      syncDraft();
+      draft = applied(part?.id);
+      notice = '';
+      syncControls();
       calculateApplied();
     }
 
-    function commit(next, undo = false) {
-      const current = state[part.id] ?? { settings: null, history: [] };
-      const history = undo ? current.history.slice(1) : [current.settings, ...current.history].slice(0, 12);
-      state[part.id] = { settings: next, history };
-      reset();
+    function commit(next) {
+      if (!part || !P.supported(part.id)) return;
+      const previous = applied(part.id);
+      if (!next && !previous) return;
+      if (next && !Object.keys(controls).every(key => Number.isFinite(next[key]))) return;
+      const settings = next ? { ...next, keepouts: decorations(part.id, true) } : null;
+      if (JSON.stringify(previous) === JSON.stringify(settings)) return;
+      if (settings) {
+        state[part.id] = { settings, history: [] };
+        results.set(part.id, generate(part, settings));
+      } else {
+        delete state[part.id];
+        results.delete(part.id);
+      }
+      draft = settings;
+      notice = '';
+      syncControls();
       redraw();
       record();
     }
 
-    function changed() {
-      hasDraft = true;
-      notice = '';
-      reveal();
-      redraw();
-    }
-
-    for (const [key, limits] of Object.entries(P.familyLimits)) {
+    for (const key of ['size', 'detail', 'frame']) {
       const row = panel.querySelector('[data-pattern-field="' + key + '"]');
       const input = row.querySelector('input[type="number"]');
       const range = row.querySelector('input[type="range"]');
-      const [min, max, step] = limits;
+      const [min, max, step] = P.familyLimits[key];
       for (const field of [input, range]) {
         Object.assign(field, { min, max, step });
         field.addEventListener('input', () => {
-          draft[key] = field.valueAsNumber;
-          if (field === input && Number.isFinite(draft[key])) range.value = input.value;
+          if (!draft) return;
+          draft = { ...draft, [key]: field.valueAsNumber };
           if (field === range) input.value = range.value;
-          changed();
+          else if (Number.isFinite(draft[key])) range.value = input.value;
+          redraw();
+        });
+        field.addEventListener('change', () => {
+          if (!draft) return;
+          if (Number.isFinite(draft[key])) commit({ ...draft, [key]: Math.max(min, Math.min(max, draft[key])) });
+          else { draft = applied(part?.id); syncControls(); redraw(); }
         });
       }
       controls[key] = { row, input, range };
@@ -108,46 +114,16 @@
       else panel.removeAttribute('data-active');
       redraw();
     });
-    family.addEventListener('change', () => {
-      const { frame, opening, bridge, seed } = draft;
-      draft = { ...P.familyDefault(family.value), frame, opening, bridge, seed };
-      syncControls();
-      changed();
-    });
-    variant.addEventListener('change', () => {
-      draft.variant = Number(variant.value);
-      changed();
-    });
-    $('pattern-apply').addEventListener('click', () => {
-      if (!part || !P.supported(part.id)) return;
-      const keepouts = decorations(part.id, true);
-      const next = { ...draft, keepouts };
-      if (generate(part, next, keepouts).error) return;
-      if (JSON.stringify(next) === JSON.stringify(applied(part.id))) {
-        syncDraft();
-        redraw();
-      } else {
-        commit(next);
-      }
-    });
-    $('pattern-remove').addEventListener('click', () => {
-      if (applied(part?.id)) commit(null);
-    });
-    $('pattern-undo').addEventListener('click', () => {
-      const history = state[part?.id]?.history;
-      if (history?.length) commit(history[0], true);
-    });
+    family.addEventListener('change', () => commit(family.value ? P.denseDefault(family.value) : null));
+    variant.addEventListener('change', () => { if (draft) commit({ ...draft, variant: Number(variant.value) }); });
     $('pattern-surprise').addEventListener('click', () => {
       if (!part || !P.supported(part.id)) return;
-      const keepouts = decorations(part.id, true);
       const seed = root.crypto.getRandomValues(new Uint32Array(1))[0];
-      const choice = P.familySurprise(draft, option => !generate(part, option, keepouts).error, seed);
-      if (choice) {
-        draft = choice;
-        syncControls();
-        changed();
-      } else {
-        notice = 'Ingen av dei andre variantane fekk plass med desse innstillingane.';
+      const keepouts = decorations(part.id, true);
+      const choice = P.anySurprise(applied(part.id), settings => !generate(part, settings, keepouts).error, seed);
+      if (choice) commit(choice);
+      else {
+        notice = 'Ingen mønstervariant fekk plass på flata.';
         redraw();
       }
     });
@@ -155,7 +131,7 @@
     function problem(id, result) {
       if (result.error) return result.error;
       if (P.hasCutConflict(result, decorations(id, true), applied(id), model.kerf)) {
-        return 'Ei utskjering er for nær eit mønsterhol. Flytt utskjeringa eller bruk mønsteret på nytt.';
+        return 'Ei utskjering ligg for nær eit mønsterhol. Flytt henne eller vel mønsteret på nytt.';
       }
       return '';
     }
@@ -166,49 +142,28 @@
       model = nextModel;
       part = nextPart;
       items = nextItems;
-      if (partChanged) syncDraft();
+      if (partChanged) { draft = applied(part?.id); notice = ''; syncControls(); }
       if (modelChanged) calculateApplied();
-
       const enabled = Boolean(part && P.supported(part.id));
       $('pattern-controls').hidden = !enabled;
       $('pattern-unavailable').hidden = enabled;
-      $('pattern-unavailable').textContent = part ?
-        'Vel loket eller ei sideplate øvst på arbeidsflata for å leggje til mønster.' :
-        'Rett boksmåla for å leggje til mønster.';
+      $('pattern-unavailable').textContent = 'Vel loket eller ei sideplate for å leggje til mønster.';
       preview = null;
-      previewIsDraft = false;
       $('pattern-key').hidden = true;
       if (!enabled) return;
-
       const current = results.get(part.id);
-      const editing = panel.open && (hasDraft || !current);
-      const draftResult = editing ? generate(part, draft, decorations(part.id, true)) : null;
-      const draftError = draftResult?.error;
-      const appliedError = current ? problem(part.id, current) : '';
-      previewIsDraft = editing && !draftError;
-      preview = previewIsDraft ? draftResult : current;
-
-      $('pattern-apply').disabled = !editing || Boolean(draftError);
-      $('pattern-remove').disabled = !applied(part.id);
-      $('pattern-undo').disabled = !state[part.id]?.history.length;
+      const pending = draft && draft !== applied(part.id) && panel.open;
+      preview = pending ? generate(part, draft, decorations(part.id, true)) : current;
       $('pattern-key').hidden = !preview?.paths.length;
-
-      const estimate = preview?.paths.length ?
-        preview.paths.length + ' opningar · ' + number.format(preview.percent) + ' % open flate.' : '';
-      const status = previewIsDraft ? 'Vel Bruk mønster for å ta det med i PDF-en.' :
-        preview?.paths.length ? 'Mønsteret er brukt på denne delen.' : 'Ingen opningar i førehandsvisinga.';
-      const omitted = preview?.omitted ?
-        preview.omitted + ' opningar er tekne bort rundt eksisterande utskjering.' : '';
-      $('pattern-summary').textContent = [estimate, status, omitted].filter(Boolean).join(' ');
-
-      const warnings = [notice];
-      if (draftError) warnings.push(draftError + (current ? ' Det brukte mønsteret er teke vare på.' : ''));
-      if (appliedError) warnings.push(appliedError + ' PDF med denne delen er sperra.');
+      $('pattern-summary').textContent = preview?.paths.length
+        ? preview.paths.length + ' opningar · ' + number.format(preview.percent) + ' % open flate.'
+        : '';
+      const errors = [notice, pending && preview?.error, current && problem(part.id, current)];
       const engravings = decorations(part.id, false);
       if (preview?.openings?.some(opening => engravings.some(rect => !P.disjoint(opening, rect)))) {
-        warnings.push('Gravering kan treffe eit hol. Kontroller merka over dei mørke opningane.');
+        errors.push('Gravering kan treffe eit hol. Kontroller merka over dei mørke opningane.');
       }
-      const message = warnings.filter(Boolean).join(' ');
+      const message = errors.filter(Boolean).join(' ');
       $('pattern-message').hidden = !message;
       $('pattern-message').textContent = message;
     }
@@ -216,7 +171,7 @@
     return {
       refresh,
       reset,
-      preview: () => ({ paths: preview?.paths ?? [], draft: previewIsDraft }),
+      preview: () => ({ paths: preview?.paths ?? [], draft: false }),
       problems() {
         return Array.from(results, ([id, result]) => ({
           item: { part: id }, message: problem(id, result), pattern: true

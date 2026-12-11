@@ -102,7 +102,7 @@
       points: part.points.map(([x, y]) => [x + margin, y + margin])
     }]);
     const files = layout(individual).map(([part]) => ({
-      name: root.Vy.slug(part.name, part.id) + '.svg',
+      name: root.Vy.slug(part.name, part.id) + (part.copy ? '-' + part.copy : '') + '.svg',
       content: svg(part.w + 2 * margin, part.h + 2 * margin, paths(part))
     }));
     return zip(files);
