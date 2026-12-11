@@ -16,6 +16,15 @@ test('the size controls leave a guaranteed clear rectangular space',()=>{
   assert.equal(a.parts.find(p=>p.id==='lid').w,122.6);
   assert.equal(a.parts.find(p=>p.id==='lid').h,79.6);
 });
+test('a lid for separate hinges sits over four equal-height walls at full outside size',()=>{
+  const box=G.make(options({mode:'hinge',kerf:0}));
+  assert.equal(box.hinged,true);
+  assert.deepEqual(box.outside,[126,86,61]);
+  assert.equal(box.parts.length,6);
+  const lid=box.parts.find(part=>part.id==='lid');
+  assert.deepEqual([lid.w,lid.h],[126,86]);
+  assert.equal(box.parts.filter(part=>part.id.startsWith('rail-')).length,0);
+});
 test('all four corner joins alternate complementary occupancy, for both lid modes',()=>{
   for(const lid of [true,false]) for(const thickness of [2,3,5.5,8]) for(const height of [20,42.5,55,88,110]){
     const m=G.make(options({lid,thickness,height}));

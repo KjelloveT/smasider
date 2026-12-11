@@ -6,6 +6,10 @@
   for(const [id,base64] of window.BoxFontData||[]){
     fontMap.set(id,{id,name:id==='DejaVuSans'?'DejaVu Sans':'DejaVu Serif Bold',base64,font:null});
   }
+  const styles = new Map([
+    ['Condensed', { name: 'Smal blokkskrift', base: 'DejaVuSans', stretch: .63, slant: 0 }],
+    ['Slanted', { name: 'Skrå antikva', base: 'DejaVuSerif-Bold', stretch: .93, slant: -.26 }]
+  ]);
   function resolve(id){
     const f=fontMap.get(id||'DejaVuSans');
     if(f && !f.font)f.font=parseBuffer(decode(f.base64));
@@ -23,8 +27,10 @@
   }
   function commands(item){
     if(!Number.isFinite(item.size)||item.size<=0)return null;
-    const font=resolve(item.font);
     const text=item.text.trim();
+    if(item.font==='Stencil') return root.BoxStencil(text,item.size);
+    const style=styles.get(item.font);
+    const font=resolve(style?.base ?? item.font);
     if(!font && item.outline?.font===item.font && item.outline.text===text){
       const {size,shape}=item.outline, scale=item.size/size;
       return {w:shape.w*scale,h:shape.h*scale,paths:map(shape.paths,(x,y)=>[x*scale,y*scale])};
@@ -32,7 +38,7 @@
     if(!font||!text||Array.from(text).some(c=>c!==' '&&(!font.charToGlyphIndex(c)||/\p{C}/u.test(c))))return null;
     let records=cache.get(font);
     if(!records){records=new Map();cache.set(font,records);}
-    const key=item.size+'|'+text;
+    const key=item.size+'|'+text+'|'+(style ? item.font : '');
     if(records.has(key))return records.get(key);
     let raw,rect;
     try {
@@ -54,7 +60,10 @@
       else if(type==='M'||type==='L')path.push([type,x-cx,y-cy]);
     }
     if(records.size>100)records.clear();
-    const result={w:x2-x1,h:y2-y1,paths};
+    const result=style ? {
+      w:(x2-x1)*style.stretch+(y2-y1)*Math.abs(style.slant),h:y2-y1,
+      paths:map(paths,(x,y)=>[x*style.stretch+y*style.slant,y])
+    } : {w:x2-x1,h:y2-y1,paths};
     records.set(key,result);
     return result;
   }
@@ -64,5 +73,7 @@
     const r=commands(o);
     return r?map(r.paths,(x,y)=>[x+o.x,y+o.y]):[];
   };
-  root.BoxFonts={commands,map,svg,onPanel,add,options:()=>[...fontMap.values()].map(({id,name})=>({id,name}))};
+  root.BoxFonts={commands,map,svg,onPanel,add,options:()=>[...fontMap.values()].filter(font=>!font.id.startsWith('local:')).map(({id,name})=>({id,name})).concat(
+    [...styles].map(([id,{name}])=>({id,name})),{id:'Stencil',name:'Sjablong'},
+    [...fontMap.values()].filter(font=>font.id.startsWith('local:')).map(({id,name})=>({id,name})))};
 })(globalThis);

@@ -72,7 +72,7 @@
   }
   function make(v) {
     const {length:L,width:B,height:H,thickness:t,kerf:k,clearance:c,jointFit:fit,capHeight:capH,capClearance:capC}={...defaults,...v};
-    const mode=v.mode??(v.lid===false?'open':'slide'), lid=mode==='slide', cap=mode==='cap';
+    const mode=v.mode??(v.lid===false?'open':'slide'), lid=mode==='slide', cap=mode==='cap', hinged=mode==='hinge';
     if(![L,B,H,t,k,c].every(Number.isFinite)) throw Error('Fyll ut alle måla.');
     if(L<30 || L>390 || B<30 || B>390 || H<20 || H>390) throw Error('Lengd og breidd må vere 30–390 mm, og høgda 20–390 mm.');
     if(t<2 || t>8) throw Error('Mål platetjukkleiken. Prøveutgåva støttar 2–8 mm.');
@@ -94,6 +94,7 @@
       for(let i=1;i<=4;i++) a.push(['rail-'+i,i<3?'Støttelist '+i:'Haldelist '+(i-2),rect(L,rail)]);
     }
     const capW=x+2*t+capC, capD=y+2*t+capC;
+    if(hinged) a.push(['lid','Lok til lause hengsler',rect(x,y)]);
     if(cap){
       a.push(['lid','Topplate til loket',floorShape(capW,capD,t,true,fit)]);
       for(const [i,w] of [capW,capW,capD,capD].entries()){
@@ -101,8 +102,8 @@
           wall(w,capH,capH,capH,t,i<2?0:1,false,true,fit)]);
       }
     }
-    return {mode,jointFit:fit,kerf:k,cap,capHeight:capH,capClearance:capC,capInside:cap?[x+capC,y+capC]:null,
-      bodyOutside:[x,y,top+t], parts:a.map(([id,name,p])=>part(id,name,p,k)), outside:cap?[capW,capD,top+2*t]:[x,y,top+t],
+    return {mode,hinged,jointFit:fit,kerf:k,cap,capHeight:capH,capClearance:capC,capInside:cap?[x+capC,y+capC]:null,
+      bodyOutside:[x,y,top+t], parts:a.map(([id,name,p])=>part(id,name,p,k)), outside:cap?[capW,capD,top+2*t]:[x,y,top+t+(hinged?t:0)],
       inside:[L,B,H], rail, gap:t+c, front, top, thickness:t, lid, clearance:c};
   }
   function coupon(v) {
