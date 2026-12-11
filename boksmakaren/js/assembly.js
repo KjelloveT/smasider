@@ -23,28 +23,31 @@
     const capHeight = h + thickness;
     const support = thickness + model.inside[2];
     const spread = range(Math.max(x, y) * .31, 25, 65);
-    const spec = (locate, move, wood, innerArt = false) => ({
-      locate, move: move.map(value => value * spread), wood, innerArt
+    const spec = (locate, move, wood, art = {}) => ({
+      locate, move: move.map(value => value * spread), wood, art
     });
+    // Keep the joint profiles in place and orient the design as seen from the engraved face.
+    const uprightWall = { flipX: true, flipY: true };
+    const flipVertical = { flipY: true };
     switch (part.id) {
-      case 'base': return spec((u,v,d) => [u,v,thickness-d], [0,0,-.85], '#edc88f');
-      case 'front': return spec((u,v,d) => [d,u,v], [-1.3,0,0], '#edc38a');
-      case 'back': return spec((u,v,d) => [x-d,y-u,v], [1.3,0,0], '#edc38a');
-      case 'side-a': return spec((u,v,d) => [x-u,d,v], [0,-1.12,0], '#e0ae75');
+      case 'base': return spec((u,v,d) => [u,v,thickness-d], [0,0,-.85], '#edc88f', { back: true });
+      case 'front': return spec((u,v,d) => [d,u,v], [-1.3,0,0], '#edc38a', uprightWall);
+      case 'back': return spec((u,v,d) => [x-d,y-u,v], [1.3,0,0], '#edc38a', uprightWall);
+      case 'side-a': return spec((u,v,d) => [x-u,d,v], [0,-1.12,0], '#e0ae75', uprightWall);
       // The identical long sides face in opposite directions when fitted around the box.
-      case 'side-b': return spec((u,v,d) => [x-u,y-d,v], [0,1.12,0], '#e0ae75', true);
+      case 'side-b': return spec((u,v,d) => [x-u,y-d,v], [0,1.12,0], '#e0ae75', flipVertical);
       case 'lid':
         if (model.cap) {
-          return spec((u,v,d) => [u-capExtension,v-capExtension,capHeight-d], [0,0,1.55], '#f6d6a0');
+          return spec((u,v,d) => [u-capExtension,v-capExtension,capHeight-d], [0,0,1.55], '#f6d6a0', flipVertical);
         }
         return spec((u,v,d) => [u+model.clearance,v+thickness+model.clearance/2,support+model.rail+thickness-d],
-          [-.28,0,1.22], '#f6d6a0');
-      case 'rail-1': return spec((u,v,d) => [u+thickness,thickness+d,support+v], [.34,-.53,.14], '#dfad73');
-      case 'rail-2': return spec((u,v,d) => [u+thickness,y-thickness-d,support+v], [.34,.53,.14], '#dfad73');
+          [-.28,0,1.22], '#f6d6a0', flipVertical);
+      case 'rail-1': return spec((u,v,d) => [u+thickness,thickness+d,support+v], [.34,-.53,.14], '#dfad73', flipVertical);
+      case 'rail-2': return spec((u,v,d) => [u+thickness,y-thickness-d,support+v], [.34,.53,.14], '#dfad73', uprightWall);
       case 'rail-3':
-        return spec((u,v,d) => [u+thickness,thickness+d,support+model.rail+model.gap+v], [.52,-.67,.62], '#dfad73');
+        return spec((u,v,d) => [u+thickness,thickness+d,support+model.rail+model.gap+v], [.52,-.67,.62], '#dfad73', flipVertical);
       case 'rail-4':
-        return spec((u,v,d) => [u+thickness,y-thickness-d,support+model.rail+model.gap+v], [.52,.67,.62], '#dfad73');
+        return spec((u,v,d) => [u+thickness,y-thickness-d,support+model.rail+model.gap+v], [.52,.67,.62], '#dfad73', uprightWall);
       case 'cap-1': return spec((u,v,d) => [u-capExtension,d-capExtension,capHeight-v], [0,-.75,.75], '#e6b67f');
       case 'cap-2': return spec((u,v,d) => [x+capExtension-u,y+capExtension-d,capHeight-v], [0,.75,.75], '#e6b67f');
       case 'cap-3': return spec((u,v,d) => [d-capExtension,y+capExtension-u,capHeight-v], [-.78,0,.75], '#ebc18b');
@@ -52,7 +55,7 @@
     }
   }
 
-  function texture(part, profile, mask, colour, decorated) {
+  function texture(part, profile, mask, colour, art) {
     const canvas = document.createElement('canvas');
     const quality = Math.min(3.8, 720 / Math.max(profile.w, profile.h));
     canvas.width = Math.max(1, Math.ceil(profile.w * quality));
@@ -65,7 +68,9 @@
     context.strokeStyle = '#8e5d34';
     context.lineWidth = .32;
     context.stroke(mask);
-    if (decorated) {
+    if (art) {
+      context.translate(art.flipX ? profile.w : 0, art.flipY ? profile.h : 0);
+      context.scale(art.flipX ? -1 : 1, art.flipY ? -1 : 1);
       context.translate((profile.w - part.w) / 2, (profile.h - part.h) / 2);
       context.fillStyle = '#292017';
       for (const paths of part.fills ?? []) context.fill(new Path2D(compound(paths)), 'evenodd');
@@ -88,15 +93,20 @@
     const profile = dimensions(part.nominal);
     const outline = part.nominal.map(([x,y]) => [x-profile.x,y-profile.y]);
     const insetX = (profile.w - part.w) / 2, insetY = (profile.h - part.h) / 2;
+    const position = positionBoard(part, model);
+    const { art } = position;
     const holes = [...(part.patternCuts ?? []), ...(part.cuts ?? [])]
-      .map(hole => hole.map(([x,y]) => [x + insetX, y + insetY]));
+      .map(hole => hole.map(([x, y]) => [
+        art.flipX ? profile.w - x - insetX : x + insetX,
+        art.flipY ? profile.h - y - insetY : y + insetY
+      ]));
     const contours = [outline, ...holes];
     const mask = new Path2D(compound(contours));
-    const position = positionBoard(part, model);
-    const hasArtwork = part.fills?.length || part.letters?.length;
-    const front = texture(part, profile, mask, position.wood, !position.innerArt);
-    const back = hasArtwork ?
-      texture(part, profile, mask, position.wood, position.innerArt) : front;
+    const plain = texture(part, profile, mask, position.wood);
+    const decorated = part.fills?.length || part.letters?.length
+      ? texture(part, profile, mask, position.wood, art) : plain;
+    const front = art.back ? plain : decorated;
+    const back = art.back ? decorated : plain;
     return { ...profile, ...position, contours, front, back };
   }
 
