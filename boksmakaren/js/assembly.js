@@ -100,6 +100,32 @@
     return { ...profile, ...position, contours, front, back };
   }
 
+  function boardCorners(board, thickness) {
+    return [0, thickness].flatMap(d => [
+      [0, 0, d], [board.w, 0, d], [0, board.h, d], [board.w, board.h, d]
+    ]);
+  }
+
+  function frameModel(boards, thickness) {
+    const corners = boards.flatMap(board => boardCorners(board, thickness)
+      .map(corner => ({ point: board.locate(...corner), move: board.move })));
+    const center = [0, 1, 2].map(axis => {
+      const values = corners.map(({ point }) => point[axis]);
+      return (Math.min(...values) + Math.max(...values)) / 2;
+    });
+    let horizontalRadius = 0;
+    let radius = 0;
+    // Bounding both endpoints also covers every intermediate explosion position.
+    // The projected bounds can change on rotation; the camera frame stays put.
+    for (const { point, move } of corners) {
+      const [x, y, z] = point.map((value, axis) => value - center[axis]);
+      horizontalRadius = Math.max(horizontalRadius, Math.hypot(x, y), Math.hypot(x + move[0], y + move[1]));
+      radius = Math.max(radius, Math.hypot(x, y, z), Math.hypot(x + move[0], y + move[1], z + move[2]));
+    }
+    const scale = Math.min((canvasWidth - 64) / (2 * horizontalRadius), (canvasHeight - 32) / (2 * radius));
+    return { center, scale };
+  }
+
   function createBoxAssembly(host, viewport, canRotate, isVisible) {
     const surface = svg('svg', { viewBox: [0, 0, canvasWidth, canvasHeight].join(' '), role: 'img' }, host);
     const object = svg('foreignObject', { width: canvasWidth, height: canvasHeight, 'aria-hidden': 'true' }, surface);
@@ -113,6 +139,7 @@
 
     let model;
     let boards = [];
+    let framing;
     let yaw = -.68;
     let pitch = .55;
     let exploded = false;
@@ -133,29 +160,25 @@
       const sinYaw = Math.sin(yaw), cosYaw = Math.cos(yaw);
       const sinPitch = Math.sin(pitch), cosPitch = Math.cos(pitch);
       const thickness = model.thickness;
-      const viewPoint = ([x, y, z]) => {
-        const near = sinYaw*x - cosYaw*y;
-        return [cosYaw*x + sinYaw*y, sinPitch*near - cosPitch*z, cosPitch*near + sinPitch*z];
-      };
-      const points = boards.map(board => {
-        const locate = (u,v,d) => viewPoint(board.locate(u,v,d).map((value,i) => value + distance * board.move[i]));
-        return { board, locate, corners: [0,thickness].flatMap(d => [
-          locate(0,0,d), locate(board.w,0,d), locate(0,board.h,d), locate(board.w,board.h,d)
-        ]) };
-      });
-      const bounds = dimensions(points.flatMap(piece => piece.corners));
-      const scale = Math.min((canvasWidth - 64) / bounds.w, (canvasHeight - 48) / bounds.h);
-      const xOffset = (canvasWidth - scale*bounds.w) / 2 - bounds.x*scale;
-      const yOffset = (canvasHeight - scale*bounds.h) / 2 - bounds.y*scale;
-      const position = ([x,y,z]) => [x*scale + xOffset, y*scale + yOffset, z];
+      const { center, scale } = framing;
       raster.clear();
-      for (const { board, locate, corners } of points) {
-        const [a, b, c, , e, f, g] = corners.map(position);
+      for (const board of boards) {
+        const locate = (u, v, d) => {
+          const [x, y, z] = board.locate(u, v, d)
+            .map((value, axis) => value - center[axis] + distance * board.move[axis]);
+          const near = sinYaw * x - cosYaw * y;
+          return [
+            canvasWidth / 2 + scale * (cosYaw * x + sinYaw * y),
+            canvasHeight / 2 + scale * (sinPitch * near - cosPitch * z),
+            cosPitch * near + sinPitch * z
+          ];
+        };
+        const [a, b, c, , e, f, g] = boardCorners(board, thickness).map(corner => locate(...corner));
         raster.plane(a, b, c, board.front);
         raster.plane(e, f, g, board.back);
         for (const contour of board.contours) {
-          const outer = contour.map(([u,v]) => position(locate(u,v,0)));
-          const inner = contour.map(([u,v]) => position(locate(u,v,thickness)));
+          const outer = contour.map(([u,v]) => locate(u, v, 0));
+          const inner = contour.map(([u,v]) => locate(u, v, thickness));
           for (let i = 0; i < contour.length; i++) {
             const next = (i + 1) % contour.length;
             const edge = contour[i][0] === contour[next][0] ? 2 : contour[i][1] === contour[next][1] ? 1 : 0;
@@ -214,6 +237,7 @@
           return null;
         }
         boards = decoratedParts.map(part => prepareBoard(part, model));
+        framing = frameModel(boards, model.thickness);
         surface.setAttribute('aria-label', '3D-boks med ' + boards.length + ' delar');
         schedule();
         return surface;
