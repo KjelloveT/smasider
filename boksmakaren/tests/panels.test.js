@@ -65,6 +65,25 @@ test('actual cut paths retain the independent material bridge check after kerf c
     }
   }
 });
+test('live decor masks remove only nearby holes and retain the unmasked paths',()=>{
+  const [dims,id]=examples[2];
+  const settings=P.familyDefault('fish');
+  const pattern=panel(dims,id,settings);
+  const clearance=settings.bridge+dims.kerf;
+  const near=pattern.openings[0];
+  const away=pattern.openings.at(-1);
+  const first=P.leaveRoomForDecor(pattern,[near],clearance);
+  const last=P.leaveRoomForDecor(pattern,[away],clearance);
+  assert(!first.paths.includes(pattern.paths[0]));
+  assert(first.paths.includes(pattern.paths.at(-1)));
+  assert(last.paths.includes(pattern.paths[0]));
+  assert(!last.paths.includes(pattern.paths.at(-1)));
+  assert.equal(first.paths.length+first.omitted,pattern.paths.length);
+  assert(first.percent<pattern.percent);
+  const covered=P.leaveRoomForDecor(pattern,[[0,0,500,500]],clearance);
+  assert.deepEqual(covered,{paths:[],omitted:pattern.paths.length,percent:0});
+  assert.equal(P.leaveRoomForDecor(pattern,[],clearance),pattern);
+});
 test('patterns set aside clearance for earlier cutouts and reject cramped material settings',()=>{
   for(const family of Object.keys(P.families)){
     const settings=P.familyDefault(family);

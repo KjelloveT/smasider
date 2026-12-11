@@ -128,6 +128,7 @@
         drag = { id: event.pointerId, x, y, type: event.target.dataset.transform,
           size: item.size, angle: item.angle || 0 };
         host.setPointerCapture(event.pointerId);
+        $('viewport').focus({ preventScroll: true });
         update();
         inspect(item.motif ? 'motif' : 'text', false);
       });
@@ -326,13 +327,18 @@
       });
     }
 
-    $('decor-remove').addEventListener('click', () => {
-      if (!selected) return;
-      const itemGroup = $(selected.motif ? 'motif-group' : 'text-group');
+    function removeSelected() {
+      if (!selected || selected.part !== part?.id || drag) return false;
       items.splice(items.indexOf(selected), 1);
       selected = null;
       update({ checkpoint: true });
-      itemGroup.querySelector('summary').focus();
+      return true;
+    }
+
+    $('decor-remove').addEventListener('click', () => {
+      if (!selected) return;
+      const itemGroup = $(selected.motif ? 'motif-group' : 'text-group');
+      if (removeSelected()) itemGroup.querySelector('summary').focus();
     });
     for (const [id, key] of fields) {
       $(id).addEventListener('input', event => {
@@ -359,7 +365,7 @@
     return {
       get part() { return part; },
       get surface() { return stage; },
-      canDecorate, selectPart,
+      canDecorate, selectPart, removeSelected,
       problems: () => [...problems(), ...pattern.problems()],
       get armedMotif() { return armedMotif(); },
       get motifsRemaining() { return queuedMotifs.length; },

@@ -483,13 +483,27 @@
       return fail('Eksisterande utskjeringar tek for mykje av flata til at mønsteret blir tydeleg.');
     if(!remainingBridges(holes,settings.bridge+k))
       return fail('Materialbrua blir for smal etter kompensasjon for skjerebreidd. Prøv større mønstereining eller eit smalare band.');
+    const panelArea=area(part.nominal||part.points);
+    const coverage=holes.map(h=>100*h.area/panelArea);
     return {paths:holes.map(h=>h.path),openings:holes.map(h=>h.opening),omitted:shapes.length-holes.length,
-      percent:100*holes.reduce((sum,h)=>sum+h.area,0)/area(part.nominal||part.points)};
+      coverage,percent:coverage.reduce((sum,value)=>sum+value,0)};
   }
 
   function generate(part,model,settings,zone,keepouts=[],mirror=false) {
     return settings.family?generatePanel(part,model,settings,zone,keepouts,mirror):
       generateLegacy(part,model,settings,zone,keepouts,mirror);
+  }
+
+  function leaveRoomForDecor(pattern, rectangles, clearance) {
+    if (pattern.error || !rectangles.length) return pattern;
+    const keepouts = rectangles.map(rect => expand(rect, clearance));
+    const visible = pattern.openings.flatMap((opening,index) =>
+      keepouts.every(rect => disjoint(rect, opening)) ? [index] : []);
+    return {
+      paths: visible.map(index => pattern.paths[index]),
+      omitted: pattern.paths.length - visible.length,
+      percent: visible.reduce((sum,index) => sum + pattern.coverage[index], 0)
+    };
   }
 
   function familySurprise(current,valid,seed) {
@@ -505,7 +519,7 @@
     return null;
   }
 
-  const api={familyDefault,denseDefault,anySurprise,familyLimits,families,familySurprise,defaults,limits,supported,generate,hasCutConflict,surprise,disjoint};
+  const api={familyDefault,denseDefault,anySurprise,familyLimits,families,familySurprise,defaults,limits,supported,generate,leaveRoomForDecor,hasCutConflict,surprise,disjoint};
   if(typeof module==='object') module.exports=api;
   else root.BoxPattern=api;
 })(globalThis);

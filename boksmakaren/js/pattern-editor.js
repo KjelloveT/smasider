@@ -24,13 +24,14 @@
       .map(([key, spec]) => new Option(spec.name, key)));
 
     const applied = id => state[id]?.settings ?? null;
-    function decorations(id, cutsThrough) {
-      return items.filter(item => item.part === id && D.cutsThrough(item) === cutsThrough)
-        .map(D.bounds).filter(rect => rect.every(Number.isFinite));
+    function generate(piece, settings) {
+      return P.generate(piece, model, settings, D.zone(piece, model), [], D.wall(piece));
     }
 
-    function generate(piece, settings, keepouts = settings.keepouts) {
-      return P.generate(piece, model, settings, D.zone(piece, model), keepouts, D.wall(piece));
+    function leaveSpace(pattern, id, settings) {
+      const rectangles = items.filter(item => item.part === id)
+        .map(D.bounds).filter(rect => rect.every(Number.isFinite));
+      return P.leaveRoomForDecor(pattern, rectangles, settings.bridge + model.kerf);
     }
 
     function syncControls() {
@@ -51,10 +52,13 @@
     }
 
     function calculateApplied() {
-      results.clear();
-      for (const piece of model?.parts ?? []) {
+      const pieces = (model?.parts ?? []).filter(piece => applied(piece.id) && P.supported(piece.id));
+      for (const id of results.keys()) if (!pieces.some(piece => piece.id === id)) results.delete(id);
+      for (const piece of pieces) {
         const settings = applied(piece.id);
-        if (settings && P.supported(piece.id)) results.set(piece.id, generate(piece, settings));
+        const cached = results.get(piece.id);
+        const base = cached?.settings === settings ? cached.base : generate(piece, settings);
+        results.set(piece.id, { settings, base, visible: leaveSpace(base, piece.id, settings) });
       }
     }
 
@@ -62,6 +66,7 @@
       draft = applied(part?.id);
       notice = '';
       syncControls();
+      results.clear();
       calculateApplied();
     }
 
@@ -70,11 +75,10 @@
       const previous = applied(part.id);
       if (!next && !previous) return;
       if (next && !Object.keys(controls).every(key => Number.isFinite(next[key]))) return;
-      const settings = next ? { ...next, keepouts: decorations(part.id, true) } : null;
+      const settings = next ? { ...next, keepouts: [] } : null;
       if (JSON.stringify(previous) === JSON.stringify(settings)) return;
       if (settings) {
         state[part.id] = { settings, history: [] };
-        results.set(part.id, generate(part, settings));
       } else {
         delete state[part.id];
         results.delete(part.id);
@@ -119,22 +123,14 @@
     $('pattern-surprise').addEventListener('click', () => {
       if (!part || !P.supported(part.id)) return;
       const seed = root.crypto.getRandomValues(new Uint32Array(1))[0];
-      const keepouts = decorations(part.id, true);
-      const choice = P.anySurprise(applied(part.id), settings => !generate(part, settings, keepouts).error, seed);
+      const choice = P.anySurprise(applied(part.id), settings =>
+        leaveSpace(generate(part, settings), part.id, settings).paths.length > 0, seed);
       if (choice) commit(choice);
       else {
         notice = 'Ingen mønstervariant fekk plass på flata.';
         redraw();
       }
     });
-
-    function problem(id, result) {
-      if (result.error) return result.error;
-      if (P.hasCutConflict(result, decorations(id, true), applied(id), model.kerf)) {
-        return 'Ei utskjering ligg for nær eit mønsterhol. Flytt henne eller vel mønsteret på nytt.';
-      }
-      return '';
-    }
 
     function refresh(nextModel, nextPart, nextItems) {
       const modelChanged = nextModel !== model;
@@ -143,7 +139,8 @@
       part = nextPart;
       items = nextItems;
       if (partChanged) { draft = applied(part?.id); notice = ''; syncControls(); }
-      if (modelChanged) calculateApplied();
+      if (modelChanged) results.clear();
+      calculateApplied();
       const enabled = Boolean(part && P.supported(part.id));
       $('pattern-controls').hidden = !enabled;
       $('pattern-unavailable').hidden = enabled;
@@ -151,19 +148,18 @@
       preview = null;
       $('pattern-key').hidden = true;
       if (!enabled) return;
-      const current = results.get(part.id);
+      const current = results.get(part.id)?.visible;
       const pending = draft && draft !== applied(part.id) && panel.open;
-      preview = pending ? generate(part, draft, decorations(part.id, true)) : current;
+      preview = pending ? leaveSpace(generate(part, draft), part.id, draft) : current;
       $('pattern-key').hidden = !preview?.paths.length;
-      $('pattern-summary').textContent = preview?.paths.length
+      const estimate = preview?.paths.length
         ? preview.paths.length + ' opningar · ' + number.format(preview.percent) + ' % open flate.'
         : '';
-      const errors = [notice, pending && preview?.error, current && problem(part.id, current)];
-      const engravings = decorations(part.id, false);
-      if (preview?.openings?.some(opening => engravings.some(rect => !P.disjoint(opening, rect)))) {
-        errors.push('Gravering kan treffe eit hol. Kontroller merka over dei mørke opningane.');
-      }
-      const message = errors.filter(Boolean).join(' ');
+      const skipped = preview?.omitted
+        ? preview.omitted + (preview.omitted === 1 ? ' opning er gøymd' : ' opningar er gøymde') + ' for å gje plass til dekoren.'
+        : '';
+      $('pattern-summary').textContent = [estimate, skipped].filter(Boolean).join(' ');
+      const message = [notice, preview?.error].filter(Boolean).join(' ');
       $('pattern-message').hidden = !message;
       $('pattern-message').textContent = message;
     }
@@ -174,12 +170,12 @@
       preview: () => ({ paths: preview?.paths ?? [], draft: false }),
       problems() {
         return Array.from(results, ([id, result]) => ({
-          item: { part: id }, message: problem(id, result), pattern: true
+          item: { part: id }, message: result.visible.error, pattern: true
         })).filter(entry => entry.message);
       },
       onSheet(piece) {
-        const result = results.get(piece.id);
-        if (!result || problem(piece.id, result)) return [];
+        const result = results.get(piece.id)?.visible;
+        if (!result || result.error) return [];
         return result.paths.map(path => path.map(([x, y]) => D.pointOnSheet(piece, x, y)));
       }
     };

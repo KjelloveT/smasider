@@ -171,10 +171,9 @@
   function updatePreview() {
     const problem = exportProblem();
     for (const button of document.querySelectorAll('[data-export]')) button.disabled = !sheets.length || Boolean(problem);
-    $('export-error').hidden = !problem;
-    const message = problem?.pattern ? 'Rett mønsterfyllet før du lastar ned dei valde delane.' :
-      'Rett dekoren på dei valde delane før du lastar ned.';
-    $('export-error').textContent = problem ? message : '';
+    const feedback = $('export-error');
+    const message = !problem ? '' : problem.pattern ? 'Rett mønsterfyllet før eksport.' : 'Rett dekoren før eksport.';
+    if (feedback.textContent !== message) feedback.textContent = message;
 
     const previewSheets = problem ? sheets : editor.layout(sheets);
     const sheet = previewSheets[Number($('sheet').value)] ?? previewSheets[0];
@@ -212,8 +211,10 @@
         sheets = G.pack(parts);
         const count = sheets.length;
         const stock = dimensions([G.W, G.D]);
+        const selection = parts.length > chosen.size ? parts.length + ' bitar frå ' + chosen.size + ' deltypar' :
+          chosen.size + ' av ' + model.parts.length + ' delar';
         $('result').textContent = count ?
-          `${parts.length} av ${model.parts.length} delar · ${count} ${count === 1 ? 'plate' : 'plater'} · ${stock}` :
+          `${selection} · ${count} ${count === 1 ? 'plate' : 'plater'} · ${stock}` :
           'Vel minst éin del for å lage ei skjerefil.';
         $('result').classList.remove('bm-error');
       } catch (error) {
@@ -285,10 +286,16 @@
       });
       const only = document.createElement('button');
       only.type = 'button';
-      only.className = 'vp-button vp-button--compact vp-button--quiet';
-      only.textContent = 'Berre denne';
+      only.className = 'vp-button vp-button--compact vp-button--quiet vp-button--icon';
+      only.innerHTML = root.ICON('target', 16);
+      only.title = 'Berre denne delen';
       only.setAttribute('aria-label', 'Eksporter berre ' + part.name);
-      only.addEventListener('click', () => choose(candidate => candidate.id === part.id));
+      only.addEventListener('click', () => {
+        choose(candidate => candidate.id === part.id);
+        const replacement = list.querySelector('[data-only-part="' + part.id + '"]');
+        replacement.focus({ preventScroll: true });
+      });
+      only.dataset.onlyPart = part.id;
       row.append(label, quantity, only);
       list.append(row);
     }
@@ -487,7 +494,14 @@
   $('undo').addEventListener('click', () => stepHistory(past, future));
   $('redo').addEventListener('click', () => stepHistory(future, past));
   document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || $('motif-dialog').open) return;
+    if (event.defaultPrevented || document.querySelector('dialog[open]')) return;
+    if (currentView === 'face' && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        ['Backspace', 'Delete'].includes(event.key) &&
+        !event.target.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])') &&
+        editor.removeSelected()) {
+      event.preventDefault();
+      return;
+    }
     if (event.key === 'Escape') {
       if (narrow.matches && settingsOpen) {
         closeSettings();

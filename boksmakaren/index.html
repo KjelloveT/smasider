@@ -83,7 +83,6 @@
           <p id="face-status" role="status" hidden></p>
           <p id="box-status" role="status" hidden></p>
           <p id="tool-hint" role="status" hidden></p>
-          <p id="export-error" class="bm-error" role="status" hidden></p>
         </div>
         <label class="vp-field bm-sheet-picker" id="sheet-picker" hidden>
           <span class="bm-sr-only">Vel plate</span>
@@ -98,7 +97,7 @@
         <div class="bm-surface" id="box-sketch" hidden></div>
         <p class="bm-empty" id="empty-preview" hidden>Ingen delar å vise.</p>
       </div>
-      <p id="stage-keys" class="bm-sr-only">Piltastane panorerer. Bruk pluss og minus for zoom og 0 for å tilpasse visinga. Med Tekst eller eit motiv valt plasserer Enter elementet midt på flata.</p>
+      <p id="stage-keys" class="bm-sr-only">Piltastane panorerer. Bruk pluss og minus for zoom og 0 for å tilpasse visinga. Med Tekst eller eit motiv valt plasserer Enter elementet midt på flata. Delete og tilbaketasten fjernar valt element.</p>
       <ul class="bm-legend" id="process-legend" aria-label="Linjer og gravering">
         <li><span aria-hidden="true" class="bm-legend-cut"></span>Skjering</li>
         <li><span aria-hidden="true" class="bm-legend-engrave"></span>Gravering</li>
@@ -160,12 +159,13 @@
       <details class="vp-accordion vp-accordion--compact bm-card bm-card--export" id="export-parts">
         <summary><span class="bm-card-label"><span data-icon="download" aria-hidden="true"></span> Eksport</span> <span id="parts-count" class="bm-parts-count"></span></summary>
         <div class="vp-accordion-body bm-group">
-          <div class="bm-actions">
+          <div class="bm-export-presets">
             <button class="vp-button vp-button--compact vp-button--quiet" id="parts-all" type="button">Alle delar</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="parts-body" type="button">Berre boksen</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="parts-lid" type="button">Berre loket</button>
           </div>
           <div id="export-parts-list" class="bm-export-list"></div>
+          <p id="export-error" class="vp-help bm-export-feedback" role="status"></p>
           <div class="bm-export-actions" role="group" aria-label="Last ned valde delar">
             <button class="vp-button vp-button--compact vp-button--primary" id="download" data-export="pdf" type="button" aria-label="Last ned PDF" aria-describedby="export-error">PDF</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="download-svg" data-export="svg" type="button" aria-describedby="export-error">SVG alle bitar i ei fil</button>
