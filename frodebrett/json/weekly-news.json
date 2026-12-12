@@ -2,312 +2,163 @@
   "app": "frodebrett",
   "version": 1,
   "period": {
-    "edition": "2026-12-05",
-    "from": "2026-11-28",
-    "through": "2026-12-04"
+    "edition": "2026-12-12",
+    "from": "2026-12-05",
+    "through": "2026-12-11"
   },
   "quiz": {
-    "title": "Vekas nyheitsfrøde · 28. nov.–4. des. 2026",
+    "title": "Vekas nyheitsfrøde · 5.–11. des. 2026",
     "categories": [
       {
         "name": "I Noreg",
         "questions": [
           {
             "points": 100,
-            "question": "Kvar inviterte Haram ungdomsråd til pizza og peparkakekonkurranse 4. desember?",
-            "answer": "Haramsøy skule",
+            "question": "Kva parti fekk gjennomslag for strengare grenser for nye oljeløyve ved iskanten då det vart semje om statsbudsjettet for 2027?",
+            "answer": "MDG",
             "options": [
-              "Tennfjord skule",
-              "Haramsøy skule",
-              "Hildre skule",
-              "Eidet skule"
+              "Senterpartiet",
+              "SV",
+              "Rødt",
+              "MDG"
             ],
+            "image": "json/weekly-media/de0df462bc5779e1f2f84926.jpg",
+            "imageAlt": "Statsministeren møter pressa under budsjettforhandlingane.",
+            "imageCredit": {
+              "title": "Statsministeren møter pressa under budsjettforhandlingane.",
+              "author": "Terje Pedersen / NTB",
+              "publisher": "www.vg.no",
+              "source": "https://www.vg.no/nyheter/i/nLAr8J/budsjettforhandlingene-fortsetter",
+              "imageUrl": "https://akamai.vgc.no/v2/images/03b46997-6fc3-3fbc-90a7-5ad190affc01?format=auto&w=1080&s=c8e9d4ced2960e3a4666da4f621243c9942f2b3b",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
             "source": {
-              "title": "Haramsnytt · 04.12.2026",
-              "publisher": "Haramsnytt",
-              "url": "https://haramsnytt.no/vil-samle-ungdom-pa-tvers-av-kommunen/19.15677",
-              "published": "2026-12-04",
-              "story": "sak-1",
+              "title": "Så ble MDG enige om statsbudsjettet",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/qOAw4g/saa-ble-mdg-enige-om-statsbudsjettet",
+              "published": "2026-12-07",
+              "story": "budsjettsemje-2027",
               "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "I den nye oversikta frå Meteorologisk institutt: Kor djup måtte snøen på bakken vere på julaftan for at dei skulle rekne det som ei kvit jul?",
-            "answer": "5 cm",
+            "question": "I kva by måtte publikum evakuere arrangementsarenaen Spektrum etter ein storbrann 10. desember?",
+            "answer": "Trondheim",
             "options": [
-              "1 cm",
-              "5 cm",
-              "10 cm",
-              "20 cm"
+              "Stavanger",
+              "Trondheim",
+              "Oslo",
+              "Bergen"
             ],
-            "image": "json/weekly-media/62afa6b5024119f85aae6f3c.jpg",
-            "imageAlt": "Snødekt bygate med julelys",
+            "image": "json/weekly-media/2c017963df2d009da62b71bb.jpg",
+            "imageAlt": "Den skadde fasaden på arrangementsarenaen etter brannen.",
             "imageCredit": {
-              "title": "Snødekt bygate med julelys",
-              "author": "Ilgov / Shutterstock, via Meteorologisk institutt",
-              "publisher": "Meteorologisk institutt",
-              "source": "https://kommunikasjon.ntb.no/pressemelding/19159018/sjekk-hvor-ofte-det-er-hvit-jul-der-du-bor?publisherId=17846853",
-              "imageUrl": "https://kommunikasjon.ntb.no/data/images/public/17846853/19159018/1477c279-299a-48e5-8569-646c481945a3-w_720.jpg",
-              "license": "Illustrasjon",
-              "illustration": true
+              "title": "Den skadde fasaden på arrangementsarenaen etter brannen.",
+              "author": "Jan Langhaug / NTB",
+              "publisher": "www.vg.no",
+              "source": "https://www.vg.no/nyheter/i/ARlOO3/brann-i-trondheim-spektrum",
+              "imageUrl": "https://akamai.vgc.no/v2/images/d39544e1-3902-346c-ad4a-e37a886bc5c4?format=auto&w=1080&s=fc895846f703427cef1daaa1a3c14abb73dac27d",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "sjekk hvor ofte det er hvit jul der du bor",
-              "publisher": "Meteorologisk institutt",
-              "url": "https://kommunikasjon.ntb.no/pressemelding/19159018/sjekk-hvor-ofte-det-er-hvit-jul-der-du-bor?publisherId=17846853",
-              "published": "2026-12-01",
-              "story": "sak-2",
+              "title": "Status i etterforskinga av brannen i Trondheim Spektrum",
+              "publisher": "Politiet",
+              "url": "https://www.politiet.no/siste-nytt/trondelag/nyhet/2026-12-11/status-i-etterforskning-av-brann-i-trondheim-spektrum-politiet-onsker-tips",
+              "published": "2026-12-11",
+              "story": "trondheim-spektrum-storbrann",
               "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "Kva slags tilbod planlegg Ro ved Slinningen på Hessa?",
-            "answer": "Ei badstue",
+            "question": "Kva viste Elevundersøkinga 2026 om motivasjonen for å lære på 7. trinn samanlikna med året før?",
+            "answer": "Auka",
             "options": [
-              "Ein kajakkskule",
-              "Ei badstue",
-              "Ei klatrebane",
-              "Ein badepark"
+              "Var uendra",
+              "Minka",
+              "Vart ikkje målt",
+              "Auka"
             ],
             "source": {
-              "title": "nytt tilbod kan kome paa hessa det er noko vi treng",
-              "publisher": "Sunnmørsposten",
-              "url": "https://www.smp.no/nyheter/n/r8g9Mw/nytt-tilbod-kan-kome-paa-hessa-det-er-noko-vi-treng",
-              "published": "2026-12-04",
-              "story": "sak-3",
-              "importance": "minor"
+              "title": "Elevenes motivasjon øker",
+              "publisher": "Utdanningsdirektoratet",
+              "url": "https://www.udir.no/presse/pressemeldinger/elevenes-motivasjon-oker--godt-grunnlag-for-a-kunne-snu-laringsresultatene/",
+              "published": "2026-12-10",
+              "story": "udir",
+              "importance": "major"
             }
           },
           {
             "points": 400,
-            "question": "Kor mange skogområde i Trøndelag og Nordland fekk nytt vern denne veka?",
-            "answer": "16",
+            "question": "På kva del av landet skal ei ny tiltakspakke gi betre plass på pendlartoga frå januar?",
+            "answer": "Austlandet",
             "options": [
-              "12",
-              "14",
-              "16",
-              "18"
-            ],
-            "source": {
-              "title": "Klima- og miljødepartementet · 04.12.2026",
-              "publisher": "Klima- og miljødepartementet",
-              "url": "https://www.regjeringen.no/no/aktuelt/vernar-16-skogomrade-i-trondelag-og-nordland/id3195836/",
-              "published": "2026-12-04",
-              "story": "sak-4",
-              "importance": "major"
-            }
-          },
-          {
-            "points": 500,
-            "question": "Kva passasjerskip skal tilbake i kystruta etter at Ulstein Verft fullførte arbeidet?",
-            "answer": "Havila Capella",
-            "options": [
-              "Havila Polaris",
-              "Havila Pollux",
-              "Havila Castor",
-              "Havila Capella"
-            ],
-            "image": "json/weekly-media/34c9418363ef0b8a272be6fe.jpg",
-            "imageAlt": "To medarbeidarar ved verftet",
-            "imageCredit": {
-              "title": "To medarbeidarar ved verftet",
-              "author": "Ulstein Group / Kennet Hoel-Fagerstrand",
-              "publisher": "Sunnmørsposten",
-              "source": "https://www.smp.no/naeringsliv/n/6PzKBW/har-gjennomfoert-omfattande-arbeid-paa-skipet",
-              "imageUrl": "https://vcdn.polarismedia.no/9cabbf42-17a1-3db1-bdf7-438586abf0ae?fit=crop&q=80&tight=false&w=1200&h=843",
-              "license": "Pressefoto",
-              "illustration": false
-            },
-            "source": {
-              "title": "har gjennomfoert omfattande arbeid paa skipet",
-              "publisher": "Sunnmørsposten",
-              "url": "https://www.smp.no/naeringsliv/n/6PzKBW/har-gjennomfoert-omfattande-arbeid-paa-skipet",
-              "published": "2026-12-04",
-              "story": "sak-5",
-              "importance": "major"
-            }
-          },
-          {
-            "points": 1000,
-            "question": "Kva landsdel åtvara Vegvesenet om skred og vatn på vegane i denne veka?",
-            "answer": "Nord-Noreg",
-            "options": [
-              "Austlandet",
-              "Nord-Noreg",
               "Vestlandet",
-              "Sørlandet"
-            ],
-            "image": "json/weekly-media/bf464b20f90d4f4b7cc36169.jpg",
-            "imageAlt": "Illustrasjonsfoto av bil som køyrer gjennom vatn",
-            "imageCredit": {
-              "title": "Illustrasjonsfoto av bil som køyrer gjennom vatn",
-              "author": "Knut Opeide / Statens vegvesen",
-              "publisher": "Statens vegvesen",
-              "source": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/mye-nedbor--fare-for-skred-og-vann-pa-vegene/",
-              "imageUrl": "https://www.vegvesen.no/contentassets/457f1b9b44df4dc0aefe806a95ec974d/flom--37386.jpg?mode=crop&width=768&height=512",
-              "license": "Illustrasjon",
-              "illustration": true
-            },
-            "source": {
-              "title": "mye nedbor  fare for skred og vann pa vegene",
-              "publisher": "Statens vegvesen",
-              "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/mye-nedbor--fare-for-skred-og-vann-pa-vegene/",
-              "published": "2026-12-03",
-              "story": "sak-6",
-              "importance": "major"
-            }
-          }
-        ]
-      },
-      {
-        "name": "Spel og teknologi",
-        "questions": [
-          {
-            "points": 100,
-            "question": "Kva farge har dei nye Kirby-kontrollarane Nintendo viste fram denne veka?",
-            "answer": "Rosa",
-            "options": [
-              "Rosa",
-              "Lilla",
-              "Raud",
-              "Gul"
+              "Austlandet",
+              "Sørlandet",
+              "Nord-Noreg"
             ],
             "source": {
-              "title": "3AevZL5U6vHsW4JlDxRxvP",
-              "publisher": "Nintendo",
-              "url": "https://www.nintendo.com/my/news/article/3AevZL5U6vHsW4JlDxRxvP",
-              "published": "2026-12-03",
-              "story": "sak-7",
-              "importance": "major"
-            }
-          },
-          {
-            "points": 200,
-            "question": "I A Game About Digging a Hole Together, som kom på Game Pass 4. desember, grev spelarane etter ein skatt. Kvar ligg skatten?",
-            "answer": "Under stranda",
-            "options": [
-              "Under skogsstien",
-              "Under fotballbana",
-              "Under stranda",
-              "Under parkeringsplassen"
-            ],
-            "source": {
-              "title": "xbox game pass december 2026 wave 1",
-              "publisher": "Xbox Wire",
-              "url": "https://news.xbox.com/en-us/2026/12/01/xbox-game-pass-december-2026-wave-1/",
-              "published": "2026-12-01",
-              "story": "sak-8",
-              "importance": "major"
-            }
-          },
-          {
-            "points": 300,
-            "question": "Kva dato i desember stengjer røystinga PlayStation opna for årets spel?",
-            "answer": "9.",
-            "options": [
-              "7.",
-              "9.",
-              "13.",
-              "11."
-            ],
-            "source": {
-              "title": "playstation blog game of the year awards 2026 nominees announced voting polls open",
-              "publisher": "PlayStation Blog",
-              "url": "https://blog.playstation.com/2026/12/01/playstation-blog-game-of-the-year-awards-2026-nominees-announced-voting-polls-open/",
-              "published": "2026-12-01",
-              "story": "sak-9",
-              "importance": "major"
-            }
-          },
-          {
-            "points": 400,
-            "question": "Romsonden Europa Clipper flaug forbi jorda torsdag. Kva planet går ferda vidare mot?",
-            "answer": "Jupiter",
-            "options": [
-              "Jupiter",
-              "Neptun",
-              "Saturn",
-              "Uranus"
-            ],
-            "image": "json/weekly-media/58edc76b17a0686d2a6d934e.jpg",
-            "imageAlt": "Kunstnarillustrasjon av ein romsonde ved jorda",
-            "imageCredit": {
-              "title": "Kunstnarillustrasjon av ein romsonde ved jorda",
-              "author": "NASA / JPL-Caltech",
-              "publisher": "NASA",
-              "source": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
-              "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/europa-clipper/spacecraft-illustrations/Europa-Clipper-Earth-Flyby-Complete-16x9.jpg?w=1470&h=827&fit=clip",
-              "license": "Illustrasjon",
-              "illustration": true
-            },
-            "source": {
-              "title": "nasas europa clipper successfully completes earth gravity assist",
-              "publisher": "NASA",
-              "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
-              "published": "2026-12-03",
-              "story": "sak-10",
+              "title": "Tiltakspakke skal gi bedre plass på togene på Østlandet",
+              "publisher": "Jernbanedirektoratet",
+              "url": "https://www.jernbanedirektoratet.no/nyheter/tiltakspakke-skal-gi-bedre-plass-pa-togene-pa-ostlandet/",
+              "published": "2026-12-11",
+              "story": "train",
               "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "NASA melde at første del av motorprosjektet HyTEC var ferdig. Kva slags fly utviklar dei motoren for?",
-            "answer": "Passasjerfly",
+            "question": "Kva skatt ville fleirtalet i Haram halde uendra i budsjettframlegget som vart omtalt før kommunestyremøtet?",
+            "answer": "Eigedomsskatten",
             "options": [
-              "Fraktfly",
-              "Passasjerfly",
-              "Ambulansefly",
-              "Sjøfly"
+              "Inntektsskatten",
+              "Formuesskatten",
+              "Eigedomsskatten",
+              "Grunnrenteskatten"
             ],
-            "image": "json/weekly-media/2c958dc43ffa64448b571800.jpg",
-            "imageAlt": "Arkivfoto av prosjektlaget framfor forskingssenteret",
-            "imageCredit": {
-              "title": "Arkivfoto av prosjektlaget framfor forskingssenteret",
-              "author": "NASA / Jordan Cochran",
-              "publisher": "NASA",
-              "source": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
-              "imageUrl": "https://www.nasa.gov/wp-content/uploads/2026/12/grc-2025-c-06242.jpg?w=2048",
-              "license": "Pressefoto",
-              "illustration": false
-            },
             "source": {
-              "title": "first portion nasa hybrid jet engine project",
-              "publisher": "NASA",
-              "url": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
-              "published": "2026-12-03",
-              "story": "sak-11",
+              "title": "Kraftig inntektssvikt, men politisk fleirtal mot auka eigedomsskatt",
+              "publisher": "Haramsnytt",
+              "url": "https://haramsnytt.no/kraftig-inntektssvikt-men-politisk-fleirtal-mot-auka-eigedomsskatt/19.15724",
+              "published": "2026-12-10",
+              "story": "haram",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "NASA la ut eit nærbilete frå Mars teke på det 5091. marsdøgnet i roveroppdraget. Kva rover tok biletet?",
-            "answer": "Curiosity",
+            "question": "Kva utviklar Saxe.Tech på Valderøya for å gjere det enklare for fiskarar å registrere fangsten?",
+            "answer": "Digital fangstdagbok",
             "options": [
-              "Spirit",
-              "Opportunity",
-              "Perseverance",
-              "Curiosity"
+              "Digital fangstdagbok",
+              "Digital vêrmeldar",
+              "Digital sjøkartteneste",
+              "Digital fiskeauksjon"
             ],
-            "image": "json/weekly-media/ab232b9135d755e07be1ad16.jpg",
-            "imageAlt": "Nærfoto av ujamn steinoverflate",
+            "image": "json/weekly-media/d41fa9429f42d636e5c1e3f9.jpg",
+            "imageAlt": "Ein av utviklarane ved fagarrangementet i Ålesund.",
             "imageCredit": {
-              "title": "Nærfoto av ujamn steinoverflate",
-              "author": "NASA / JPL-Caltech / MSSS",
-              "publisher": "NASA",
-              "source": "https://mars.nasa.gov/raw_images/1659608/?site=msl",
-              "imageUrl": "https://mars.nasa.gov/msl-raw-images/msss/05091/mhli/5091MH0003060021900220C00_DXXX.jpg",
+              "title": "Ein av utviklarane ved fagarrangementet i Ålesund.",
+              "author": "Svein Aam / Sunnmørsposten",
+              "publisher": "Sunnmørsposten",
+              "source": "https://www.smp.no/naeringsliv/n/OyQK3O/tar-fiskarane-inn-i-ki-alderen",
+              "imageUrl": "https://vcdn.polarismedia.no/8bcf9a82-ace6-355c-9b54-3c1320568ab8?fit=crop&q=80&tight=false&w=1000&h=667",
               "license": "Pressefoto",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "NASA · 02.12.2026",
-              "publisher": "NASA",
-              "url": "https://mars.nasa.gov/raw_images/1659608/?site=msl",
-              "published": "2026-12-02",
-              "story": "sak-12",
+              "title": "Tar fiskarane inn i KI-alderen",
+              "publisher": "Sunnmørsposten",
+              "url": "https://www.smp.no/naeringsliv/n/OyQK3O/tar-fiskarane-inn-i-ki-alderen",
+              "published": "2026-12-09",
+              "story": "saxe",
               "importance": "major"
             }
           }
@@ -318,137 +169,175 @@
         "questions": [
           {
             "points": 100,
-            "question": "Kva landslag vann dei norske fotballkvinnene 2–1 mot på bortebane tysdag?",
-            "answer": "Wales",
+            "question": "Kva land slo Noreg i den første kampen i hovudrunden i handball-EM for kvinner 10. desember?",
+            "answer": "Montenegro",
             "options": [
-              "Finland",
-              "Skottland",
-              "Irland",
-              "Wales"
+              "Romania",
+              "Danmark",
+              "Ungarn",
+              "Montenegro"
             ],
+            "image": "json/weekly-media/638bdf5fd1c904a34bc6414b.jpg",
+            "imageAlt": "Spelarar i aksjon i den første kampen i hovudrunden.",
+            "imageCredit": {
+              "title": "Spelarar i aksjon i den første kampen i hovudrunden.",
+              "author": "EHF / kolektiff",
+              "publisher": "ehfeuro.eurohandball.com",
+              "source": "https://ehfeuro.eurohandball.com/women/2026/news/en/norway-down-montenegro-to-join-denmark-on-top-of-group-i/",
+              "imageUrl": "https://ehfeuro.eurohandball.com/media/zipfexjd/euro26w_montenegro-vs-norway__1jc6155_jc.jpg?rxy=0.536,0.28414494179373667&format=webp&quality=80&v=1dd88e1b9391d10",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
             "source": {
-              "title": "fotballfest julestemning og vm drommer pa ullevaal",
-              "publisher": "Norges Fotballforbund",
-              "url": "https://www.fotball.no/landslag/norge-a-kvinner/2026/fotballfest-julestemning-og-vm-drommer-pa-ullevaal/",
-              "published": "2026-12-02",
-              "story": "sak-13",
+              "title": "Norge startet hovedrunden med seier over Montenegro",
+              "publisher": "Norges Håndballforbund",
+              "url": "https://www.handball.no/nyheter/2026/12/vant-over-montenegro-i-forste-kamp-i-hovedrunden/",
+              "published": "2026-12-10",
+              "story": "handball-em-noreg-montenegro",
               "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "Kven vann Formel 1-løpet i Qatar sundag?",
-            "answer": "Kimi Antonelli",
+            "question": "I kva turnering gjekk Brann vidare etter sigeren mot Braga på Brann Stadion?",
+            "answer": "Conference League",
             "options": [
-              "Max Verstappen",
-              "Lando Norris",
-              "George Russell",
-              "Kimi Antonelli"
+              "NM-cupen",
+              "Champions League",
+              "Conference League",
+              "Europa League"
             ],
+            "image": "json/weekly-media/aab55041a0f1e80052c944ec.jpg",
+            "imageAlt": "Brann-spelarar feirar på bana.",
+            "imageCredit": {
+              "title": "Brann-spelarar feirar på bana.",
+              "author": "NTB / SK Brann",
+              "publisher": "SK Brann",
+              "source": "https://www.brann.no/nyheter/videre-i-europa-etter-seier-mot-portugisisk-storlag",
+              "imageUrl": "https://www.brann.no/nyheter/videre-i-europa-etter-seier-mot-portugisisk-storlag/_/image/2af5d7d5-3a68-4f55-93f9-2a70b0e04d99:aae6d5d5bebdfbab9b76ce22889385623647b5c2/block-1200-630/NTB_FRfqP0Bswy0.jpg?quality=85",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
             "source": {
-              "title": "antonelli wins qatar grand prix as car damage denies mercedes team mate russell a shot at victory.61oCN0LccWDDdxuxJJo8nT.61oCN0LccWDDdxuxJJo8nT",
-              "publisher": "Formula 1",
-              "url": "https://www.formula1.com/en/latest/article/antonelli-wins-qatar-grand-prix-as-car-damage-denies-mercedes-team-mate-russell-a-shot-at-victory.61oCN0LccWDDdxuxJJo8nT.61oCN0LccWDDdxuxJJo8nT",
-              "published": "2026-11-29",
-              "story": "sak-14",
+              "title": "Videre i Europa etter seier mot portugisisk storlag",
+              "publisher": "SK Brann",
+              "url": "https://www.brann.no/nyheter/videre-i-europa-etter-seier-mot-portugisisk-storlag",
+              "published": "2026-12-10",
+              "story": "brann-braga-avansement",
               "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "Kva plass fekk norske Isak Andreas Langmo i hopprennet i Ruka sundag?",
-            "answer": "Andreplass",
+            "question": "Kven vann sesongfinalen i Formel 1, Abu Dhabi Grand Prix 6. desember?",
+            "answer": "Max Verstappen",
             "options": [
-              "Tredjeplass",
-              "Førsteplass",
-              "Fjerdeplass",
-              "Andreplass"
+              "Lando Norris",
+              "Max Verstappen",
+              "Oscar Piastri",
+              "Kimi Antonelli"
             ],
             "source": {
-              "title": "austria s embacher does the double and reigns in ruka",
-              "publisher": "FIS",
-              "url": "https://www.fis-ski.com/ski-jumping/news/2026-27/austria-s-embacher-does-the-double-and-reigns-in-ruka",
-              "published": "2026-11-29",
-              "story": "sak-15",
+              "title": "Verstappen storms to sensational victory over Piastri in Abu Dhabi thriller",
+              "publisher": "Formula 1",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW",
+              "published": "2026-12-06",
+              "story": "f1",
               "importance": "major"
             }
           },
           {
             "points": 400,
-            "question": "Kva etternamn har nordmannen som vann Ruka Tour samanlagt i kombinert?",
-            "answer": "Oftebro",
+            "question": "Kven sin rekord i talet på verdscupsigrar i langrenn slo Johannes Høsflot Klæbo i Trondheim?",
+            "answer": "Marit Bjørgen",
             "options": [
-              "Schmid",
-              "Oftebro",
-              "Skoglund",
-              "Geiger"
+              "Bjørn Dæhlie",
+              "Marit Bjørgen",
+              "Petter Northug",
+              "Therese Johaug"
             ],
-            "image": "json/weekly-media/aaee9a501f1d2e8824b63605.jpg",
-            "imageAlt": "Skiløparar på rekke i kombinert i Ruka",
+            "image": "json/weekly-media/96687f32caef6d77a260e905.jpg",
+            "imageAlt": "Johannes Høsflot Klæbo i konkurranse i Trondheim.",
             "imageCredit": {
-              "title": "Skiløparar på rekke i kombinert i Ruka",
-              "author": "Niklas Hartig / MMNT / FIS",
+              "title": "Johannes Høsflot Klæbo i konkurranse i Trondheim.",
+              "author": "FIS/MMNT/Niklas Härtig",
               "publisher": "FIS",
-              "source": "https://beta.fis-ski.com/nordic-combined/news/2026-27/oftebro-wins-wind-affected-mass-start-to-take-ruka-tour-title",
-              "imageUrl": "https://assets.fis-ski.com/f/252177/4000x2667/bfbf4cffc0/ruka26_andreasskoglund_leadsmassstartcc_261129_niklashartig_mmnt_fis.jpg/m/2880x0/smart/filters:quality(85):format(webp)",
+              "source": "https://beta.fis-ski.com/cross-country/news/2026-27/klaebo-breaks-bjorgen-s-record-in-trondheim-with-115th-world-cup-win",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/4000x2667/020b8cf4bc/klaebo-skiathlon-trondheim.jpg",
               "license": "Pressefoto",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "oftebro wins wind affected mass start to take ruka tour title",
+              "title": "Klaebo breaks Bjorgen’s record in Trondheim with 115th race win",
               "publisher": "FIS",
-              "url": "https://beta.fis-ski.com/nordic-combined/news/2026-27/oftebro-wins-wind-affected-mass-start-to-take-ruka-tour-title",
-              "published": "2026-11-29",
-              "story": "sak-16",
+              "url": "https://beta.fis-ski.com/cross-country/news/2026-27/klaebo-breaks-bjorgen-s-record-in-trondheim-with-115th-world-cup-win",
+              "published": "2026-12-06",
+              "story": "klab",
               "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "I kva by opna verdscuphelga på skøyter fredag, før neste stopp i Stavanger?",
-            "answer": "Heerenveen",
+            "question": "Kven gjekk saman med Johannes Høsflot Klæbo på laget som vann lagsprinten i Davos 11. desember?",
+            "answer": "Lars Heggen",
             "options": [
-              "Calgary",
-              "Heerenveen",
-              "Berlin",
-              "Inzell"
+              "Emil Iversen",
+              "Erik Valnes",
+              "Lars Heggen",
+              "Harald Amundsen"
             ],
+            "image": "json/weekly-media/c152dbd049f0daa0e726e137.jpg",
+            "imageAlt": "Det norske laget feirar etter lagsprinten i Sveits.",
+            "imageCredit": {
+              "title": "Det norske laget feirar etter lagsprinten i Sveits.",
+              "author": "FIS/MMNT/Niklas Härtig",
+              "publisher": "FIS",
+              "source": "https://www.fis-ski.com/cross-country/news/2026-27/master-and-apprentice-team-up-for-team-sprint-win-in-davos",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/4000x2667/22a436d1e3/heggen-and-klaebo-win-men-s-team-sprint-in-davos.jpg",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
             "source": {
-              "title": "isu speed skating world cup 3 2026 schedule and who to watch",
-              "publisher": "International Skating Union",
-              "url": "https://www.isu-skating.com/en/speed-skating/news/isu-speed-skating-world-cup-3-2026-schedule-and-who-to-watch/",
-              "published": "2026-12-03",
-              "story": "sak-17",
+              "title": "Master and apprentice team up for Team Sprint win in Davos",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/cross-country/news/2026-27/master-and-apprentice-team-up-for-team-sprint-win-in-davos",
+              "published": "2026-12-11",
+              "story": "davos",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Kva norsk skiskyttar vann jaktstarten for kvinner i IBU-cupen i Idre Fjäll?",
-            "answer": "Sara Tronrud",
+            "question": "I kva grein vann Ida Marie Hagen fellesstarten i verdscupen i Trondheim 5. desember?",
+            "answer": "Kombinert",
             "options": [
-              "Ingrid Tandrevold",
-              "Karoline Erdal",
-              "Sara Tronrud",
-              "Ida Lien"
+              "Skiskyting",
+              "Skihopping",
+              "Langrenn",
+              "Kombinert"
             ],
-            "image": "json/weekly-media/43ffc65b78d2a11279be854f.jpg",
-            "imageAlt": "Skiskyttar på standplass i Idre Fjäll",
+            "image": "json/weekly-media/bc2e9c8f29aee45f9c13b0f8.jpg",
+            "imageAlt": "Ein kombinertutøvar i hoppbakken i Trondheim.",
             "imageCredit": {
-              "title": "Skiskyttar på standplass i Idre Fjäll",
-              "author": "Per Danielsson / IBU Pool",
-              "publisher": "International Biathlon Union",
-              "source": "https://www.biathlonworld.com/news/ibu-cup-2026-2027-week-1-idre-fjall-pursuit/2yVe11xxn0uPpqCRTwifk5",
-              "imageUrl": "https://assets.biathlonworld.com/image/upload/c_limit,f_auto,q_auto,w_1200/Photo%20Database/2026-2027/IBU%20Cup/IC1%20Idre/Women%20Sprint%202/IC_1_Idre_Fjall_Pursuit_-_S_Tronrud",
+              "title": "Ein kombinertutøvar i hoppbakken i Trondheim.",
+              "author": "FIS",
+              "publisher": "FIS",
+              "source": "https://www.fis-ski.com/nordic-combined/news/2026-27/hagen-holds-on-to-claim-second-straight-win-in-trondheim",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/1680x1120/2a51361cef/ida-marie-hagen-nor-wins-mass-start-in-trondheim.jpg",
               "license": "Pressefoto",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "2yVe11xxn0uPpqCRTwifk5",
-              "publisher": "International Biathlon Union",
-              "url": "https://www.biathlonworld.com/news/ibu-cup-2026-2027-week-1-idre-fjall-pursuit/2yVe11xxn0uPpqCRTwifk5",
-              "published": "2026-11-28",
-              "story": "sak-18",
+              "title": "Hagen holds on to claim second straight win in Trondheim",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/nordic-combined/news/2026-27/hagen-holds-on-to-claim-second-straight-win-in-trondheim",
+              "published": "2026-12-05",
+              "story": "foto-women",
               "importance": "major"
             }
           }
@@ -459,335 +348,460 @@
         "questions": [
           {
             "points": 100,
-            "question": "I kva land møttest UNESCO-komiteen som skreiv inn nye kulturtradisjonar på listene sine?",
-            "answer": "Kina",
+            "question": "Kva aldersgrense hadde Australia sett for kontoar på fleire store sosiale medium då reglane runda eitt år 10. desember?",
+            "answer": "16 år",
             "options": [
-              "Kina",
-              "Sør-Korea",
-              "Japan",
-              "India"
+              "13 år",
+              "18 år",
+              "15 år",
+              "16 år"
             ],
             "source": {
-              "title": "unesco inscribes 60 new cultural practices intangible cultural heritage",
-              "publisher": "UNESCO",
-              "url": "https://www.unesco.org/en/articles/unesco-inscribes-60-new-cultural-practices-intangible-cultural-heritage",
-              "published": "2026-12-03",
-              "story": "sak-19",
+              "title": "Australia marks first year of world-first teen social media ban",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/legal/litigation/australia-marks-first-year-world-first-teen-social-media-ban-with-mixed-results-2026-12-10/",
+              "published": "2026-12-10",
+              "story": "australia",
               "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "Kva amerikansk delstat fekk kraftig regn då ein storm traff vestkysten først i desember?",
-            "answer": "California",
+            "question": "Kva høgtid skulle den første varsla våpenkvilepausen mellom Russland og Ukraina dekkje, ifølgje kunngjeringa 11. desember?",
+            "answer": "Nyttår",
             "options": [
-              "Washington",
-              "California",
-              "Oregon",
-              "Alaska"
+              "Ortodoks jul",
+              "Pinse",
+              "Påske",
+              "Nyttår"
             ],
-            "image": "json/weekly-media/028fee7df55c9bb0bce68318.jpg",
-            "imageAlt": "Visualisering av vassdamp i atmosfæren",
-            "imageCredit": {
-              "title": "Visualisering av vassdamp i atmosfæren",
-              "author": "Lauren Dauphin / NASA Earth Observatory, GEOS-data",
-              "publisher": "NASA Earth Observatory",
-              "source": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/",
-              "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/major-storm-soaks-southern-california/cawatervapor_gmao_20261202_th.jpg?w=1024&h=682&fit=clip",
-              "license": "Illustrasjon",
-              "illustration": true
-            },
             "source": {
-              "title": "major storm soaks southern california",
-              "publisher": "NASA Earth Observatory",
-              "url": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/",
-              "published": "2026-12-04",
-              "story": "sak-20",
+              "title": "Russia’s Putin agrees to a holiday ceasefire in Ukraine",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+              "published": "2026-12-11",
+              "story": "ukraina-varsla-vapenkvile",
               "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "Kva land får hjelp av UNESCO til å førebu historiske stader på El Niño?",
-            "answer": "Peru",
+            "question": "Kva land sa den grønlendske statsministeren at Grønland heller vil halde fram med å vere ein del av enn å knyte tettare band til USA?",
+            "answer": "Danmark",
             "options": [
-              "Ecuador",
-              "Bolivia",
-              "Peru",
-              "Chile"
+              "Island",
+              "Noreg",
+              "Danmark",
+              "Canada"
             ],
-            "image": "json/weekly-media/20d22992ac5f2cd85efb0c61.jpg",
-            "imageAlt": "Historisk mur som er påverka av regn",
-            "imageCredit": {
-              "title": "Historisk mur som er påverka av regn",
-              "author": "UNESCO",
-              "publisher": "UNESCO",
-              "source": "https://www.unesco.org/en/articles/unesco-strengthens-perus-preparedness-protect-cultural-heritage-face-el-nino",
-              "imageUrl": "https://www.unesco.org/sites/default/files/styles/image_map_tablet/article/2026-12/IMG_9724.JPG?itok=zF9-5rBZ",
-              "license": "Pressefoto",
-              "illustration": false
-            },
             "source": {
-              "title": "unesco strengthens perus preparedness protect cultural heritage face el nino",
-              "publisher": "UNESCO",
-              "url": "https://www.unesco.org/en/articles/unesco-strengthens-perus-preparedness-protect-cultural-heritage-face-el-nino",
-              "published": "2026-12-04",
-              "story": "sak-21",
+              "title": "Greenland prefers Denmark ties over US",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/world/greenland-prefers-denmark-ties-over-us-pm-says-he-cannot-rule-out-us-influence-2026-12-10/",
+              "published": "2026-12-10",
+              "story": "gronland-statsminister-intervju",
               "importance": "major"
             }
           },
           {
             "points": 400,
-            "question": "Kor mange karibiske land var representerte på konferansen om skulegangen til gutar i Montego Bay?",
-            "answer": "17",
+            "question": "I kva by opna eit nytt Guggenheim-museum for publikum 11. desember?",
+            "answer": "Abu Dhabi",
             "options": [
-              "13",
-              "15",
-              "17",
-              "19"
+              "Doha",
+              "Dubai",
+              "Abu Dhabi",
+              "Muskat"
             ],
-            "image": "json/weekly-media/a7d546df2fc00cf4cf0c0b37.jpg",
-            "imageAlt": "Deltakarar samla under utdanningskonferansen",
+            "image": "json/weekly-media/250a46fe4954395ae61fab07.jpg",
+            "imageAlt": "Gjester ser på eit stort fargerikt måleri under opninga.",
             "imageCredit": {
-              "title": "Deltakarar samla under utdanningskonferansen",
-              "author": "UNESCO Kingston",
-              "publisher": "UNESCO",
-              "source": "https://www.unesco.org/en/articles/seventeen-caribbean-countries-pledge-advance-boys-education-landmark-conference-jamaica",
-              "imageUrl": "https://www.unesco.org/sites/default/files/styles/paragraph_medium_desktop/article/2026-12/IMG_1615.png.webp?itok=PNQEwH-J",
+              "title": "Gjester ser på eit stort fargerikt måleri under opninga.",
+              "author": "Abu Dhabi Media Office",
+              "publisher": "Guggenheim",
+              "source": "https://www.guggenheim.org/press-release/guggenheim-abu-dhabi-opening-day",
+              "imageUrl": "https://www.mediaoffice.abudhabi/assets/resized/resized/sm/upload/rm/ks/40/ll/Branded%20Images2-0-2064-0-0-0-680-0-0.webp?k=31355bb459",
               "license": "Pressefoto",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "seventeen caribbean countries pledge advance boys education landmark conference jamaica",
-              "publisher": "UNESCO",
-              "url": "https://www.unesco.org/en/articles/seventeen-caribbean-countries-pledge-advance-boys-education-landmark-conference-jamaica",
-              "published": "2026-12-03",
-              "story": "sak-22",
+              "title": "Guggenheim Abu Dhabi Opens Today",
+              "publisher": "Guggenheim",
+              "url": "https://www.guggenheim.org/press-release/guggenheim-abu-dhabi-opening-day",
+              "published": "2026-12-11",
+              "story": "museum",
               "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "Kva heiter romteleskopet som står bak den store nye kartlegginga av stjerner ESA la fram?",
-            "answer": "Gaia",
+            "question": "Kven skal krisepakken frå Noreg til hjelpeorganisasjonen UNRWA gå til, etter at FN-sjefen bad om hjelp?",
+            "answer": "Palestinske flyktningar",
             "options": [
-              "TESS",
-              "Euclid",
-              "Gaia",
-              "Hubble"
+              "Afghanske flyktningar",
+              "Palestinske flyktningar",
+              "Ukrainske flyktningar",
+              "Sudanske flyktningar"
             ],
             "source": {
-              "title": "gaia unveils two billion star map of our galaxy and beyond",
-              "publisher": "ESA",
-              "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
-              "published": "2026-12-02",
-              "story": "sak-23",
+              "title": "FN ba Norge om hjelp i «katastrofal situasjon»",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/GPaLrQ/fn-ba-norge-om-hjelp-i-katastrofal-situasjon",
+              "published": "2026-12-09",
+              "story": "unrwa-norsk-krisepakke",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Kva FN-organisasjon laga eit nytt faktaark om open forsking saman med UNESCO? Bruk forkortinga.",
-            "answer": "WIPO",
+            "question": "Kva land passerte ti millionar eksporterte bilar på eitt år for første gong, ifølgje tal som kom 10. desember?",
+            "answer": "Kina",
             "options": [
-              "WHO",
-              "UNEP",
-              "WIPO",
-              "UNICEF"
+              "Kina",
+              "Japan",
+              "Sør-Korea",
+              "Tyskland"
             ],
-            "image": "json/weekly-media/cad3e02a58579ed656f0373c.jpg",
-            "imageAlt": "Deltakarar ved bordet på konferansen",
-            "imageCredit": {
-              "title": "Deltakarar ved bordet på konferansen",
-              "author": "Cyril Bailleul / UNESCO",
-              "publisher": "UNESCO",
-              "source": "https://www.unesco.org/en/articles/unesco-and-wipo-launch-new-factsheet-intellectual-property-and-open-science",
-              "imageUrl": "https://www.unesco.org/sites/default/files/styles/best_image/article/2026-12/open%20conf%20.jpg.webp?itok=VaLYQdPv",
-              "license": "Pressefoto",
-              "illustration": false
-            },
             "source": {
-              "title": "unesco and wipo launch new factsheet intellectual property and open science",
-              "publisher": "UNESCO",
-              "url": "https://www.unesco.org/en/articles/unesco-and-wipo-launch-new-factsheet-intellectual-property-and-open-science",
-              "published": "2026-12-03",
-              "story": "sak-24",
+              "title": "China annual vehicle exports top 10 million for first time",
+              "publisher": "Euronews",
+              "url": "https://www.euronews.com/2026/12/10/china-annual-vehicle-exports-top-10-million-for-first-time",
+              "published": "2026-12-10",
+              "story": "china",
               "importance": "major"
             }
           }
         ]
       },
       {
-        "name": "snodige nyheiter",
+        "name": "Snodige nyheiter",
         "questions": [
           {
             "points": 100,
-            "question": "I kva by gjekk afrikanske pingvinar i parade i ein dyrehage 3. desember?",
-            "answer": "Taipei",
+            "question": "Kva dag kjem alle episodane av julespesialen til «Ikke lov å le på hytta», ifølgje kunngjeringa frå VGTV?",
+            "answer": "Julaftan",
             "options": [
-              "Tokyo",
-              "Seoul",
-              "Taipei",
-              "Hongkong"
+              "Veslejulaftan",
+              "Julaftan",
+              "Nyttårsaftan",
+              "Første juledag"
             ],
-            "image": "json/weekly-media/bdf4c7d63107a0bea72930b1.jpg",
-            "imageAlt": "Dyra på veg gjennom innhegninga, utsnitt",
+            "image": "json/weekly-media/f4450820376428b13b299c57.jpg",
+            "imageAlt": "Deltakarar i julespesialen i matchande klede.",
             "imageCredit": {
-              "title": "Dyra på veg gjennom innhegninga, utsnitt",
-              "author": "Reuters / The Straits Times",
-              "publisher": "Reuters / The Straits Times",
-              "source": "https://www.straitstimes.com/asia/east-asia/endangered-african-penguin-parade-enchants-onlookers-at-taipei-zoo",
-              "imageUrl": "https://cassette.sphdigital.com.sg/image/straitstimes/57d2e1be1e353774f2d22c89586c164395908acf8adbae300fc4c9de531f3af8",
+              "title": "Deltakarar i julespesialen i matchande klede.",
+              "author": "Kristoffer Kumar / VGTV",
+              "publisher": "VG / VGTV",
+              "source": "https://www.vg.no/rampelys/i/536dyK/ikke-lov-aa-le-paa-hytta-faar-julespesial",
+              "imageUrl": "https://akamai.vgc.no/v2/images/ab073b64-aa8a-3237-be43-d8f718768b66?format=auto&w=1080&s=b6d3f9de31cecacb5132535724390eb4a75eff75",
               "license": "Pressefoto",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "endangered african penguin parade enchants onlookers at taipei zoo",
-              "publisher": "Reuters / The Straits Times",
-              "url": "https://www.straitstimes.com/asia/east-asia/endangered-african-penguin-parade-enchants-onlookers-at-taipei-zoo",
-              "published": "2026-12-03",
-              "story": "sak-25",
+              "title": "«Ikke lov å le på hytta» får julespesial",
+              "publisher": "VG / VGTV",
+              "url": "https://www.vg.no/rampelys/i/536dyK/ikke-lov-aa-le-paa-hytta-faar-julespesial",
+              "published": "2026-12-09",
+              "story": "ikkje-lov-a-le-julespesial",
               "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "Kva heiter byen i Canada som dokumentaren Nuisance Bear følgjer?",
-            "answer": "Churchill",
+            "question": "Kva slags møte trudde Hødd-leiinga dei skulle på då juryen overraska dei med prisen Årets frivilligklubb?",
+            "answer": "Bankmøte",
             "options": [
-              "Churchill",
-              "Whitehorse",
-              "Yellowknife",
-              "Iqaluit"
+              "Trenarmøte",
+              "Foreldremøte",
+              "Bankmøte",
+              "Budsjettmøte"
             ],
-            "image": "json/weekly-media/a10a139e9f22034e1842854a.jpg",
-            "imageAlt": "Filmstill frå dokumentaren",
+            "image": "json/weekly-media/d3422ed4469d9e91d463de9b.jpg",
+            "imageAlt": "Jurymedlemmer ved prisutdelinga på Høddvollhuset.",
             "imageCredit": {
-              "title": "Filmstill frå dokumentaren",
-              "author": "Gabriela Osio Vanden / The Guardian",
-              "publisher": "The Guardian",
-              "source": "https://www.theguardian.com/film/2026/dec/02/nuisance-bear-documentary-canada",
-              "imageUrl": "https://i.guim.co.uk/img/media/d92b2e6f52083cd9aacfb6ce270b0d7f6f81bfac/1370_0_2041_1634/master/2041.jpg?crop=none&dpr=1&s=none&width=465",
+              "title": "Jurymedlemmer ved prisutdelinga på Høddvollhuset.",
+              "author": "Ole-Ottar Thorup Høgstavoll / Vikebladet Vestposten",
+              "publisher": "Sunnmørsposten",
+              "source": "https://www.smp.no/sport/n/dJlAzO/trudde-dei-skulle-i-bankmoete-saa-blei-hoedd-kaara-til-aarets-frivilligklubb",
+              "imageUrl": "https://www.obos-ligaen.no/nyheter/hodd-vinner-arets-frivilligklubb/_/image/64017ef2-e707-4705-823d-39fbfd500f2b:80fbd2eaaf135cff87a3be2c622c089335be18cb/width-1100/IMG_5966.JPG",
               "license": "Pressefoto",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "nuisance bear documentary canada",
-              "publisher": "The Guardian",
-              "url": "https://www.theguardian.com/film/2026/dec/02/nuisance-bear-documentary-canada",
-              "published": "2026-12-02",
-              "story": "sak-26",
+              "title": "Trudde dei skulle i bankmøte – så blei Hødd kåra til årets frivilligklubb",
+              "publisher": "Sunnmørsposten",
+              "url": "https://www.smp.no/sport/n/dJlAzO/trudde-dei-skulle-i-bankmoete-saa-blei-hoedd-kaara-til-aarets-frivilligklubb",
+              "published": "2026-12-09",
+              "story": "hodd",
               "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "NASA inviterte publikum til å adoptere ein piksel frå dei første bileta til eit nytt romteleskop. Kva heiter teleskopet?",
-            "answer": "Roman",
+            "question": "Kva fisk har blitt mykje dyrare fram mot jul, mellom anna fordi fiskekvotane er lågare, ifølgje E24?",
+            "answer": "Torsk",
             "options": [
-              "Hubble",
-              "Euclid",
-              "Roman",
-              "James Webb"
+              "Aure",
+              "Torsk",
+              "Kveite",
+              "Laks"
             ],
+            "image": "json/weekly-media/8a1af5f4b3caf2679af094ba.jpg",
+            "imageAlt": "Ein fiskehandlar som E24 intervjua om julematen.",
+            "imageCredit": {
+              "title": "Ein fiskehandlar som E24 intervjua om julematen.",
+              "author": "Eirik Elvevold / E24",
+              "publisher": "E24",
+              "source": "https://e24.no/norsk-oekonomi/i/8P6A9Q/julematen-skal-folk-ha-uansett-men-vi-merker-det",
+              "imageUrl": "https://akamai.vgc.no/v2/images/12fbb557-16d8-39c1-9d7d-65c31e0c9c3e?format=auto&w=480&s=4bb00beaa9d9552bcfac4a796424cc6208ef9df6",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
             "source": {
-              "title": "NASA Scientific Visualization Studio · 02.12.2026",
-              "publisher": "NASA Scientific Visualization Studio",
-              "url": "https://svs.gsfc.nasa.gov/15123/",
-              "published": "2026-12-02",
-              "story": "sak-27",
+              "title": "– Julematen skal folk ha uansett, men vi merker det",
+              "publisher": "E24",
+              "url": "https://e24.no/norsk-oekonomi/i/8P6A9Q/julematen-skal-folk-ha-uansett-men-vi-merker-det",
+              "published": "2026-12-10",
+              "story": "juletorsk-prisauke",
               "importance": "major"
             }
           },
           {
             "points": 400,
-            "question": "I desemberoppdateringa Nintendo varsla for Pokémon Pokopia, kva slags kamera kan spelarane fly for å ta bilete frå nye vinklar?",
-            "answer": "Eit dronekamera",
+            "question": "Korleis skulle namnet på den unge nashornkalven i Chester Zoo veljast etter at han vart vist fram?",
+            "answer": "Offentleg røysting",
             "options": [
-              "Eit dronekamera",
-              "Eit actionkamera",
-              "Eit undervasskamera",
-              "Eit panoramakamera"
+              "Avgjerd frå dyrepassarane",
+              "Val gjort av skuleklassar",
+              "Offentleg røysting",
+              "Namnetrekning frå ei liste"
             ],
+            "image": "json/weekly-media/7511a030bba06f5ba6b39b64.jpg",
+            "imageAlt": "Ein nashornkalv går ved sida av mora i dyreparken.",
+            "imageCredit": {
+              "title": "Ein nashornkalv går ved sida av mora i dyreparken.",
+              "author": "Euronews",
+              "publisher": "Euronews",
+              "source": "https://www.euronews.com/video/2026/12/11/uk-rare-rhino-calf-steals-the-show-at-chester-zoo-but-still-needs-a-name",
+              "imageUrl": "https://images.euronews.com/articles/stories/10/03/11/14/1200x675_cmsv2_ef2943a0-418a-5482-8460-d131c916e9a4-10031114.jpg",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
             "source": {
-              "story": "pokopia-dronekamera-desember",
-              "title": "Nye funksjonar i Pokémon Pokopia, del 2: Dazzling Decorations",
-              "publisher": "Nintendo",
-              "url": "https://www.nintendo.com/th/news/article/6VzIOFZh3GyHj5la2Clqs5",
-              "published": "2026-12-04",
-              "importance": "major"
+              "title": "Rare rhino calf steals the show at Chester Zoo but still needs a name",
+              "publisher": "Euronews",
+              "url": "https://www.euronews.com/video/2026/12/11/uk-rare-rhino-calf-steals-the-show-at-chester-zoo-but-still-needs-a-name",
+              "published": "2026-12-11",
+              "story": "rhino",
+              "importance": "minor"
             }
           },
           {
             "points": 500,
-            "question": "På biletet NASA valde til dagens rombilete 4. desember, viste romsonden BepiColombo krater ved nordpolen. Kva planet var avbilda?",
-            "answer": "Merkur",
+            "question": "Kvar ønskte Side Brok at Ørsta sin kulturpris skulle få stå etter utdelinga?",
+            "answer": "Hovden skule",
             "options": [
-              "Venus",
-              "Mars",
-              "Saturn",
-              "Merkur"
+              "Aasentunet",
+              "Ørsta rådhus",
+              "Ørsta bibliotek",
+              "Hovden skule"
             ],
-            "image": "json/weekly-media/2f5d42e1fff0777ce8d13959.jpg",
-            "imageAlt": "Krater og skuggar ved nordpolen på ein planet",
+            "image": "json/weekly-media/db1a8f896d64818ab523569b.jpg",
+            "imageAlt": "Ordføraren og ein representant for prisvinnaren under utdelinga på rådhuset.",
             "imageCredit": {
-              "title": "Krater og skuggar ved nordpolen på ein planet",
-              "author": "ESA / BepiColombo / MTM",
-              "publisher": "NASA Astronomy Picture of the Day",
-              "source": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
-              "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg?w=1280&h=1280&fit=clip",
+              "title": "Ordføraren og ein representant for prisvinnaren under utdelinga på rådhuset.",
+              "author": "Ingvild Marie Taraldset / Ørsta kommune",
+              "publisher": "Ørsta kommune",
+              "source": "https://www.orsta.kommune.no/fokusnyhet/heidra-eldsjel-kultur-og-naringsliv-i-orsta.206843.aspx",
+              "imageUrl": "https://www.orsta.kommune.no/handlers/bv.ashx/ia90a12c6-d7d7-4111-b96b-d02f087ae9d6/w1200/q71178/k561be0c54c16/side-brok.jpg",
               "license": "Pressefoto",
-              "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-              "illustration": false
+              "illustration": false,
+              "publicReuseCleared": false
             },
             "source": {
-              "title": "apod 2026 december 4 northern mercury from bepicolombo",
-              "publisher": "NASA Astronomy Picture of the Day",
-              "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
-              "published": "2026-12-04",
-              "story": "sak-29",
+              "title": "Heidra eldsjel, kultur og næringsliv i Ørsta",
+              "publisher": "Ørsta kommune",
+              "url": "https://www.orsta.kommune.no/fokusnyhet/heidra-eldsjel-kultur-og-naringsliv-i-orsta.206843.aspx",
+              "published": "2026-12-10",
+              "story": "side",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Snøapane flytta tilbake til den nyoppussa innhegninga si i Minnesota Zoo 3. desember. Kva land inspirerte utforminga av innhegninga?",
-            "answer": "Japan",
+            "question": "Kva kjend spionfigur er hovudperson i den gløymde forteljinga etter John le Carré som no skal givast ut?",
+            "answer": "George Smiley",
             "options": [
-              "Kina",
-              "Japan",
-              "Nepal",
-              "Sør-Korea"
+              "Ethan Hunt",
+              "George Smiley",
+              "Jason Bourne",
+              "James Bond"
             ],
             "source": {
-              "story": "minnesota-snoapane-flyttar-heim",
-              "title": "Japanese Macaques Back at Minnesota Zoo",
-              "publisher": "Minnesota Zoo",
-              "url": "https://mnzoo.org/wp-content/uploads/2026/12/Japanese-Macaques-BackatMinnesota-Zoo.pdf",
-              "published": "2026-12-03",
-              "importance": "minor"
+              "title": "A rediscovered John le Carré story featuring George Smiley will be published in 2027",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/779307d230c53783ab3c7f8b0fc26b39",
+              "published": "2026-12-10",
+              "story": "lecarre",
+              "importance": "major"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Spel og teknologi",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kva nytt naturområde kan du utforske i Minecraft-oppdateringa Deep Freeze?",
+            "answer": "Isgrotter",
+            "options": [
+              "Isgrotter",
+              "Bambusskogar",
+              "Mangrovesumpar",
+              "Kirsebærlundar"
+            ],
+            "source": {
+              "title": "Deep Freeze game drop now available for Minecraft",
+              "publisher": "Nintendo",
+              "url": "https://www.nintendo.com/en-gb/News/2026/December/Deep-Freeze-game-drop-now-available-for-Minecraft-on-Nintendo-Switch-and-Nintendo-Switch-2-3262581.html",
+              "published": "2026-12-09",
+              "story": "minecraft",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva kan spelarane gjere med dei nye tilbehøra i Pokémon Pokopia-utvidinga Dazzling Decorations, som kom 9. desember?",
+            "answer": "Pynte pokémonane",
+            "options": [
+              "Heile pokémonane",
+              "Byte pokémonar",
+              "Pynte pokémonane",
+              "Utvikle pokémonane"
+            ],
+            "source": {
+              "title": "Pokémon Pokopia Expansion Pass: Dazzling Decorations Available Now",
+              "publisher": "The Pokémon Company",
+              "url": "https://press.pokemon.com/en/Pokemon-Pokopia-Expansion-PassPart-2-Dazzling-Decorations-Available-No",
+              "published": "2026-12-09",
+              "story": "pokemon",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kva Battle Royale-spel får ifølgje kunngjeringa denne veka eit samarbeid med Final Fantasy VII Remake-serien i 2027?",
+            "answer": "Fortnite",
+            "options": [
+              "Fortnite",
+              "Minecraft",
+              "Roblox",
+              "Rocket League"
+            ],
+            "source": {
+              "title": "New Final Fantasy VII trailer and collaborations revealed",
+              "publisher": "Square Enix",
+              "url": "https://press.na.square-enix.com/THE-GAME-AWARDS-2026-NEW-FINAL-FANTASY-VII-REVELATION-TRAILER-AND-COLL",
+              "published": "2026-12-10",
+              "story": "fortnite",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva KI-selskap leier Dario Amodei, som magasinet TIME kåra til årets person 10. desember?",
+            "answer": "Anthropic",
+            "options": [
+              "Mistral AI",
+              "OpenAI",
+              "Anthropic",
+              "Google DeepMind"
+            ],
+            "image": "json/weekly-media/2c1efe468d49238643367f7f.jpg",
+            "imageAlt": "Portrett av leiaren som TIME kåra til årets person.",
+            "imageCredit": {
+              "title": "Portrett av leiaren som TIME kåra til årets person.",
+              "author": "Martin Schoeller / TIME",
+              "publisher": "time.com",
+              "source": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+              "imageUrl": "https://static.time.com/v3/assets/bltea6093859af6183b/blt016d16eb5468ea20/6b1a9b97d0ef4324724ed7e7/main-2026-finals-05.JPG?branch=production&width=3840&quality=75&auto=webp&crop=4:5",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": false
+            },
+            "source": {
+              "title": "Why Dario Amodei Is TIME’s 2026 Person of the Year",
+              "publisher": "TIME",
+              "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/",
+              "published": "2026-12-10",
+              "story": "time-arets-person",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kva år kan bli det varmaste som er målt globalt, ifølgje prognosen det britiske meteorologiske instituttet la fram 10. desember?",
+            "answer": "2027",
+            "options": [
+              "2027",
+              "2028",
+              "2030",
+              "2029"
+            ],
+            "source": {
+              "title": "2027: Heading for a global temperature record",
+              "publisher": "Met Office",
+              "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2027-heading-for-a-global-temperature-record",
+              "published": "2026-12-10",
+              "story": "met-office-2027-temperaturprognose",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva type råstoff skal Fensfeltet-prosjektet, som fekk strategisk status av EU, utvinne?",
+            "answer": "Sjeldne jordartar",
+            "options": [
+              "Kopar",
+              "Kvarts",
+              "Kalkstein",
+              "Sjeldne jordartar"
+            ],
+            "source": {
+              "title": "To norske prosjekter får strategisk status",
+              "publisher": "Nærings- og fiskeridepartementet",
+              "url": "https://www.regjeringen.no/no/aktuelt/to-norske-prosjekter-far-strategisk-status/id3196278/",
+              "published": "2026-12-08",
+              "story": "fen",
+              "importance": "major"
             }
           }
         ]
       }
     ],
     "final": {
-      "category": "Handball-EM",
-      "hint": "Noreg opna meisterskapen mot ein av vertsnasjonane.",
-      "question": "Kven vart Noregs toppskårar då laget vann den første kampen sin i handball-EM fredag?",
-      "answer": "Henny Reistad",
+      "category": "Nobels fredspris",
+      "hint": "Den norske Nobelkomiteen står for utdelinga.",
+      "question": "Kven tok imot Nobels fredspris under seremonien i Oslo rådhus 10. desember 2026?",
+      "answer": "Navi Pillay",
       "options": [
-        "Stine Oftedal",
-        "Silje Solberg",
-        "Henny Reistad",
-        "Nora Mørk"
+        "Navi Pillay",
+        "Maria Ressa",
+        "Ales Bjaljatski",
+        "Narges Mohammadi"
       ],
       "source": {
-        "title": "norway cling on to victory as romania show their mettle",
-        "publisher": "European Handball Federation",
-        "url": "https://ehfeuro.eurohandball.com/men/2028/news/en/norway-cling-on-to-victory-as-romania-show-their-mettle/",
-        "published": "2026-12-04",
-        "story": "sak-31",
+        "title": "The Nobel Peace Prize Ceremony 2026",
+        "publisher": "Det Norske Nobelinstitutt",
+        "url": "https://www.nobelpeaceprize.org/articles/the-nobel-peace-prize-ceremony-2025-1",
+        "published": "2026-12-10",
+        "story": "nobel",
         "importance": "major"
       }
     }
@@ -795,118 +809,118 @@
   "dailyWeek": {
     "app": "dagens-utfordring",
     "version": 1,
-    "week": "2026-12-07",
+    "week": "2026-12-14",
     "questions": {
-      "2026-12-07": {
-        "question": "Kven utlikna for Noreg etter pause i VM-kvalifiseringskampen mot Wales?",
-        "answer": "Caroline Graham-Hansen",
+      "2026-12-14": {
+        "question": "Kor mange parti stod bak budsjettsemja for 2027 som vart klar 7. desember?",
+        "answer": "Fem",
         "options": [
-          "Caroline Graham-Hansen",
-          "Signe Gaupset",
-          "Ada Hegerberg",
-          "Guro Reiten"
+          "Fem",
+          "Tre",
+          "Fire",
+          "Seks"
         ],
         "source": {
-          "title": "Sykdomsdrama for matchvinneren: – Fikk litt smertestillende før kamp",
+          "title": "Så ble MDG enige om statsbudsjettet",
           "publisher": "VG",
-          "url": "https://www.vg.no/sport/i/vkAkXV/norge-slo-tilbake-etter-historisk-kalddusj",
-          "published": "2026-12-01"
+          "url": "https://www.vg.no/nyheter/i/qOAw4g/saa-ble-mdg-enige-om-statsbudsjettet",
+          "published": "2026-12-07"
         }
       },
-      "2026-12-08": {
-        "question": "Kva dato i februar skal MGP-finalen i 2027 haldast?",
-        "answer": "13. februar",
+      "2026-12-15": {
+        "question": "Kven vart norsk toppskårar i sigeren mot Montenegro i handball-EM 10. desember?",
+        "answer": "Henny Reistad",
         "options": [
-          "13. februar",
-          "6. februar",
-          "20. februar",
-          "27. februar"
+          "Henny Reistad",
+          "Nora Mørk",
+          "Kari Brattset Dale",
+          "Sanna Solberg-Isaksen"
         ],
         "source": {
-          "title": "Nye «MGP»-programledere: – Svarte før de offisielt hadde spurt",
-          "publisher": "VG",
-          "url": "https://www.vg.no/rampelys/i/oMALMa/disse-tre-skal-lede-mgp-finalen",
-          "published": "2026-11-30"
+          "title": "Norge startet hovedrunden med seier over Montenegro",
+          "publisher": "Norges Håndballforbund",
+          "url": "https://www.handball.no/nyheter/2026/12/vant-over-montenegro-i-forste-kamp-i-hovedrunden/",
+          "published": "2026-12-10"
         }
       },
-      "2026-12-09": {
-        "question": "Kva konsoll er Petit Planet planlagt for i 2027?",
-        "answer": "Switch 2",
+      "2026-12-16": {
+        "question": "Kva gjer den nye blokka med sprø is i Minecraft-oppdateringa Deep Freeze når du står på henne?",
+        "answer": "Ho sprekk",
         "options": [
-          "Switch 2",
-          "PlayStation 5",
-          "Xbox Series X",
-          "Xbox Series S"
+          "Ho sprekk",
+          "Ho gløder",
+          "Ho veks",
+          "Ho sprett"
         ],
         "source": {
-          "title": "Petit Planet Launches For Free Today on Mobile and PC; Switch 2 Coming Later",
-          "publisher": "Insider Gaming",
-          "url": "https://insider-gaming.com/petit-planet-launches-for-free-today-pc-mobile/",
-          "published": "2026-12-04"
+          "title": "Deep Freeze game drop now available for Minecraft",
+          "publisher": "Nintendo",
+          "url": "https://www.nintendo.com/en-gb/News/2026/December/Deep-Freeze-game-drop-now-available-for-Minecraft-on-Nintendo-Switch-and-Nintendo-Switch-2-3262581.html",
+          "published": "2026-12-09"
         }
       },
-      "2026-12-10": {
-        "question": "Kva heitte den fyrste store innhaldsoppdateringa til Subnautica 2?",
-        "answer": "Tar Trek",
+      "2026-12-17": {
+        "question": "Kven tok imot kulturprisen på vegner av Side Brok i Ørsta rådhus?",
+        "answer": "Runar Gudnason",
         "options": [
-          "Tar Trek",
-          "Deep Current",
-          "Reef Run",
-          "Delta Dive"
+          "Runar Gudnason",
+          "Bård Lødemel",
+          "Kjartan Lauritzen",
+          "Pål Tøien"
         ],
         "source": {
-          "title": "Subnautica 2 Early Access 2.0 - Tar Trek Update",
-          "publisher": "SteamDB",
-          "url": "https://steamdb.info/patchnotes/26494769/",
-          "published": "2026-12-01"
+          "title": "Heidra eldsjel, kultur og næringsliv i Ørsta",
+          "publisher": "Ørsta kommune",
+          "url": "https://www.orsta.kommune.no/fokusnyhet/heidra-eldsjel-kultur-og-naringsliv-i-orsta.206843.aspx",
+          "published": "2026-12-10"
         }
       },
-      "2026-12-11": {
-        "question": "Kva år skal Europa Clipper etter planen kome fram til Jupiter?",
-        "answer": "2030",
+      "2026-12-18": {
+        "question": "Kva vart resultatet då Brann slo Braga og gjekk vidare i Conference League?",
+        "answer": "1–0",
         "options": [
-          "2030",
-          "2028",
-          "2029",
-          "2031"
+          "1–0",
+          "2–0",
+          "2–1",
+          "3–1"
         ],
         "source": {
-          "title": "NASA's Europa Clipper buzzes Earth on its way to Jupiter and its icy moon",
-          "publisher": "Associated Press / ABC News",
-          "url": "https://abcnews.com/Technology/wireStory/nasas-europa-clipper-buzzes-earth-jupiter-icy-moon-138646184",
-          "published": "2026-12-03"
+          "title": "Videre i Europa etter seier mot portugisisk storlag",
+          "publisher": "SK Brann",
+          "url": "https://www.brann.no/nyheter/videre-i-europa-etter-seier-mot-portugisisk-storlag",
+          "published": "2026-12-10"
         }
       },
-      "2026-12-12": {
-        "question": "Kor mange mål leidde Noreg med til pause i EM-opninga mot Romania?",
-        "answer": "7 mål",
+      "2026-12-19": {
+        "question": "Kor mange episodar får VGTV-julespesialen «Ikke lov å le på julaften»?",
+        "answer": "Fire",
         "options": [
-          "7 mål",
-          "5 mål",
-          "6 mål",
-          "8 mål"
+          "Fire",
+          "To",
+          "Seks",
+          "Åtte"
         ],
         "source": {
-          "title": "Håndballjentene rotet bort stor ledelse mot Romania – slet seg til dramatisk åpningsseier i EM",
-          "publisher": "Radio Haugaland / NTB",
-          "url": "https://radioh.no/handballjentene-rotet-bort-stor-ledelse-mot-romania-slet-seg-til-dramatisk-apningsseier-i-em/",
-          "published": "2026-12-04"
+          "title": "«Ikke lov å le på hytta» får julespesial",
+          "publisher": "VG / VGTV",
+          "url": "https://www.vg.no/rampelys/i/536dyK/ikke-lov-aa-le-paa-hytta-faar-julespesial",
+          "published": "2026-12-09"
         }
       },
-      "2026-12-13": {
-        "question": "Kva by var med på å forme korleis elevar kan få hjelp gjennom det nye skuletiltaket i Bangsamoro?",
-        "answer": "Cotabato",
+      "2026-12-20": {
+        "question": "I kva bygning vart Nobels fredspris delt ut i Oslo 10. desember 2026?",
+        "answer": "Oslo rådhus",
         "options": [
-          "Cotabato",
-          "Davao",
-          "Marawi",
-          "Zamboanga"
+          "Oslo rådhus",
+          "Slottet",
+          "Operahuset",
+          "Stortinget"
         ],
         "source": {
-          "title": "MBHTE, UNICEF strengthen partnership to make Bangsamoro schools safer for children",
-          "publisher": "UNICEF Filippinane",
-          "url": "https://www.unicef.org/philippines/press-releases/mbhte-unicef-strengthen-partnership-make-bangsamoro-schools-safer-children",
-          "published": "2026-12-02"
+          "title": "The Nobel Peace Prize Ceremony 2026",
+          "publisher": "Det Norske Nobelinstitutt",
+          "url": "https://www.nobelpeaceprize.org/articles/the-nobel-peace-prize-ceremony-2025-1",
+          "published": "2026-12-10"
         }
       }
     }
