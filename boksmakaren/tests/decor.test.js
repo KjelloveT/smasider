@@ -7,9 +7,19 @@ test('motifs and text stay clear of joints, marks and missing panels',()=>{
   const all=[circle,text];
   assert.deepEqual(all.map(x=>D.issues(x,p,box,all)),['','']);
   assert.match(D.issues({...circle,y:6},p,box,all),/kanten/);
-  assert.match(D.issues({...text,x:30},p,box,all),/kvarandre/);
+  assert.equal(D.issues({...text,x:30},p,box,all),'');
+  assert(D.overlaps({...text,x:30},all));
   assert.match(D.issues(circle,undefined,box,all),/finst ikkje/);
   assert.match(D.issues({...text,text:'字'},p,box,all),/bokstavar/);
+});
+test('rotating a cut motif updates its footprint and the exported paths',()=>{
+  const motif={key:'rectangle',name:'Rektangel',w:1,h:.5,points:[[0,0],[1,0],[1,.5],[0,.5]]};
+  const item={...circle,motif,angle:90};
+  const [left,top,right,bottom]=D.bounds(item);
+  assert.ok(Math.abs(right-left-10)<1e-6);
+  assert.ok(Math.abs(bottom-top-20)<1e-6);
+  const laid=D.layout([[{...p,x:0,y:0,rotate:false}]],[item])[0][0].cuts[0];
+  assert.deepEqual(laid,D.motifCuts(item)[0].map(point=>D.pointOnSheet({...p,x:0,y:0},...point)));
 });
 test('PDF uses filled raster-source contours and true hairline cut contours',()=>{
   const onLid={...circle,part:'lid',mode:'engrave',x:60};

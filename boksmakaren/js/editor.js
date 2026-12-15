@@ -19,7 +19,7 @@
       reveal: showPattern,
       record
     });
-    const fields = [['mark-text', 'text'], ['mark-size', 'size'], ['mark-x', 'x'], ['mark-y', 'y']];
+    const fields = [['mark-text', 'text'], ['mark-size', 'size'], ['mark-x', 'x'], ['mark-y', 'y'], ['mark-angle', 'angle']];
     let model;
     let part;
     let stage;
@@ -40,6 +40,7 @@
       if (!selected || selected.motif) return;
       if (selected.font !== id) delete selected.outline;
       selected.font = id;
+      if (id !== 'Stencil' && selected.mode === 'cut') selected.mode = 'engrave';
       update({ checkpoint: true });
     });
     const partFor = id => model?.parts.find(part => part.id === id);
@@ -49,10 +50,14 @@
 
     function showMessage() {
       const warning = problems()[0];
+      const overlap = !warning && (items.find(item => item === selected && D.overlaps(item, items)) ||
+        items.find(item => item.part === part?.id && D.overlaps(item, items)));
       const note = $('decor-message');
-      note.hidden = !warning;
+      note.hidden = !warning && !overlap;
       note.classList.toggle('bm-error', Boolean(warning));
-      note.textContent = warning ? warning.message + ' Gjeld «' + D.label(warning.item) + '».' : '';
+      note.classList.toggle('bm-warning', Boolean(overlap));
+      $('decor-message-text').textContent = warning ? warning.message + ' Gjeld «' + D.label(warning.item) + '».' :
+        overlap ? '«' + D.label(overlap) + '» kan overlappe med anna dekor. Kontroller skjerebanane før bruk.' : '';
     }
 
     function position(event) {
@@ -62,49 +67,68 @@
     }
 
     function drawItem(item) {
-      const [x, y, x1, y1] = D.bounds(item);
+      const [x, y, x1, y1] = D.unrotatedBounds(item);
       if (![x, y, x1, y1].every(Number.isFinite)) return;
       const broken = Boolean(D.issues(item, part, model, items));
+      const overlap = D.overlaps(item, items);
       const group = svg('g', {
         class: 'bm-decor-object',
         'data-decoration': item.motif ? 'motif' : 'text',
         'data-decoration-index': items.indexOf(item)
       }, stage);
-      if (item === selected) {
-        svg('rect', {
-          x, y, width: x1 - x, height: y1 - y, fill: 'none',
-          stroke: broken ? '#a01423' : '#245f7c', 'stroke-width': '.55', 'stroke-dasharray': '1.4 1'
-        }, group);
-      }
       if (item.motif) {
         const cutting = D.cutsThrough(item);
         svg('path', {
           d: compound(cutting ? D.motifCuts(item) : D.motifPaths(item)), 'fill-rule': 'evenodd',
-          fill: broken ? '#ffc1b4' : cutting ? '#fff7e7' : '#2c1d12',
-          stroke: cutting ? '#9a2336' : 'none', 'stroke-width': '.55'
+          fill: broken ? '#ffc1b4' : overlap && cutting ? '#f5dfaa' : cutting ? '#fff7e7' : '#2c1d12',
+          stroke: cutting ? overlap && !broken ? '#846000' : '#9a2336' : 'none', 'stroke-width': '.65', 'pointer-events': 'visiblePainted'
         }, group);
       } else {
         const vector = item.mode === 'vector';
-        const glyphs = F.onPanel(item);
+        const cut = D.cutsThrough(item);
+        const glyphs = D.textPaths(item);
         if (glyphs.length) {
           svg('path', {
-            d: F.svg(glyphs), fill: vector ? 'none' : '#23160c',
-            stroke: vector ? '#124c9b' : 'none', 'stroke-width': '.38'
+            d: F.svg(glyphs), fill: vector ? 'none' : cut ? '#fff7e7' : '#23160c',
+            stroke: vector ? '#124c9b' : cut ? '#9a2336' : 'none', 'stroke-width': vector ? '.7' : '.38'
           }, group);
         } else {
           svg('text', { x: item.x, y: item.y, 'text-anchor': 'middle', 'font-size': '4', fill: '#861923' },
             group, 'Teksten kan ikkje visast');
         }
       }
-      svg('rect', { x, y, width: Math.max(1, x1 - x), height: Math.max(1, y1 - y), fill: 'transparent' }, group);
+      if (item === selected) {
+        const border = broken ? '#a01423' : overlap ? '#846000' : '#245f7c';
+        const project = (u, v) => D.rotatePoint(item, u, v);
+        const corners = [[x,y],[x1,y],[x1,y1],[x,y1]].map(point=>project(...point));
+        svg('polygon', { points: polygon(corners), fill: 'none', stroke: border,
+          'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '4 3', 'pointer-events': 'none' }, group);
+        const matrix = stage.getScreenCTM();
+        const unit = 1 / Math.max(.08, matrix ? Math.hypot(matrix.a,matrix.b) : 1);
+        const handle = ([cx,cy], type, label) => {
+          const control = svg('circle', { cx, cy, r: 6*unit, 'data-transform': type,
+            class: 'bm-transform-handle', fill: '#fff9e9', stroke: border,
+            'vector-effect': 'non-scaling-stroke', 'stroke-width': 2 }, group);
+          svg('title', {}, control, label);
+        };
+        const rotate = project(item.x,y-19*unit), stem = project(item.x,y);
+        svg('line', { x1: stem[0], y1: stem[1], x2: rotate[0], y2: rotate[1], stroke: border,
+          'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' }, group);
+        handle(rotate, 'rotate', 'Dra for å rotere');
+        handle(corners[0], 'scale', 'Dra for å endre storleik');
+        handle(corners[2], 'scale', 'Dra for å endre storleik');
+      }
       group.addEventListener('pointerdown', event => {
         if (event.button !== 0 || tool() !== 'select') return;
         const point = position(event);
         if (!point) return;
         event.preventDefault();
         selected = item;
-        drag = { id: event.pointerId, x: point.x - item.x, y: point.y - item.y };
+        const x = point.x - item.x, y = point.y - item.y;
+        drag = { id: event.pointerId, x, y, type: event.target.dataset.transform,
+          size: item.size, angle: item.angle || 0 };
         host.setPointerCapture(event.pointerId);
+        $('viewport').focus({ preventScroll: true });
         update();
         inspect(item.motif ? 'motif' : 'text', false);
       });
@@ -172,7 +196,7 @@
       if (previousFocus !== null) list.querySelector('[data-item-index="' + previousFocus + '"]')?.focus({ preventScroll: true });
     }
 
-    function showOptions() {
+    function showOptions(resetFields) {
       const item = selected;
       const motif = Boolean(item?.motif);
       $('text-options').hidden = !item || motif;
@@ -187,10 +211,11 @@
             'Skjer ut mønsteret (vektor)' : 'Skjer ut konturen (vektor)';
         } else {
           fontsPicker.show(item.font);
+          $('mark-mode').querySelector('[value=cut]').disabled = item.font !== 'Stencil';
           $('mark-mode').value = item.mode;
         }
         for (const [id, key] of fields) {
-          if (document.activeElement !== $(id)) $(id).value = item[key] ?? '';
+          if (resetFields || document.activeElement !== $(id)) $(id).value = item[key] ?? (key === 'angle' ? '0' : '');
         }
       }
 
@@ -201,8 +226,8 @@
       motifsPicker.setArmed(armedMotif());
     }
 
-    function update({ notify = true, checkpoint = false } = {}) {
-      showOptions();
+    function update({ notify = true, checkpoint = false, resetFields = false } = {}) {
+      showOptions(resetFields);
       pattern.refresh(model, part, items);
       draw();
       showMessage();
@@ -281,8 +306,17 @@
       if (drag?.id !== event.pointerId || !selected) return;
       const point = position(event);
       if (!point) return;
-      selected.x = Math.round((point.x - drag.x) * 10) / 10;
-      selected.y = Math.round((point.y - drag.y) * 10) / 10;
+      const x = point.x - selected.x, y = point.y - selected.y;
+      if (drag.type === 'scale') {
+        const factor = Math.hypot(x,y) / Math.max(.01,Math.hypot(drag.x,drag.y));
+        selected.size = Math.min(380,Math.max(3,Math.round(drag.size*factor*10)/10));
+      } else if (drag.type === 'rotate') {
+        const degrees = (Math.atan2(y,x)-Math.atan2(drag.y,drag.x))*180/Math.PI;
+        selected.angle = Math.round((drag.angle + degrees + 720) % 360);
+      } else {
+        selected.x = Math.round((point.x - drag.x) * 10) / 10;
+        selected.y = Math.round((point.y - drag.y) * 10) / 10;
+      }
       update();
     });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -293,13 +327,18 @@
       });
     }
 
-    $('decor-remove').addEventListener('click', () => {
-      if (!selected) return;
-      const itemGroup = $(selected.motif ? 'motif-group' : 'text-group');
+    function removeSelected() {
+      if (!selected || selected.part !== part?.id || drag) return false;
       items.splice(items.indexOf(selected), 1);
       selected = null;
       update({ checkpoint: true });
-      itemGroup.querySelector('summary').focus();
+      return true;
+    }
+
+    $('decor-remove').addEventListener('click', () => {
+      if (!selected) return;
+      const itemGroup = $(selected.motif ? 'motif-group' : 'text-group');
+      if (removeSelected()) itemGroup.querySelector('summary').focus();
     });
     for (const [id, key] of fields) {
       $(id).addEventListener('input', event => {
@@ -326,7 +365,7 @@
     return {
       get part() { return part; },
       get surface() { return stage; },
-      canDecorate, selectPart,
+      canDecorate, selectPart, removeSelected,
       problems: () => [...problems(), ...pattern.problems()],
       get armedMotif() { return armedMotif(); },
       get motifsRemaining() { return queuedMotifs.length; },
@@ -357,7 +396,7 @@
         Object.assign(patterns, structuredClone(saved.patterns));
         pattern.reset();
         selected = items.findLast(item => item.part === part?.id);
-        update({ notify: false });
+        update({ notify: false, resetFields: true });
       },
       layout,
       assemblyParts() {

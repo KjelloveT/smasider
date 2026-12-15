@@ -47,13 +47,14 @@
   function readDecor(item, knownMotifs) {
     check(object(item) && typeof item.part === 'string' && partId.test(item.part) &&
       [item.x, item.y, item.size].every(value => value === null || Number.isFinite(value)));
-    const { part, mode, x, y, size, motifKey } = item;
+    const { part, mode, x, y, size, motifKey, angle } = item;
+    check(angle == null || Number.isFinite(angle));
     if (motifKey != null) {
       check(knownMotifs.has(motifKey) && ['cut', 'engrave'].includes(mode));
-      return { part, mode, x, y, size, motifKey };
+      return { part, mode, x, y, size, motifKey, ...(angle ? { angle } : {}) };
     }
-    check(['vector', 'engrave'].includes(mode) && string(item.text, 42) && string(item.font, 300));
-    const result = { part, mode, x, y, size, text: item.text, font: item.font };
+    check((['vector', 'engrave'].includes(mode) || (mode === 'cut' && item.font === 'Stencil')) && string(item.text, 42) && string(item.font, 300));
+    const result = { part, mode, x, y, size, text: item.text, font: item.font, ...(angle ? { angle } : {}) };
     if (item.outline != null) result.outline = readOutline(item.outline, item);
     return result;
   }
@@ -77,7 +78,7 @@
     if (!object(data) || data.app !== id || data.version !== version) {
       throw Error('Vel ei prosjektfil frå Boksmakaren i versjon 1.');
     }
-    check(object(data.settings) && ['no', 'yes', 'cap'].includes(data.settings.lid) &&
+    check(object(data.settings) && ['no', 'yes', 'cap', 'hinge'].includes(data.settings.lid) &&
       list(data.omitted, 14) && data.omitted.every(key => typeof key === 'string' && partId.test(key)) &&
       object(data.edits) && list(data.edits.decor, 1000) && object(data.edits.patterns) &&
       list(data.motifs, 1000));
@@ -86,6 +87,11 @@
       check(string(value, 40) && (value === '' || /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) && Number.isFinite(Number(value))));
       return [key, value];
     });
+    const material = data.settings.material ?? 'mdf';
+    check(['mdf', 'birch', 'poplar', 'wood'].includes(material));
+    const quantities = data.quantities ?? {};
+    check(object(quantities) && Object.entries(quantities).every(([part, count]) =>
+      partId.test(part) && Number.isInteger(count) && count >= 1 && count <= 30));
     const knownMotifs = new Set(builtinKeys);
     const motifs = data.motifs.map(entry => {
       const motif = readMotif(entry);
@@ -98,8 +104,8 @@
       return [key, { settings: readPattern(value.settings), history: value.history.map(readPattern) }];
     }));
     return {
-      app: id, version, motifs, omitted: data.omitted,
-      settings: { ...Object.fromEntries(numbers), lid: data.settings.lid },
+      app: id, version, motifs, omitted: data.omitted, quantities,
+      settings: { ...Object.fromEntries(numbers), lid: data.settings.lid, material },
       edits: { decor: data.edits.decor.map(item => readDecor(item, knownMotifs)), patterns }
     };
   }
@@ -107,8 +113,8 @@
   function create(snapshot, motifs) {
     const decor = snapshot.edits.decor.map(item => {
       if (item.motifKey) {
-        const { part, mode, x, y, size, motifKey } = item;
-        return { part, mode, x, y, size, motifKey };
+        const { part, mode, x, y, size, motifKey, angle } = item;
+        return { part, mode, x, y, size, motifKey, ...(angle ? { angle } : {}) };
       }
       if (!item.font?.startsWith('local:') || !(item.size > 0 && item.size <= 380)) return item;
       const shape = root.BoxFonts.commands(item);

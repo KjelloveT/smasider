@@ -9,7 +9,7 @@
   const number = value => String(Math.round(value * 100) / 100).replace('.', ',');
   const dimensions = values => values.map(number).join(' × ') + ' mm';
   const numericFields = ['length', 'width', 'height', 'thickness', 'kerf', 'clearance', 'jointFit', 'capHeight', 'capClearance'];
-  const settingsFields = [...numericFields, 'lid'];
+  const settingsFields = [...numericFields, 'lid', 'material'];
   const views = {
     sheet: { host: 'cut-preview', status: 'result', name: 'Skjereplate' },
     face: { host: 'decor-stage', status: 'face-status', name: 'Rediger enkeltflate' },
@@ -40,6 +40,8 @@
   let sheets = [];
   let chosen = new Set();
   let omitted = new Set();
+  let quantities = {};
+  let exportPieces = [];
   let snapshot;
   let autosave;
   let savedProject;
@@ -169,10 +171,9 @@
   function updatePreview() {
     const problem = exportProblem();
     for (const button of document.querySelectorAll('[data-export]')) button.disabled = !sheets.length || Boolean(problem);
-    $('export-error').hidden = !problem;
-    const message = problem?.pattern ? 'Rett mønsterfyllet før du lastar ned dei valde delane.' :
-      'Rett dekoren på dei valde delane før du lastar ned.';
-    $('export-error').textContent = problem ? message : '';
+    const feedback = $('export-error');
+    const message = !problem ? '' : problem.pattern ? 'Rett mønsterfyllet før eksport.' : 'Rett dekoren før eksport.';
+    if (feedback.textContent !== message) feedback.textContent = message;
 
     const previewSheets = problem ? sheets : editor.layout(sheets);
     const sheet = previewSheets[Number($('sheet').value)] ?? previewSheets[0];
@@ -193,20 +194,27 @@
     showToolHint();
   }
 
+  const partQuantity = id => omitted.has(id) ? 0 : quantities[id] ?? 1;
+
   function repack() {
     const oldSheet = Number($('sheet').value) || 0;
     sheets = [];
     chosen = new Set();
+    exportPieces = [];
     if (model) {
-      const parts = model.parts.filter(part => !omitted.has(part.id));
+      exportPieces = model.parts.flatMap(part => Array.from({ length: partQuantity(part.id) }, (_, index) =>
+        index ? { ...part, copy: index + 1 } : part));
+      const parts = exportPieces;
       chosen = new Set(parts.map(part => part.id));
-      $('parts-count').textContent = parts.length + ' / ' + model.parts.length;
+      $('parts-count').textContent = parts.length + ' stk.';
       try {
         sheets = G.pack(parts);
         const count = sheets.length;
         const stock = dimensions([G.W, G.D]);
+        const selection = parts.length > chosen.size ? parts.length + ' bitar frå ' + chosen.size + ' deltypar' :
+          chosen.size + ' av ' + model.parts.length + ' delar';
         $('result').textContent = count ?
-          `${parts.length} av ${model.parts.length} delar · ${count} ${count === 1 ? 'plate' : 'plater'} · ${stock}` :
+          `${selection} · ${count} ${count === 1 ? 'plate' : 'plater'} · ${stock}` :
           'Vel minst éin del for å lage ei skjerefil.';
         $('result').classList.remove('bm-error');
       } catch (error) {
@@ -223,7 +231,7 @@
   function choose(predicate) {
     if (!model) return;
     omitted = new Set(model.parts.filter(part => !predicate(part)).map(part => part.id));
-    for (const check of $('export-parts-list').querySelectorAll('input')) check.checked = !omitted.has(check.value);
+    updatePartChoices();
     repack();
     commit();
   }
@@ -248,22 +256,58 @@
       });
       label.append(check, document.createTextNode(part.name));
 
+      const quantity = document.createElement('input');
+      quantity.type = 'number';
+      quantity.className = 'vp-input bm-quantity';
+      quantity.min = '0';
+      quantity.max = '30';
+      quantity.step = '1';
+      quantity.value = String(partQuantity(part.id));
+      quantity.setAttribute('aria-label', 'Tal eksemplar av ' + part.name);
+      function syncQuantity() {
+        quantity.value = String(partQuantity(part.id));
+        check.checked = !omitted.has(part.id);
+      }
+      check.addEventListener('change', syncQuantity);
+      quantity.addEventListener('change', () => {
+        const entered = quantity.valueAsNumber;
+        if (Number.isFinite(entered)) {
+          const count = Math.max(0, Math.min(30, Math.round(entered)));
+          if (!count) omitted.add(part.id);
+          else {
+            omitted.delete(part.id);
+            if (count === 1) delete quantities[part.id];
+            else quantities[part.id] = count;
+          }
+          repack();
+          commit();
+        }
+        syncQuantity();
+      });
       const only = document.createElement('button');
       only.type = 'button';
-      only.className = 'vp-button vp-button--compact vp-button--quiet';
-      only.textContent = 'Berre denne';
+      only.className = 'vp-button vp-button--compact vp-button--quiet vp-button--icon';
+      only.innerHTML = root.ICON('target', 16);
+      only.title = 'Berre denne delen';
       only.setAttribute('aria-label', 'Eksporter berre ' + part.name);
-      only.addEventListener('click', () => choose(candidate => candidate.id === part.id));
-      row.append(label, only);
+      only.addEventListener('click', () => {
+        choose(candidate => candidate.id === part.id);
+        const replacement = list.querySelector('[data-only-part="' + part.id + '"]');
+        replacement.focus({ preventScroll: true });
+      });
+      only.dataset.onlyPart = part.id;
+      row.append(label, quantity, only);
       list.append(row);
     }
   }
 
   function updateAssemblyHelp() {
     const instructions = $('rails');
-    instructions.hidden = !model?.lid && !model?.cap;
+    instructions.hidden = !model?.lid && !model?.cap && !model?.hinged;
     if (model?.lid) {
       instructions.textContent = `Skyvelok. Fest ei støttelist på innsida av kvar langside med underkanten ${number(model.inside[2])} mm over botnplata. Fest ei haldelist ${number(model.gap)} mm over kvar støttelist. Den låge framsida gjev fingergrep, og den høge baksida stoppar loket.`;
+    } else if (model?.hinged) {
+      instructions.textContent = 'Fest to lause hengsler langs bakkanten. Tørrprøv lukkinga og merk festepunkta etter hengslene du faktisk brukar.';
     } else if (model?.cap) {
       instructions.textContent = `Lok med kantar. Tørrprøv dei fire kantane rundt topplata. Lim loket for seg, snu det og legg det over boksen. Loket har ${number(model.capClearance / 2)} mm nominell klaring på kvar side.`;
     } else {
@@ -274,7 +318,14 @@
   function refresh(savedEdits) {
     values = Object.fromEntries(numericFields.map(id => [id, $(id).valueAsNumber]));
     const type = $('lid').value;
-    values.mode = type === 'yes' ? 'slide' : type === 'cap' ? 'cap' : 'open';
+    values.mode = type === 'yes' ? 'slide' : type === 'no' ? 'open' : type;
+    const advice = {
+      mdf: 'MDF er jamt i tjukkleik. Prøv fugene på same plate før du skjer boksen.',
+      birch: 'Bjørkefiner kan variere i tjukkleik. Mål fleire stader og prøv ei fuge.',
+      poplar: 'Poppelfiner er lett og mjuk. Prøv varsam samanføying, særleg med smale mønsterbruer.',
+      wood: 'Heiltre kan flytte seg med fukta og sprekke på tvers av veden. Prøv fuger og mønster på ein rest.'
+    };
+    $('material-help').textContent = advice[$('material').value];
     $('cap-fields').hidden = values.mode !== 'cap';
     $('clearance-field').hidden = values.mode !== 'slide';
     if (values.mode !== 'slide' && !Number.isFinite(values.clearance)) values.clearance = G.defaults.clearance;
@@ -310,6 +361,7 @@
     return {
       settings: Object.fromEntries(settingsFields.map(id => [id, $(id).value])),
       omitted: [...omitted].sort(),
+      quantities: { ...quantities },
       edits: editor.snapshot()
     };
   }
@@ -323,24 +375,29 @@
     autosave = null;
     const project = captureProject();
     const serialized = JSON.stringify(project);
-    if (serialized === savedProject) return;
-    storage.setGameState(projects.id, project);
+    if (serialized !== savedProject) storage.setGameState(projects.id, project);
     savedProject = serialized;
     const status = $('autosave-status');
     status.hidden = false;
     status.textContent = storage.getStatus().mode === 'persistent'
-      ? 'Boksen er lagra i denne nettlesaren.'
-      : 'Nettlesaren kunne ikkje lagre boksen. Last ned ei prosjektfil for å ta vare på han.';
+      ? 'Lagra'
+      : 'Ikkje lagra';
+    status.dataset.state = storage.getStatus().mode === 'persistent' ? 'saved' : 'error';
+    status.title = storage.getStatus().mode === 'persistent' ? 'Boksen er lagra i denne nettlesaren.' : 'Last ned ei prosjektfil for å ta vare på boksen.';
   }
 
   function scheduleAutosave() {
     clearTimeout(autosave);
+    const status = $('autosave-status');
+    status.dataset.state = 'saving';
+    status.textContent = 'Lagrar';
     autosave = setTimeout(writeDraft, 250);
   }
 
   function apply(project) {
     for (const [id, value] of Object.entries(project.settings)) $(id).value = value;
     omitted = new Set(project.omitted);
+    quantities = { ...project.quantities };
     refresh(project.edits);
   }
 
@@ -437,7 +494,14 @@
   $('undo').addEventListener('click', () => stepHistory(past, future));
   $('redo').addEventListener('click', () => stepHistory(future, past));
   document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || $('motif-dialog').open) return;
+    if (event.defaultPrevented || document.querySelector('dialog[open]')) return;
+    if (currentView === 'face' && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        ['Backspace', 'Delete'].includes(event.key) &&
+        !event.target.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])') &&
+        editor.removeSelected()) {
+      event.preventDefault();
+      return;
+    }
     if (event.key === 'Escape') {
       if (narrow.matches && settingsOpen) {
         closeSettings();
@@ -445,7 +509,7 @@
       }
       if (viewport.tool !== 'select' && !event.target.closest('input, select, textarea')) chooseTool('select');
     }
-    if ((!event.ctrlKey && !event.metaKey) || event.altKey || event.target.closest('input, select, textarea, [contenteditable]')) return;
+    if ((!event.ctrlKey && !event.metaKey) || event.altKey) return;
     const key = event.key.toLowerCase();
     if (key !== 'z' && key !== 'y') return;
     event.preventDefault();
@@ -462,8 +526,7 @@
       } else if (format === 'svg') {
         root.Vy.downloadBlob(root.BoxSVG.combined(editor.layout(sheets)), 'Boksmakaren_skjerefil.svg');
       } else {
-        const pieces = model.parts.filter(piece => chosen.has(piece.id));
-        root.Vy.downloadBlob(root.BoxSVG.separate(pieces, editor.layout), 'Boksmakaren_SVG-delar.zip');
+        root.Vy.downloadBlob(root.BoxSVG.separate(exportPieces, editor.layout), 'Boksmakaren_SVG-delar.zip');
       }
     });
   }
@@ -530,7 +593,9 @@
       savedProject = JSON.stringify(captureProject());
       const status = $('autosave-status');
       status.hidden = false;
-      status.textContent = 'Opna den sist lagra boksen i denne nettlesaren.';
+      status.textContent = 'Lagra';
+      status.dataset.state = 'saved';
+      status.title = 'Opna den sist lagra boksen i denne nettlesaren.';
     } catch {
       showProjectStatus('Kunne ikkje opne utkastet som var lagra i nettlesaren.');
     }

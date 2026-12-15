@@ -15,6 +15,7 @@
   <script defer src="../_libs/boksmakaren/opentype-1.3.4.min.js"></script>
   <script defer src="../_libs/boksmakaren/fonts-data.js"></script>
   <script defer src="js/motivbank.js"></script>
+  <script defer src="js/stencil.js"></script>
   <script defer src="js/font-shapes.js"></script>
   <script defer src="js/geometry.js"></script>
   <script defer src="js/decor.js"></script>
@@ -57,6 +58,7 @@
         </div>
       </div>
       <div class="bm-top-actions">
+        <output id="autosave-status" class="vp-panel vp-panel--compact bm-autosave" role="status"></output>
         <button class="vp-button vp-button--compact vp-button--icon vp-button--tool vp-menu-trigger" id="vpMenuTrigger" type="button" data-vp-menu="siteMenu" aria-label="Vyrdepil-meny" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu"><span data-icon="menu" aria-hidden="true"></span></button>
         <button type="button" id="settings-toggle" class="vp-button vp-button--compact vp-button--tool bm-settings-toggle" aria-controls="settings" aria-expanded="false" aria-label="Innstillingar" title="Innstillingar"><span data-icon="settings" aria-hidden="true"></span><span class="bm-settings-label">Innstillingar</span></button>
         <button type="button" id="explode" class="vp-button vp-button--compact vp-button--tool" aria-pressed="false" aria-controls="box-sketch" hidden><span data-icon="layers" aria-hidden="true"></span>Eksploder</button>
@@ -81,7 +83,6 @@
           <p id="face-status" role="status" hidden></p>
           <p id="box-status" role="status" hidden></p>
           <p id="tool-hint" role="status" hidden></p>
-          <p id="export-error" class="bm-error" role="status" hidden></p>
         </div>
         <label class="vp-field bm-sheet-picker" id="sheet-picker" hidden>
           <span class="bm-sr-only">Vel plate</span>
@@ -96,7 +97,7 @@
         <div class="bm-surface" id="box-sketch" hidden></div>
         <p class="bm-empty" id="empty-preview" hidden>Ingen delar å vise.</p>
       </div>
-      <p id="stage-keys" class="bm-sr-only">Piltastane panorerer. Bruk pluss og minus for zoom og 0 for å tilpasse visinga. Med Tekst eller eit motiv valt plasserer Enter elementet midt på flata.</p>
+      <p id="stage-keys" class="bm-sr-only">Piltastane panorerer. Bruk pluss og minus for zoom og 0 for å tilpasse visinga. Med Tekst eller eit motiv valt plasserer Enter elementet midt på flata. Delete og tilbaketasten fjernar valt element.</p>
       <ul class="bm-legend" id="process-legend" aria-label="Linjer og gravering">
         <li><span aria-hidden="true" class="bm-legend-cut"></span>Skjering</li>
         <li><span aria-hidden="true" class="bm-legend-engrave"></span>Gravering</li>
@@ -114,23 +115,33 @@
         <details class="vp-accordion vp-accordion--compact bm-card bm-card--dimensions">
           <summary><span class="bm-card-label"><span data-icon="maximize" aria-hidden="true"></span> Mål og materiale</span></summary>
           <div class="vp-accordion-body bm-group">
+            <label class="vp-field"><span class="vp-label">Materiale</span><select id="material" class="vp-input"><option value="mdf">MDF</option><option value="birch">Bjørkefiner</option><option value="poplar">Poppelfiner</option><option value="wood">Heiltre</option></select></label>
+            <p id="material-help" class="vp-help"></p>
             <p id="dimension-help" class="vp-help">Innvendige mål i millimeter.</p>
             <div class="bm-fields">
               <label class="vp-field"><span class="vp-label">Lengd (mm)</span><input class="vp-input" id="length" type="number" min="30" max="390" step=".1" value="120" aria-describedby="dimension-help" required></label>
               <label class="vp-field"><span class="vp-label">Breidd (mm)</span><input class="vp-input" id="width" type="number" min="30" max="390" step=".1" value="80" aria-describedby="dimension-help" required></label>
               <label class="vp-field"><span class="vp-label">Høgd (mm)</span><input class="vp-input" id="height" type="number" min="20" max="390" step=".1" value="55" aria-describedby="dimension-help" required></label>
-              <label class="vp-field"><span class="vp-label">MDF (mm)</span><input class="vp-input" id="thickness" type="number" min="2" max="8" step=".01" value="3" required aria-label="MDF-tjukkleik (mm)"></label>
+              <label class="vp-field"><span class="vp-label">Platetjukkleik (mm)</span><input class="vp-input" id="thickness" type="number" min="2" max="8" step=".01" value="3" required></label>
+            </div>
+            <div class="bm-fit-controls bm-group">
+              <div class="bm-fields">
+              <label class="vp-field"><span class="vp-label">Fugestramming (mm)</span><input id="jointFit" class="vp-input" type="number" min="0" max=".3" step=".05" value="0.10"></label>
+              <label class="vp-field"><span class="vp-label">Skjerebreidd (mm)</span><input id="kerf" class="vp-input" type="number" min="0" max="1" step=".01" value="0" required></label>
+              </div>
+              <details class="vp-accordion vp-accordion--compact"><summary aria-label="Hjelp om fugestramming og skjerebreidd">? Om passforma</summary><div class="vp-accordion-body bm-group"><p>Meir fugestramming gjev trongare fuger. Mindre stramming gjev lausare fuger.</p><p>Skjerebreidda er breidda laserstrålen fjernar. Ein større verdi flyttar skjerebanen lenger ut frå delen, slik at han kompenserer for meir tapt materiale. Mål med ei prøve i same materiale.</p></div></details>
             </div>
             <div class="bm-outside"><span>Utvendig</span> <output id="outside" for="length width height thickness lid capClearance clearance"></output></div>
           </div>
         </details>
         <details class="vp-accordion vp-accordion--compact bm-card bm-card--fit">
-          <summary><span class="bm-card-label"><span data-icon="package" aria-hidden="true"></span> Lokk og passform</span></summary>
+          <summary><span class="bm-card-label"><span data-icon="package" aria-hidden="true"></span> Lokk</span></summary>
           <div class="vp-accordion-body bm-group">
             <label class="vp-field"><span class="vp-label">Type boks</span>
               <select class="vp-input" id="lid">
                 <option value="yes">Med skyvelok</option>
                 <option value="cap">Med lok som går utanpå</option>
+                <option value="hinge">Med hengsla lokk</option>
                 <option value="no">Open boks</option>
               </select>
             </label>
@@ -139,8 +150,6 @@
               <label class="vp-field"><span class="vp-label">Total klaring (mm)</span><input id="capClearance" class="vp-input" type="number" min=".3" max="3" step=".1" value=".8" aria-label="Total klaring rundt boksen (mm)"></label>
             </div>
             <div class="bm-fields">
-              <label class="vp-field"><span class="vp-label">Fugestramming (mm)</span><input id="jointFit" class="vp-input" type="number" min="0" max=".3" step=".05" value="0.10"></label>
-              <label class="vp-field"><span class="vp-label">Skjerebreidd (mm)</span><input id="kerf" class="vp-input" type="number" min="0" max="1" step=".01" value="0" required></label>
               <label class="vp-field" id="clearance-field"><span class="vp-label">Lokklaring (mm)</span><input id="clearance" class="vp-input" type="number" min=".15" max="1.5" step=".01" value=".4" required></label>
             </div>
           </div>
@@ -150,12 +159,13 @@
       <details class="vp-accordion vp-accordion--compact bm-card bm-card--export" id="export-parts">
         <summary><span class="bm-card-label"><span data-icon="download" aria-hidden="true"></span> Eksport</span> <span id="parts-count" class="bm-parts-count"></span></summary>
         <div class="vp-accordion-body bm-group">
-          <div class="bm-actions">
+          <div class="bm-export-presets">
             <button class="vp-button vp-button--compact vp-button--quiet" id="parts-all" type="button">Alle delar</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="parts-body" type="button">Berre boksen</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="parts-lid" type="button">Berre loket</button>
           </div>
           <div id="export-parts-list" class="bm-export-list"></div>
+          <p id="export-error" class="vp-help bm-export-feedback" role="status"></p>
           <div class="bm-export-actions" role="group" aria-label="Last ned valde delar">
             <button class="vp-button vp-button--compact vp-button--primary" id="download" data-export="pdf" type="button" aria-label="Last ned PDF" aria-describedby="export-error">PDF</button>
             <button class="vp-button vp-button--compact vp-button--quiet" id="download-svg" data-export="svg" type="button" aria-describedby="export-error">SVG alle bitar i ei fil</button>
@@ -168,7 +178,6 @@
           </div>
           <p class="vp-help">Prosjektfila inneheld heile boksen. Tekst frå eigne skrifter blir med som konturar. Opne skriftfila att for å endre bokstavane.</p>
           <p id="project-status" role="status" hidden></p>
-          <p id="autosave-status" hidden></p>
         </div>
       </details>
 
@@ -191,13 +200,14 @@
                 </div>
               </details>
             </div>
-            <label class="vp-field"><span class="vp-label">Tekstmodus</span><select id="mark-mode" class="vp-input"><option value="engrave">Graver fylt tekst (raster)</option><option value="vector">Tekstkontur (blå vektor)</option></select></label>
+            <label class="vp-field"><span class="vp-label">Tekstmodus</span><select id="mark-mode" class="vp-input"><option value="engrave">Graver fylt tekst (raster)</option><option value="vector">Tekstkontur (blå vektor)</option><option value="cut">Skjer ut sjablongtekst</option></select></label>
             <div id="text-position">
               <div id="mark-adjustments" class="bm-group">
                 <div class="bm-fields">
                   <label class="vp-field"><span class="vp-label">Storleik (mm)</span><input id="mark-size" class="vp-input" type="number" min="3" max="380" step=".5"></label>
                   <label class="vp-field"><span class="vp-label">Frå venstre (mm)</span><input id="mark-x" class="vp-input" type="number" step=".5"></label>
                   <label class="vp-field"><span class="vp-label">Frå toppen (mm)</span><input id="mark-y" class="vp-input" type="number" step=".5"></label>
+                  <label class="vp-field"><span class="vp-label">Rotasjon (°)</span><input id="mark-angle" class="vp-input" type="number" step="1"></label>
                 </div>
                 <button type="button" id="decor-remove" class="vp-button vp-button--compact vp-button--danger vp-button--quiet">Fjern valt element</button>
               </div>
@@ -227,51 +237,27 @@
           <div id="pattern-controls" class="bm-group" hidden>
             <label class="vp-field"><span class="vp-label">Mønsterfamilie</span>
               <select class="vp-input" id="pattern-family">
-                <option value="fish">Fiskebein</option>
-                <option value="weave">Fletteverk</option>
-                <option value="rosette">Rosettgitter</option>
               </select>
             </label>
-            <label class="vp-field"><span class="vp-label">Variant</span><select class="vp-input" id="pattern-variant"></select></label>
-            <div class="bm-actions">
-              <button class="vp-button vp-button--compact vp-button--positive" id="pattern-apply" type="button">Bruk mønster</button>
-              <button class="vp-button vp-button--compact vp-button--quiet" id="pattern-surprise" type="button">Overrask meg</button>
-            </div>
+            <div class="bm-actions"><button class="vp-button vp-button--compact vp-button--quiet" id="pattern-surprise" type="button">Overrask meg</button></div>
             <p id="pattern-message" class="vp-help bm-card-message" role="status" hidden></p>
-            <div class="bm-pattern-field" data-pattern-field="size">
-              <label class="vp-label" for="pattern-size">Mønstereining (mm)</label>
-              <input class="vp-input" id="pattern-size" type="number">
-              <input type="range" aria-label="Mønstereining">
-            </div>
-            <div class="bm-pattern-field" data-pattern-field="detail">
-              <label class="vp-label" for="pattern-detail">Mønsterdetalj (%)</label>
-              <input class="vp-input" id="pattern-detail" type="number">
-              <input type="range" aria-label="Mønsterdetalj">
-            </div>
-            <div class="bm-pattern-field" data-pattern-field="frame">
-              <label class="vp-label" for="pattern-frame">Ramme (mm)</label>
-              <input class="vp-input" id="pattern-frame" type="number">
-              <input type="range" aria-label="Ramme (mm), skyvar">
-            </div>
-            <details class="vp-accordion vp-accordion--compact">
-              <summary>Verkstadgrenser for MDF</summary>
-              <div class="vp-accordion-body bm-group">
-                <div class="bm-pattern-field" data-pattern-field="opening">
-                  <label class="vp-label" for="pattern-opening">Minste opning (mm)</label>
-                  <input class="vp-input" id="pattern-opening" type="number">
-                  <input type="range" aria-label="Minste opning (mm), skyvar">
-                </div>
-                <div class="bm-pattern-field" data-pattern-field="bridge">
-                  <label class="vp-label" for="pattern-bridge">Minste materialbru (mm)</label>
-                  <input class="vp-input" id="pattern-bridge" type="number">
-                  <input type="range" aria-label="Minste materialbru (mm), skyvar">
-                </div>
-                <p class="vp-help">Prøv verdiane på same MDF. Styrken avheng òg av plata og skjeringa.</p>
+            <div class="bm-group" id="pattern-values" hidden>
+              <label class="vp-field"><span class="vp-label">Variant</span><select class="vp-input" id="pattern-variant"></select></label>
+              <div class="bm-pattern-field" data-pattern-field="size">
+                <label class="vp-label" for="pattern-size">Mønstereining (mm)</label>
+                <input class="vp-input" id="pattern-size" type="number">
+                <input type="range" aria-label="Mønstereining">
               </div>
-            </details>
-            <div class="bm-actions">
-              <button class="vp-button vp-button--compact vp-button--quiet" id="pattern-remove" type="button">Fjern mønster</button>
-              <button class="vp-button vp-button--compact vp-button--quiet" id="pattern-undo" type="button">Angre mønster</button>
+              <div class="bm-pattern-field" data-pattern-field="detail">
+                <label class="vp-label" for="pattern-detail">Mønsterdetalj (%)</label>
+                <input class="vp-input" id="pattern-detail" type="number">
+                <input type="range" aria-label="Mønsterdetalj">
+              </div>
+              <div class="bm-pattern-field" data-pattern-field="frame">
+                <label class="vp-label" for="pattern-frame">Ramme (mm)</label>
+                <input class="vp-input" id="pattern-frame" type="number">
+                <input type="range" aria-label="Ramme (mm), skyvar">
+              </div>
             </div>
             <p id="pattern-key" class="vp-help bm-pattern-key" hidden><span aria-hidden="true"></span> Mørke felt blir skorne ut.</p>
             <p id="pattern-summary" class="vp-help" role="status"></p>
@@ -279,7 +265,7 @@
         </div>
       </details>
 
-      <p id="decor-message" class="vp-help bm-card-message" role="status" hidden></p>
+      <p id="decor-message" class="vp-help bm-card-message" role="status" hidden><span class="bm-overlap-icon" data-icon="alertTriangle" aria-hidden="true"></span> <span id="decor-message-text"></span></p>
 
 
       <details class="vp-accordion vp-accordion--compact bm-card bm-card--help" id="help">
@@ -291,7 +277,7 @@
           </div>
           <ol class="bm-help-steps">
             <li><strong>Sjekk PDF-en i Dashboard.</strong> Bruk 100 % i liggjande 400 × 300 mm utan tilpassing. Skriv ut éi side om gongen. Køyr svart gravering og eventuell blå vektormerking før raud skjering. Ved gjennomskjering kan midten av bokstavar som O og A falle ut.</li>
-            <li><strong>Prøv fugene.</strong> Bruk same MDF som boksen. Mål plata med skyvelære. Skjerebreidd er materialet laseren fjernar. Prøv 0,10 mm fugestramming på prøvebitane, og set 0 for lausare fuger.</li>
+            <li><strong>Prøv fugene.</strong> Bruk ein rest frå same plate som boksen. Mål tjukkleiken med skyvelære. Skjerebreidd er materialet laseren fjernar. Prøv 0,10 mm fugestramming på prøvebitane, og set 0 for lausare fuger.</li>
             <li><strong>Set saman boksen.</strong> Tørrprøv botnen og dei fire veggane. Trykk veggtaggane inn i botnspora. Lim når delane passar, med botnplata fluktande med nedkanten.</li>
           </ol>
           <p id="rails" hidden></p>
