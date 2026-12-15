@@ -20,7 +20,7 @@
    `leitekryss/js/util.js` for mønsteret.
    ══════════════════════════════════════════════ */
 
-window.Vy = (function () {
+(typeof window === 'undefined' ? globalThis : window).Vy = (function () {
     'use strict';
 
     /* ──────────────── Tekst ──────────────── */
@@ -297,7 +297,7 @@ window.Vy = (function () {
         unregisterModal(overlay, true);
     }
 
-    document.addEventListener('click', function (event) {
+    globalThis.document?.addEventListener('click', function (event) {
         const overlay = event.target;
         if (overlay && overlay.classList && overlay.classList.contains('vp-modal-backdrop') &&
             overlay.dataset.vpModalBackdropClose !== 'false' && isLegacyOpen(overlay)) {
@@ -305,7 +305,7 @@ window.Vy = (function () {
         }
     }, true);
 
-    document.addEventListener('keydown', function (event) {
+    globalThis.document?.addEventListener('keydown', function (event) {
         const overlay = topModal();
         if (!overlay) return;
         if (event.key === 'Escape' && !isNativeDialog(overlay)) {

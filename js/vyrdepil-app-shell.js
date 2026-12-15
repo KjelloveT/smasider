@@ -10,11 +10,15 @@
   const isSitePage = body.dataset.vpSitePage === 'true';
   if (!appId && !isHome && !isSitePage) return;
 
+  const nativeHeader = Boolean(document.querySelector('header[data-vp-native-header]'));
+  const semanticMain = document.querySelector('main');
   const protectedApps = new Set(['heimsank']);
   const preserveDesign = protectedApps.has(appId) || body.hasAttribute('data-vp-preserve');
+  // Nye appar med ei eiga standardintro brukar felleskomponentane direkte.
+  const nativeIntro = !preserveDesign && (nativeHeader || Boolean(semanticMain?.querySelector(':scope > .vp-app-intro')));
   if (isHome) body.classList.add('vp-home-page');
   else if (isSitePage) body.classList.add('vp-site-page');
-  else body.classList.add('vp-migrated-page');
+  else if (!nativeIntro) body.classList.add('vp-migrated-page');
   if (preserveDesign) body.setAttribute('data-vp-preserve', '');
   if (!preserveDesign) {
     body.classList.add('vp-page');
@@ -49,19 +53,20 @@
     '<p class="vp-small vp-menu-count" id="menuCount" aria-live="polite">Lastar appoversikta …</p>' +
     '<nav id="menuApps" aria-label="Spel og verktøy"></nav>';
   body.insertBefore(menu, body.firstChild);
-  body.insertBefore(header, body.firstChild);
+  if (!nativeHeader) body.insertBefore(header, body.firstChild);
   header.querySelector('.vp-brand img').dataset.vpMascot = '';
   menu.querySelector('.vp-menu-heading img').dataset.vpMascot = '';
 
-  const semanticMain = document.querySelector('main');
   const main = semanticMain || document.getElementById('main');
   if (main) {
     if (!main.id) main.id = 'main';
     if (isHome) main.classList.add('vp-home-main');
     else if (isSitePage) main.classList.add('vp-site-main');
-    else main.classList.add('vp-migrated-main');
-    if (body.dataset.vpLayout === 'expanded') main.classList.add('vp-migrated-main--wide');
-    if (body.dataset.vpLayout === 'canvas') main.classList.add('vp-migrated-main--canvas');
+    else if (!nativeIntro) {
+      main.classList.add('vp-migrated-main');
+      if (body.dataset.vpLayout === 'expanded') main.classList.add('vp-migrated-main--wide');
+      if (body.dataset.vpLayout === 'canvas') main.classList.add('vp-migrated-main--canvas');
+    }
     const skip = document.createElement('a');
     skip.className = 'vp-skip';
     skip.href = '#' + main.id;
@@ -97,7 +102,7 @@
     return hero || null;
   }
   function addAppIntro(app, logoPath) {
-    if (preserveDesign || body.dataset.vpFullscreen === 'true') return;
+    if (nativeIntro || preserveDesign || body.dataset.vpFullscreen === 'true') return;
     const root = main || document.body;
     const hero = findHero(root);
     const stage = document.createElement('div');

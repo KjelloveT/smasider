@@ -150,6 +150,7 @@ input[type="file"]:focus-visible,
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+  overflow: clip;
 }
 .ls-track-head-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .ls-track-bottom { display: flex; align-items: center; gap: 5px; min-width: 0; }
@@ -215,9 +216,15 @@ input[type="file"]:focus-visible,
 
 /* ---- Rekkjefølgje på spor ---- */
 .ls-track-order { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+/* Dei kompakte sporknappane må få plass i den same 118 px-rada som
+   tidslinja teiknar. Felles knappestorleik gjeld resten av sida. */
+body[data-vp-app="lydskurd"] .ls-track-head button {
+  min-height: 0;
+  padding: 0;
+}
 .ls-order-btn {
-  width: 18px;
-  height: 12px;
+  width: 22px;
+  height: 18px;
   padding: 0;
   box-shadow: 1px 1px 0 var(--shadow);
   display: inline-flex;
@@ -230,8 +237,8 @@ input[type="file"]:focus-visible,
 /* ---- M- og S-knappane ---- */
 .ls-tag-btn {
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   font-size: 0.72rem;
   font-weight: 800;

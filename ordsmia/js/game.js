@@ -3,23 +3,23 @@
 
 const Game = (function() {
     // Bokstavbrikker - basert på britisk Countdown, tilpasset norsk
-    // Totalt 100 brikker for enkelhets skyld
     const LETTER_POOL = [
-        // Vokaler (42 brikker)
+        // Vokalar
         ...Array(12).fill('e'),   // 12%
         ...Array(8).fill('a'),    // 8%
         ...Array(7).fill('i'),    // 7%
         ...Array(6).fill('o'),    // 6%
-        ...Array(4).fill('r'),    // r er nesten vokal på norsk
         ...Array(3).fill('u'),    // 3%
+        ...Array(1).fill('y'),    // 1%
         ...Array(2).fill('æ'),    // 2%
         ...Array(2).fill('ø'),    // 2%
         ...Array(2).fill('å'),    // 2%
-        // Konsonanter (58 brikker)
+        // Konsonantar
         ...Array(6).fill('n'),    // 6%
         ...Array(6).fill('t'),    // 6%
         ...Array(6).fill('s'),    // 6%
         ...Array(5).fill('l'),    // 5%
+        ...Array(4).fill('r'),    // 4%
         ...Array(4).fill('d'),    // 4%
         ...Array(4).fill('g'),    // 4%
         ...Array(3).fill('k'),    // 3%
@@ -33,12 +33,15 @@ const Game = (function() {
         ...Array(1).fill('c'),    // 1%
         ...Array(1).fill('w'),    // 1%
         ...Array(1).fill('x'),    // 1%
-        ...Array(1).fill('y'),    // 1%
         ...Array(1).fill('z'),    // 1%
         ...Array(1).fill('q')     // 1%
     ];
     
-    const VOWELS = ['a', 'e', 'i', 'o', 'u', 'æ', 'ø', 'å'];
+    const VOWELS = ['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å'];
+
+    function isVowel(letter) {
+        return VOWELS.includes(letter);
+    }
     
     let currentLetters = [];
     let timeLeft = 30;
@@ -70,13 +73,13 @@ const Game = (function() {
     
     // Trekk tilfeldig vokal fra pool
     function drawVowel() {
-        const vowelPool = LETTER_POOL.filter(l => VOWELS.includes(l));
+        const vowelPool = LETTER_POOL.filter(isVowel);
         return vowelPool[Math.floor(Math.random() * vowelPool.length)];
     }
     
     // Trekk tilfeldig konsonant fra pool
     function drawConsonant() {
-        const consonantPool = LETTER_POOL.filter(l => !VOWELS.includes(l));
+        const consonantPool = LETTER_POOL.filter(letter => !isVowel(letter));
         return consonantPool[Math.floor(Math.random() * consonantPool.length)];
     }
     
@@ -129,13 +132,13 @@ const Game = (function() {
         }
         
         // Sørg for at vi har nok vokaler
-        let vowelsInLetters = currentLetters.filter(l => VOWELS.includes(l)).length;
+        let vowelsInLetters = currentLetters.filter(isVowel).length;
         
         // Hvis for få vokaler, bytt ut nokre konsonanter
         let attempts = 0;
         while (vowelsInLetters < 3 && attempts < 50) {
             const idx = Math.floor(Math.random() * 9);
-            if (!VOWELS.includes(currentLetters[idx])) {
+            if (!isVowel(currentLetters[idx])) {
                 // Bytt til en vokal
                 const vowelPool = ['e', 'e', 'e', 'a', 'a', 'i', 'i', 'o', 'u'];
                 currentLetters[idx] = vowelPool[Math.floor(Math.random() * vowelPool.length)];
@@ -251,6 +254,7 @@ const Game = (function() {
         addLetter,
         removeLastLetter,
         resetLetters,
+        isVowel,
         drawVowel,
         drawConsonant,
         validateWord,

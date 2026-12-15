@@ -65,23 +65,17 @@ const Layouts = (() => {
            Row 1 (bottom): Chairs face DOWN (0 deg)
         */
         const rowsInGroup = 2;
-        
+        const groupW = Math.ceil(perGroup / rowsInGroup) * DESK_W;
+        const groupH = rowsInGroup * DESK_H;
+        const gapBetweenGroups = GAP * 3;
+        const totalRowW = groupsPerRow * groupW + (groupsPerRow - 1) * gapBetweenGroups;
+        const startX = Math.max(MARGIN, Math.floor((canvasW - totalRowW) / 2 / CELL) * CELL);
+
         let studentIdx = 0;
         for (let g = 0; g < nGroups; g++) {
             const inGroup = Math.min(perGroup, n - studentIdx);
-            const colsInGroup = Math.ceil(inGroup / rowsInGroup);
-            
-            const groupW = colsInGroup * DESK_W;
-            const groupH = rowsInGroup * DESK_H;
-            const gapBetweenGroups = GAP * 3;
-            
             const gRow = Math.floor(g / groupsPerRow);
             const gCol = g % groupsPerRow;
-            
-            // Re-calculate startX for the whole row of groups to center them
-            const totalRowW = groupsPerRow * (colsInGroup * DESK_W) + (groupsPerRow - 1) * gapBetweenGroups;
-            const startX = Math.max(MARGIN, Math.floor((canvasW - totalRowW) / 2 / CELL) * CELL);
-            
             const gx = startX + gCol * (groupW + gapBetweenGroups);
             const gy = MARGIN + gRow * (groupH + gapBetweenGroups);
 
@@ -102,7 +96,7 @@ const Layouts = (() => {
 
     function horseshoe(n, canvasW, canvasH) {
         const positions = [];
-        const topSlots = Math.max(2, Math.ceil(n * 0.4));
+        const topSlots = Math.min(n, Math.max(2, Math.ceil(n * 0.4)));
         const sideSlots = n - topSlots;
         const leftSlots = Math.ceil(sideSlots / 2);
         const rightSlots = sideSlots - leftSlots;
@@ -111,8 +105,8 @@ const Layouts = (() => {
         const sideH = Math.max(leftSlots, rightSlots) * (DESK_W + GAP);
         const topW = topSlots * (DESK_W + GAP) - GAP;
         
-        const startX = Math.floor((canvasW - topW) / 2 / CELL) * CELL;
-        const startY = Math.floor((canvasH - sideH) / 2 / CELL) * CELL;
+        const startX = Math.max(MARGIN, Math.floor((canvasW - topW) / 2 / CELL) * CELL);
+        const startY = Math.max(MARGIN, Math.floor((canvasH - sideH) / 2 / CELL) * CELL);
 
         // Top row (facing DOWN into room)
         for (let i = 0; i < topSlots && positions.length < n; i++) {
@@ -178,6 +172,8 @@ const Layouts = (() => {
         const leftN = Math.min(perSide, n);
         const topN = Math.min(perSide, n - leftN);
         const rightN = n - leftN - topN;
+        const topRight = MARGIN + (topN - 1) * (DESK_W + wallGap) + DESK_W;
+        const rightWall = Math.max(canvasW - DESK_H - CELL, topRight + CELL);
 
         // Left wall (facing wall/LEFT, chair on RIGHT)
         for (let i = 0; i < leftN; i++) {
@@ -200,7 +196,7 @@ const Layouts = (() => {
         // Right wall (facing wall/RIGHT, chair on LEFT)
         for (let i = 0; i < rightN; i++) {
             positions.push({
-                x: canvasW - DESK_H - CELL,
+                x: rightWall,
                 y: MARGIN + i * (DESK_W + wallGap),
                 rotation: 90
             });
@@ -210,42 +206,36 @@ const Layouts = (() => {
     }
 
     function circle(n, canvasW, canvasH) {
-        const positions = [];
-        const centerX = Math.floor(canvasW / 2 / CELL) * CELL;
-        const centerY = Math.floor(canvasH / 2 / CELL) * CELL;
-        const radius = Math.min(canvasW, canvasH) * 0.35;
+        if (n === 1) return [{ x: canvasW / 2 - DESK_W / 2, y: canvasH / 2 - DESK_H / 2 }];
 
-        for (let i = 0; i < n; i++) {
-            const angle = (i / n) * 2 * Math.PI - Math.PI / 2;
-            const rawX = centerX + radius * Math.cos(angle) - DESK_W / 2;
-            const rawY = centerY + radius * Math.sin(angle) - DESK_H / 2;
-            
-            // Student faces center.
-            // rot 0   = chair at bottom -> faces UP
-            // rot 90  = chair at visual left -> faces RIGHT
-            // rot 180 = chair at top -> faces DOWN
-            // rot 270 = chair at visual right -> faces LEFT
-            
-            // Direction from desk center to circle center
-            const dirX = centerX - (rawX + DESK_W / 2);
-            const dirY = centerY - (rawY + DESK_H / 2);
-            
-            let rot = 0;
-            if (Math.abs(dirX) > Math.abs(dirY)) {
-                // Horizontal dominant
-                rot = dirX > 0 ? 90 : 270;
-            } else {
-                // Vertical dominant
-                rot = dirY > 0 ? 180 : 0;
-            }
-
-            positions.push({ 
-                x: Math.round(rawX / CELL) * CELL, 
-                y: Math.round(rawY / CELL) * CELL,
-                rotation: rot
+        // Use the snapped boxes, including chairs, to find a ring with no collisions.
+        let radius = Math.max(Math.min(canvasW, canvasH) * 0.35, n * DESK_W / (2 * Math.PI));
+        while (true) {
+            const centerX = Math.max(canvasW / 2, radius + MARGIN);
+            const centerY = Math.max(canvasH / 2, radius + MARGIN);
+            const positions = Array.from({ length: n }, (_, i) => {
+                const angle = i / n * 2 * Math.PI - Math.PI / 2;
+                const dx = radius * Math.cos(angle);
+                const dy = radius * Math.sin(angle);
+                const rotation = Math.abs(dx) > Math.abs(dy)
+                    ? (dx < 0 ? 90 : 270)
+                    : (dy < 0 ? 180 : 0);
+                const point = Grid.snapPos(centerX + dx - DESK_W / 2, centerY + dy - DESK_H / 2,
+                    rotation, DESK_W, DESK_H);
+                return { ...point, rotation };
             });
+
+            const boxes = positions.map(({ x, y, rotation }) => {
+                const b = Grid.visualBounds(DESK_W, DESK_H, rotation, Grid.getChairDepth());
+                return { left: x + b.left, top: y + b.top, right: x + b.right, bottom: y + b.bottom };
+            });
+            const overlaps = boxes.some((box, i) => boxes.slice(0, i).some(other =>
+                box.left < other.right && box.right > other.left &&
+                box.top < other.bottom && box.bottom > other.top
+            ));
+            if (!overlaps) return positions;
+            radius += CELL;
         }
-        return positions;
     }
 
     function generate(type, n, canvasW, canvasH, perGroup) {

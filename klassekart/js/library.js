@@ -5,14 +5,7 @@
     function pupils() { return App.getStudentList().map(s => ({ id: s.id, name: s.name })); }
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('btn-library-open').addEventListener('click', () => U.open({
-            kind: 'students', onChoose: async item => {
-                if (pupils().length && !await Vy.confirmAction('Byt elevlista med «' + item.name + '»? Pultar for elevar som ikkje er i den nye lista blir tekne bort. Du kan angre i Klassekart.', 'Hent elevliste', 'Hent lista')) return;
-                const state = Storage.captureState();
-                const byId = new Map(item.students.map(s => [s.id, s]));
-                state.students = item.students.map(s => ({ id: s.id, name: s.name, color: '#ffffff' }));
-                state.desks = state.desks.filter(d => byId.has(d.id)).map(d => Object.assign(d, { name: byId.get(d.id).name }));
-                Storage.restoreState(state); Vy.toast('Elevlista er henta');
-            }
+            kind: 'students', onChoose: item => App.replaceStudentList(item.name, item.students)
         }));
         document.getElementById('btn-library-save').addEventListener('click', () => U.editor({ kind: 'roster', name: 'Klassekart — elevliste', students: pupils(), groups: [] }));
         document.getElementById('btn-library-groups').addEventListener('click', () => {

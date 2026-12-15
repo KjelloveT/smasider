@@ -114,7 +114,7 @@
          grupper er stolpen fem skjermar lang, og då er han tilbake til
          problemet han skulle løyse. */
       boks.addEventListener('toggle', function () {
-        if (!boks.open) return;
+        if (!boks.open || $('sok').value.trim()) return;
         const andre = vert.querySelectorAll('.bl-gruppe[open]');
         Array.prototype.forEach.call(andre, function (a) {
           if (a !== boks) a.open = false;
@@ -146,7 +146,7 @@
         if (vis) treff++;
       });
       g.hidden = q && !treff;
-      if (q) g.open = true;
+      if (q) g.open = treff > 0;
     });
   }
 

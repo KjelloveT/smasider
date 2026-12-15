@@ -48,6 +48,29 @@
   ],
   "apps": [
     {
+      "id": "dagens-utfordring",
+      "name": "Dagens utfordring",
+      "href": "dagens-utfordring/index.html",
+      "cat": "klasseverktoy",
+      "btn": "Spel dagens runde",
+      "img": "_resources/vyrdepil-design/vyrde.png",
+      "audience": ["Mellomtrinn", "Ungdomstrinn"],
+      "desc": ["Seks steg med nye oppgåver frå Vyrdepil kvar dag. Løys dei på tid og finn nye spel å prøve."]
+    },
+    {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "href": "sudoku/index.html",
+      "cat": "matematikk_programmering",
+      "btn": "Løys ei oppgåve",
+      "img": "_resources/vyrdepil-design/logos/sudoku-mala.png",
+      "audience": ["Alle elevgrupper", "Lærarar"],
+      "desc": [
+        "Løys dagens sudoku, lær reglane eller lag ei ny oppgåve. Vel mellom mini-sudoku, klassisk sudoku og variantar som Mathdoku, Sum-sudoku og Samurai.",
+        "Set saman arbeidshefte med illustrerte reglar og fasit, eller last ned fleire brett som PNG-bilete i ei ZIP-fil."
+      ]
+    },
+    {
       "id": "ordvett",
       "name": "UvissaOrd",
       "href": "uvissaord/index.html",
@@ -373,6 +396,21 @@
       "desc": [
         "Spel inn ei heil liste med lydklipp på rad. Kvart klipp har sin eigen knapp, si eiga rettleiing og si eiga nedteljing, og verktøyet foreslår sjølv kvar lyden byrjar og sluttar. Blei klippet for langt, skjer du det til med to handtak — lyden blir aldri kasta, så du kan dra grensene ut att.",
         "Til slutt lastar du ned alt som éi zip-fil med éi mappe per bank, og rettleiingane ved sida av. Du kan lage dine eigne lister og ta vare på dei som filer. Ingenting blir lagra i nettlesaren, og lyden forlèt aldri maskina di."
+      ]
+    },
+    {
+      "id": "boksmakaren",
+      "name": "Boksmakaren",
+      "href": "boksmakaren/index.html",
+      "cat": "skaping_media",
+      "btn": "Opne →",
+      "img": "_resources/vyrdepil-design/vyrde.png",
+      "audience": [
+        "Ungdomstrinn",
+        "Lærar"
+      ],
+      "desc": [
+        "Lag ei fingerfuga boks, prøv lokk og mønster i 3D og last ned dei valde delane som PDF eller SVG."
       ]
     },
     {

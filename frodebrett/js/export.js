@@ -12,7 +12,7 @@
     json: {
       label: 'Om JSON-fila',
       title: 'Redigerbar JSON-fil',
-      text: 'Send JSON-fila til den du vil dele frøda med. Mottakaren vel «Opne JSON-fil» i Frødebrett og kan deretter redigere eller spele frøda.'
+      text: 'Send JSON-fila til den du vil dele frøda med. Mottakaren vel «Importer JSON» under «Eigne frøder» og kan deretter redigere eller spele frøda.'
     }
   };
   const page = new URL('../index.html', document.currentScript.src);
@@ -29,7 +29,7 @@
     template.innerHTML = await readText(page);
     const markup = template.content;
     const styleSources = [...markup.querySelectorAll('link[rel="stylesheet"]')].map(node => node.getAttribute('href'));
-    const scriptSources = ['vyrdepil-util.js', 'state.js', 'images.js', 'team-setup.js', 'board.js'].map(name =>
+    const scriptSources = ['vyrdepil-util.js', 'state.js', 'images.js', 'team-setup.js', 'hints.js', 'board.js'].map(name =>
       markup.querySelector('script[src*="' + name + '"]').getAttribute('src'));
     const [styles, scripts] = await Promise.all([
       Promise.all(styleSources.map(readText)),
@@ -55,11 +55,14 @@
     return { game: game.outerHTML, modals: setup.outerHTML + question.outerHTML + winner.outerHTML, css, scripts };
   }
 
-  function questionData(question) {
+  function questionData(question, final = false) {
     const data = {
       question: question.question || '',
       answer: question.answer || ''
     };
+    const { options, hint } = FB.Hints.parts(question, final);
+    if (hint) data[final ? 'questionHint' : 'hint'] = hint;
+    if (options) data.options = options;
     if (FB.Images.valid(question.image)) {
       data.image = question.image;
       data.imageAlt = question.imageAlt || '';
@@ -77,7 +80,7 @@
       }))
     }));
     const final = quiz.final && {
-      category: quiz.final.category, hint: quiz.final.hint || '', ...questionData(quiz.final)
+      category: quiz.final.category, hint: quiz.final.hint || '', ...questionData(quiz.final, true)
     };
     return JSON.stringify({ app: 'frodebrett', version: 1, quiz: { title: quiz.title, categories, final } })
       .replace(/</g, '\\u003c');
@@ -88,7 +91,7 @@
       cachedAssets = null;
       throw error;
     });
-    const { game, modals, css, scripts } = await cachedAssets;
+    const [{ game, modals, css, scripts }, portableQuiz] = await Promise.all([cachedAssets, embedImages(quiz)]);
     const title = Vy.escapeHtml(quiz.title);
     const code = scripts.map(source => '<script>' + source.replace(/<\/script/gi, '<\\/script') + '</script>').join('\n');
 
@@ -117,7 +120,7 @@ ${game}
 <footer class="fb-export-credit"><small>Spelmotor frå Vyrdepil · CC BY-NC-SA 4.0</small></footer>
 </main>
 ${modals}
-<script id="frode-data" type="application/json">${packageData(quiz)}</script>
+<script id="frode-data" type="application/json">${packageData(portableQuiz)}</script>
 ${code}
 </body>
 </html>`;
@@ -141,14 +144,55 @@ ${code}
     }
   }
 
-  function downloadJson(quiz) {
-    Vy.downloadJson({ app: 'frodebrett', version: 1, quiz }, fileName(quiz, 'json'));
+  async function embedImages(quiz, photos = new Map()) {
+    async function embed(question) {
+      const path = question.image;
+      if (!FB.Images.isPublished(path)) return question;
+      if (!photos.has(path)) photos.set(path, FB.Images.embedPublished(path));
+      const { image, resized } = await photos.get(path);
+      const copy = { ...question, image };
+      if (resized && copy.imageCredit) copy.imageCredit = { ...copy.imageCredit, preserved: false };
+      return copy;
+    }
+
+    const categories = await Promise.all(quiz.categories.map(async category => ({
+      ...category, questions: await Promise.all(category.questions.map(embed))
+    })));
+    const final = quiz.final ? await embed(quiz.final) : quiz.final;
+    return { ...quiz, categories, final };
+  }
+
+  async function downloadJsonFile(data, name, button) {
+    button.disabled = true;
+    try {
+      if (data.quiz) {
+        data.quiz = await embedImages(data.quiz);
+      } else {
+        const photos = new Map();
+        const quizzes = [];
+        for (const quiz of data.quizzes) quizzes.push(await embedImages(quiz, photos));
+        data.quizzes = quizzes;
+      }
+      Vy.downloadJson(data, name);
+    } catch {
+      Vy.toast('Kunne ikkje lage JSON-fila. Prøv att når bileta er tilgjengelege.', { kind: 'warn' });
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function downloadJson(quiz, button) {
+    return downloadJsonFile({ app: 'frodebrett', version: 1, quiz }, fileName(quiz, 'json'), button);
+  }
+
+  function downloadCollection(data, button) {
+    return downloadJsonFile(data, 'frodebrett_alle.json', button);
   }
 
   function downloadTemplate() {
     const emptyCategory = () => ({
       name: '',
-      questions: FB.POINTS.map(points => ({ points, question: '', answer: '' }))
+      questions: FB.POINTS.map(points => ({ points, question: '', answer: '', options: [], hint: '' }))
     });
     Vy.downloadJson({
       app: 'frodebrett',
@@ -158,13 +202,14 @@ ${code}
         'Fyll ut tittel og 2–6 kategoriar med ulike namn. Kvar kategori skal ha seks spørsmål, eitt for kvar av poengverdiane 100, 200, 300, 400, 500 og 1000.',
         'Lat spørsmåla bli vanskelegare med poengverdien. Kvart spørsmål skal peike på eitt tydeleg fasitsvar utan å røpe det.',
         'Skriv fasitsvar på eitt eller to ord, eller eit tal med eventuell eining. Gje svar utan forklaringar.',
-        'Fyll ut finalen med kategori, valfritt hint, spørsmål og kort fasitsvar. Set final til null om brukaren vil spele utan finale.',
+        'Legg eventuelle svaralternativ i options: fire ulike strengar med fasiten éin gong. Skriv eventuelt eit eige teksthint i hint.',
+        'I finalen er hint ein leietråd før innsatsen. Bruk questionHint for valfri hinttekst til spørsmålet og options for svaralternativ. Set final til null om brukaren vil spele utan finale.',
         'Behald app, version og quiz samt feltnamna i malen. Fjern _instruksar. Lever berre gyldig JSON utan Markdown eller kodegjerde.'
       ],
       quiz: {
         title: '',
         categories: [emptyCategory(), emptyCategory()],
-        final: { category: '', hint: '', question: '', answer: '' }
+        final: { category: '', hint: '', question: '', answer: '', options: [], questionHint: '' }
       }
     }, 'frodebrett_tom_mal.json');
   }
@@ -187,9 +232,9 @@ ${code}
       const quiz = prepareQuiz();
       if (quiz) download(quiz, event.currentTarget);
     });
-    FB.el('btn-editor-export-json').addEventListener('click', () => {
+    FB.el('btn-editor-export-json').addEventListener('click', event => {
       const quiz = prepareQuiz();
-      if (quiz) downloadJson(quiz);
+      if (quiz) downloadJson(quiz, event.currentTarget);
     });
   }
 
@@ -207,5 +252,5 @@ ${code}
     Vy.bindOverlayClose(dialog);
   }
 
-  FB.Export = { download, downloadJson, downloadTemplate, withHelp, bindEditor, bindHelp };
+  FB.Export = { download, downloadJson, downloadCollection, downloadTemplate, withHelp, bindEditor, bindHelp };
 })(window);

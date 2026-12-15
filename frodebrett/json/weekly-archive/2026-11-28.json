@@ -1,0 +1,853 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "edition": "2026-11-28",
+    "from": "2026-11-21",
+    "through": "2026-11-27"
+  },
+  "quiz": {
+    "title": "Vekas nyheitsfrøde · 21.–27. nov. 2026",
+    "categories": [
+      {
+        "name": "I Noreg",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Dei fire partia som vart einige om eit budsjettframlegg, ville gjere ei vanleg billettordning på buss og tog billegare. Kva slags billett ville dei gjere billegare?",
+            "answer": "Månadskort",
+            "options": [
+              "Dagskort",
+              "Vekekort",
+              "Månadskort",
+              "Enkeltbillett"
+            ],
+            "image": "json/weekly-media/99cbcdd5bbdbd792fc642109.jpg",
+            "imageAlt": "Fire politikarar står ved kvar sin talarstol under budsjettframlegginga.",
+            "imageCredit": {
+              "title": "Fire politikarar står ved kvar sin talarstol under budsjettframlegginga.",
+              "author": "Stian Lysberg Solum / NTB",
+              "publisher": "RingeriksAvisa",
+              "source": "https://ringeriksporten.no/politikk-1/64925-rodgronn-budsjettavtale-nasjonalt-manedskort-billigere-diesel-og-tannhelsereform",
+              "license": "Pressefoto",
+              "imageUrl": "https://ringeriksporten.no/images/2026/budsjettkameratene.jpg"
+            },
+            "source": {
+              "title": "Rødgrønn budsjettavtale: Nasjonalt månedskort, billigere diesel og tannhelsereform",
+              "publisher": "RingeriksAvisa / NTB",
+              "url": "https://ringeriksporten.no/politikk-1/64925-rodgronn-budsjettavtale-nasjonalt-manedskort-billigere-diesel-og-tannhelsereform",
+              "published": "2026-11-25",
+              "story": "statsbudsjett-avtale",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva for ei butikkjede kalla tilbake fleire variantar av energidrikken Monster denne veka?",
+            "answer": "Normal",
+            "options": [
+              "Rusta",
+              "Jula",
+              "Normal",
+              "Europris"
+            ],
+            "image": "json/weekly-media/0df2786503b3348e62db2dd1.jpg",
+            "imageAlt": "Ein kvit boks av energidrikken som er omtalt i tilbakekallingsvarselet.",
+            "imageCredit": {
+              "title": "Ein kvit boks av energidrikken som er omtalt i tilbakekallingsvarselet.",
+              "author": "Produktfoto i tilbakekallingsvarselet",
+              "publisher": "Mattilsynet",
+              "source": "https://www.mattilsynet.no/tilbakekallinger/tilbakekalling-av-monster-energy-utvides-normal-tilbakekaller-seks-varianter",
+              "license": "Produktfoto",
+              "imageUrl": "https://mattilsynet-xp7prod.enonic.cloud/_/image/7fe353d6-fc08-42db-b2bd-3dc4ab6e8ef8:13bbe6382da08718e8e844ed65cb97aa910b9bd9/width-768/Monster%20Ultra%20White.png"
+            },
+            "source": {
+              "title": "Normal tilbakekaller seks varianter av Monster i Norge",
+              "publisher": "Amoledo Norge",
+              "url": "https://amoledo.com/nb/news/96595-2392-normal-tilbakekaller-seks-varianter-av-monster-i-norge",
+              "published": "2026-11-27",
+              "story": "monster-tilbakekalling",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kven møtte dei norske handballkvinnene i Stjørdalshallen som ein av dei siste testane før EM?",
+            "answer": "Færøyane",
+            "options": [
+              "Island",
+              "Danmark",
+              "Færøyane",
+              "Sverige"
+            ],
+            "source": {
+              "title": "Norge kjørte over Færøyene – vant 41-23 i EM-oppkjøringen",
+              "publisher": "NTB / Radio Haugaland",
+              "url": "https://radioh.no/norge-kjorte-over-faeroyene-vant-41-23-i-em-oppkjoringen/",
+              "published": "2026-11-26",
+              "story": "handball-norge-faeroyene",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva for ein norsk by planlegg ein ny togstasjon med 780 sykkelplassar?",
+            "answer": "Moss",
+            "options": [
+              "Moss",
+              "Drammen",
+              "Fredrikstad",
+              "Ski"
+            ],
+            "source": {
+              "title": "Ny togstasjon i Moss: 780 sykkelplasser – ingen parkeringsplass",
+              "publisher": "Teknisk Ukeblad / NTB",
+              "url": "https://beta.tu.no/samferdsel/ny-togstasjon-i-moss-780-sykkelplasser-ingen-parkeringsplass/7189342",
+              "published": "2026-11-27",
+              "story": "moss-togstasjon",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kva for ei innloggingsteneste vart ustabil saman med MinID måndag ettermiddag?",
+            "answer": "ID-porten",
+            "options": [
+              "Buypass",
+              "Feide",
+              "ID-porten",
+              "BankID"
+            ],
+            "image": "json/weekly-media/e1f7f844a08d2fb1967e5be0.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. Backlit keyboard",
+            "imageCredit": {
+              "title": "Backlit keyboard.jpg",
+              "author": "Colin",
+              "source": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "illustration": true
+            },
+            "source": {
+              "title": "Nytt dataangrep mot ID-porten – tilbake i normal drift",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/Pv9J00/nytt-dataangrep-mot-id-porten-ustabilitet-i-tjenesten",
+              "published": "2026-11-23",
+              "story": "id-porten-dataangrep",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva for ein bank måtte sende betalingar på nytt etter at fleire kundar mangla løna på konto denne veka?",
+            "answer": "Nordea",
+            "options": [
+              "Danske Bank",
+              "SpareBank 1",
+              "DNB",
+              "Nordea"
+            ],
+            "source": {
+              "title": "Betalingstrøbbel hos Nordea – flere har ikke fått lønn",
+              "publisher": "Radio Haugaland / NTB",
+              "url": "https://radioh.no/betalingstrobbel-hos-nordea-flere-har-ikke-fatt-lonn/",
+              "published": "2026-11-25",
+              "story": "nordea-betalingsfeil",
+              "importance": "major"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ute i verda",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kva for eit land gjorde det lettare denne veka for elevar som kjem heim frå utlandet, å skrive seg inn på skulen?",
+            "answer": "Syria",
+            "options": [
+              "Irak",
+              "Libanon",
+              "Syria",
+              "Jordan"
+            ],
+            "source": {
+              "title": "Syria's Ministry of Education issues new measures easing school registration for students arriving from abroad",
+              "publisher": "Kashaf",
+              "url": "https://kashaffacts.com/en/factcheck/education-expat-students-en-2026-11-24/",
+              "published": "2026-11-24",
+              "story": "syria-skule-retur",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva for eit land diskuterte EU-leiarane å gje eit nytt lån til på toppmøtet denne veka?",
+            "answer": "Ukraina",
+            "options": [
+              "Moldova",
+              "Ukraina",
+              "Georgia",
+              "Serbia"
+            ],
+            "image": "json/weekly-media/6b9a3013f13e694ca0fc2141.jpg",
+            "imageAlt": "Emmanuel Macron helsar på Friedrich Merz før EU-møtet i Brussel.",
+            "imageCredit": {
+              "title": "Emmanuel Macron helsar på Friedrich Merz før EU-møtet i Brussel.",
+              "author": "Nicolas Tucat / AFP",
+              "publisher": "Al Jazeera",
+              "source": "https://www.aljazeera.com/amp/economy/2026/11/26/eu-leaders-struggle-to-agree-on-long-term-budget-more-money-for-ukraine",
+              "license": "Pressefoto",
+              "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/11/AFP__20261126__D8NR9MQ__v1__HighRes__BelgiumEuCouncilSummit-1795708617.jpg?resize=770%2C513&quality=80"
+            },
+            "source": {
+              "title": "EU leaders struggle to agree on long-term budget, $49bn Ukraine loan",
+              "publisher": "Al Jazeera",
+              "url": "https://www.aljazeera.com/amp/economy/2026/11/26/eu-leaders-struggle-to-agree-on-long-term-budget-more-money-for-ukraine",
+              "published": "2026-11-26",
+              "story": "eu-toppmote-budsjett",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kven møtte Donald Trump denne veka for å snakke om ei fredeleg løysing i Ukraina, før han bad Russland trekkje tilbake styrkar i Europa?",
+            "answer": "Mark Rutte",
+            "options": [
+              "Emmanuel Macron",
+              "Mark Rutte",
+              "Keir Starmer",
+              "Volodymyr Zelenskyj"
+            ],
+            "source": {
+              "title": "Trump Urges Putin to ‘Pull Back’ Military Aggression in Europe",
+              "publisher": "TIME",
+              "url": "https://time.com/article/2026/11/26/trump-warns-putin-russia-to-pull-back-military-aggression-europe-ukraine-war/",
+              "published": "2026-11-26",
+              "story": "ukraina-fredssamtalar",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva for ein flyprodusent skulle den franske presidenten etter planen besøkje i samband med Choose France-møtet denne veka?",
+            "answer": "Airbus",
+            "options": [
+              "Dassault",
+              "Boeing",
+              "Embraer",
+              "Airbus"
+            ],
+            "source": {
+              "title": "Macron's Choose France summit, focused entirely on French companies, comes amid gloomy outlook",
+              "publisher": "Le Monde",
+              "url": "https://www.lemonde.fr/en/economy/article/2026/11/23/macron-s-choose-france-summit-focused-entirely-on-french-companies-comes-amid-gloomy-outlook_6787189_19.html",
+              "published": "2026-11-23",
+              "story": "choose-france",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Korleis kan elevar utan skulepapir bli tekne inn på skulen etter dei nye reglane i Syria?",
+            "answer": "Vurderingstest",
+            "options": [
+              "Prøveveke",
+              "Foreldresamtale",
+              "Vurderingstest",
+              "Tilrådingsbrev"
+            ],
+            "image": "json/weekly-media/df8fdd02b6ac1ec9c7a86fd6.jpg",
+            "imageAlt": "Inngangen til bygget til utdanningsdepartementet i Syria.",
+            "imageCredit": {
+              "title": "Inngangen til bygget til utdanningsdepartementet i Syria.",
+              "author": "Fotograf ikkje oppgitt",
+              "publisher": "Kashaf",
+              "source": "https://kashaffacts.com/en/factcheck/education-expat-students-en-2026-11-24/",
+              "license": "Pressefoto",
+              "imageUrl": "https://kashaffacts.com/wp-content/uploads/2026/11/education-expat-students-card-2026-11-24.webp"
+            },
+            "source": {
+              "title": "Syria's Ministry of Education issues new measures easing school registration for students arriving from abroad",
+              "publisher": "Kashaf",
+              "url": "https://kashaffacts.com/en/factcheck/education-expat-students-en-2026-11-24/",
+              "published": "2026-11-24",
+              "story": "syria-skule-retur",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva for budsjettperiode diskuterte EU-leiarane på det ekstraordinære toppmøtet denne veka?",
+            "answer": "2028–2034",
+            "options": [
+              "2028–2034",
+              "2030–2036",
+              "2029–2035",
+              "2027–2033"
+            ],
+            "image": "json/weekly-media/03488fefcf517f0ef960fd82.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. European Union Flags 2",
+            "imageCredit": {
+              "title": "European Union Flags 2.jpg",
+              "author": "Thijs ter Haar",
+              "source": "https://commons.wikimedia.org/wiki/File:European_Union_Flags_2.jpg",
+              "license": "CC BY 2.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+              "illustration": true
+            },
+            "source": {
+              "title": "EU leaders struggle to agree on long-term budget, $49bn Ukraine loan",
+              "publisher": "Al Jazeera",
+              "url": "https://www.aljazeera.com/amp/economy/2026/11/26/eu-leaders-struggle-to-agree-on-long-term-budget-more-money-for-ukraine",
+              "published": "2026-11-26",
+              "story": "eu-toppmote-budsjett",
+              "importance": "major"
+            }
+          }
+        ]
+      },
+      {
+        "name": "På bana og i løypa",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kven vann herrane sitt opningsrenn i verdscupen i langrenn i Ruka?",
+            "answer": "Nyenget",
+            "options": [
+              "Nyenget",
+              "Ree",
+              "Klæbo",
+              "Iversen"
+            ],
+            "image": "json/weekly-media/158ee5cea70cde1af875aa1b.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. Ski trails",
+            "imageCredit": {
+              "title": "Ski trails.jpg",
+              "author": "( Petey21 )",
+              "source": "https://commons.wikimedia.org/wiki/File:Ski_trails.jpg",
+              "license": "Public Domain",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "illustration": true
+            },
+            "source": {
+              "title": "Nyenget vant i Ruka – seksdobbelt norsk i teten",
+              "publisher": "Radio Haugaland / NTB",
+              "url": "https://radioh.no/nyenget-vant-i-ruka-seksdobbelt-norsk-i-teten/",
+              "published": "2026-11-27",
+              "story": "ruka-nyenget",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kva lag vann eliteseriekampen på Ekeberg etter at det vart problem med ljoset?",
+            "answer": "Brann",
+            "options": [
+              "Brann",
+              "Vålerenga",
+              "Viking",
+              "KFUM"
+            ],
+            "image": "json/weekly-media/4c5ac0fc344c09fd0192ed9b.jpg",
+            "imageAlt": "Flaumlysa lyser over banen på Ekeberg om kvelden.",
+            "imageCredit": {
+              "title": "Flaumlysa lyser over banen på Ekeberg om kvelden.",
+              "author": "Annika Byrde / NTB",
+              "publisher": "KFUM Oslo",
+              "source": "https://www.kaaffa.no/nyheter/da-lyset-kom-ble-det-meste-morkt",
+              "license": "Pressefoto",
+              "imageUrl": "https://www.kaaffa.no/nyheter/da-lyset-kom-ble-det-meste-morkt/_/image/f6546320-e009-473a-968c-e42bc1a5f4b7:b05975823ac0b6bb428660d11bdbb7d3b9cd13f6/width-1100/NTB_A_wf-LWicF4.jpg"
+            },
+            "source": {
+              "title": "Da lyset kom, ble det meste mørkt",
+              "publisher": "KFUM Oslo",
+              "url": "https://www.kaaffa.no/nyheter/da-lyset-kom-ble-det-meste-morkt",
+              "published": "2026-11-22",
+              "story": "kfum-brann-kamp",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kva vart sluttresultatet då Noreg slo Færøyane i oppkøyringa til handball-EM?",
+            "answer": "41–23",
+            "options": [
+              "41–25",
+              "39–23",
+              "41–23",
+              "38–24"
+            ],
+            "image": "json/weekly-media/6c36a43193c6222a633e1cbd.jpg",
+            "imageAlt": "Ein norsk handballspelar joggar på banen i Stjørdalshallen.",
+            "imageCredit": {
+              "title": "Ein norsk handballspelar joggar på banen i Stjørdalshallen.",
+              "author": "NTB",
+              "publisher": "Radio Haugaland",
+              "source": "https://radioh.no/norge-kjorte-over-faeroyene-vant-41-23-i-em-oppkjoringen/",
+              "license": "Pressefoto",
+              "imageUrl": "https://radioh.no/wp-content/uploads/2026/11/ntb-1299276-jjYmbSCt8-925-925x600.jpg"
+            },
+            "source": {
+              "title": "Norge kjørte over Færøyene – vant 41-23 i EM-oppkjøringen",
+              "publisher": "NTB / Radio Haugaland",
+              "url": "https://radioh.no/norge-kjorte-over-faeroyene-vant-41-23-i-em-oppkjoringen/",
+              "published": "2026-11-26",
+              "story": "handball-norge-faeroyene",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva for eit dansk lag slo Brann på bortebane i konferanseligaen denne veka?",
+            "answer": "AGF",
+            "options": [
+              "Midtjylland",
+              "FC København",
+              "AGF",
+              "Brøndby"
+            ],
+            "source": {
+              "title": "AGF lever i Conference League, efter 1-4-sejr over Brann",
+              "publisher": "FanAGF.dk",
+              "url": "https://fansagf.dk/agf-lever-i-conference-league-efter-1-4-sejr-i-bergen/",
+              "published": "2026-11-26",
+              "story": "brann-agf-konferanseliga",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kor mange av dei fremste plassane i opningsrennet i Ruka tok norske løparar før den fyrste utanlandske løparen på resultatlista?",
+            "answer": "6",
+            "options": [
+              "7",
+              "5",
+              "4",
+              "6"
+            ],
+            "image": "json/weekly-media/af6ba0cc6b705fa343d41060.jpg",
+            "imageAlt": "Martin Løwstrøm Nyenget går på ski under tikilometeren i Ruka.",
+            "imageCredit": {
+              "title": "Martin Løwstrøm Nyenget går på ski under tikilometeren i Ruka.",
+              "author": "Geir Olsen / NTB",
+              "publisher": "Radio Haugaland / NTB",
+              "source": "https://radioh.no/nyenget-vant-i-ruka-seksdobbelt-norsk-i-teten/",
+              "imageUrl": "https://radioh.no/wp-content/uploads/2026/11/ntb-1299488-VH6qiDhgD4-925-925x600.jpg",
+              "license": "Pressefoto",
+              "preserved": true
+            },
+            "source": {
+              "title": "Nyenget vant i Ruka – seksdobbelt norsk i teten",
+              "publisher": "Radio Haugaland / NTB",
+              "url": "https://radioh.no/nyenget-vant-i-ruka-seksdobbelt-norsk-i-teten/",
+              "published": "2026-11-27",
+              "story": "ruka-nyenget",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kven skåra det einaste målet til Brann i konferanseligakampen mot AGF?",
+            "answer": "Niklas Castro",
+            "options": [
+              "Noah Holm",
+              "Niklas Castro",
+              "Aune Heggebø",
+              "Ole Didrik Blomberg"
+            ],
+            "image": "json/weekly-media/75316d782466a7a50fa9f549.png",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. Goal area and penalty area",
+            "imageCredit": {
+              "title": "Goal area and penalty area.png",
+              "author": "Grover cleveland",
+              "source": "https://commons.wikimedia.org/wiki/File:Goal_area_and_penalty_area.png",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "illustration": true
+            },
+            "source": {
+              "title": "AGF lever i Conference League, efter 1-4-sejr over Brann",
+              "publisher": "FanAGF.dk",
+              "url": "https://fansagf.dk/agf-lever-i-conference-league-efter-1-4-sejr-i-bergen/",
+              "published": "2026-11-26",
+              "story": "brann-agf-konferanseliga",
+              "importance": "major"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Klima, natur og romfart",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kva heiter romfartøyet som sende dei nye nærbileta av asteroidane Didymos og Dimorphos?",
+            "answer": "Hera",
+            "options": [
+              "Dawn",
+              "Hera",
+              "DART",
+              "Rosetta"
+            ],
+            "image": "json/weekly-media/9f8e4b1feea2c9fe899faa49.jpg",
+            "imageAlt": "Den vesle asteroiden Dimorphos kastar skugge på den større Didymos.",
+            "imageCredit": {
+              "title": "Den vesle asteroiden Dimorphos kastar skugge på den større Didymos.",
+              "author": "ESA",
+              "publisher": "The Planetary Society",
+              "source": "https://www.planetary.org/articles/heras-first-close-up-images-of-didymos-and-dimorphos",
+              "license": "Pressefoto",
+              "imageUrl": "https://planetary.s3.amazonaws.com/web/assets/pictures/_360x417_crop_center-center_line/dimorphos-eclipsing-didymos.jpeg"
+            },
+            "source": {
+              "title": "Hera's first close-up images of Didymos and Dimorphos",
+              "publisher": "The Planetary Society",
+              "url": "https://www.planetary.org/articles/heras-first-close-up-images-of-didymos-and-dimorphos",
+              "published": "2026-11-25",
+              "story": "hera-asteroidebilete",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Kvar viste satellittmålingar som vart omtalte fredag, at det hadde vore rekordlite havis i oktober?",
+            "answer": "Antarktis",
+            "options": [
+              "Austersjøen",
+              "Antarktis",
+              "Arktis",
+              "Beringhavet"
+            ],
+            "image": "json/weekly-media/456c94788bbb847c4148dbf6.jpg",
+            "imageAlt": "Flak av havis med mørke sprekker mellom seg, sett ovanfrå.",
+            "imageCredit": {
+              "title": "Flak av havis med mørke sprekker mellom seg, sett ovanfrå.",
+              "author": "Wendy Pyper",
+              "publisher": "Australian Antarctic Program",
+              "source": "https://www.antarctica.gov.au/news/2026/antarctic-sea-ice-extent-hits-new-october-low/",
+              "license": "Pressefoto",
+              "imageUrl": "https://www.antarctica.gov.au/site/assets/files/131947/ice_2_wendy_pyper.1920x768.jpg"
+            },
+            "source": {
+              "title": "Antarctic sea ice extent hits new low",
+              "publisher": "Australian Antarctic Program",
+              "url": "https://www.antarctica.gov.au/news/2026/antarctic-sea-ice-extent-hits-new-october-low/",
+              "published": "2026-11-27",
+              "story": "antarktis-havis",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kor mange dagar på rad låg temperaturen på jorda meir enn to grader over nivået før industrialiseringa, ifølgje målingane som vart omtalte denne veka?",
+            "answer": "6 dagar",
+            "options": [
+              "6 dagar",
+              "5 dagar",
+              "4 dagar",
+              "7 dagar"
+            ],
+            "image": "json/weekly-media/43abaff95a222092a38c871b.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Wikimedia Commons. 2024-04-26 14 45 25 A Minimum Thermometer within a Cotton Region Shelter at the weather station at the Rutgers Gardens in North Brunswick Township, Middlesex County, New Jersey",
+            "imageCredit": {
+              "title": "2024-04-26 14 45 25 A Minimum Thermometer within a Cotton Region Shelter at the weather station at the Rutgers Gardens in North Brunswick Township, Middlesex County, New Jersey.jpg",
+              "author": "Famartin",
+              "source": "https://commons.wikimedia.org/wiki/File:2024-04-26_14_45_25_A_Minimum_Thermometer_within_a_Cotton_Region_Shelter_at_the_weather_station_at_the_Rutgers_Gardens_in_North_Brunswick_Township,_Middlesex_County,_New_Jersey.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "illustration": true
+            },
+            "source": {
+              "title": "World has six consecutive days 2C above preindustrial levels for first time",
+              "publisher": "The Guardian",
+              "url": "https://www.theguardian.com/environment/2026/nov/25/world-six-consecutive-days-2c-above-preindustrial-levels-first-time",
+              "published": "2026-11-25",
+              "story": "global-varmerekke",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "På klimatoppmøtet COP31 støtta over 75 land eit frivillig mål om å bruke meir av kva?",
+            "answer": "Elektrisitet",
+            "options": [
+              "Hydrogen",
+              "Biogass",
+              "Naturgass",
+              "Elektrisitet"
+            ],
+            "image": "json/weekly-media/72d572ceef2e480008bf738e.jpg",
+            "imageAlt": "Deltakarar snakkar saman ved eit FN-flagg på klimatoppmøtet.",
+            "imageCredit": {
+              "title": "Deltakarar snakkar saman ved eit FN-flagg på klimatoppmøtet.",
+              "author": "Kiara Worth / UN Climate Change",
+              "publisher": "Living on Earth",
+              "source": "https://www.loe.org/shows/segments.html?programID=26-P13-00048&segmentID=1",
+              "license": "CC BY-NC-SA 4.0",
+              "imageUrl": "https://www.loe.org/content/2026-11-27/ALDEN_peopletalking.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+            },
+            "source": {
+              "title": "The Six Biggest Takeaways From COP31, Which Ended Without an Agreement After Talks Broke Down",
+              "publisher": "Smithsonian Magazine",
+              "url": "https://www.smithsonianmag.com/science-nature/the-six-biggest-takeaways-from-cop31-which-ended-without-an-agreement-after-talks-broke-down-180989933/",
+              "published": "2026-11-24",
+              "story": "klimatoppmote-cop31",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kva for eit romfartøy laga krateret på Dimorphos som forskarane no har fått nærbilete av?",
+            "answer": "DART",
+            "options": [
+              "Dawn",
+              "Hayabusa2",
+              "DART",
+              "Rosetta"
+            ],
+            "image": "json/weekly-media/33b81ea966bb4165ebfeef50.jpg",
+            "imageAlt": "Eit nærbilde av ein steinete asteroide med mørk bakgrunn.",
+            "imageCredit": {
+              "title": "Eit nærbilde av ein steinete asteroide med mørk bakgrunn.",
+              "author": "ESA",
+              "publisher": "The Planetary Society",
+              "source": "https://www.planetary.org/articles/heras-first-close-up-images-of-didymos-and-dimorphos",
+              "license": "Pressefoto",
+              "imageUrl": "https://planetary.s3.amazonaws.com/web/assets/pictures/_1200x630_crop_center-center_82_none/didymos-and-dimorphos-with-crater.jpeg?mtime=1795631921"
+            },
+            "source": {
+              "title": "Hera's first close-up images of Didymos and Dimorphos",
+              "publisher": "The Planetary Society",
+              "url": "https://www.planetary.org/articles/heras-first-close-up-images-of-didymos-and-dimorphos",
+              "published": "2026-11-25",
+              "story": "hera-asteroidebilete",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Om lag kor mykje mindre enn vanleg var isdekket rundt Antarktis midt i oktober, ifølgje tala som kom denne veka?",
+            "answer": "12 prosent",
+            "options": [
+              "12 prosent",
+              "8 prosent",
+              "20 prosent",
+              "16 prosent"
+            ],
+            "image": "json/weekly-media/eb65ffc924a0c9450c5a8c97.jpg",
+            "imageAlt": "Keisarpingvinar står på havisen framfor ein isvegg.",
+            "imageCredit": {
+              "title": "Keisarpingvinar står på havisen framfor ein isvegg.",
+              "author": "Mark Baker",
+              "publisher": "Australian Antarctic Program",
+              "source": "https://www.antarctica.gov.au/news/2026/antarctic-sea-ice-extent-hits-new-october-low/",
+              "license": "Pressefoto",
+              "imageUrl": "https://www.antarctica.gov.au/site/assets/files/131947/emperor_penguins_mark_baker.800x450.jpeg"
+            },
+            "source": {
+              "title": "Antarctic sea ice extent hits new low",
+              "publisher": "Australian Antarctic Program",
+              "url": "https://www.antarctica.gov.au/news/2026/antarctic-sea-ice-extent-hits-new-october-low/",
+              "published": "2026-11-27",
+              "story": "antarktis-havis",
+              "importance": "major"
+            }
+          }
+        ]
+      },
+      {
+        "name": "snodige nyheiter",
+        "questions": [
+          {
+            "points": 100,
+            "question": "Kor lenge måtte laga vente på kampstart då flaumljoset svikta før eliteseriekampen mellom KFUM og Brann?",
+            "answer": "2 timar",
+            "options": [
+              "1 time",
+              "2 timar",
+              "3 timar",
+              "4 timar"
+            ],
+            "image": "json/weekly-media/158722599febe2b9b2c3511e.jpg",
+            "imageAlt": "Fotballspelarar framfor mål under kampen på Ekeberg.",
+            "imageCredit": {
+              "title": "Fotballspelarar framfor mål under kampen på Ekeberg.",
+              "author": "Annika Byrde / NTB",
+              "publisher": "KFUM Oslo",
+              "source": "https://www.kaaffa.no/nyheter/da-lyset-kom-ble-det-meste-morkt",
+              "license": "Pressefoto",
+              "imageUrl": "https://www.kaaffa.no/nyheter/da-lyset-kom-ble-det-meste-morkt/_/image/40c38349-3c1e-4845-9be7-f6db20580388:db280edaa5c93d4172cb8250925e86c7f445abe3/width-1100/NTB_G28BdNY4q6c.jpg"
+            },
+            "source": {
+              "title": "Da lyset kom, ble det meste mørkt",
+              "publisher": "KFUM Oslo",
+              "url": "https://www.kaaffa.no/nyheter/da-lyset-kom-ble-det-meste-morkt",
+              "published": "2026-11-22",
+              "story": "kfum-brann-kamp",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 200,
+            "question": "Den planlagde stasjonen i Moss får hundrevis av sykkelplassar. Kva for køyretøy får ingen nye ordinære parkeringsplassar ved stasjonen?",
+            "answer": "Bilar",
+            "options": [
+              "Elsparkesyklar",
+              "Bussar",
+              "Bilar",
+              "Motorsyklar"
+            ],
+            "image": "json/weekly-media/4d1ee99fc42fd49ae360b31b.jpg",
+            "imageAlt": "Spor og byggearbeid langs hamna i Moss sett ovanfrå.",
+            "imageCredit": {
+              "title": "Spor og byggearbeid langs hamna i Moss sett ovanfrå.",
+              "author": "Arash A. Nejad",
+              "publisher": "Teknisk Ukeblad",
+              "source": "https://beta.tu.no/samferdsel/milliardstrid-om-moss-utbyggingen-skal-opp-i-lagmannsretten/7146982",
+              "license": "Pressefoto",
+              "imageUrl": "https://image.tu.no/7147043.webp?imageId=7147043&x=0.00&y=0.00&cropw=100.00&croph=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=644&format=jpg"
+            },
+            "source": {
+              "title": "Ny togstasjon i Moss: 780 sykkelplasser – ingen parkeringsplass",
+              "publisher": "Teknisk Ukeblad / NTB",
+              "url": "https://beta.tu.no/samferdsel/ny-togstasjon-i-moss-780-sykkelplasser-ingen-parkeringsplass/7189342",
+              "published": "2026-11-27",
+              "story": "moss-togstasjon",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 300,
+            "question": "Kva slags produkt bad ei gruppe ekspertar Amazon og eBay om å stanse salet av før jul på grunn av uro for kunstig intelligens?",
+            "answer": "Leiker",
+            "options": [
+              "Høgtalarar",
+              "Nettbrett",
+              "Leiker",
+              "Smartklokker"
+            ],
+            "source": {
+              "title": "Retailers including Amazon urged to stop selling AI Christmas toys over safety concerns",
+              "publisher": "The Independent",
+              "url": "https://www.independent.co.uk/bulletin/news/ai-toys-retailers-ban-christmas-b3089922.html",
+              "published": "2026-11-23",
+              "story": "ki-leiker-nettbutikkar",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kor mange variantar av Monster vart kalla tilbake frå Normal denne veka?",
+            "answer": "6",
+            "options": [
+              "8",
+              "6",
+              "4",
+              "5"
+            ],
+            "image": "json/weekly-media/7ff28efb6a84cd8c57dec18d.jpg",
+            "imageAlt": "Ein fargerik boks av ein av energidrikkvariantane i tilbakekallingsvarselet.",
+            "imageCredit": {
+              "title": "Ein fargerik boks av ein av energidrikkvariantane i tilbakekallingsvarselet.",
+              "author": "Produktfoto i tilbakekallingsvarselet",
+              "publisher": "Mattilsynet",
+              "source": "https://www.mattilsynet.no/tilbakekallinger/tilbakekalling-av-monster-energy-utvides-normal-tilbakekaller-seks-varianter",
+              "license": "Produktfoto",
+              "imageUrl": "https://mattilsynet-xp7prod.enonic.cloud/_/image/c39a7405-7576-49b2-9837-66b5f62988b4:4ecb1d9f1c90621795537646adb088b8c129ca87/width-768/Mango%20Loco.jpg"
+            },
+            "source": {
+              "title": "Normal tilbakekaller seks varianter av Monster i Norge",
+              "publisher": "Amoledo Norge",
+              "url": "https://amoledo.com/nb/news/96595-2392-normal-tilbakekaller-seks-varianter-av-monster-i-norge",
+              "published": "2026-11-27",
+              "story": "monster-tilbakekalling",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 500,
+            "question": "Kvar enda ferda til kolibrien som forskarane følgde med ein liten sendar heilt frå Alabama?",
+            "answer": "Alaska",
+            "options": [
+              "California",
+              "Alaska",
+              "Washington",
+              "Oregon"
+            ],
+            "image": "json/weekly-media/ce99ee23df2cbf4e86cd1b7b.jpg",
+            "imageAlt": "To nærbilde av kolibriar med små sendarar festa på ryggen.",
+            "imageCredit": {
+              "title": "To nærbilde av kolibriar med små sendarar festa på ryggen.",
+              "author": "Emma M. Rhodes mfl. / Ecology and Evolution",
+              "publisher": "Phys.org",
+              "source": "https://phys.org/news/2026-11-tiny-tracker-reveals-longest-hummingbird.html",
+              "license": "CC BY 4.0",
+              "imageUrl": "https://scx1.b-cdn.net/csz/news/800a/2026/tiny-tracker-reveals-t.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "source": {
+              "title": "Tiny tracker reveals the longest ever recorded hummingbird migration",
+              "publisher": "Phys.org",
+              "url": "https://phys.org/news/2026-11-tiny-tracker-reveals-longest-hummingbird.html",
+              "published": "2026-11-24",
+              "story": "kolibri-langreise",
+              "importance": "minor"
+            }
+          },
+          {
+            "points": 1000,
+            "question": "Kva for ein av dei to nettbutikkane som fekk kravet om å stanse salet av KI-leiker, sa at han hadde fjerna dei aktuelle produkta medan han undersøkte saka?",
+            "answer": "Amazon",
+            "options": [
+              "Etsy",
+              "AliExpress",
+              "Amazon",
+              "eBay"
+            ],
+            "source": {
+              "title": "Retailers including Amazon urged to stop selling AI Christmas toys over safety concerns",
+              "publisher": "The Independent",
+              "url": "https://www.independent.co.uk/bulletin/news/ai-toys-retailers-ban-christmas-b3089922.html",
+              "published": "2026-11-23",
+              "story": "ki-leiker-nettbutikkar",
+              "importance": "major"
+            }
+          }
+        ]
+      }
+    ],
+    "final": {
+      "category": "Vekas klimatoppmøte",
+      "hint": "Forhandlingane gjekk på overtid.",
+      "question": "Kva vart utfallet for den samla klimaavtalen då FN-toppmøtet COP31 vart avslutta?",
+      "answer": "Inga semje",
+      "options": [
+        "Fleirtalsvedtak",
+        "Inga semje",
+        "Samrøystes vedtak",
+        "Utsett røysting"
+      ],
+      "source": {
+        "title": "Fossil Fuels Impasse at UN Climate Treaty",
+        "publisher": "Living on Earth",
+        "url": "https://www.loe.org/shows/segments.html?programID=26-P13-00048&segmentID=1",
+        "published": "2026-11-27",
+        "story": "cop31-klimatoppmote",
+        "importance": "major"
+      },
+      "image": "json/weekly-media/983f64f0b82c332f6b0471ad.jpg",
+      "imageAlt": "Delegatar med mikrofonar framfor seg ved forhandlingsbordet på COP31.",
+      "imageCredit": {
+        "title": "Delegatar med mikrofonar framfor seg ved forhandlingsbordet på COP31.",
+        "author": "Kiara Worth / UN Climate Change",
+        "publisher": "Living on Earth",
+        "source": "https://www.loe.org/shows/segments.html?programID=26-P13-00048&segmentID=1",
+        "license": "CC BY-NC-SA 4.0",
+        "imageUrl": "https://www.loe.org/content/2026-11-27/ALDEN_twodaysover.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    }
+  }
+}

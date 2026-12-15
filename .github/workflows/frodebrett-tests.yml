@@ -1,0 +1,27 @@
+name: Frødebrett · Testar for nyheitsfrøda
+
+on:
+  pull_request:
+    branches: [main, preview]
+    paths:
+      - '.github/frodebrett/**'
+      - '.github/workflows/frodebrett-weekly-news.yml'
+      - '.github/workflows/azure-static-web-apps-icy-water-0487ac303.yml'
+      - '.github/workflows/frodebrett-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-news-tests:
+    name: Test Frødebrett generator
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24'
+      - run: node --test .github/frodebrett/weekly-news.test.mjs

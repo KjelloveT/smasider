@@ -9,31 +9,36 @@
     <link rel="apple-touch-icon" href="/_resources/vyrde-ikon-180.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-/* dvh følgjer det synlege området — vh gjer det ikkje, og då blir spelet
-   kutta av URL-feltet på mobil. Fyrste linja er fallback for gamle nettlesarar. */
-body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;height:100dvh;overflow:hidden;font-family:'Segoe UI',system-ui,sans-serif;touch-action:manipulation;display:flex;flex-direction:column}
-.page-wrapper{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
-/* .main-content har inga eiga breidd-regel, og krympa til 0 som flex-element —
-   då fekk #gameWrapper (width:100%) òg breidda 0 og spelet vart usynleg. */
-/* align-self:stretch gjer høgda definitt, slik at max-height:100% på
-   #gameWrapper faktisk bit og spelet held seg innanfor skjermen. */
-.page-wrapper>.main-content{flex:1;min-width:0;min-height:0;align-self:stretch;display:flex;align-items:center;justify-content:center;container-type:size}
-/* cqh = den faktiske ledige høgda, slik at breidda krympar i staden for at
-   boksa blir klipt. Nettlesarar utan storleiks-container-queries forkastar
-   width-linja og fell tilbake på 90dvh-varianten over. */
-#gameWrapper{position:relative;width:100%;max-height:100%;max-width:min(1600px,calc(90vh * 16 / 9));max-width:min(1600px,calc(90dvh * 16 / 9));width:min(100%,calc(100cqh * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center}
-@media(max-width:768px){#gameWrapper{width:100%;width:min(100%,calc(100cqh * 16 / 9));max-width:100%;border-radius:0}}
-/* Låg, liggjande skjerm: gi spelflata all plassen som ramma elles brukar på luft. */
-@media(max-height:500px){.page-wrapper>.main-content{padding:6px 10px}}
-/* touch-action høyrer heime her, ikkje på <body data-vp-app="kludre_klodrian" data-vp-layout="canvas">: der blokkerte han rulling i
-   meny- og statistikkskjermane, som må kunne rullast på ein låg mobilskjerm. */
-#gameCanvas{display:block;image-rendering:pixelated;touch-action:none}
-/* "safe center" sentrerer når det er plass, men fell tilbake til start når
-   innhaldet er høgare enn flata. Med rein "center" hamnar toppen av kortet
-   utanfor og kan ikkje rullast fram. Nettlesarar utan støtte forkastar linja. */
-.screen{position:absolute;inset:0;z-index:10;display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);font-family:'Segoe UI',system-ui,sans-serif}
+.page-wrapper{width:100%}
+#gameWrapper{position:relative;width:min(100%,1200px);background:#000;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+#gameWrapper[data-screen="playing"]{
+  width:min(100%,1600px,calc(max(240px,100vh - 88px) * 16 / 9));
+  width:min(100%,1600px,calc(max(240px,100dvh - 88px) * 16 / 9));
+}
+body[data-vp-app="kludre_klodrian"][data-vp-game-active] .vp-migrated-intro{display:none!important}
+#gameCanvas{display:none;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+#gameWrapper[data-screen="playing"] #gameCanvas{display:block}
+.screen{display:none;justify-content:center;align-items:center;padding:12px}
+#gameWrapper[data-screen="menu"] #menuScreen,
+#gameWrapper[data-screen="gameover"] #statsScreen{display:flex}
+@media(max-height:640px),(max-width:640px){
+  body[data-vp-app="kludre_klodrian"] .vp-migrated-intro{display:none!important}
+}
+@media(max-width:640px){
+  body.vp-page.vp-migrated-page[data-vp-app="kludre_klodrian"] .page-wrapper{padding-inline:0}
+}
+@media(max-height:500px){
+  body[data-vp-app="kludre_klodrian"] .vp-header-row{min-height:0;padding-block:4px}
+  body[data-vp-app="kludre_klodrian"] .vp-brand img{width:34px;height:32px}
+  #gameWrapper .screen{padding:8px}
+  #gameWrapper .menu-card{padding:10px 16px}
+  #gameWrapper .menu-card .sub{margin-bottom:6px}
+  #gameWrapper .slbl{margin:4px 0}
+  #gameWrapper .sbtn{margin-top:4px}
+}
 #menuScreen{background:url('resources/background.jpg') center/cover no-repeat}
-#statsScreen{background:rgba(0,10,25,0.96);display:none}
+#statsScreen{background:rgba(0,10,25,0.96)}
 .menu-card{background:rgba(0,20,60,0.88);backdrop-filter:blur(12px);border:2px solid rgba(100,200,255,0.4);border-radius:20px;padding:24px 28px;max-width:400px;width:92%;color:#fff;text-align:center;animation:menuFadeIn 0.5s ease 1.5s both}
 @keyframes menuFadeIn{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
 .menu-card h1{font-size:clamp(1.4rem,4vw,2rem);color:#7ef7ff;text-shadow:0 0 20px rgba(100,200,255,.7);margin-bottom:2px}
@@ -62,18 +67,18 @@ body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;hei
 #btnPlayAgain{background:linear-gradient(135deg,#0099ff,#0044cc);color:#fff}
 #btnDownload{background:rgba(100,200,255,.12);border:2px solid rgba(100,200,255,.3)!important;color:#7ef7ff}
 #dpad{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:9}
-.dpbtn{width:60px;height:60px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28);border-radius:50%;color:#fff;font-size:1.6rem;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
-#rotateMsg{position:fixed;inset:0;z-index:100;background:#000d1e;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:1.1rem}
-#rotateMsg .ri{font-size:4rem;margin-bottom:14px;animation:spin90 2s ease-in-out infinite}
-@keyframes spin90{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#gameWrapper[data-screen="playing"][data-touch] #dpad{display:flex}
+#dpad .dpbtn{width:60px;height:60px;min-height:0;padding:0;background:rgba(0,20,60,.78);border:2px solid #9ad8ea;border-radius:50%;color:#fff;font-size:1.6rem;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+@media(orientation:portrait){
+  #dpad{position:static;transform:none;flex-direction:row;justify-content:center;padding:8px}
+}
 </style>
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
     </head>
 <body data-vp-app="kludre_klodrian" data-vp-layout="canvas">
 <div class="page-wrapper">
     <main class="main-content">
-<div id="rotateMsg" class="screen"><div class="ri">📱</div><p>Snu eininga di til <strong>liggjande</strong> format for å spele</p></div>
-<div id="gameWrapper">
+<div id="gameWrapper" data-screen="menu">
 <div id="menuScreen" class="screen">
   <div class="menu-card">
     <h1>🐡 Kludre Klodrian</h1> 
@@ -93,7 +98,7 @@ body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;hei
       <button class="obtn" data-op="×">×</button>
       <button class="obtn" data-op="÷">÷</button>
     </div>
-    <button class="sbtn" id="btnStart">Start spel 🌊</button>
+    <button class="sbtn" id="btnStart" disabled>Start spel 🌊</button>
   </div>
 </div>
 <div id="statsScreen" class="screen">
@@ -116,7 +121,7 @@ body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;hei
   </div>
 </div>
 <canvas id="gameCanvas"></canvas>
-<div id="dpad"><div class="dpbtn" id="dUp">▲</div><div class="dpbtn" id="dDown">▼</div></div>
+<div id="dpad"><button type="button" class="dpbtn" id="dUp" aria-label="Flytt opp">▲</button><button type="button" class="dpbtn" id="dDown" aria-label="Flytt ned">▼</button></div>
 </div>
 <script src="../js/vyrdepil-storage.js"></script>
 <script src="../js/vyrdepil-fullscreen.js"></script>
@@ -124,7 +129,7 @@ body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;hei
 // Migrate old localStorage keys to new structure
 VyrdepilStorage.migrateAll();
 
-// Fullskjerm-knapp på touch-einingar (spelet krev liggjande format).
+// Fullskjerm-knapp på touch-einingar.
 VyrdepilFullscreen.mount({ position: 'top-right' });
 
 // ── CONSTANTS ──────────────────────────────────────────────
@@ -167,8 +172,9 @@ const SAND_SPS=['terrain_sand_top_a','terrain_sand_top_b','terrain_sand_top_c','
 // ── IMAGES ─────────────────────────────────────────────────
 const ssImg=new Image(),spImg=new Image();
 let _loaded=0;
-ssImg.onload=spImg.onload=()=>{if(++_loaded>=2)initReady();};
-ssImg.onerror=spImg.onerror=()=>{if(++_loaded>=2)initReady();};
+ssImg.onload=spImg.onload=ssImg.onerror=spImg.onerror=()=>{
+  if(++_loaded===2)document.getElementById('btnStart').disabled=false;
+};
 ssImg.src='resources/spritesheet-double.png';
 spImg.src='resources/spritesheet_particles.png';
 
@@ -184,20 +190,17 @@ function drawSP(cx,name,dx,dy,dw,dh,a=1){
 
 // ── CANVAS ─────────────────────────────────────────────────
 const canvas=document.getElementById('gameCanvas');
+const gameWrapper=document.getElementById('gameWrapper');
+gameWrapper.toggleAttribute('data-touch',navigator.maxTouchPoints>0);
 const ctx=canvas.getContext('2d');
 canvas.width=W;canvas.height=H;
 
-function resize(){
-  const wr=document.getElementById('gameWrapper');
-  const sc=Math.min(wr.clientWidth/W,wr.clientHeight/H);
-  canvas.style.width=(W*sc)+'px';canvas.style.height=(H*sc)+'px';
-  const touch=navigator.maxTouchPoints>0,portrait=window.innerWidth<window.innerHeight;
-  document.getElementById('rotateMsg').style.display=(touch&&portrait&&window.innerWidth<700)?'flex':'none';
-  const dp=document.getElementById('dpad');
-  dp.style.display=(touch&&G.state==='playing'&&!portrait)?'flex':'none';
+function showScreen(state){
+  G.state=state;
+  gameWrapper.dataset.screen=state;
+  window.VyrdepilAppShell?.setGameActive(state==='playing');
+  gameWrapper.scrollIntoView({block:'nearest'});
 }
-window.addEventListener('resize',resize);
-window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 
 // ── HELPERS ────────────────────────────────────────────────
 function rI(lo,hi){return Math.floor(Math.random()*(hi-lo+1))+lo;}
@@ -264,10 +267,14 @@ canvas.addEventListener('touchend',e=>{
   if(Math.abs(dy)>22)moveLane(dy>0?1:-1);
   _ty=null;
 },{passive:true});
-document.getElementById('dUp').addEventListener('touchstart',e=>{e.preventDefault();moveLane(-1);},{passive:false});
-document.getElementById('dDown').addEventListener('touchstart',e=>{e.preventDefault();moveLane(1);},{passive:false});
-document.getElementById('dUp').addEventListener('mousedown',()=>moveLane(-1));
-document.getElementById('dDown').addEventListener('mousedown',()=>moveLane(1));
+for(const [id,delta] of [['dUp',-1],['dDown',1]]){
+  const button=document.getElementById(id);
+  button.addEventListener('touchstart',e=>{
+    e.preventDefault();
+    moveLane(delta);
+  },{passive:false});
+  button.addEventListener('click',()=>moveLane(delta));
+}
 function moveLane(d){const n=G.targetLane+d;if(n>=0&&n<LANE_COUNT)G.targetLane=n;}
 
 // ── SPAWN ──────────────────────────────────────────────────
@@ -304,7 +311,7 @@ function addFloat(x,y,txt,col){G.floats.push({x,y,txt,col,life:1});}
 // ── START GAME ─────────────────────────────────────────────
 function startGame(){
   const d=G.diff,ops=G.ops;
-  G.state='playing';G.score=0;G.timeLeft=GAME_SECS;
+  G.score=0;G.timeLeft=GAME_SECS;
   G.correct=0;G.wrong=0;G.combo=0;G.bestCombo=0;
   G.fastestMs=Infinity;G.qStartMs=performance.now();
   G.lane=1;G.targetLane=1;G.pY=laneY(1);
@@ -317,9 +324,7 @@ function startGame(){
   for(let i=0;i<3;i++)spawnDeco(true);
   G.curQ=genQ(G.diff,G.ops);
   spawnGates();
-  document.getElementById('menuScreen').style.display='none';
-  document.getElementById('statsScreen').style.display='none';
-  resize();
+  showScreen('playing');
   G.lastTs=performance.now();
   requestAnimationFrame(loop);
 }
@@ -593,7 +598,6 @@ function loop(ts){
 
 // ── END GAME ──────────────────────────────────────────────
 function endGame(){
-  G.state='gameover';
   const nr=G.score>G.hs;
   if(nr) G.hs=G.score;
   VyrdepilStorage.saveHighScore('kludre_klodrian',G.hs);
@@ -606,8 +610,7 @@ function endGame(){
   document.getElementById('sFastest').textContent=G.fastestMs<Infinity?(G.fastestMs/1000).toFixed(1)+'s':'–';
   document.getElementById('sHS').textContent=G.hs;
   document.getElementById('hsBadge').style.display=nr?'block':'none';
-  document.getElementById('statsScreen').style.display='flex';
-  document.getElementById('dpad').style.display='none';
+  showScreen('gameover');
 }
 
 // ── MENU HANDLERS ─────────────────────────────────────────
@@ -621,32 +624,20 @@ document.querySelectorAll('.obtn').forEach(b=>b.addEventListener('click',()=>{
   G.ops=act.length?act:['+'];
   if(!act.length)document.querySelector('.obtn[data-op="+"]').classList.add('active');
 }));
-function goHome(){
-  G.state='menu';
-  document.getElementById('menuScreen').style.display='flex';
-  document.getElementById('statsScreen').style.display='none';
-  document.getElementById('dpad').style.display='none';
-}
 canvas.addEventListener('click',e=>{
   if(G.state!=='playing')return;
   const r=canvas.getBoundingClientRect();
   const cx=(e.clientX-r.left)/r.width*W;
   const cy=(e.clientY-r.top)/r.height*H;
-  if(cx>=8&&cx<=70&&cy>=6&&cy<=34)goHome();
+  if(cx>=8&&cx<=70&&cy>=6&&cy<=34)showScreen('menu');
 });
 document.getElementById('btnStart').addEventListener('click',startGame);
-document.getElementById('btnPlayAgain').addEventListener('click',()=>{
-  document.getElementById('statsScreen').style.display='none';
-  document.getElementById('menuScreen').style.display='flex';
-  G.state='menu';
-});
+document.getElementById('btnPlayAgain').addEventListener('click',()=>showScreen('menu'));
 document.getElementById('btnDownload').addEventListener('click',()=>{
   const a=document.createElement('a');a.download='kludre-klodrian.png';a.href=canvas.toDataURL();a.click();
 });
 
 // ── BOOT ──────────────────────────────────────────────────
-function initReady(){resize();}
-resize();
 ctx.fillStyle='#001428';ctx.fillRect(0,0,W,H);
 </script>
     </main>

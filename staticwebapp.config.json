@@ -18,10 +18,17 @@
       "/ljodstigen/ropet/*",
       "/ljodstigen/figur/*",
       "/gdpr/data/*",
+      "/dagens-utfordring/data/*",
       "/seb-laerarens-verkty/standardmal.seb"
     ]
   },
   "routes": [
+    {
+      "route": "/dagens-utfordring/data/news.json",
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    },
     {
       "route": "/fotocolours/*",
       "serve": "/fotocolours/index.html"

@@ -422,8 +422,6 @@
         let timerStarted = false;
         let classroomTimerInterval = null;
         
-        const VOWELS = ['a', 'e', 'i', 'o', 'u', 'æ', 'ø', 'å'];
-        
         // Initialiser
         document.addEventListener('DOMContentLoaded', async () => {
             UI.init();
@@ -780,7 +778,7 @@
                 const tile = document.createElement('div');
                 tile.className = 'letter-tile';
                 tile.textContent = letter.toUpperCase();
-                tile.style.background = VOWELS.includes(letter) ? 'var(--accent-pink)' : 'var(--accent-blue)';
+                tile.style.background = Game.isVowel(letter) ? 'var(--accent-pink)' : 'var(--accent-blue)';
                 container.appendChild(tile);
             });
             

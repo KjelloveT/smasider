@@ -1,0 +1,119 @@
+{
+  "app": "dagens-utfordring",
+  "version": 1,
+  "week": "2026-12-14",
+  "questions": {
+    "2026-12-14": {
+      "question": "Kor mange parti stod bak budsjettsemja for 2027 som vart klar 7. desember?",
+      "answer": "Fem",
+      "options": [
+        "Fem",
+        "Tre",
+        "Fire",
+        "Seks"
+      ],
+      "source": {
+        "title": "Så ble MDG enige om statsbudsjettet",
+        "publisher": "VG",
+        "url": "https://www.vg.no/nyheter/i/qOAw4g/saa-ble-mdg-enige-om-statsbudsjettet",
+        "published": "2026-12-07"
+      }
+    },
+    "2026-12-15": {
+      "question": "Kven vart norsk toppskårar i sigeren mot Montenegro i handball-EM 10. desember?",
+      "answer": "Henny Reistad",
+      "options": [
+        "Henny Reistad",
+        "Nora Mørk",
+        "Kari Brattset Dale",
+        "Sanna Solberg-Isaksen"
+      ],
+      "source": {
+        "title": "Norge startet hovedrunden med seier over Montenegro",
+        "publisher": "Norges Håndballforbund",
+        "url": "https://www.handball.no/nyheter/2026/12/vant-over-montenegro-i-forste-kamp-i-hovedrunden/",
+        "published": "2026-12-10"
+      }
+    },
+    "2026-12-16": {
+      "question": "Kva gjer den nye blokka med sprø is i Minecraft-oppdateringa Deep Freeze når du står på henne?",
+      "answer": "Ho sprekk",
+      "options": [
+        "Ho sprekk",
+        "Ho gløder",
+        "Ho veks",
+        "Ho sprett"
+      ],
+      "source": {
+        "title": "Deep Freeze game drop now available for Minecraft",
+        "publisher": "Nintendo",
+        "url": "https://www.nintendo.com/en-gb/News/2026/December/Deep-Freeze-game-drop-now-available-for-Minecraft-on-Nintendo-Switch-and-Nintendo-Switch-2-3262581.html",
+        "published": "2026-12-09"
+      }
+    },
+    "2026-12-17": {
+      "question": "Kven tok imot kulturprisen på vegner av Side Brok i Ørsta rådhus?",
+      "answer": "Runar Gudnason",
+      "options": [
+        "Runar Gudnason",
+        "Bård Lødemel",
+        "Kjartan Lauritzen",
+        "Pål Tøien"
+      ],
+      "source": {
+        "title": "Heidra eldsjel, kultur og næringsliv i Ørsta",
+        "publisher": "Ørsta kommune",
+        "url": "https://www.orsta.kommune.no/fokusnyhet/heidra-eldsjel-kultur-og-naringsliv-i-orsta.206843.aspx",
+        "published": "2026-12-10"
+      }
+    },
+    "2026-12-18": {
+      "question": "Kva vart resultatet då Brann slo Braga og gjekk vidare i Conference League?",
+      "answer": "1–0",
+      "options": [
+        "1–0",
+        "2–0",
+        "2–1",
+        "3–1"
+      ],
+      "source": {
+        "title": "Videre i Europa etter seier mot portugisisk storlag",
+        "publisher": "SK Brann",
+        "url": "https://www.brann.no/nyheter/videre-i-europa-etter-seier-mot-portugisisk-storlag",
+        "published": "2026-12-10"
+      }
+    },
+    "2026-12-19": {
+      "question": "Kor mange episodar får VGTV-julespesialen «Ikke lov å le på julaften»?",
+      "answer": "Fire",
+      "options": [
+        "Fire",
+        "To",
+        "Seks",
+        "Åtte"
+      ],
+      "source": {
+        "title": "«Ikke lov å le på hytta» får julespesial",
+        "publisher": "VG / VGTV",
+        "url": "https://www.vg.no/rampelys/i/536dyK/ikke-lov-aa-le-paa-hytta-faar-julespesial",
+        "published": "2026-12-09"
+      }
+    },
+    "2026-12-20": {
+      "question": "I kva bygning vart Nobels fredspris delt ut i Oslo 10. desember 2026?",
+      "answer": "Oslo rådhus",
+      "options": [
+        "Oslo rådhus",
+        "Slottet",
+        "Operahuset",
+        "Stortinget"
+      ],
+      "source": {
+        "title": "The Nobel Peace Prize Ceremony 2026",
+        "publisher": "Det Norske Nobelinstitutt",
+        "url": "https://www.nobelpeaceprize.org/articles/the-nobel-peace-prize-ceremony-2025-1",
+        "published": "2026-12-10"
+      }
+    }
+  }
+}

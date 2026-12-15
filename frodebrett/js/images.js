@@ -4,8 +4,11 @@
   const FB = root.FB;
   let pending = 0;
   const Images = { busy: () => pending > 0 };
-  Images.valid = value => typeof value === 'string' && value.length <= 280000
+  const embeddedImage = value => typeof value === 'string' && value.length <= 280000
     && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+  Images.isPublished = value => typeof value === 'string'
+    && /^json\/(weekly-media|standard-media)\/[a-f0-9]{24}\.(jpg|png|webp)$/.test(value);
+  Images.valid = value => embeddedImage(value) || Images.isPublished(value);
 
   function creditLink(text, url) {
     const link = Vy.el('a', '', text);
@@ -18,9 +21,12 @@
   function renderCredit(note, question) {
     if (!note) return;
     const credit = question.imageCredit;
+    const isCommons = typeof credit?.source === 'string' && credit.source.startsWith('https://commons.wikimedia.org/wiki/File:');
+    const isPress = typeof credit?.publisher === 'string' && credit.publisher.trim() && typeof credit.source === 'string'
+      && credit.source.startsWith('https://');
     const visible = Images.valid(question.image) && typeof credit?.title === 'string'
       && typeof credit.author === 'string' && typeof credit.license === 'string'
-      && typeof credit.source === 'string' && credit.source.startsWith('https://commons.wikimedia.org/wiki/File:');
+      && (isCommons || isPress);
     note.replaceChildren();
     note.hidden = !visible;
     if (!visible) return;
@@ -29,7 +35,10 @@
       ? creditLink(credit.license, credit.licenseUrl)
       : credit.license;
     const changes = credit.cropped === true ? 'Forminska og skore til' : 'Forminska';
-    note.append(creditLink(credit.title, credit.source), ' · ' + credit.author + ' · ', license, ' · ' + changes);
+    const source = isCommons ? creditLink(credit.title, credit.source) : credit.title + ' · ' + credit.publisher;
+    if (credit.illustration) note.append('Illustrasjonsbilete · ');
+    note.append(source, ' · ' + credit.author + ' · ', license);
+    if (!credit.preserved) note.append(' · ' + changes);
   }
 
   Images.show = function (id, question) {
@@ -60,11 +69,33 @@
       ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
       for (const quality of [0.82, 0.65, 0.45]) {
         const data = canvas.toDataURL('image/jpeg', quality);
-        if (Images.valid(data)) return data;
+        if (embeddedImage(data)) return data;
       }
       throw Error('Biletet har for mange detaljar. Vel eit mindre bilete.');
     } finally { URL.revokeObjectURL(url); }
   }
+
+  Images.embedPublished = async function (path) {
+    if (!Images.isPublished(path)) throw Error('Ugyldig sti til spørsmålsbiletet.');
+    const response = await fetch(path);
+    if (!response.ok) throw Error('Kunne ikkje hente spørsmålsbiletet.');
+    const blob = await response.blob();
+    const format = path.split('.').at(-1);
+    const type = 'image/' + (format === 'jpg' ? 'jpeg' : format);
+    if (!blob.size || (blob.type !== type && blob.type !== 'application/octet-stream')) {
+      throw Error('Kunne ikkje lese spørsmålsbiletet.');
+    }
+    const photo = blob.slice(0, blob.size, type);
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(photo);
+    });
+    if (embeddedImage(data)) return { image: data };
+    return { image: await read(photo), resized: true };
+  };
+
   Images.control = function (question, label, onChange) {
     const group = document.createElement('div');
     group.className = 'fb-image-control';
