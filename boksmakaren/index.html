@@ -31,6 +31,8 @@
   <script defer src="js/editor.js"></script>
   <script defer src="../js/vyrdepil-app-shell.js"></script>
   <script defer src="../js/vyrdepil-menu.js"></script>
+  <script defer src="js/trophy-templates.js"></script>
+  <script defer src="js/trophy.js"></script>
   <script defer src="js/project.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -59,6 +61,8 @@
       </div>
       <div class="bm-top-actions">
         <output id="autosave-status" class="vp-panel vp-panel--compact bm-autosave" role="status"></output>
+        <button id="new-project" class="vp-button vp-button--compact vp-button--tool" type="button" aria-haspopup="dialog">Nytt prosjekt</button>
+        <span id="active-project" class="bm-project-type" aria-live="polite">Boks</span>
         <button class="vp-button vp-button--compact vp-button--icon vp-button--tool vp-menu-trigger" id="vpMenuTrigger" type="button" data-vp-menu="siteMenu" aria-label="Vyrdepil-meny" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu"><span data-icon="menu" aria-hidden="true"></span></button>
         <button type="button" id="settings-toggle" class="vp-button vp-button--compact vp-button--tool bm-settings-toggle" aria-controls="settings" aria-expanded="false" aria-label="Innstillingar" title="Innstillingar"><span data-icon="settings" aria-hidden="true"></span><span class="bm-settings-label">Innstillingar</span></button>
         <button type="button" id="explode" class="vp-button vp-button--compact vp-button--tool" aria-pressed="false" aria-controls="box-sketch" hidden><span data-icon="layers" aria-hidden="true"></span>Eksploder</button>
@@ -111,6 +115,35 @@
         <h2 id="settings-title" class="vp-heading vp-heading--small"><span data-icon="settings" aria-hidden="true"></span> Innstillingar</h2>
         <button type="button" id="settings-close" class="vp-button vp-button--compact vp-button--quiet vp-button--icon bm-settings-close" aria-label="Lukk innstillingane"><span data-icon="x" aria-hidden="true"></span></button>
       </div>
+      <form id="trophy-settings" class="bm-settings-stack" novalidate hidden>
+        <details class="vp-accordion vp-accordion--compact bm-card" open>
+          <summary><span class="bm-card-label">Pokal</span></summary>
+          <div class="vp-accordion-body bm-group">
+            <label class="vp-field"><span class="vp-label">Mal</span><select class="vp-input" id="pokal-template"></select></label>
+            <div class="bm-fields">
+              <label class="vp-field"><span class="vp-label">Høgd utan tappar (mm)</span><input class="vp-input" id="pokal-height" type="number"></label>
+              <label class="vp-field"><span class="vp-label">Breidd (mm)</span><input class="vp-input" id="pokal-width" type="number"></label>
+            </div>
+            <label class="vp-field"><span class="vp-label">Proporsjonar</span><select class="vp-input" id="pokal-lock"><option value="yes">Låste</option><option value="no">Fri breidd</option></select></label>
+            <div class="bm-fields">
+              <label class="vp-field"><span class="vp-label">Ståande MDF (mm)</span><input class="vp-input" id="pokal-thickness" type="number"></label>
+              <label class="vp-field"><span class="vp-label">MDF per fotplate (mm)</span><input class="vp-input" id="pokal-footThickness" type="number"></label>
+              <label class="vp-field"><span class="vp-label">Breidd på øvre fotplate (mm)</span><input class="vp-input" id="pokal-footWidth" type="number"></label>
+              <label class="vp-field"><span class="vp-label">Djupn på øvre fotplate (mm)</span><input class="vp-input" id="pokal-footDepth" type="number"></label>
+              <label class="vp-field"><span class="vp-label">Fugestramming (mm)</span><input class="vp-input" id="pokal-jointFit" type="number"></label>
+              <label class="vp-field"><span class="vp-label">Skjerebreidd (mm)</span><input class="vp-input" id="pokal-kerf" type="number"></label>
+            </div>
+            <label class="vp-field"><span class="vp-label">Dekor frå malen</span><select class="vp-input" id="pokal-detail"><option value="yes">Vis vektorgravering</option><option value="no">Utan malgravering</option></select></label>
+            <label class="vp-field" id="trophy-layer-mode"><span class="vp-label">Pålimte plater</span><select class="vp-input" id="pokal-layerMode">
+              <option value="standard">Standardoppsett</option><option value="all">Med valfri pynt</option><option value="none">Berande plate og fot</option>
+            </select></label>
+            <label class="vp-field" id="trophy-layer-stock"><span class="vp-label">MDF i pålimte plater (mm)</span><input class="vp-input" id="pokal-layerThickness" type="number"></label>
+            <ol class="vp-help bm-layer-order" id="trophy-layer-order" aria-label="Monteringsrekkjefølgje"></ol>
+            <p class="vp-help" id="trophy-fit" role="status"></p>
+            <button id="pokal-labels" class="vp-button vp-button--compact vp-button--tool" type="button">Set inn namn, pris og årstal</button>
+          </div>
+        </details>
+      </form>
       <form id="box-settings" novalidate class="bm-settings-stack">
         <details class="vp-accordion vp-accordion--compact bm-card bm-card--dimensions">
           <summary><span class="bm-card-label"><span data-icon="maximize" aria-hidden="true"></span> Mål og materiale</span></summary>
@@ -188,6 +221,7 @@
           <div id="text-items" class="bm-actions" aria-label="Tekst på boksen"></div>
           <div id="text-options" class="bm-group" hidden>
             <label class="vp-field"><span class="vp-label">Tekst på boksen</span><input id="mark-text" class="vp-input" type="text" maxlength="42"></label>
+            <p id="pokal-wrap-help" class="vp-help" hidden>Teksten blir delt på fleire linjer når han når kanten av tekstfeltet.</p>
             <div class="vp-field">
               <span class="vp-label" id="font-label">Skrifttype</span>
               <details class="vp-accordion vp-accordion--compact" id="font-picker">
@@ -287,6 +321,13 @@
       </details>
     </aside>
   </main>
+
+  <dialog class="vp-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="vp-dialog-header"><h2 id="project-dialog-title" class="vp-heading">Nytt prosjekt</h2>
+      <button id="project-dialog-close" type="button" class="vp-button vp-button--compact">Lukk</button>
+    </div>
+    <div class="bm-actions" id="project-types"></div>
+  </dialog>
 
   <dialog class="vp-dialog bm-motif-dialog" id="motif-dialog" aria-labelledby="motif-dialog-title">
     <div class="vp-dialog-head">
