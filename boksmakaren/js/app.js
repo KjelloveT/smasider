@@ -9,7 +9,10 @@
   const number = value => String(Math.round(value * 100) / 100).replace('.', ',');
   const dimensions = values => values.map(number).join(' × ') + ' mm';
   const numericFields = ['length', 'width', 'height', 'thickness', 'kerf', 'clearance', 'jointFit', 'capHeight', 'capClearance'];
-  const settingsFields = [...numericFields, 'lid', 'material'];
+  const types=projects.types;
+  const drafts=Object.create(null);
+  const emptyEdits=()=>({decor:[],patterns:{}});
+  let activeType='box';
   const views = {
     sheet: { host: 'cut-preview', status: 'result', name: 'Skjereplate' },
     face: { host: 'decor-stage', status: 'face-status', name: 'Rediger enkeltflate' },
@@ -48,7 +51,11 @@
 
   function updateAssembly() {
     $('explode').disabled = !model;
-    if (currentView === 'box') viewport.mount('box', assembly.show(model, editor.assemblyParts()));
+    if(currentView==='box') {
+      const parts=editor.assemblyParts();
+      const surface=activeType==='box'?assembly.show(model,parts):preview.drawTrophyAssembly($('box-sketch'),model,parts);
+      viewport.mount('box',surface);
+    }
   }
 
   function showView(name) {
@@ -65,11 +72,11 @@
     for (const button of document.querySelectorAll('[data-bm-view]')) {
       button.setAttribute('aria-pressed', String(button.dataset.bmView === name));
     }
-    $('workspace-title').textContent = views[name].name;
+    $('workspace-title').textContent = name==='box'&&activeType==='pokal'?'Montert pokal':views[name].name;
     $('face-picker').hidden = name !== 'face' || !model;
-    $('explode').hidden = name !== 'box';
+    $('explode').hidden = name!=='box'||activeType!=='box';
     $('process-legend').hidden = name === 'box';
-    $('sketch-note').hidden = name !== 'box';
+    $('sketch-note').hidden = name!=='box'||activeType!=='box';
     $('sheet-picker').hidden = name !== 'sheet' || sheets.length < 2;
     viewport.setView(name);
     updateAssembly();
@@ -172,7 +179,7 @@
     const problem = exportProblem();
     for (const button of document.querySelectorAll('[data-export]')) button.disabled = !sheets.length || Boolean(problem);
     const feedback = $('export-error');
-    const message = !problem ? '' : problem.pattern ? 'Rett mønsterfyllet før eksport.' : 'Rett dekoren før eksport.';
+    const message = !problem ? '' : problem.pattern ? 'Rett mønsterfyllet før eksport.' : (activeType==='pokal' ? problem.message : 'Rett dekoren før eksport.');
     if (feedback.textContent !== message) feedback.textContent = message;
 
     const previewSheets = problem ? sheets : editor.layout(sheets);
@@ -208,9 +215,9 @@
       chosen = new Set(parts.map(part => part.id));
       $('parts-count').textContent = parts.length + ' stk.';
       try {
-        sheets = G.pack(parts);
+        sheets=activeType==='pokal'?root.BoxTrophy.stockGroups(parts).flatMap(group=>G.pack(group)):G.pack(parts);
         const count = sheets.length;
-        const stock = dimensions([G.W, G.D]);
+        const stock=dimensions([G.W,G.D])+(activeType==='pokal'&&parts.length?' · '+[...new Set(parts.map(p=>p.stock))].map(number).join(' / ')+' mm MDF':'');
         const selection = parts.length > chosen.size ? parts.length + ' bitar frå ' + chosen.size + ' deltypar' :
           chosen.size + ' av ' + model.parts.length + ' delar';
         $('result').textContent = count ?
@@ -223,7 +230,7 @@
       }
     }
     $('sheet-picker').hidden = currentView !== 'sheet' || sheets.length < 2;
-    $('sheet').replaceChildren(...sheets.map((_, index) => new Option('Plate ' + (index + 1), index)));
+    $('sheet').replaceChildren(...sheets.map((sheet,index)=>new Option('Plate '+(index+1)+(activeType==='pokal'?' · '+number(sheet[0].stock)+' mm MDF':''),index)));
     if (sheets.length) $('sheet').value = String(Math.min(oldSheet, sheets.length - 1));
     updatePreview();
   }
@@ -239,6 +246,7 @@
   function updatePartChoices() {
     const list = $('export-parts-list');
     $('parts-lid').hidden = !model?.parts.some(lidPart);
+    $('parts-body').hidden = activeType!=='box';
     list.replaceChildren();
     for (const part of model?.parts ?? []) {
       const row = document.createElement('div');
@@ -315,7 +323,7 @@
     }
   }
 
-  function refresh(savedEdits) {
+  function readBox() {
     values = Object.fromEntries(numericFields.map(id => [id, $(id).valueAsNumber]));
     const type = $('lid').value;
     values.mode = type === 'yes' ? 'slide' : type === 'no' ? 'open' : type;
@@ -335,17 +343,61 @@
       const number = input.valueAsNumber;
       input.setAttribute('aria-invalid', String(active && (!Number.isFinite(number) || number < +input.min || number > +input.max)));
     }
+    return values;
+  }
+
+  function readTrophy() {
+    const fields=root.BoxTrophy.defaults;
+    return Object.fromEntries(Object.entries(fields).map(([key,value])=>{
+      const field=$('pokal-'+key);
+      const number=typeof value==='number';
+      const [min,max]=root.BoxTrophy.limits[key]??[];
+      field.setAttribute('aria-invalid',String(number&&!field.disabled&&
+        (!Number.isFinite(field.valueAsNumber)||field.valueAsNumber<min||field.valueAsNumber>max)));
+      return [key,number?field.valueAsNumber:field.value];
+    }));
+  }
+
+  function refresh(savedEdits) {
+    const trophy=activeType==='pokal';
+    $('mark-text').maxLength=root.BoxDecor.textLimit(trophy?'pokal-face':'front');
+    $('pokal-wrap-help').hidden=!trophy;
+    $('pokal-width').disabled=$('pokal-lock').value==='yes';
+    values=trophy?readTrophy():readBox();
     model = null;
     try {
-      model = G.make(values);
+      model = types[activeType].make(values);
     } catch (error) {
       $('result').textContent = error.message;
       $('result').classList.add('bm-error');
     }
 
     const outer = model ? dimensions(model.outside) : '–';
+    if(trophy) {
+      const template=root.BoxTrophy.templates[values.template];
+      $('pokal-template').dataset.previous=values.template;
+      $('pokal-labels').textContent=template?.labels?'Set inn namn, turnering og årstal':'Set inn namn, pris og årstal';
+      const layers=template?.layers??[];
+      const mounted=model?.parts.filter(p=>p.mount==='glue')??[];
+      $('trophy-layer-mode').hidden=!layers.length;
+      $('trophy-layer-stock').hidden=!layers.some(layer=>values.layerMode==='all'||values.layerMode==='standard'&&!layer.optional);
+      const list=$('trophy-layer-order');
+      list.hidden=!mounted.length;
+      list.replaceChildren(...mounted.map(part=>{
+        const li=document.createElement('li');
+        li.textContent=part.name+' · '+number(part.stock)+' mm · limast på';
+        return li;
+      }));
+      if(model&&values.lock==='yes') $('pokal-width').value=Math.round(model.bodyWidth*10)/10;
+      $('pokal-labels').disabled=!model?.parts.find(p=>p.id===model.textPart)?.decorZone;
+      $('trophy-fit').textContent=model?
+        'To tappar · '+number(model.joint.slotWidth)+' mm nominell holbreidd · '+number(model.joint.tabDepth)+' mm tappdjupn.':
+        $('result').textContent;
+    }
     $('outside').textContent = outer;
-    $('box-status').textContent = model ? 'Utvendig · ' + outer : 'Rett måla for å sjå boksen.';
+    $('box-status').textContent=trophy?
+      (model?'To fotplater · '+model.parts.filter(p=>p.mount==='glue').length+' pålimte plater':'Rett måla for å sjå pokalen.'):
+      model?'Utvendig · '+outer:'Rett måla for å sjå boksen.';
     $('coupon').disabled = !model;
     $('cap-coupon').hidden = !model?.cap;
     $('parts-count').textContent = '';
@@ -359,7 +411,8 @@
 
   function capture() {
     return {
-      settings: Object.fromEntries(settingsFields.map(id => [id, $(id).value])),
+      type:activeType,
+      settings:Object.fromEntries(types[activeType].fields.map(id=>[id,$(id).value])),
       omitted: [...omitted].sort(),
       quantities: { ...quantities },
       edits: editor.snapshot()
@@ -367,15 +420,17 @@
   }
 
   function captureProject() {
-    return projects.create(capture(), editor.projectMotifs());
+    return projects.create(capture(), editor.projectMotifs(), model);
   }
 
   function writeDraft() {
     clearTimeout(autosave);
     autosave = null;
-    const project = captureProject();
-    const serialized = JSON.stringify(project);
-    if (serialized !== savedProject) storage.setGameState(projects.id, project);
+    drafts[activeType]=captureProject();
+    const project={active:activeType,drafts};
+    const serialized=JSON.stringify(project);
+    if (serialized === savedProject) return;
+    storage.setGameState(projects.id, project);
     savedProject = serialized;
     const status = $('autosave-status');
     status.hidden = false;
@@ -383,7 +438,7 @@
       ? 'Lagra'
       : 'Ikkje lagra';
     status.dataset.state = storage.getStatus().mode === 'persistent' ? 'saved' : 'error';
-    status.title = storage.getStatus().mode === 'persistent' ? 'Boksen er lagra i denne nettlesaren.' : 'Last ned ei prosjektfil for å ta vare på boksen.';
+    status.title = storage.getStatus().mode === 'persistent' ? 'Prosjektet er lagra i denne nettlesaren.' : 'Last ned ei prosjektfil for å ta vare på prosjektet.';
   }
 
   function scheduleAutosave() {
@@ -394,11 +449,42 @@
     autosave = setTimeout(writeDraft, 250);
   }
 
+  function activate(type) {
+    activeType=type;
+    const trophy=type==='pokal';
+    document.body.dataset.projectType=type;
+    $('active-project').textContent=types[type].name;
+    $('box-settings').hidden=trophy;
+    $('trophy-settings').hidden=!trophy;
+    $('pattern-panel').hidden=trophy;
+    $('help').hidden=trophy;
+    document.querySelector('[data-bm-view="box"]').textContent=trophy?'Montert pokal':'3D-boks';
+  }
+
   function apply(project) {
+    activate(project.type ?? 'box');
     for (const [id, value] of Object.entries(project.settings)) $(id).value = value;
     omitted = new Set(project.omitted);
     quantities = { ...project.quantities };
     refresh(project.edits);
+  }
+
+  const boxDefaults=Object.fromEntries(types.box.fields.map(id=>[id,$(id).value]));
+  function newDraft(type) {
+    return {type,settings:type==='box'?boxDefaults:types[type].defaults,edits:emptyEdits(),omitted:[],motifs:[]};
+  }
+
+  function openType(type,project) {
+    writeDraft();
+    const next=project??drafts[type]??newDraft(type);
+    if(next.motifs?.length) editor.addProjectMotifs(next.motifs);
+    apply(next);
+    past.length=0;
+    future.length=0;
+    snapshot=capture();
+    syncHistory();
+    showView(type==='pokal'?'face':'sheet');
+    writeDraft();
   }
 
   function showProjectStatus(message) {
@@ -488,6 +574,33 @@
   });
   $('mark-adjustments').addEventListener('input', scheduleAutosave);
   $('mark-text').addEventListener('input', scheduleAutosave);
+  $('pokal-template').addEventListener('input',event=>{
+    const {templates,defaults}=root.BoxTrophy;
+    const before=templates[event.target.dataset.previous]?.suggested;
+    const after=templates[event.target.value]?.suggested;
+    for(const key of ['height','footWidth','footDepth']){
+      const field=$('pokal-'+key);
+      if(field.valueAsNumber===(before?.[key]??defaults[key])) field.value=after?.[key]??defaults[key];
+    }
+  });
+  $('trophy-settings').addEventListener('input',()=>{refresh();scheduleAutosave();});
+  $('trophy-settings').addEventListener('change',commit);
+  $('trophy-settings').addEventListener('submit',event=>event.preventDefault());
+  $('pokal-labels').addEventListener('click',()=>{if(editor.addTrophyLabels())showView('face');});
+  const typeDialog=$('project-dialog');
+  $('new-project').addEventListener('click',()=>root.Vy.openModal(typeDialog));
+  $('project-dialog-close').addEventListener('click',()=>root.Vy.closeModal(typeDialog));
+  for(const [id,type] of Object.entries(types)) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='vp-button vp-button--compact';
+    button.textContent=type.name;
+    button.addEventListener('click',()=>{
+      root.Vy.closeModal(typeDialog);
+      if(id!==activeType) openType(id);
+    });
+    $('project-types').append(button);
+  }
   $('box-settings').addEventListener('change', commit);
   $('box-settings').addEventListener('submit', event => event.preventDefault());
   $('sheet').addEventListener('change', updatePreview);
@@ -560,12 +673,15 @@
         throw Error('Kunne ikkje lese prosjektfila som JSON.');
       }
       const project = projects.read(data, editor.builtinMotifs);
-      commit();
-      editor.addProjectMotifs(project.motifs);
-      apply(project);
-      commit();
-      writeDraft();
-      showProjectStatus('Prosjektfila er opna. Du kan angre for å gå tilbake til førre boks.');
+      if(project.type!==activeType) openType(project.type,project);
+      else {
+        commit();
+        editor.addProjectMotifs(project.motifs);
+        apply(project);
+        commit();
+        writeDraft();
+      }
+      showProjectStatus('Prosjektfila er opna.');
     } catch (error) {
       showProjectStatus(error.message);
     }
@@ -582,24 +698,47 @@
   if (footer) {
     $('help-body').append(footer);
   }
+  const trophy=root.BoxTrophy;
+  $('pokal-template').replaceChildren(...Object.entries(trophy.templates).sort().map(([id,t])=>new Option(id+' · '+t.name,id)));
+  for(const [key,[min,max]] of Object.entries(trophy.limits)){
+    const input=$('pokal-'+key);
+    input.min=min; input.max=max; input.step='.01';
+  }
+  for(const [id,val] of Object.entries(types.pokal.defaults)) $(id).value=val;
+  activate('box');
   setSettings(false);
   refresh();
   const stored = storage.getGameState(projects.id);
   if (stored) {
     try {
-      const draft = projects.read(stored, editor.builtinMotifs);
-      editor.addProjectMotifs(draft.motifs);
-      apply(draft);
-      savedProject = JSON.stringify(captureProject());
-      const status = $('autosave-status');
-      status.hidden = false;
-      status.textContent = 'Lagra';
-      status.dataset.state = 'saved';
-      status.title = 'Opna den sist lagra boksen i denne nettlesaren.';
+      if(stored.drafts) {
+        for(const [id,raw] of Object.entries(stored.drafts)){
+          if(!Object.hasOwn(types,id)) continue;
+          try {
+            const draft=projects.read(raw,editor.builtinMotifs);
+            if(draft.type===id) drafts[id]=draft;
+          } catch {
+            // A draft for an unavailable template must not prevent opening the other project type.
+          }
+        }
+      } else {
+        const draft=projects.read(stored,editor.builtinMotifs);
+        drafts[draft.type]=draft;
+      }
+      const draft=drafts[stored.active]??drafts.box??drafts.pokal;
+      if(draft) {
+        editor.addProjectMotifs(draft.motifs);
+        apply(draft);
+        const status = $('autosave-status');
+        status.hidden = false;
+        status.textContent = 'Lagra';
+        status.dataset.state = 'saved';
+        status.title = 'Opna det sist lagra prosjektet i denne nettlesaren.';
+      }
     } catch {
       showProjectStatus('Kunne ikkje opne utkastet som var lagra i nettlesaren.');
     }
   }
-  showView('sheet');
+  showView(activeType==='pokal'?'face':'sheet');
   snapshot = capture();
 })(window);

@@ -33,7 +33,7 @@
     const font=resolve(style?.base ?? item.font);
     if(!font && item.outline?.font===item.font && item.outline.text===text){
       const {size,shape}=item.outline, scale=item.size/size;
-      return {w:shape.w*scale,h:shape.h*scale,paths:map(shape.paths,(x,y)=>[x*scale,y*scale])};
+      return {...shape,w:shape.w*scale,h:shape.h*scale,paths:map(shape.paths,(x,y)=>[x*scale,y*scale])};
     }
     if(!font||!text||Array.from(text).some(c=>c!==' '&&(!font.charToGlyphIndex(c)||/\p{C}/u.test(c))))return null;
     let records=cache.get(font);
@@ -69,8 +69,7 @@
   }
   const map=(paths,m)=>paths.map(path=>path.map(([op,...v])=>[op,...v.flatMap((a,i)=>i%2?[]:m(a,v[i+1]))]));
   const svg=paths=>paths.flat().map(([op,...v])=>op+v.map(n=>Math.round(n*1e4)/1e4).join(' ')).join(' ');
-  const onPanel=o=>{
-    const r=commands(o);
+  const onPanel=(o,r=commands(o))=>{
     return r?map(r.paths,(x,y)=>[x+o.x,y+o.y]):[];
   };
   root.BoxFonts={commands,map,svg,onPanel,add,options:()=>[...fontMap.values()].filter(font=>!font.id.startsWith('local:')).map(({id,name})=>({id,name})).concat(

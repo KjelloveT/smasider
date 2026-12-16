@@ -7,7 +7,7 @@
   const $ = id => document.getElementById(id);
 
   function createBoxEditor({ tool, change, record, inspect, chooseMotif, showPattern }) {
-    const motifs = [...(root.BoxPublicMotifs || []), ...D.builtins];
+    const motifs = [...(root.BoxPublicMotifs || []), ...(root.BoxTrophyMotifs || []), ...D.builtins];
     const host = $('decor-stage');
     const textItems = $('text-items');
     const motifItems = $('motif-items');
@@ -28,7 +28,7 @@
     let repeatMotif;
     let drag;
 
-    const canDecorate = () => Boolean(part && !/^(rail|cap)-/.test(part.id));
+    const canDecorate = () => Boolean(part && (!part.id.startsWith('pokal-')||part.decorZone) && !/^(rail|cap)-/.test(part.id));
     const armedMotif = () => queuedMotifs[0] ?? repeatMotif;
     const motifsPicker = root.createBoxMotifPicker(motifs, (selection, repeat, dragging) => {
       queuedMotifs = repeat ? [] : selection;
@@ -50,8 +50,8 @@
 
     function showMessage() {
       const warning = problems()[0];
-      const overlap = !warning && (items.find(item => item === selected && D.overlaps(item, items)) ||
-        items.find(item => item.part === part?.id && D.overlaps(item, items)));
+      const overlap = !warning && (items.find(item => item === selected && D.overlaps(item, items, partFor(item.part))) ||
+        items.find(item => item.part === part?.id && D.overlaps(item, items, partFor(item.part))));
       const note = $('decor-message');
       note.hidden = !warning && !overlap;
       note.classList.toggle('bm-error', Boolean(warning));
@@ -67,26 +67,27 @@
     }
 
     function drawItem(item) {
-      const [x, y, x1, y1] = D.unrotatedBounds(item);
+      const text = item.motif ? undefined : D.textShape(item, part);
+      const [x, y, x1, y1] = D.unrotatedBounds(item, part, text);
       if (![x, y, x1, y1].every(Number.isFinite)) return;
       const broken = Boolean(D.issues(item, part, model, items));
-      const overlap = D.overlaps(item, items);
+      const overlap = D.overlaps(item, items, part);
       const group = svg('g', {
         class: 'bm-decor-object',
         'data-decoration': item.motif ? 'motif' : 'text',
         'data-decoration-index': items.indexOf(item)
       }, stage);
       if (item.motif) {
-        const cutting = D.cutsThrough(item);
+        const cutting = D.cutsThrough(item), vector = item.mode==='vector';
         svg('path', {
           d: compound(cutting ? D.motifCuts(item) : D.motifPaths(item)), 'fill-rule': 'evenodd',
-          fill: broken ? '#ffc1b4' : overlap && cutting ? '#f5dfaa' : cutting ? '#fff7e7' : '#2c1d12',
-          stroke: cutting ? overlap && !broken ? '#846000' : '#9a2336' : 'none', 'stroke-width': '.65', 'pointer-events': 'visiblePainted'
+          fill: vector ? 'none' : broken ? '#ffc1b4' : overlap && cutting ? '#f5dfaa' : cutting ? '#fff7e7' : '#2c1d12',
+          stroke: vector ? '#124c9b' : cutting ? overlap && !broken ? '#846000' : '#9a2336' : 'none', 'stroke-width': '.65', 'pointer-events': 'visiblePainted'
         }, group);
       } else {
         const vector = item.mode === 'vector';
         const cut = D.cutsThrough(item);
-        const glyphs = D.textPaths(item);
+        const glyphs = D.textPaths(item, part, text);
         if (glyphs.length) {
           svg('path', {
             d: F.svg(glyphs), fill: vector ? 'none' : cut ? '#fff7e7' : '#23160c',
@@ -152,6 +153,12 @@
       }, host);
       const points = D.wall(part) ? part.points.map(([x, y]) => [w - x, h - y]) : part.points;
       svg('polygon', { points: polygon(points), fill: '#ffeed0', class: 'bm-cut-outline bm-decor-face' }, stage);
+      for(const hole of part.fixedCuts ?? []) svg('polygon',{
+        points:polygon(hole),fill:'#fff7e7',class:'bm-cut-outline','data-fixed-cut':''
+      },stage);
+      for(const line of part.vectorMarks ?? []) svg('polygon',{
+        points:polygon(line),fill:'none',stroke:'#124c9b','stroke-width':'.35','data-template-vector':''
+      },stage);
       const fill = pattern.preview();
       if (fill.paths.length) {
         svg('path', {
@@ -206,9 +213,14 @@
         if (adjustments.parentElement !== properties) properties.append(adjustments);
         if (motif) {
           const mode = $('motif-mode');
-          mode.value = item.mode;
-          mode.options[0].textContent = item.motif.holes?.length ?
-            'Skjer ut mønsteret (vektor)' : 'Skjer ut konturen (vektor)';
+          const caption={cut:item.motif.holes?.length?'Skjer ut mønsteret (vektor)':'Skjer ut konturen (vektor)',
+            engrave:'Graver fylt flate',vector:'Graver kontur som vektor'};
+          const allowed=item.motif.modes??['cut','engrave'];
+          if(mode.dataset.options!==allowed.join(',')+caption.cut){
+            mode.replaceChildren(...allowed.map(key=>new Option(caption[key],key)));
+            mode.dataset.options=allowed.join(',')+caption.cut;
+          }
+          mode.value=item.mode;
         } else {
           fontsPicker.show(item.font);
           $('mark-mode').querySelector('[value=cut]').disabled = item.font !== 'Stencil';
@@ -252,7 +264,7 @@
       const size = motif ? Math.max(3, Math.min(38, width / motif.w * .8, height / motif.h * .8)) :
         Math.max(3, Math.min(8, width / 3.2, height / 1.6));
       const item = {
-        part: part.id, motif, mode: motif ? 'cut' : 'engrave', font: 'DejaVuSans', text: motif ? '' : 'Namn',
+        part: part.id, motif, mode:motif?.modes?.[0]??(motif?'cut':'engrave'), font: 'DejaVuSans', text: motif ? '' : 'Namn',
         size: Math.round(size * 10) / 10, x: point?.x ?? (left + right) / 2, y: point?.y ?? (top + bottom) / 2
       };
       const [minX, minY, maxX, maxY] = D.bounds(item);
@@ -370,6 +382,23 @@
       get armedMotif() { return armedMotif(); },
       get motifsRemaining() { return queuedMotifs.length; },
       place,
+      addTrophyLabels() {
+        const face=partFor(model?.textPart??'pokal-face');
+        if(!face?.decorZone||items.length>37) return false;
+        part=face;
+        const [left,top,right,bottom]=D.zone(part,model);
+        const labels=model.textLabels??['Namn','Pris','Årstal'];
+        if(labels.every(text=>items.some(item=>item.part===part.id&&!item.motif&&item.text===text))) return false;
+        for(const [i,text] of labels.entries()) {
+          items.push({part:part.id,mode:'engrave',font:'DejaVuSans',text,
+            x:Math.round((left+right)*5)/10,y:Math.round((top+(bottom-top)*(.23+i*.27))*10)/10,
+            size:Math.max(3,Math.floor(Math.min((right-left)/5,(bottom-top)/5,7)*10)/10)});
+        }
+        selected=items.at(-3);
+        update({checkpoint:true});
+        inspect('text',true);
+        return true;
+      },
       setModel(value) {
         model = value;
         const previous = part?.id ?? 'front';

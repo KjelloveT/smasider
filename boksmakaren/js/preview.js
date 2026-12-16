@@ -128,5 +128,60 @@
     for (const button of host.children) button.setAttribute('aria-pressed', String(button.dataset.facePart === id));
   }
 
-  root.BoxPreview = { svg, polygon, compound, drawSheet, drawFacePicker, setFaceChoice };
+  function drawTrophyAssembly(host,model,parts){
+    host.replaceChildren();
+    if(!model) return null;
+    const face=parts.find(p=>p.mount==='slots');
+    const base=parts.find(p=>p.mount==='base');
+    const lower=parts.find(p=>p.mount==='base-lower');
+    const layers=[face,...parts.filter(p=>p.mount==='glue').sort((a,b)=>a.order-b.order)];
+    const bottom=model.faceHeight;
+    const x0=Math.min(model.shoulderCenter-lower.w/2,...layers.map(p=>p.origin[0]));
+    const x1=Math.max(model.shoulderCenter+lower.w/2,...layers.map(p=>p.origin[0]+p.w));
+    const m=Math.max(x1-x0,bottom)*.07;
+    const projection=.31;
+    const surface=svg('svg',{
+      viewBox:[x0-m,-m,x1-x0+2*m,bottom+lower.h*projection/2+base.stock+lower.stock+2*m].join(' '),
+      role:'img','aria-label':'Montert pokal med to fotplater og lag i monteringsrekkjefølgje'
+    },host);
+    for(const [part,shift,top,edge] of [
+      [lower,base.stock,'#d9a569','#b88654'],
+      [base,0,'#f0c48c','#c89561']
+    ]){
+      const project=z=>part.points.map(([x,y])=>[
+        model.shoulderCenter-part.w/2+x,bottom+(y-part.h/2)*projection+z
+      ]);
+      const group=svg('g',{'data-mounted-part':part.id},surface);
+      svg('title',{},group,part.name+' · '+part.stock+' mm');
+      svg('polygon',{points:polygon(project(shift+part.stock)),fill:edge,stroke:'#694b30','stroke-width':'.45'},group);
+      svg('polygon',{points:polygon(project(shift)),fill:top,stroke:'#694b30','stroke-width':'.45'},group);
+    }
+    const defs=svg('defs',{},surface);
+    const clip=svg('clipPath',{id:'mounted-face-height'},defs);
+    svg('rect',{x:x0-m,y:-m,width:x1-x0+2*m,height:bottom+m},clip);
+    const stack=svg('g',{'clip-path':'url(#mounted-face-height)'},surface);
+    const shades=['#e6bb82','#ffdfaa','#c89561','#f4cf92','#bd895c'];
+    for(const [i,p] of layers.entries()){
+      const group=svg('g',{transform:'translate('+p.origin.join(' ')+')','data-mounted-part':p.id,
+        'data-layer-order':i},stack);
+      svg('title',{},group,p.name+' · '+p.stock+' mm');
+      svg('path',{d:compound([p.points,...p.cuts]),fill:shades[i%shades.length],'fill-rule':'evenodd',
+        stroke:'#694b30','stroke-width':'.38'},group);
+      drawDecoration({...p,cuts:[]},group);
+    }
+    const front=layers.find(p=>p.restsOnBase);
+    if(front){
+      const overlap=svg('clipPath',{id:'mounted-front-overlap'},defs);
+      svg('polygon',{points:polygon(front.points.map(([x,y])=>[x+front.origin[0],y+front.origin[1]]))},overlap);
+      const trace=svg('g',{'clip-path':'url(#mounted-front-overlap)','aria-hidden':'true'},stack);
+      svg('path',{
+        d:compound([face.points]),transform:'translate('+face.origin.join(' ')+')',
+        'data-hidden-contour':face.id,fill:'none',stroke:'#694b30','stroke-width':'.4',
+        'stroke-opacity':'.48','stroke-dasharray':'1.4 1.4'
+      },trace);
+    }
+    return surface;
+  }
+
+  root.BoxPreview = { drawTrophyAssembly, svg, polygon, compound, drawSheet, drawFacePicker, setFaceChoice };
 })(window);
