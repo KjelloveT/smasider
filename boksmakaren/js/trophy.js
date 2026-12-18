@@ -94,7 +94,7 @@
     return total?support/total:0;
   }
 
-  function labelZone(part) {
+  function fitLegacyZone(part) {
     if(!part.decorZone) return;
     const [l,t,r,b]=part.decorZone;
     for(const scale of [1,.9,.8,.7,.6,.5]){
@@ -103,6 +103,102 @@
       if(decorClear(area,part)){part.decorZone=area;return;}
     }
     delete part.decorZone;
+  }
+
+  // A strip is safe if it avoids every boundary and lies inside the face.
+  // Projecting the whole strip (including clearance) also catches corners
+  // of holes or glued plates that would be missed by checking its centreline.
+  function stripSpans(top,bottom,part,gap,paths){
+    const y=(top+bottom)/2;
+    const reserved=[];
+    for(const path of paths){
+      for(const [[x1,y1],[x2,y2]] of path){
+        const lo=Math.max(Math.min(y1,y2),top-gap);
+        const hi=Math.min(Math.max(y1,y2),bottom+gap);
+        if(lo>hi) continue;
+        const xAt=value=>y1===y2?x1:x1+(x2-x1)*(value-y1)/(y2-y1);
+        const a=xAt(lo), b=y1===y2?x2:xAt(hi);
+        reserved.push([Math.min(a,b)-gap,Math.max(a,b)+gap]);
+      }
+    }
+    const spans=[];
+    let left=0;
+    const add=right=>{
+      if(right<=left) return;
+      const point=[(left+right)/2,y];
+      if(inside(point,part.points)&&!part.textObstacles.some(p=>inside(point,p)))
+        spans.push([left,right]);
+    };
+    for(const [start,end] of reserved.sort((a,b)=>a[0]-b[0])){
+      add(start);
+      left=Math.max(left,end);
+    }
+    add(part.w);
+    return spans;
+  }
+
+  function sharedSpans(a,b){
+    return a.flatMap(([left,right])=>b.map(([l,r])=>[Math.max(left,l),Math.min(right,r)])
+      .filter(([l,r])=>r-l>=6));
+  }
+
+  function labelScore([left,top,right,bottom]){
+    const width=right-left;
+    return width*(bottom-top)*Math.min(1,width/20);
+  }
+
+  function widestLabel(part){
+    const gap=part.bridge+part.kerf+.05;
+    const bottom=part.labelBottom??part.h;
+    const paths=[part.points,...part.textObstacles,...part.vectorMarks].map(edges);
+    const rows=Math.ceil(bottom/Math.max(.75,bottom/110));
+    const bands=Array.from({length:rows},(_,i)=>stripSpans(i*bottom/rows,(i+1)*bottom/rows,part,gap,paths));
+    let best;
+    let score=0;
+    for(let i=0;i<bands.length;i++){
+      let spans=bands[i];
+      for(let j=i;j<bands.length&&spans.length;j++){
+        if(j>i) spans=sharedSpans(spans,bands[j]);
+        const top=i*bottom/rows, base=(j+1)*bottom/rows, height=base-top;
+        if(height<6) continue;
+        for(const [left,right] of spans){
+          const width=right-left;
+          if(width<6) continue;
+          // Prefer a readable line over a very tall, narrow sliver.
+          const area=[left,top,right,base];
+          const candidate=labelScore(area);
+          if(candidate>score){best=area;score=candidate;}
+        }
+      }
+    }
+    const limits=[0,0,part.w,bottom];
+    // The strip search uses square clearance. Refine its result against the
+    // actual edge distance, and keep the former rectangle when it still fits.
+    const seeds=[best,part.legacyDecorZone].filter(zone=>zone&&textClear(zone,part));
+    return seeds.map(seed=>{
+      const zone=[...seed];
+      for(const side of [0,2,1,3]){
+        let safe=zone[side], outside=limits[side];
+        while(Math.abs(outside-safe)>.05){
+          zone[side]=(safe+outside)/2;
+          if(textClear(zone,part)) safe=zone[side];
+          else outside=zone[side];
+        }
+        zone[side]=safe;
+      }
+      return zone;
+    }).sort((a,b)=>labelScore(b)-labelScore(a))[0];
+  }
+
+  function setTextZones(face,layers,bodyBottom,template){
+    face.labelBottom=bodyBottom-face.origin[1]-face.bridge-face.kerf;
+    for(const [index,part] of [face,...layers].entries()){
+      if(part.decorZone&&(index||!['01','08','12'].includes(template))) fitLegacyZone(part);
+      part.legacyDecorZone=part.decorZone;
+      part.textObstacles=[...part.fixedCuts,...layers.slice(index).map(layer=>
+        layer.nominal.map(([x,y])=>[x-part.origin[0],y-part.origin[1]]))];
+      if(index||template!=='21') part.decorZone=widestLabel(part);
+    }
   }
 
   function oval(width,depth) {
@@ -165,11 +261,13 @@
       layer.mount='glue';
       layer.order=index+1;
       if(spec.restsOnBase) layer.restsOnBase=true;
-      labelZone(layer);
       return [layer];
     });
-    if(!['01','08','12'].includes(s.template)) labelZone(face);
-    const textPart=overlays.findLast(layer=>layer.decorZone)?.id??(face.decorZone?face.id:null);
+    setTextZones(face,overlays,s.height,s.template);
+    const visible=[face,...overlays].filter(part=>part.decorZone);
+    const primary=overlays.findLast(layer=>t.layers[layer.order-1].label&&layer.decorZone)
+      ?? visible.sort((a,b)=>labelScore(b.decorZone)-labelScore(a.decorZone))[0];
+    const textPart=primary?.id??null;
     return {type:'pokal',thickness:s.thickness,kerf:s.kerf,parts:[face,base,lower,...overlays],textPart,textLabels:t.labels,
       faceHeight:s.height,shoulderCenter:center,
 
@@ -181,6 +279,14 @@
     return padded.every(p=>inside(p,part.points))&&clear(padded,part.points,part.bridge+part.kerf)&&
       part.fixedCuts.every(hole=>!inside(padded[0],hole)&&!inside(hole[0],padded)&&clear(padded,hole,part.bridge+part.kerf));
   }
+  function textClear(box,part){
+    if(box[3]>(part.labelBottom??Infinity) || !decorClear(box,part)) return false;
+    const boundary=rect(box[0],box[1],box[2]-box[0],box[3]-box[1]);
+    const gap=part.bridge+part.kerf;
+    return (part.textObstacles??[]).every(path=>
+      !inside(boundary[0],path)&&!inside(path[0],boundary)&&clear(boundary,path,gap))&&
+      (part.vectorMarks??[]).every(path=>!path.some(point=>inside(point,boundary))&&clear(boundary,path,gap));
+  }
   function stockGroups(parts){
     const groups=new Map();
     for(const part of parts){
@@ -190,7 +296,7 @@
     return [...groups.values()];
   }
 
-  const api={templates,defaults,limits,make,manufacture,decorClear,stockGroups,rect};
+  const api={templates,defaults,limits,make,manufacture,decorClear,textClear,stockGroups,rect};
   if(typeof module==='object') module.exports=api;
   else root.BoxTrophy=api;
 })(globalThis);

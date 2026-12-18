@@ -61,3 +61,52 @@ test('laid-up laurel preserves relative positions and uses separate stock pages'
   assert.equal(cutCounts(only),1);
   assert.equal(a.textPart,layer.id);
 });
+
+test('every primary text rectangle grows at both heights and avoids cuts, marks and glued plates',()=>{
+  const area=([l,t,r,b])=>(r-l)*(b-t);
+  for(const template of ids) for(const height of [120,240]){
+    const model=T.make({template,height});
+    const part=model.parts.find(part=>part.id===model.textPart);
+    const previous=model.parts.findLast(part=>part.legacyDecorZone);
+    assert.ok(area(part.decorZone)>area(previous.legacyDecorZone),template+' at '+height+' mm');
+    for(const surface of model.parts.filter(part=>part.decorZone)){
+      assert.ok(T.textClear(surface.decorZone,surface),template+' '+surface.name);
+    }
+  }
+
+  for(const template of ['06','12','14','16','19']){
+    const model=T.make({template,height:240,layerMode:'all'});
+    const face=model.parts[0], front=model.parts.find(part=>part.id===model.textPart);
+    assert.notEqual(face,front);
+    const [left,top,right,bottom]=front.decorZone;
+    const x=(left+right)/2+front.origin[0]-face.origin[0];
+    const y=(top+bottom)/2+front.origin[1]-face.origin[1];
+    assert.equal(T.textClear([x-1,y-1,x+1,y+1],face),false,template);
+  }
+});
+
+test('wrapping uses glyph contours for editing and packed output, and retains valid old wrapping',()=>{
+  global.window=global;
+  global.opentype=require('../../_libs/boksmakaren/opentype-1.3.4.min.js');
+  require('../../_libs/boksmakaren/fonts-data');
+  require('../js/font-shapes');
+  const model=T.make({template:'03',height:240});
+  const part=model.parts[0];
+  const [left,top,right,bottom]=part.legacyDecorZone;
+  const item={part:part.id,font:'DejaVuSans',mode:'engrave',text:'Vestlandskrinsmeisterskapet',size:6,
+    x:(left+right)/2,y:(top+bottom)/2};
+  const legacy=D.textShape(item,{...part,decorZone:part.legacyDecorZone,legacyDecorZone:undefined});
+  const saved={...item,wideText:false};
+  assert.equal(legacy.multiline,true);
+  assert.deepEqual(D.textShape(saved,part),legacy);
+  assert.equal(D.issues(saved,part,model),'');
+  const fresh={...item,wideText:true};
+  const shape=D.textShape(fresh,part);
+  assert.equal(shape.multiline,true);
+  assert.ok(shape.w>legacy.w);
+  assert.equal(D.issues(fresh,part,model),'');
+  const sheet={...part,x:10,y:23,rotate:false};
+  const baked=D.layout([[sheet]],[fresh])[0][0];
+  const svg=global.BoxFonts.svg;
+  assert.equal(svg(baked.letters[0].paths),svg(global.BoxFonts.map(D.textPaths(fresh,part),(x,y)=>[x+10,y+23])));
+});
