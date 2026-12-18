@@ -38,7 +38,10 @@
     });
     const fontsPicker = root.createBoxFontPicker(id => {
       if (!selected || selected.motif) return;
-      if (selected.font !== id) delete selected.outline;
+      if (selected.font !== id) {
+        delete selected.outline;
+        if (selected.part.startsWith('pokal-')) selected.wideText = true;
+      }
       selected.font = id;
       if (id !== 'Stencil' && selected.mode === 'cut') selected.mode = 'engrave';
       update({ checkpoint: true });
@@ -258,7 +261,9 @@
     function add(motif, point) {
       if (!canDecorate() || items.length >= 40) return;
       const [left, top, right, bottom] = D.zone(part, model);
-      if (point && (point.x < left || point.x > right || point.y < top || point.y > bottom)) return;
+      const outside = point && (point.x < left || point.x > right || point.y < top || point.y > bottom);
+      const trophyText = !motif && part.id.startsWith('pokal-');
+      if (outside && !trophyText) return;
       const width = right - left;
       const height = bottom - top;
       const size = motif ? Math.max(3, Math.min(38, width / motif.w * .8, height / motif.h * .8)) :
@@ -274,8 +279,15 @@
         const b = Math.floor(high * 10) / 10;
         return a <= b ? Math.max(a, Math.min(b, rounded)) : rounded;
       };
-      item.x = coordinate(item.x, left + item.x - minX, right + item.x - maxX);
-      item.y = coordinate(item.y, top + item.y - minY, bottom + item.y - maxY);
+      if (trophyText) item.wideText = true;
+      if (outside) {
+        item.x = Math.round(item.x * 10) / 10;
+        item.y = Math.round(item.y * 10) / 10;
+        if (D.issues(item, part, model, items)) return;
+      } else {
+        item.x = coordinate(item.x, left + item.x - minX, right + item.x - maxX);
+        item.y = coordinate(item.y, top + item.y - minY, bottom + item.y - maxY);
+      }
       items.push(item);
       selected = item;
       if (motif) {
@@ -319,6 +331,7 @@
       const point = position(event);
       if (!point) return;
       const x = point.x - selected.x, y = point.y - selected.y;
+      if (!selected.motif && selected.part.startsWith('pokal-') && drag.type !== 'rotate') selected.wideText = true;
       if (drag.type === 'scale') {
         const factor = Math.hypot(x,y) / Math.max(.01,Math.hypot(drag.x,drag.y));
         selected.size = Math.min(380,Math.max(3,Math.round(drag.size*factor*10)/10));
@@ -355,6 +368,7 @@
     for (const [id, key] of fields) {
       $(id).addEventListener('input', event => {
         if (!selected) return;
+        if (!selected.motif && selected.part.startsWith('pokal-') && key !== 'angle') selected.wideText = true;
         selected[key] = key === 'text' ? event.target.value.normalize('NFC') : event.target.valueAsNumber;
         update();
       });
@@ -390,7 +404,7 @@
         const labels=model.textLabels??['Namn','Pris','Årstal'];
         if(labels.every(text=>items.some(item=>item.part===part.id&&!item.motif&&item.text===text))) return false;
         for(const [i,text] of labels.entries()) {
-          items.push({part:part.id,mode:'engrave',font:'DejaVuSans',text,
+          items.push({part:part.id,mode:'engrave',font:'DejaVuSans',text,wideText:true,
             x:Math.round((left+right)*5)/10,y:Math.round((top+(bottom-top)*(.23+i*.27))*10)/10,
             size:Math.max(3,Math.floor(Math.min((right-left)/5,(bottom-top)/5,7)*10)/10)});
         }

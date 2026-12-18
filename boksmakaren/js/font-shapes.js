@@ -38,12 +38,20 @@
     if(!font||!text||Array.from(text).some(c=>c!==' '&&(!font.charToGlyphIndex(c)||/\p{C}/u.test(c))))return null;
     let records=cache.get(font);
     if(!records){records=new Map();cache.set(font,records);}
-    const key=item.size+'|'+text+'|'+(style ? item.font : '');
+    const exactStyle=style&&item.wideText===true;
+    const key=item.size+'|'+text+'|'+(style ? item.font+'|'+Boolean(exactStyle) : '');
     if(records.has(key))return records.get(key);
     let raw,rect;
     try {
       const path=font.getPath(text,0,0,item.size,{kerning:true,features:{liga:false,rlig:false}});
       raw=path.commands;
+      if(exactStyle) {
+        for(const command of raw) {
+          for(const [x,y] of [['x','y'],['x1','y1'],['x2','y2']]) {
+            if(x in command) command[x]=command[x]*style.stretch+command[y]*style.slant;
+          }
+        }
+      }
       rect=path.getBoundingBox();
     } catch { return null; }
     const {x1,y1,x2,y2}=rect;
@@ -60,7 +68,7 @@
       else if(type==='M'||type==='L')path.push([type,x-cx,y-cy]);
     }
     if(records.size>100)records.clear();
-    const result=style ? {
+    const result=style&&!exactStyle ? {
       w:(x2-x1)*style.stretch+(y2-y1)*Math.abs(style.slant),h:y2-y1,
       paths:map(paths,(x,y)=>[x*style.stretch+y*style.slant,y])
     } : {w:x2-x1,h:y2-y1,paths};

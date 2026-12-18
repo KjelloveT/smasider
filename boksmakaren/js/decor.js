@@ -5,6 +5,7 @@
     {key:'circle',name:'Sirkel',w:1,h:1,points:ring},
     {key:'diamond',name:'Rombe',w:1,h:1,points:[[.5,0],[1,.5],[.5,1],[0,.5]]}
   ];
+  const trophy=()=>typeof module==='object'?require('./trophy'):root.BoxTrophy;
   const wall=p=>['side-a','side-b','front','back'].includes(p.id);
   const cutsThrough=o=>o.motif ? o.mode==='cut' : o.font==='Stencil' && o.mode==='cut';
   const textLimit=partId=>partId.startsWith('pokal-')?120:42;
@@ -25,7 +26,20 @@
     const fonts=root.BoxFonts;
     const whole=fonts?.commands(item);
     if(!whole || whole.multiline || !part?.decorZone) return whole;
-    const [left,,right]=part.decorZone;
+    if(item.wideText===false && part.legacyDecorZone){
+      const old=wrapText(item,whole,part.legacyDecorZone);
+      const oldBounds=bounds(item,part,old);
+      if(within(oldBounds,part.legacyDecorZone)&&trophy().textClear(oldBounds,part)) return old;
+    }
+    const [left,top,right,bottom]=part.decorZone;
+    if((item.angle||item.x<left||item.x>right||item.y<top||item.y>bottom)&&trophy().textClear(bounds(item,part,whole),part))
+      return whole;
+    return wrapText(item,whole,part.decorZone);
+  }
+
+  function wrapText(item,whole,zone){
+    const fonts=root.BoxFonts;
+    const [left,,right]=zone;
     const available=2*Math.min(item.x-left,right-item.x);
     if(!Number.isFinite(available)||available<=0||whole.w<=available+1e-7) return whole;
 
@@ -100,6 +114,7 @@
   }
   const textPaths=(o,part,shape=textShape(o,part))=>root.BoxFonts.map(root.BoxFonts.onPanel(o,shape),(x,y)=>rotatePoint(o,x,y));
   const touches=(a,b,g)=>a[0]<b[2]+g && a[2]>b[0]-g && a[1]<b[3]+g && a[3]>b[1]-g;
+  const within=(a,z)=>a[0]>=z[0]-1e-6&&a[1]>=z[1]-1e-6&&a[2]<=z[2]+1e-6&&a[3]<=z[3]+1e-6;
   function issues(o,p,m,items=[]){
     if(!p) return 'Delen finst ikkje med desse boksmåla eller denne bokstypen.';
     if(o.motif?.modes && (!o.motif.modes.includes(o.mode)||o.mode==='cut'&&o.size<8))
@@ -110,13 +125,14 @@
     if(o.font==='Stencil' && o.mode==='cut' && o.size*.04<=m.kerf)
       return 'Gjer sjablongteksten større. Materialbruene er smalare enn skjerebreidda.';
     const a=bounds(o,p,shape), z=zone(p,m);
-    if(shape?.multiline&&(a[1]<z[1]-1e-6||a[3]>z[3]+1e-6))
-      return 'Linjene får ikkje plass i høgda. Flytt teksten, gjer skrifta mindre eller kort ned teksten.';
-    if(![...a,o.size].every(Number.isFinite) || o.size<=0 || a[0]<z[0]-1e-6 || a[1]<z[1]-1e-6 || a[2]>z[2]+1e-6 || a[3]>z[3]+1e-6)
+    const isTrophy=p.id.startsWith('pokal-');
+    if(![...a,o.size].every(Number.isFinite)||o.size<=0)
       return 'Flytt eller gjer mindre: for nær kanten, fugene eller loklistene.';
-    if(p.id.startsWith('pokal-')){
-      const trophy=typeof module==='object'?require('./trophy'):root.BoxTrophy;
-      if(!trophy.decorClear(a,p)) return 'Flytt dekoren vekk frå kanten, hola eller tappane.';
+    if(isTrophy){
+      if(!p.decorZone||!trophy().textClear(a,p))
+        return 'Flytt dekoren vekk frå kanten, hola, tappane eller annan dekor på malen.';
+    } else if(!within(a,z)) {
+      return 'Flytt eller gjer mindre: for nær kanten, fugene eller loklistene.';
     }
     if(p.decorZone && items.some(q=>q!==o && q.part===o.part && (cutsThrough(o)||cutsThrough(q)) && touches(a,bounds(q,p),Math.max(3,m.thickness))))
       return 'Flytt elementa frå kvarandre så motivet har materiale rundt seg.';

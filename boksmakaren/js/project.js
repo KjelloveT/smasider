@@ -63,6 +63,10 @@
     }
     check((['vector', 'engrave'].includes(mode) || (mode === 'cut' && item.font === 'Stencil')) && string(item.text, root.BoxDecor.textLimit(part)) && string(item.font, 300));
     const result = { part, mode, x, y, size, text: item.text, font: item.font, ...(angle ? { angle } : {}) };
+    if (part.startsWith('pokal-')) {
+      check(item.wideText === undefined || typeof item.wideText === 'boolean');
+      result.wideText = item.wideText ?? false;
+    }
     if (item.outline != null) result.outline = readOutline(item.outline, item);
     return result;
   }
