@@ -699,7 +699,8 @@
     $('help-body').append(footer);
   }
   const trophy=root.BoxTrophy;
-  $('pokal-template').replaceChildren(...Object.entries(trophy.templates).sort().map(([id,t])=>new Option(id+' · '+t.name,id)));
+  $('pokal-template').replaceChildren(...Object.entries(trophy.templates).map(([id, template], index) =>
+    new Option((index + 1) + ' · ' + template.name, id)));
   for(const [key,[min,max]] of Object.entries(trophy.limits)){
     const input=$('pokal-'+key);
     input.min=min; input.max=max; input.step='.01';
