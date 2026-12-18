@@ -58,16 +58,20 @@
       return [move((n[0]+m[0])/divisor,(n[1]+m[1])/divisor)];
     });
   }
-  function manufacture(id,name,nominal,holes,marks,stock,kerf,zone) {
+  function manufacture(id,name,nominal,holes,marks,stock,kerf,zone,fallback) {
     const outside=offset(nominal,kerf/2);
     const cuts=holes.map(path=>offset(path,-kerf/2));
     const bridge=Math.max(3,stock*.85);
-    if(!simple(outside) || cuts.some(p=>!simple(p)))
+    if(!simple(outside) || cuts.some(p=>!simple(p))){
+      if(fallback) return fallback;
       throw Error(name+ ' får kryssande eller for små banar med denne skjerebreidda. Prøv større mål.');
+    }
     for(const [i,p] of cuts.entries()){
       if(!p.every(v=>inside(v,outside)) || !clear(outside,p,bridge+kerf) ||
-        cuts.slice(0,i).some(q=>inside(p[0],q)||inside(q[0],p)||!clear(p,q,bridge+kerf)))
+        cuts.slice(0,i).some(q=>inside(p[0],q)||inside(q[0],p)||!clear(p,q,bridge+kerf))){
+        if(fallback) return fallback;
         throw Error(name+' har for lite materiale mellom hola eller mot kanten. Auk breidda eller opne ein større mal.');
+      }
     }
     const [x0,x1]=extent(outside,0),[y0,y1]=extent(outside,1);
     const move=p=>p.map(([x,y])=>[x-x0,y-y0]);
@@ -190,20 +194,42 @@
     }).sort((a,b)=>labelScore(b)-labelScore(a))[0];
   }
 
-  function setTextZones(face,layers,bodyBottom,template){
-    face.labelBottom=bodyBottom-face.origin[1]-face.bridge-face.kerf;
+  function setTextZones(face,layers,bodyBottom,template,referenceFace=face){
     for(const [index,part] of [face,...layers].entries()){
-      if(part.decorZone&&(index||!['01','08','12'].includes(template))) fitLegacyZone(part);
-      part.legacyDecorZone=part.decorZone;
-      part.textObstacles=[...part.fixedCuts,...layers.slice(index).map(layer=>
-        layer.nominal.map(([x,y])=>[x-part.origin[0],y-part.origin[1]]))];
-      if(index||template!=='21') part.decorZone=widestLabel(part);
+      const reference=index?part:referenceFace;
+      for(const surface of new Set([part,reference])){
+        if(!index) surface.labelBottom=bodyBottom-surface.origin[1]-surface.bridge-surface.kerf;
+        surface.textObstacles=[...surface.fixedCuts,...layers.slice(index).map(layer=>
+          layer.nominal.map(([x,y])=>[x-surface.origin[0],y-surface.origin[1]]))];
+      }
+      if(reference.decorZone&&(index||!['01','08','12'].includes(template))) fitLegacyZone(reference);
+      reference.legacyDecorZone=reference.decorZone;
+      if(index||template!=='21') reference.decorZone=widestLabel(reference);
+      if(reference===part) continue;
+      // Keep text positioned as in existing projects. Verify clearance against the refined cut.
+      const translate=zone=>zone?.map((value,i)=>value+reference.origin[i%2]-part.origin[i%2]);
+      const zone=translate(reference.decorZone);
+      const legacy=translate(reference.legacyDecorZone);
+      const changesSize=Math.max(Math.abs(part.w-reference.w),Math.abs(part.h-reference.h))>.01;
+      const losesText=zone&&!textClear(zone,part) ||
+        legacy&&textClear(reference.legacyDecorZone,reference)&&!textClear(legacy,part);
+      if(changesSize||losesText){
+        Object.assign(part,reference);
+        continue;
+      }
+      part.legacyDecorZone=legacy;
+      part.decorZone=zone;
     }
   }
 
-  function oval(width,depth) {
-    return Array.from({length:96},(_,i)=>{
-      const angle=i*Math.PI*2/96;
+  function oval(width,depth,kerf) {
+    // At the two ends of the major axis, a polygon's kerf mitre adds this much to its diameter.
+    // Retain the original sampling if a very flat ellipse would change the exported size.
+    const ratio=Math.max(width/depth,depth/width);
+    const growth=segments=>kerf*Math.hypot(1,ratio*Math.tan(Math.PI/segments));
+    const segments=growth(96)-growth(192)>.01?96:192;
+    return Array.from({length:segments},(_,i)=>{
+      const angle=i*Math.PI*2/segments;
       return [width*(1+Math.cos(angle))/2,depth*(1+Math.sin(angle))/2];
     });
   }
@@ -230,14 +256,17 @@
     const tabRanges=[center-space/2,center+space/2].map(x=>[x-tab/2,x+tab/2]);
     const slots=[-space/2,space/2].map(x=>rect((s.footWidth-tab+s.jointFit)/2+x,
       (s.footDepth-s.thickness+s.jointFit)/2,tab-s.jointFit,s.thickness-s.jointFit));
-    const foot=oval(s.footWidth,s.footDepth);
+    const foot=oval(s.footWidth,s.footDepth,s.kerf);
     const lowerWidth=s.footWidth+2*baseStep, lowerDepth=s.footDepth+2*baseStep;
     const zone=t.zone?.map((v,i)=>v*(i%2?s.height:width));
     if(zone) zone[3]=Math.min(zone[3],s.height-edge-s.kerf);
-    const face=manufacture('pokal-face',t.faceName??'Ståande plate',addTabs(body,tabRanges,s.footThickness,s.height),
-      t.holes.map(scale),s.detail==='yes'?t.marks.map(scale):[],s.thickness,s.kerf,zone);
+    const makeFace=(outline,fallback)=>manufacture('pokal-face',t.faceName??'Ståande plate',
+      addTabs(outline,tabRanges,s.footThickness,s.height),t.holes.map(scale),
+      s.detail==='yes'?t.marks.map(scale):[],s.thickness,s.kerf,zone,fallback);
+    const referenceFace=makeFace(body);
+    const face=t.cutOutline?makeFace(scale(t.cutOutline),referenceFace):referenceFace;
     const base=manufacture('pokal-base','Øvre fotplate',foot,slots,[],s.footThickness,s.kerf);
-    const lower=manufacture('pokal-base-lower','Nedre fotplate',oval(lowerWidth,lowerDepth),[],[],s.footThickness,s.kerf);
+    const lower=manufacture('pokal-base-lower','Nedre fotplate',oval(lowerWidth,lowerDepth,s.kerf),[],[],s.footThickness,s.kerf);
     face.mount='slots';
     base.mount='base';
     lower.mount='base-lower';
@@ -263,7 +292,7 @@
       if(spec.restsOnBase) layer.restsOnBase=true;
       return [layer];
     });
-    setTextZones(face,overlays,s.height,s.template);
+    setTextZones(face,overlays,s.height,s.template,referenceFace);
     const visible=[face,...overlays].filter(part=>part.decorZone);
     const primary=overlays.findLast(layer=>t.layers[layer.order-1].label&&layer.decorZone)
       ?? visible.sort((a,b)=>labelScore(b.decorZone)-labelScore(a.decorZone))[0];
