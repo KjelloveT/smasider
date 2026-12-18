@@ -110,3 +110,25 @@ test('wrapping uses glyph contours for editing and packed output, and retains va
   const svg=global.BoxFonts.svg;
   assert.equal(svg(baked.letters[0].paths),svg(global.BoxFonts.map(D.textPaths(fresh,part),(x,y)=>[x+10,y+23])));
 });
+
+test('refined trophy crowns retain design vertices and the oval bases retain exact dimensions',()=>{
+  for(const template of ['01','05','08']){
+    const spec=T.templates[template];
+    const height=240;
+    const model=T.make({template,height});
+    const face=model.parts[0];
+    assert.ok(spec.cutOutline.length>spec.outline.length);
+    assert.ok(spec.outline.filter(([,y])=>y<1).every(([x,y])=>
+      face.nominal.some(([u,v])=>u===x*height&&v===y*height)));
+    assert.equal(model.bodyWidth,Math.max(...spec.outline.map(([x])=>x))*height);
+    assert.ok(T.textClear(face.decorZone,face));
+  }
+  const {parts:[,base,lower]}=T.make({template:'01',footWidth:370,footDepth:220,kerf:0});
+  assert.deepEqual([base.w,base.h,lower.w,lower.h],[370,220,376,226]);
+  const chordError=lower.w/2*(1-Math.cos(Math.PI/lower.nominal.length));
+  assert.ok(chordError<.026);
+  assert.equal(base.fixedCuts.length,2);
+  assert.equal(lower.fixedCuts.length,0);
+  const {parts:[,flatBase]}=T.make({template:'01',footWidth:370,footDepth:22,kerf:1});
+  assert.equal(flatBase.nominal.length,96);
+});
