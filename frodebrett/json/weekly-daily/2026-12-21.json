@@ -1,0 +1,119 @@
+{
+  "app": "dagens-utfordring",
+  "version": 1,
+  "week": "2026-12-21",
+  "questions": {
+    "2026-12-21": {
+      "question": "Kven var i streik i FUS denne veka?",
+      "answer": "Barnehagetilsette",
+      "options": [
+        "Barnehagetilsette",
+        "Bussjåførar",
+        "Sjukepleiarar",
+        "Reinhaldarar"
+      ],
+      "source": {
+        "title": "FUS-streiken vart trappa opp",
+        "publisher": "Utdanningsnytt",
+        "url": "https://www.utdanningsnytt.no/fus-pensjon-streik/fus-streiken-bor-kanskje-takke-nho-for-de-nye-medlemmene/512504",
+        "published": "2026-12-14"
+      }
+    },
+    "2026-12-22": {
+      "question": "I kva valrunde vart Inger Marie Okkenhaug vald til ny rektor ved Høgskulen i Volda?",
+      "answer": "Andre",
+      "options": [
+        "Andre",
+        "Første",
+        "Tredje",
+        "Fjerde"
+      ],
+      "source": {
+        "title": "Første kvinnelege rektor ved Høgskulen i Volda",
+        "publisher": "Sunnmørsposten",
+        "url": "https://www.smp.no/nyheter/n/GPQBdV/okkenhaug-blir-den-foerste-kvinnelege-rektoren",
+        "published": "2026-12-17"
+      }
+    },
+    "2026-12-23": {
+      "question": "Kven møtte Noreg i semifinalen i handball-EM for kvinner?",
+      "answer": "Frankrike",
+      "options": [
+        "Frankrike",
+        "Danmark",
+        "Ungarn",
+        "Sverige"
+      ],
+      "source": {
+        "title": "Noreg–Frankrike i EM-semifinalen",
+        "publisher": "Noregs Handballforbund",
+        "url": "https://www.handball.no/nyheter/2026/12/semifinale-kvinner-ehf-euro-2026-norge-frankrike/",
+        "published": "2026-12-18"
+      }
+    },
+    "2026-12-24": {
+      "question": "Kor mange gåver kan du opne under Fortnite Winterfest 2026?",
+      "answer": "14",
+      "options": [
+        "14",
+        "7",
+        "10",
+        "24"
+      ],
+      "source": {
+        "title": "Winterfest i Fortnite",
+        "publisher": "Epic Games",
+        "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+        "published": "2026-12-17"
+      }
+    },
+    "2026-12-25": {
+      "question": "Kven fekk julegåva frå NTNU i år?",
+      "answer": "Redd Barna",
+      "options": [
+        "Redd Barna",
+        "Raudekrossen",
+        "Kirkens Bymisjon",
+        "Blå Kors"
+      ],
+      "source": {
+        "title": "NTNU gav årets julegåve",
+        "publisher": "Universitetsavisa",
+        "url": "https://www.universitetsavisa.no/amund-aaseng-stubbrud-ntnu-ntnus-julegave/far-200-000-i-julegave-av-ntnu/472181",
+        "published": "2026-12-17"
+      }
+    },
+    "2026-12-26": {
+      "question": "Kva månad er det planlagt at Senterpartiet vel ny leiar?",
+      "answer": "April",
+      "options": [
+        "April",
+        "Januar",
+        "Februar",
+        "Juni"
+      ],
+      "source": {
+        "title": "Vedum gir seg som partileiar",
+        "publisher": "Dagsavisen",
+        "url": "https://www.dagsavisen.no/nyheter/trygve-slagsvold-vedum-gir-seg-som-sp-leder/10693175",
+        "published": "2026-12-18"
+      }
+    },
+    "2026-12-27": {
+      "question": "Kva vart resultatet då Gent slo Brann i årets siste kamp?",
+      "answer": "2–0",
+      "options": [
+        "2–0",
+        "1–0",
+        "2–1",
+        "3–1"
+      ],
+      "source": {
+        "title": "Brann møtte Gent i siste kamp i 2026",
+        "publisher": "SK Brann",
+        "url": "https://www.brann.no/nyheter/tap-i-siste-kamp-for-2026",
+        "published": "2026-12-17"
+      }
+    }
+  }
+}
