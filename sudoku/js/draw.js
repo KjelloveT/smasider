@@ -173,16 +173,20 @@
     return new Set(puzzle.clues.filter(clue => clue.type === 'cage').map(clue => Math.min(...clue.cells)));
   }
 
-  function drawLabels(svg, puzzle, layout, colors) {
+  function drawLabels(svg, puzzle, layout, colors, largeCageLabels) {
+    const killer = puzzle.variant === 'killer';
+    const enlarged = killer && largeCageLabels;
     for (const clue of puzzle.clues) {
       if (clue.type !== 'cage') continue;
       const [x, y] = position(Math.min(...clue.cells), layout.width);
       const label = cageLabel(clue, puzzle.variant, puzzle.hideOperation);
-      if (puzzle.variant === 'killer') {
-        svg.append(rect(x + 0.097, y + 0.097, 0.06 + label.length * 0.148, 0.22, { fill: colors.paper, rx: 0.022 }));
+      if (killer) {
+        const width = 0.06 + label.length * (enlarged ? 0.195 : 0.148);
+        svg.append(rect(x + 0.097, y + (enlarged ? 0.065 : 0.097), width, enlarged ? 0.27 : 0.22,
+          { fill: colors.paper, rx: 0.022 }));
       }
-      svg.append(node('text', { x: x + 0.12, y: y + 0.29,
-        'font-size': 0.248, 'font-weight': 750, 'data-cage-label': '' }, label));
+      svg.append(node('text', { x: x + 0.12, y: y + (enlarged ? 0.31 : 0.29),
+        'font-size': enlarged ? 0.325 : 0.248, 'font-weight': 750, 'data-cage-label': '' }, label));
     }
   }
 
@@ -194,7 +198,7 @@
 
   function render(puzzle, options = {}) {
     const { values = puzzle.givens, focus = -1, emphasis = [], target = -1, success = false,
-      showSolution = false, caption, crop, move, forPrint = false } = options;
+      showSolution = false, caption, crop, move, forPrint = false, largeCageLabels = false } = options;
     const colors = forPrint ? paper : screen;
     const layout = makeLayout(puzzle.variant, puzzle.regions);
     const bounds = frame(puzzle, focus);
@@ -244,7 +248,7 @@
         'data-board-target': ''
       }));
     }
-    drawLabels(surface, puzzle, layout, colors);
+    drawLabels(surface, puzzle, layout, colors, largeCageLabels);
 
     if (values) {
       const baseline = labels.size ? 0.77 : 0.69;

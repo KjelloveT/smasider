@@ -19,6 +19,7 @@
     const stop = get('[data-work-stop]');
     const exportZip = get('[data-work-zip]');
     const openPreview = get('[data-work-preview]');
+    const perPage = get('[data-work-per-page]');
     const answerKey = get('[data-work-answers]');
     const pages = output.querySelector('.sdk-pages');
     const rules = new Set();
@@ -195,9 +196,16 @@
         exportZip.disabled = !chosen().length;
       }
     });
+    function showPages() {
+      pages.replaceChildren(...Sudoku.print.sheets(chosen(), rules, answerKey.checked, Number(perPage.value)));
+    }
+
+    perPage.addEventListener('change', () => {
+      if (!output.hidden) showPages();
+    });
     openPreview.addEventListener('click', () => {
       if (!chosen().length) return;
-      pages.replaceChildren(...Sudoku.print.sheets(chosen(), rules, answerKey.checked));
+      showPages();
       output.hidden = false;
       output.querySelector('[data-print-now]').focus();
     });
