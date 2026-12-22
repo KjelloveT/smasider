@@ -96,11 +96,84 @@
     return null;
   }
 
-  function analyze(model, start, forHint = false) {
+  function lineCages(model) {
+    const byCell = new Map();
+    for (const rule of model.constraints) {
+      if (rule.clue.type === 'cage') for (const cell of rule.cells) byCell.set(cell, rule);
+    }
+    return model.groups.filter(line => line.cells.every(cell => byCell.has(cell))).map(line => ({
+      line,
+      segments: [...new Set(line.cells.map(cell => byCell.get(cell)))].map(rule => ({
+        rule,
+        positions: rule.cells.flatMap((cell, index) => line.cells.includes(cell) ? [index] : [])
+      }))
+    }));
+  }
+
+  // Group the possible tuples of one cage by the digits they use on this line.
+  // Keep the support for all its cells, including those outside the line.
+  function projectCage({ rule, positions }, domains) {
+    const { cells, tuples } = rule;
+    const projections = new Map();
+    const wanted = cells.map(cell => domains[cell]);
+    for (let offset = 0; offset < tuples.length; offset += cells.length) {
+      if (!wanted.every((mask, index) => mask & tuples[offset + index])) continue;
+      const used = positions.reduce((mask, index) => mask | tuples[offset + index], 0);
+      if (!projections.has(used)) projections.set(used, new Uint16Array(cells.length));
+      const support = projections.get(used);
+      for (let index = 0; index < cells.length; index++) support[index] |= tuples[offset + index];
+    }
+    return projections;
+  }
+
+  function extendMasks(previous, choices) {
+    const next = new Set();
+    for (const used of previous) {
+      for (const part of choices.keys()) if (!(used & part)) next.add(used | part);
+    }
+    return next;
+  }
+
+  function crossCageStep(lines, full, domains) {
+    for (const { line, segments } of lines) {
+      if (segments.length < 2 || line.cells.every(cell => single(domains[cell]))) continue;
+      const choices = segments.map(segment => projectCage(segment, domains));
+      if (choices.filter(options => options.size > 1).length < 2) continue;
+
+      // A row or column must contain every digit exactly once. A projection
+      // survives only if the cages on either side can supply its complement.
+      const prefix = [new Set([0])];
+      for (const options of choices) prefix.push(extendMasks(prefix.at(-1), options));
+      if (!prefix.at(-1).has(full)) return { invalid: true };
+      const suffix = Array(choices.length + 1);
+      suffix[choices.length] = new Set([0]);
+      for (let i = choices.length - 1; i >= 0; i--) suffix[i] = extendMasks(suffix[i + 1], choices[i]);
+
+      const changes = [];
+      for (const [i, { rule }] of segments.entries()) {
+        const allowed = new Uint16Array(rule.cells.length);
+        for (const [part, support] of choices[i]) {
+          for (const used of prefix[i]) {
+            if ((used & part) || !suffix[i + 1].has(full ^ (used | part))) continue;
+            for (let index = 0; index < support.length; index++) allowed[index] |= support[index];
+            break;
+          }
+        }
+        rule.cells.forEach((cell, index) => {
+          if (allowed[index] !== domains[cell]) changes.push({ cell, before: domains[cell], mask: allowed[index] });
+        });
+      }
+      if (changes.length) return { kind: 'crossCage', group: line, focus: line.cells, changes };
+    }
+    return null;
+  }
+
+  function analyze(model, start, forHint = false, { crossCages = true } = {}) {
     const values = Uint8Array.from(start);
     const domains = domainsFor(model, values);
     const empty = model.cells.filter(cell => !values[cell]);
-    const stats = { empty: empty.length, waves: 0, narrow: 0, hidden: 0, clue: 0, advanced: 0 };
+    const stats = { empty: empty.length, waves: 0, narrow: 0, hidden: 0, clue: 0, advanced: 0, crossCage: 0 };
+    let cageLines;
     const steps = [];
     const result = (status) => ({ status, stats, steps, values });
     for (const cell of model.cells) {
@@ -142,10 +215,15 @@
         continue;
       }
 
-      const step = clueStep(model, domains) || pairStep(model, domains, values) || intersectionStep(model, domains);
+      let step = clueStep(model, domains) || pairStep(model, domains, values) || intersectionStep(model, domains);
+      if (!step && crossCages && model.variant.family === 'math') {
+        cageLines ??= lineCages(model);
+        step = crossCageStep(cageLines, model.full, domains);
+      }
       if (!step) return result('stuck');
       if (step.invalid || step.changes.some(change => !change.mask)) return result('invalid');
       if (step.kind === 'clue') stats.clue++;
+      else if (step.kind === 'crossCage') stats.crossCage++;
       else stats.advanced++;
       for (const { cell, mask } of step.changes) domains[cell] = mask;
       if (forHint) steps.push(step);
@@ -161,6 +239,7 @@
     const scale = Math.max(1, stats.empty / 55);
     const deduction = (1.6 * stats.hidden + 1.4 * stats.clue + 0.9 * stats.narrow) / scale;
     const math = variant.family === 'math';
+    if (math && stats.crossCage) return 'extreme';
     const hard = math && variant.size === 4 ? 4.8 : math ? 6.8 : 5.8;
     if (stats.advanced || deduction >= hard) return 'hard';
     if (deduction >= (math ? 3.5 : 1.45) || stats.waves >= 7) return 'medium';

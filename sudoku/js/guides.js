@@ -81,6 +81,12 @@
       rules: [digits, ...lineRules, ...(noBoxes ? [] : [boxRule]), ...extra.filter(rule => rule !== digits)] };
   }
 
+  function rulesForPuzzle(puzzle) {
+    const { rules } = forVariant(puzzle.variant);
+    if (!puzzle.hideOperation) return rules;
+    return [...rules.slice(0, 3), Sudoku.puzzles.hiddenOperationRule];
+  }
+
   function ruleList(items, className = 'sdk-rules') {
     const list = el('ul', className);
     list.append(...items.map(rule => el('li', '', rule)));
@@ -190,5 +196,5 @@
     return drawing;
   }
 
-  Sudoku.guides = { forVariant, demonstration, picture, ruleList };
+  Sudoku.guides = { forVariant, rulesForPuzzle, demonstration, picture, ruleList };
 })(globalThis, globalThis.Sudoku);

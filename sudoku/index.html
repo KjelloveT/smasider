@@ -79,6 +79,7 @@
         </div>
         <form class="sdk-fields" id="sdk-practice-form">
           <label class="vp-field"><span>Vanskegrad</span><select class="vp-input" name="level"></select></label>
+          <label class="vp-choice" hidden><input type="checkbox" name="hideOperation"><span>Skjul rekneart</span></label>
           <button class="vp-button vp-button--primary" type="submit" id="sdk-practice-go">Lag ny oppgåve</button>
           <button class="vp-button" type="button" id="sdk-practice-cancel" hidden>Stans</button>
           <p class="sdk-status" id="sdk-practice-status" role="status"></p>
@@ -117,6 +118,7 @@
         <label class="vp-field"><span>Variant</span><select class="vp-input" name="family"></select></label>
         <label class="vp-field"><span>Storleik</span><select class="vp-input" name="size"></select></label>
         <label class="vp-field"><span>Vanskegrad</span><select class="vp-input" name="level"></select></label>
+        <label class="vp-choice" hidden><input type="checkbox" name="hideOperation"><span>Skjul rekneart</span></label>
         <label class="vp-field sdk-amount"><span>Tal på oppgåver</span><input class="vp-input" type="number" name="amount" min="1" max="40" value="3" required></label>
         <button class="vp-button vp-button--primary" type="submit" data-work-add>Legg til oppgåver</button>
         <button class="vp-button" type="button" data-work-stop hidden>Stans</button>

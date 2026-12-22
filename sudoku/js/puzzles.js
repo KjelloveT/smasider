@@ -4,7 +4,7 @@
 
   const Sudoku = global.Sudoku ||= {};
   const symbols = '123456789ABCDEFG';
-  const levels = { easy: 'Lett', medium: 'Middels', hard: 'Vanskeleg' };
+  const levels = { easy: 'Lett', medium: 'Middels', hard: 'Vanskeleg', extreme: 'Ekstrem' };
   const variants = Object.fromEntries([
     ['classic', 'Klassisk sudoku', 9, 3, 3],
     ['mini4', 'Mini-sudoku', 4, 2, 2, 'mini'],
@@ -111,10 +111,24 @@
     return id === 'samurai' ? name : name + ' ' + size + ' × ' + size;
   }
 
-  function fingerprint(puzzle) {
-    return [puzzle.variant, puzzle.givens.map(value => symbol(value) || '0').join(''),
-      JSON.stringify(puzzle.regions || []), JSON.stringify(puzzle.clues || [])].join('|');
+  function levelsFor(id) {
+    return Object.keys(levels).filter(level => level !== 'extreme' || variants[id]?.family === 'math');
   }
 
-  Sudoku.puzzles = { variants, levels, makeLayout, symbol, symbols, label, fingerprint };
+  function levelLabel(puzzle) {
+    return levels[puzzle.level] + (puzzle.hideOperation ? ' · Skjult rekneart' : '');
+  }
+
+  const hiddenOperationRule = 'Skjult rekneart: Eit bur viser berre måltalet. Prøv addisjon eller multiplikasjon. '
+    + 'I bur med to ruter kan du òg trekkje det minste talet frå det største eller dele det største på det minste. '
+    + 'Eit bur med éi rute viser talet som skal stå der.';
+
+  function fingerprint(puzzle) {
+    return [puzzle.variant, puzzle.givens.map(value => symbol(value) || '0').join(''),
+      JSON.stringify(puzzle.regions || []), JSON.stringify(puzzle.hideOperation
+        ? (puzzle.clues || []).map(({ type, cells, total }) => ({ type, cells, total }))
+        : puzzle.clues || [])].join('|') + (puzzle.hideOperation ? '|skjult' : '');
+  }
+
+  Sudoku.puzzles = { variants, levels, levelsFor, levelLabel, hiddenOperationRule, makeLayout, symbol, symbols, label, fingerprint };
 })(globalThis);

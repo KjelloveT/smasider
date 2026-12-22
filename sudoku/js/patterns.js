@@ -79,7 +79,7 @@
     return layout.boxes.map((_, index) => layout.cells.filter(cell => ownership[cell] === index));
   }
 
-  function makeCages(layout, solution, random) {
+  function makeCages(layout, solution, random, level) {
     const killer = layout.variant.id === 'killer';
     const pending = new Set(shuffle(layout.cells, random));
     const cages = [];
@@ -87,7 +87,9 @@
       const start = pending.values().next().value;
       pending.delete(start);
       const cells = [start];
-      const length = randomItem(killer ? [2, 2, 3, 3, 4] : [2, 2, 3], random);
+      const lengths = killer ? [2, 2, 3, 3, 4]
+        : level === 'extreme' ? [2, 3, 3, 4, 4, 5] : [2, 2, 3];
+      const length = randomItem(lengths, random);
       while (cells.length < length) {
         const next = [...new Set(cells.flatMap(cell => layout.adjacent[cell]))].filter(cell =>
           pending.has(cell) && (!killer || cells.every(other => solution[other] !== solution[cell])));
@@ -164,9 +166,9 @@
     });
   }
 
-  function buildClues(layout, solution, random) {
+  function buildClues(layout, solution, random, level) {
     const { id, family } = layout.variant;
-    if (id === 'killer' || family === 'math') return makeCages(layout, solution, random);
+    if (id === 'killer' || family === 'math') return makeCages(layout, solution, random, level);
     if (id === 'thermo' || id === 'arrow') return makePaths(layout, solution, random, id);
     if (id === 'kropki') return makeDots(layout, solution, random);
     if (id === 'sandwich') return sandwichClues(layout, solution);

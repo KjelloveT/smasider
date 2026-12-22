@@ -3,7 +3,7 @@
   'use strict';
 
   const { el, downloadBlob } = global.Vy;
-  const { fingerprint, variants, label, levels } = Sudoku.puzzles;
+  const { fingerprint, variants, label, levelLabel } = Sudoku.puzzles;
 
   function connect(root, output) {
     const get = selector => root.querySelector(selector);
@@ -29,7 +29,7 @@
 
     const chosen = () => workbook.flatMap((item, index) =>
       item.selected ? [{ puzzle: item.puzzle, number: index + 1 }] : []);
-    const describe = puzzle => label(puzzle) + ' · ' + levels[puzzle.level];
+    const describe = puzzle => label(puzzle) + ' · ' + levelLabel(puzzle);
 
     function focusRow(item, action) {
       list.querySelector('[data-entry="' + item.id + '"] [data-row="' + action + '"]:enabled')?.focus();
@@ -135,7 +135,7 @@
     function generate(amount, replacement) {
       const config = replacement?.puzzle || settings.get();
       const kicked = Sudoku.jobs.start({
-        variant: config.variant, level: config.level, amount,
+        variant: config.variant, level: config.level, hideOperation: config.hideOperation, amount,
         excluded: workbook.map(item => fingerprint(item.puzzle)),
         receive(puzzle, index) {
           if (replacement) replacement.puzzle = puzzle;

@@ -58,6 +58,18 @@
     return !checked.aborted && checked.count === 1 ? hasTarget : null;
   }
 
+  function hasAmbiguousLargeCage(model) {
+    return model.constraints.some(({ cells, tuples }) => {
+      const length = cells.length;
+      if (length < 4 || !tuples.length) return false;
+      const first = tuples.slice(0, length).sort().join();
+      for (let offset = length; offset < tuples.length; offset += length) {
+        if (tuples.slice(offset, offset + length).sort().join() !== first) return true;
+      }
+      return false;
+    });
+  }
+
   function fromCages(model, puzzle, solution, excluded) {
     const givens = solution.map(() => 0);
     const report = analyze(model, givens);
@@ -69,7 +81,9 @@
   }
 
   function generate(id, level, seed, options = {}) {
-    const { attempts = 20, excluded = new Set() } = options;
+    if (!Sudoku.puzzles.levelsFor(id).includes(level)) return null;
+    const { attempts = level === 'extreme' ? 1000 : 20, excluded = new Set() } = options;
+    const hideOperation = Sudoku.puzzles.variants[id].family === 'math' && options.hideOperation === true;
     const random = rng(seed);
     const layout = makeLayout(id);
     for (let attempt = 0; attempt < attempts; attempt++) {
@@ -77,11 +91,19 @@
       if (!solution) continue;
       const regions = id === 'jigsaw' ? jigsawRegions(solution, random) : null;
       if (id === 'jigsaw' && !regions) continue;
-      const clues = buildClues(layout, solution, random);
+      const generated = buildClues(layout, solution, random, level);
+      if (level === 'extreme' && !generated.some(clue => clue.cells.length >= 4)) continue;
+      const clues = hideOperation ? generated.map(({ type, cells, total }) => ({ type, cells, total })) : generated;
       if ((id === 'arrow' || id === 'thermo') && clues.length < 3) continue;
       if (id === 'kropki' && new Set(clues.map(dot => dot.color)).size !== 2) continue;
-      const puzzle = { variant: id, level, clues, ...(regions && { regions }) };
+      const puzzle = { variant: id, level, clues, ...(regions && { regions }), ...(hideOperation && { hideOperation }) };
       const model = makeModel(puzzle);
+      if (level === 'extreme') {
+        if (!hasAmbiguousLargeCage(model)) continue;
+        const result = fromCages(model, puzzle, solution, excluded);
+        if (result) return result;
+        continue;
+      }
       if (level === 'hard' && (id === 'killer' || model.variant.family === 'math')) {
         const cagesOnly = fromCages(model, puzzle, solution, excluded);
         if (cagesOnly) return cagesOnly;

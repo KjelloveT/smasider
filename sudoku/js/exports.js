@@ -9,7 +9,8 @@
     const { name, size, id } = variants[puzzle.variant];
     const prefix = index === undefined ? '' : String(index).padStart(2, '0') + '-';
     const boardSize = id === 'samurai' ? '5x9x9' : size + 'x' + size;
-    return prefix + slug(name) + '-' + boardSize + '-' + slug(levels[puzzle.level]) + '.png';
+    const mode = puzzle.hideOperation ? '-skjult-rekneart' : '';
+    return prefix + slug(name) + '-' + boardSize + '-' + slug(levels[puzzle.level]) + mode + '.png';
   }
 
   async function drawingPng(drawing) {

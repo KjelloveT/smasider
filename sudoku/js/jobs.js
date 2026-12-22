@@ -26,14 +26,16 @@
     finish('error');
   });
 
-  function start({ variant, level, amount, excluded = [], receive, done }) {
+  function start({ variant, level, amount, hideOperation = false, excluded = [], receive, done }) {
     if (active) return false;
     if (unavailable) {
       queueMicrotask(() => done('error', 0));
       return true;
     }
     active = { id: ++serial, receive, done, total: 0 };
-    worker.postMessage({ type: 'generate', id: active.id, variant, level, amount, excluded, seed: global.Vy.newSeed() });
+    worker.postMessage({
+      type: 'generate', id: active.id, variant, level, amount, hideOperation, excluded, seed: global.Vy.newSeed()
+    });
     return true;
   }
 
