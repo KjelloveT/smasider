@@ -349,12 +349,17 @@
 
 .sdk-rules-note { margin: 8px 0 0; }
 
+#sdk-per-page-help {
+  margin: 0;
+}
+
 .sdk-output {
   margin-block-start: var(--vp-gap, 20px);
 }
 
 .sdk-pages {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   justify-items: center;
   padding-block: 14px;
@@ -402,6 +407,28 @@
 
 .sdk-sheet-puzzle--large .sdk-rendered-board {
   width: min(100%, 183mm);
+}
+
+.sdk-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(6px, 2vw, 18px);
+  min-width: 0;
+}
+
+.sdk-sheet-grid .sdk-sheet-puzzle .sdk-rendered-board {
+  width: min(100%, var(--board-width));
+}
+
+.sdk-sheet-grid[data-rows="1"] { --board-width: 170mm; }
+.sdk-sheet-grid[data-rows="2"] { --board-width: 90mm; }
+.sdk-sheet-grid[data-rows="3"] { --board-width: 68mm; }
+
+.sdk-sheet-grid figcaption {
+  font-size: clamp(.62rem, 2.2vw, .875rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .sdk-sheet-footer {
@@ -514,6 +541,15 @@
   }
   .sdk-a4--with-rule .sdk-sheet-puzzle .sdk-rendered-board {
     width: 116mm;
+  }
+  .sdk-sheet-grid {
+    gap: 5mm 4mm;
+  }
+  .sdk-sheet-grid .sdk-sheet-puzzle {
+    margin: 0;
+  }
+  .sdk-sheet-grid figcaption {
+    font-size: 10pt;
   }
   .sdk-sheet-footer {
     position: absolute;
