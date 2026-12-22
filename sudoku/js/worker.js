@@ -9,7 +9,10 @@ let job = null;
 function work(current) {
   if (job !== current) return;
   const seed = Math.floor(current.random() * 0x7fffffff);
-  const puzzle = Sudoku.generate(current.variant, current.level, seed, { attempts: 3, excluded: current.excluded });
+  const extreme = current.level === 'extreme';
+  const puzzle = Sudoku.generate(current.variant, current.level, seed, {
+    attempts: extreme ? 5 : 3, excluded: current.excluded, hideOperation: current.hideOperation
+  });
   if (puzzle) {
     current.excluded.add(Sudoku.puzzles.fingerprint(puzzle));
     current.index++;
@@ -17,7 +20,7 @@ function work(current) {
     postMessage({ id: current.id, type: 'puzzle', puzzle, index: current.index });
   } else current.misses++;
 
-  if (current.index === current.amount || current.misses >= 12) {
+  if (current.index === current.amount || current.misses >= (extreme ? 200 : 12)) {
     postMessage({ id: current.id, type: 'done', total: current.index });
     job = null;
     return;

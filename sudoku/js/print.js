@@ -3,12 +3,12 @@
   'use strict';
 
   const { el } = global.Vy;
-  const { label, levels, variants } = Sudoku.puzzles;
+  const { label, levelLabel, variants } = Sudoku.puzzles;
 
   function board(entry, solved) {
     const { number, puzzle } = entry;
     const large = puzzle.variant === 'samurai' || puzzle.variant === 'hexa';
-    const name = number + '. ' + label(puzzle) + ' · ' + levels[puzzle.level];
+    const name = number + '. ' + label(puzzle) + ' · ' + levelLabel(puzzle);
     const figure = el('figure', 'sdk-sheet-puzzle' + (large ? ' sdk-sheet-puzzle--large' : ''));
     const drawing = Sudoku.draw.render(puzzle, { values: solved ? puzzle.solution : puzzle.givens,
       showSolution: solved, forPrint: true, caption: (solved ? 'Fasit for ' : 'Brett for ') + name });
@@ -32,7 +32,12 @@
       familyVariants.get(family).add(puzzle.variant);
     }
     const byFamily = new Map([...familyVariants].map(([family, ids]) => [
-      family, family === 'math' ? Sudoku.printGuides.math([...ids]) : Sudoku.printGuides.variant([...ids])
+      family, family === 'math'
+        ? Sudoku.printGuides.math([...ids], {
+          hidden: entries.some(({ puzzle }) => ids.has(puzzle.variant) && puzzle.hideOperation),
+          shown: entries.some(({ puzzle }) => ids.has(puzzle.variant) && !puzzle.hideOperation)
+        })
+        : Sudoku.printGuides.variant([...ids])
     ]));
     return { basics: includeBasics(entries, rules) ? Sudoku.printGuides.basics() : null, byFamily };
   }

@@ -3,7 +3,7 @@
   'use strict';
 
   const { el, downloadBlob } = global.Vy;
-  const { levels, symbol, symbols, label } = Sudoku.puzzles;
+  const { levelLabel, symbol, symbols, label } = Sudoku.puzzles;
   const { bit, digits, makeModel } = Sudoku.constraints;
   const directions = {
     ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
@@ -167,6 +167,13 @@
       }
       if (step.kind === 'pair') return 'Dei to rutene har berre to moglege tal. Andre ruter i same gruppe kan stryke dei tala.';
       if (step.kind === 'intersection') return 'Eit tal er låst til rutene to grupper har felles. Stryk talet elles i den andre gruppa.';
+      if (step.kind === 'crossCage') {
+        const name = step.group.type === 'row' ? 'raden' : 'kolonnen';
+        return 'Sjå på bura som kryssar ' + name + '. Stryk dei burkombinasjonane som gjer at eit tal må stå to gonger der.';
+      }
+      if (step.clue.type === 'cage' && puzzle.hideOperation) {
+        return 'Samanlikn måltalet med alle rekneartane som passar til storleiken på buret.';
+      }
       return clueNames[step.clue.type];
     }
 
@@ -188,12 +195,18 @@
       }
       const report = Sudoku.logic.analyze(model, state.values, true);
       suggestion = report.steps.find(step => step.value) || null;
+      const first = report.steps[0];
+      if (first) {
+        hintList.replaceChildren(...report.steps.map(step =>
+          el('li', '', describeStep(step) + (step.changes ? ' ' + changesText(step.changes) : ''))));
+      }
       if (!suggestion) {
-        status.textContent = report.status === 'solved' ? 'Brettet er ferdig løyst.' : 'Det neste steget er å sjå nærare på dei moglege tala.';
+        highlight = first?.focus || [];
+        status.textContent = first ? 'Sjå på dei markerte rutene.'
+          : report.status === 'solved' ? 'Brettet er ferdig løyst.' : 'Det neste steget er å sjå nærare på dei moglege tala.';
         render();
         return;
       }
-      const first = report.steps[0];
       selected = suggestion.cell;
       if (!board.has(selected) && puzzle.variant === 'samurai') {
         const visible = model.boards.findIndex(part => {
@@ -206,8 +219,6 @@
       }
       highlight = [...new Set([...first.focus, ...suggestion.focus, suggestion.cell])];
       status.textContent = 'Sjå på dei markerte rutene.';
-      hintList.replaceChildren(...report.steps.map(step =>
-        el('li', '', describeStep(step) + (step.changes ? ' ' + changesText(step.changes) : ''))));
       useHint.hidden = false;
       render();
     }
@@ -302,10 +313,10 @@
       playingArea.hidden = false;
       host.classList.toggle('sdk-board--wide', model.width > 9);
       get('[data-puzzle-title]').textContent = label(puzzle);
-      get('[data-puzzle-level]').textContent = context.type === 'lesson' ? 'Fast øvingsbrett' : levels[puzzle.level];
+      get('[data-puzzle-level]').textContent = context.type === 'lesson' ? 'Fast øvingsbrett' : levelLabel(puzzle);
       get('[data-key-digits]').textContent = '1–' + Math.min(model.size, 9);
       get('[data-key-letters]').hidden = model.size <= 9;
-      get('[data-puzzle-rule]').replaceChildren(Sudoku.guides.ruleList(Sudoku.guides.forVariant(puzzle.variant).rules));
+      get('[data-puzzle-rule]').replaceChildren(Sudoku.guides.ruleList(Sudoku.guides.rulesForPuzzle(puzzle)));
       focusField.hidden = puzzle.variant !== 'samurai';
       focus.replaceChildren(Sudoku.settings.option('-1', 'Heile brettet'), ...model.boards.map((part, index) =>
         Sudoku.settings.option(String(index), part.name)));

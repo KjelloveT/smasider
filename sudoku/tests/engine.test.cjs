@@ -71,7 +71,7 @@ test('Skil mellom inga, éi og fleire løysingar, og eit søk som blei avbrote',
 for (const variant of Object.values(puzzles.variants)) {
   test(variant.id + ' har nye og eintydige oppgåver på alle nivå', () => {
     const seen = new Set();
-    for (const level of Object.keys(puzzles.levels)) {
+    for (const level of puzzles.levelsFor(variant.id)) {
       for (const seed of [7, 19, 109, 431]) {
         const puzzle = generate(variant.id, level, seed, { excluded: seen });
         assert.ok(puzzle, variant.id + ' ' + level + ' ' + seed);
@@ -211,3 +211,80 @@ test('ZIP legg berre ved valde reglar og fasit for dei valde oppgåvene', () => 
   assert.equal(math.examples.length, 4);
   assert.match(math.rules[0], /4 × 4.*6 × 6/);
 });
+
+test('Skjult rekneart brukar alle lovlege talkombinasjonar utan å telje same talbrett fleire gonger', () => {
+  const cage = (cells, total, operation) => ({ type: 'cage', cells, total, operation });
+  const model = constraints.makeModel({ variant: 'math4', hideOperation: true, clues: [cage([0, 1], 3, '+')] });
+  const check = (model, cells, digits) => {
+    const board = Array(16).fill(0);
+    cells.forEach((cell, i) => { board[cell] = digits[i]; });
+    const result = search.solve(model, board, { limit: 1 });
+    assert.equal(result.aborted, false);
+    return result.count;
+  };
+  for (const digits of [[1, 2], [1, 3], [1, 4], [3, 1]]) {
+    assert.equal(check(model, [0, 1], digits), 1);
+  }
+  assert.equal(check(model, [0, 1], [2, 4]), 0);
+
+  const bent = constraints.makeModel({
+    variant: 'math4', hideOperation: true, clues: [cage([0, 1, 5], 4)]
+  });
+  assert.equal(check(bent, [0, 1, 5], [1, 2, 1]), 1);
+  assert.equal(check(bent, [0, 1, 5], [1, 2, 2]), 0);
+  const long = constraints.makeModel({
+    variant: 'math4', hideOperation: true, clues: [cage([0, 1, 2], 6), cage([3], 4)]
+  });
+  assert.equal(long.constraints[0].tuples.length, 6 * 3); // 1 + 2 + 3 og 1 × 2 × 3
+  assert.equal(check(long, [0, 1, 2, 3], [1, 2, 3, 4]), 1);
+  assert.equal(check(long, [0, 1, 2, 3], [2, 3, 4, 1]), 0);
+
+  const shown = generate('math4', 'hard', 10);
+  assert.equal(search.solve(constraints.makeModel(shown), shown.givens).count, 1);
+  const hidden = { ...shown, hideOperation: true };
+  assert.equal(search.solve(constraints.makeModel(hidden), shown.givens).count, 2);
+  assert.notEqual(puzzles.fingerprint(shown), puzzles.fingerprint(hidden));
+  const stripped = { ...hidden, clues: hidden.clues.map(({ type, cells, total }) => ({ type, cells, total })) };
+  assert.equal(puzzles.fingerprint(hidden), puzzles.fingerprint(stripped));
+});
+
+for (const id of ['math4', 'math6']) {
+  test(id + ' lagar begge modusar på alle nivå og krev slutningar på tvers av bur på Ekstrem', () => {
+    const seen = new Set();
+    const sizes = new Set();
+    for (const hideOperation of [false, true]) {
+      for (const level of puzzles.levelsFor(id)) {
+        for (const seed of [1, 7, 14, 19, 59, 109, 431, 2027]) {
+          const puzzle = generate(id, level, seed, { hideOperation });
+          assert.ok(puzzle, [id, level, seed, hideOperation].join(' '));
+          assert.deepEqual(generate(id, level, seed, { hideOperation }), puzzle);
+          assert.equal(Boolean(puzzle.hideOperation), hideOperation);
+          assert.ok(puzzle.clues.every(clue => Object.hasOwn(clue, 'operation') !== hideOperation));
+          const model = constraints.makeModel(puzzle);
+          const solved = search.solve(model, puzzle.givens);
+          assert.equal(solved.aborted, false);
+          assert.equal(solved.count, 1);
+          assert.deepEqual(solved.solution, puzzle.solution);
+          const report = logic.analyze(model, puzzle.givens);
+          assert.equal(report.status, 'solved');
+          assert.equal(logic.difficulty(report.stats, model.variant), level);
+          const basic = logic.analyze(model, puzzle.givens, false, { crossCages: false });
+          assert.equal(basic.status, level === 'extreme' ? 'stuck' : 'solved');
+          const fingerprint = puzzles.fingerprint(puzzle);
+          assert.ok(!seen.has(fingerprint));
+          seen.add(fingerprint);
+          if (level !== 'extreme') continue;
+          assert.ok(puzzle.givens.every(value => value === 0));
+          const lengths = puzzle.clues.map(clue => clue.cells.length);
+          assert.ok(Math.max(...lengths) >= 4 && Math.max(...lengths) <= 5);
+          lengths.forEach(length => sizes.add(length));
+        }
+      }
+    }
+    assert.ok(sizes.has(5));
+    assert.equal(generate(id, 'extreme', 1, { attempts: 0 }), null);
+    const puzzle = generate(id, 'extreme', 7);
+    const replacement = generate(id, 'extreme', 7, { excluded: new Set([puzzles.fingerprint(puzzle)]) });
+    assert.ok(replacement && puzzles.fingerprint(replacement) !== puzzles.fingerprint(puzzle));
+  });
+}

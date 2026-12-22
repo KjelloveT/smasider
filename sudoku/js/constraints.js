@@ -27,8 +27,13 @@
     return values.reduce((total, value) => total + value, 0);
   }
 
+  const cageOperations = [['='], ['+', 'x', '-', '/'], ['+', 'x']];
+
   function tupleFits(clue, values) {
-    if (clue.type === 'cage') return cageTotal(values, clue.operation) === clue.total;
+    if (clue.type === 'cage') {
+      const operations = clue.operation === '?' ? cageOperations[Math.min(2, values.length - 1)] : [clue.operation];
+      return operations.some(operation => cageTotal(values, operation) === clue.total);
+    }
     if (clue.type === 'arrow') return values[0] === cageTotal(values.slice(1), '+');
     if (clue.type === 'thermo') return values.every((value, index) => !index || value > values[index - 1]);
     if (clue.type === 'dot') {
@@ -124,12 +129,16 @@
 
   function makeModel(puzzle) {
     const layout = Sudoku.puzzles.makeLayout(puzzle.variant, puzzle.regions);
-    const constraints = (puzzle.clues || []).map(clue => ({
-      clue,
-      cells: clue.cells,
-      tuples: clue.type === 'sandwich' ? null : makeTuples(layout, clue),
-      supports: clue.type === 'sandwich' ? sandwichSupports : tupleSupports
-    }));
+    const hidden = layout.variant.family === 'math' && puzzle.hideOperation;
+    const constraints = (puzzle.clues || []).map(original => {
+      const clue = hidden && original.type === 'cage' ? { ...original, operation: '?' } : original;
+      return {
+        clue,
+        cells: clue.cells,
+        tuples: clue.type === 'sandwich' ? null : makeTuples(layout, clue),
+        supports: clue.type === 'sandwich' ? sandwichSupports : tupleSupports
+      };
+    });
     return { ...layout, constraints, full: (1 << layout.size) - 1 };
   }
 

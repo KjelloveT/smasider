@@ -40,7 +40,7 @@
     };
   }
 
-  function math(ids) {
+  function math(ids, { hidden = false, shown = true } = {}) {
     const id = ids[0];
     const { topics, rules } = guides.forVariant(id);
     const items = ids.length > 1 ? [
@@ -48,7 +48,8 @@
     ] : rules;
     return {
       kind: 'math', basename: 'mathdoku', title: 'Slik løyser du ' + (ids.length > 1 ? 'Mathdoku' : puzzles.label({ variant: id })),
-      rules: items, exampleTitle: 'Dei fire rekneteikna',
+      rules: hidden ? [...(shown ? items : items.slice(0, 3)), puzzles.hiddenOperationRule] : items,
+      exampleTitle: 'Dei fire rekneteikna',
       examples: topics.map((topic, stage) => example(id, stage, topic, true))
     };
   }

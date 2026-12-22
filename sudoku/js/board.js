@@ -10,7 +10,7 @@
     const add = (cell, message) => lookup[cell].push(message);
     for (const clue of puzzle.clues) {
       clue.cells.forEach((cell, index) => {
-        if (clue.type === 'cage') add(cell, 'Bur ' + Sudoku.draw.cageLabel(clue, puzzle.variant));
+        if (clue.type === 'cage') add(cell, 'Bur ' + Sudoku.draw.cageLabel(clue, puzzle.variant, puzzle.hideOperation));
         if (clue.type === 'arrow') add(cell, index === 0 ? 'Pilsirkel' : 'Rute ' + index + ' langs pila');
         if (clue.type === 'thermo') add(cell, index === 0 ? 'Termometerkule' : 'Rute ' + (index + 1) + ' på termometeret');
         if (clue.type === 'dot') {

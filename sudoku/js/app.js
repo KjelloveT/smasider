@@ -23,7 +23,6 @@
   let practice = savedPractice();
   let selected = null;
 
-  for (const [id, name] of Object.entries(Sudoku.puzzles.levels)) levelSelect.append(Sudoku.settings.option(id, name));
   dayInput.min = Sudoku.daily.first;
 
   const learn = Sudoku.learn.connect(get('#sdk-learn'), {
@@ -84,7 +83,8 @@
     if (generateButton.disabled) Sudoku.jobs.cancel();
     selected = variant;
     const resumeBoard = practice?.puzzle.variant === variant;
-    levelSelect.value = resumeBoard ? practice.puzzle.level : 'easy';
+    Sudoku.settings.setLevels(practiceForm, variant, resumeBoard ? practice.puzzle.level : 'easy',
+      resumeBoard && Boolean(practice.puzzle.hideOperation));
     practiceStatus.textContent = '';
     selectionTitle.textContent = Sudoku.puzzles.label({ variant });
     showPractice();
@@ -113,6 +113,7 @@
     if (!selected) return;
     const kicked = Sudoku.jobs.start({
       variant: selected, level: levelSelect.value, amount: 1,
+      hideOperation: practiceForm.elements.hideOperation.checked,
       excluded: practice?.puzzle ? [Sudoku.puzzles.fingerprint(practice.puzzle)] : [],
       receive(puzzle) {
         const context = { type: 'practice' };

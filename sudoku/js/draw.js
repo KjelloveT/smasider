@@ -95,8 +95,8 @@
     }
   }
 
-  function cageLabel(clue, variant) {
-    return String(clue.total) + (variant !== 'killer' ? operations[clue.operation] || '' : '');
+  function cageLabel(clue, variant, hideOperation = false) {
+    return String(clue.total) + (variant !== 'killer' && !hideOperation ? operations[clue.operation] || '' : '');
   }
 
   function killerOutline(cells, width, colors) {
@@ -177,7 +177,7 @@
     for (const clue of puzzle.clues) {
       if (clue.type !== 'cage') continue;
       const [x, y] = position(Math.min(...clue.cells), layout.width);
-      const label = cageLabel(clue, puzzle.variant);
+      const label = cageLabel(clue, puzzle.variant, puzzle.hideOperation);
       if (puzzle.variant === 'killer') {
         svg.append(rect(x + 0.097, y + 0.097, 0.06 + label.length * 0.148, 0.22, { fill: colors.paper, rx: 0.022 }));
       }
