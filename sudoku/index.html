@@ -20,6 +20,8 @@
   <script src="js/puzzles.js" defer></script>
   <script src="js/constraints.js" defer></script>
   <script src="js/search.js" defer></script>
+  <script src="js/share.js" defer></script>
+  <script src="js/sharing.js" defer></script>
   <script src="js/logic.js" defer></script>
   <script src="js/daily-bank.js" defer></script>
   <script src="js/daily.js" defer></script>
@@ -61,11 +63,18 @@
       <button type="button" class="vp-button vp-button--tool" data-route="workbook" aria-controls="sdk-workbook" aria-pressed="false">Arbeidshefte</button>
     </nav>
 
+    <p class="sdk-status" id="sdk-share-status" role="status" hidden></p>
+
+    <div class="sdk-actions" data-screen="shared" hidden>
+      <button class="vp-button vp-button--compact" type="button" data-share-back>Attende til fri øving</button>
+    </div>
+
     <section data-screen="practice" id="sdk-practice" hidden>
       <div id="sdk-variant-picker">
         <header class="vp-panel vp-panel--plain sdk-toolbar-panel">
           <h2 class="vp-heading" id="sdk-picker-title" tabindex="-1">Vel ein sudokuvariant</h2>
           <button class="vp-button vp-button--tool" data-practice-resume type="button" hidden>Hald fram</button>
+          <button class="vp-button vp-button--tool" data-shared-resume type="button" hidden>Hald fram med delt oppgåve</button>
         </header>
         <ul class="sdk-variant-grid"></ul>
       </div>
@@ -163,7 +172,7 @@
     <section class="vp-panel vp-panel--plain sdk-play" id="sdk-play" aria-labelledby="sdk-puzzle-title" hidden>
       <header class="sdk-play-head">
         <div>
-          <h2 class="vp-heading" id="sdk-puzzle-title" data-puzzle-title></h2>
+          <h2 class="vp-heading" id="sdk-puzzle-title" data-puzzle-title tabindex="-1"></h2>
           <p data-puzzle-level></p>
         </div>
         <div class="sdk-daily-options" data-screen="daily" id="sdk-daily">
@@ -202,6 +211,7 @@
               <button class="vp-button vp-button--compact vp-button--tool" type="button" data-play="check">Sjekk brettet</button>
               <button class="vp-button vp-button--compact vp-button--tool" type="button" data-play="hint">Få eit hint</button>
               <button class="vp-button vp-button--compact vp-button--quiet" type="button" data-play="png">Last ned PNG</button>
+              <button class="vp-button vp-button--compact vp-button--tool" type="button" data-play="share">Del oppgåva</button>
             </div>
             <div class="sdk-play-feedback">
               <p class="sdk-play-status sdk-status" role="status"></p>
@@ -235,6 +245,22 @@
       </div>
     </section>
   </main>
+
+  <dialog class="vp-dialog" id="sdk-share-dialog" aria-labelledby="sdk-share-title">
+    <div class="vp-dialog-head">
+      <h2 class="vp-heading" id="sdk-share-title">Del oppgåva</h2>
+    </div>
+    <label class="vp-field">
+      <span>Lenkje til oppgåva</span>
+      <input class="vp-input" type="url" data-share-link readonly>
+    </label>
+    <p class="vp-help">Den som får lenkja, startar med dei opphavlege spora på brettet.</p>
+    <div class="sdk-actions">
+      <button class="vp-button vp-button--primary" type="button" data-share-copy autofocus>Kopier lenkje</button>
+      <button class="vp-button" type="button" data-share-close>Lukk</button>
+    </div>
+    <p class="sdk-status" data-share-copy-status role="status"></p>
+  </dialog>
 
   <section class="vp-shell vp-shell--wide sdk-output" id="sdk-print-output" aria-labelledby="sdk-output-title" hidden>
     <div class="vp-panel vp-panel--plain sdk-toolbar-panel sdk-print-controls">

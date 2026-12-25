@@ -2,14 +2,17 @@
 (function (global, Sudoku) {
   'use strict';
   const get = selector => document.querySelector(selector);
-  const play = Sudoku.play.connect(get('#sdk-play'));
-  const workbook = Sudoku.workbook.connect(get('#sdk-workbook'), get('#sdk-print-output'));
+  const share = Sudoku.sharing.connect(get('#sdk-share-dialog'));
+  const play = Sudoku.play.connect(get('#sdk-play'), share);
+  const workbook = Sudoku.workbook.connect(get('#sdk-workbook'), get('#sdk-print-output'), share);
   const practiceForm = get('#sdk-practice-form');
   const levelSelect = practiceForm.elements.level;
   const picker = get('#sdk-variant-picker');
   const selection = get('#sdk-practice-selection');
   const selectionTitle = get('#sdk-practice-title');
   const resume = get('[data-practice-resume]');
+  const sharedResume = get('[data-shared-resume]');
+  const shareStatus = get('#sdk-share-status');
   const generateButton = get('#sdk-practice-go');
   const cancelButton = get('#sdk-practice-cancel');
   const practiceStatus = get('#sdk-practice-status');
@@ -22,6 +25,8 @@
   let mode = 'daily';
   let practice = savedPractice();
   let selected = null;
+  let shared = null;
+  let shareRequest = null;
 
   dayInput.min = Sudoku.daily.first;
 
@@ -61,6 +66,7 @@
     picker.hidden = Boolean(selected);
     selection.hidden = !selected;
     resume.hidden = !practice;
+    sharedResume.hidden = !Sudoku.session.latestShared();
     if (practice) resume.textContent = 'Hald fram med ' + Sudoku.puzzles.label(practice.puzzle);
     const ready = selected && selected === practice?.puzzle.variant;
     const titleWasFocused = document.activeElement === selectionTitle;
@@ -93,12 +99,16 @@
   }
 
   function switchTo(next, chapter, focus = false) {
+    shareRequest?.abort();
+    shareRequest = null;
+    shareStatus.hidden = true;
+    if (mode === 'shared' && next !== 'shared') forgetShareEntry();
     if (mode === 'practice' && next !== 'practice') practice = savedPractice() || practice;
     if (mode === 'workbook' && next !== 'workbook') workbook.closePreview();
     mode = next;
     for (const pane of document.querySelectorAll('[data-screen]')) pane.hidden = pane.dataset.screen !== next;
     for (const button of document.querySelectorAll('[data-route]')) {
-      button.setAttribute('aria-pressed', button.dataset.route === next);
+      button.setAttribute('aria-pressed', button.dataset.route === (next === 'shared' ? 'practice' : next));
     }
     if (next === 'daily') {
       day = Sudoku.daily.today();
@@ -106,7 +116,47 @@
       showDaily();
     } else if (next === 'practice') pickerView(focus);
     else if (next === 'learn') learn.open(chapter, focus);
-    else play.hide();
+    else if (next === 'shared') {
+      play.show(shared.puzzle, { type: 'shared', key: shared.key }, shared.state);
+      if (focus) get('[data-puzzle-title]').focus({ preventScroll: true });
+    } else play.hide();
+  }
+
+  function forgetShareEntry() {
+    const state = global.history.state;
+    if (!state?.sudokuShare) return;
+    const { sudokuShare, ...rest } = state;
+    global.history.replaceState(rest, '');
+  }
+
+  function showShared(key, record, focus = false) {
+    shared = { ...record, key };
+    const { history, location } = global;
+    history.replaceState({ ...history.state, sudokuShare: key }, '', location.pathname + location.search);
+    switchTo('shared', null, focus);
+  }
+
+  async function openSharedHash() {
+    const hash = global.location.hash;
+    shareRequest?.abort();
+    shareRequest = null;
+    shareStatus.hidden = true;
+    if (!Sudoku.share.matches(hash)) return;
+    const request = new AbortController();
+    shareRequest = request;
+    shareStatus.hidden = false;
+    shareStatus.textContent = 'Opnar den delte oppgåva …';
+    const puzzle = await Sudoku.sharing.receive(hash, request.signal);
+    if (request.signal.aborted || global.location.hash !== hash) return;
+    shareRequest = null;
+    if (!puzzle) {
+      shareStatus.textContent = 'Denne delingslenkja kunne ikkje opnast.';
+      return;
+    }
+    const key = global.Vy.uuid('sudoku');
+    const state = Sudoku.session.initialState(puzzle);
+    Sudoku.session.remember({ type: 'shared', key }, puzzle, state);
+    showShared(key, { puzzle, state }, true);
   }
 
   function newPractice() {
@@ -146,6 +196,12 @@
   }
   Sudoku.variantCards.connect(get('.sdk-variant-grid'), choose);
   resume.addEventListener('click', () => { if (practice) choose(practice.puzzle.variant); });
+  sharedResume.addEventListener('click', () => {
+    const key = Sudoku.session.latestShared();
+    const record = Sudoku.session.shared(key);
+    if (record) showShared(key, record, true);
+  });
+  get('[data-share-back]').addEventListener('click', () => switchTo('practice', null, true));
   get('[data-practice-back]').addEventListener('click', () => pickerView(true));
   get('[data-practice-learn]').addEventListener('click', () => switchTo('learn', selected, true));
   practiceForm.addEventListener('submit', event => {
@@ -167,5 +223,12 @@
   global.addEventListener('focus', refreshDate);
   document.addEventListener('visibilitychange', refreshDate);
   global.setInterval(refreshDate, 20000);
-  switchTo('daily');
+  global.addEventListener('hashchange', openSharedHash);
+  const key = global.history.state?.sudokuShare;
+  const saved = !Sudoku.share.matches(global.location.hash) && Sudoku.session.shared(key);
+  if (saved) showShared(key, saved);
+  else {
+    switchTo('daily');
+    openSharedHash();
+  }
 })(globalThis, globalThis.Sudoku);
