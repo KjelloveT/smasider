@@ -82,7 +82,8 @@
 
   function generate(id, level, seed, options = {}) {
     if (!Sudoku.puzzles.levelsFor(id).includes(level)) return null;
-    const { attempts = level === 'extreme' ? 1000 : 20, excluded = new Set() } = options;
+    const attemptLimit = level === 'extreme' ? (id === 'math9' ? 180 : 1000) : 20;
+    const { attempts = attemptLimit, excluded = new Set() } = options;
     const hideOperation = Sudoku.puzzles.variants[id].family === 'math' && options.hideOperation === true;
     const random = rng(seed);
     const layout = makeLayout(id);

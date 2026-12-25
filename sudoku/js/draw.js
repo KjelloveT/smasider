@@ -175,7 +175,7 @@
 
   function drawLabels(svg, puzzle, layout, colors, largeCageLabels) {
     const killer = puzzle.variant === 'killer';
-    const enlarged = killer && largeCageLabels;
+    const enlarged = largeCageLabels && (killer || puzzle.variant === 'math9');
     for (const clue of puzzle.clues) {
       if (clue.type !== 'cage') continue;
       const [x, y] = position(Math.min(...clue.cells), layout.width);
@@ -185,7 +185,9 @@
         svg.append(rect(x + 0.097, y + (enlarged ? 0.065 : 0.097), width, enlarged ? 0.27 : 0.22,
           { fill: colors.paper, rx: 0.022 }));
       }
-      svg.append(node('text', { x: x + 0.12, y: y + (enlarged ? 0.31 : 0.29),
+      const fit = puzzle.variant === 'math9' && label.length >= 4
+        ? { textLength: 0.78, lengthAdjust: 'spacingAndGlyphs' } : {};
+      svg.append(node('text', { x: x + 0.12, y: y + (enlarged ? 0.31 : 0.29), ...fit,
         'font-size': enlarged ? 0.325 : 0.248, 'font-weight': 750, 'data-cage-label': '' }, label));
     }
   }

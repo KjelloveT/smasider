@@ -178,7 +178,7 @@ test('Opplæringa går frå 4 × 4 via 6 × 6 til 9 × 9 og har eitt fast, einty
 
 test('Mathdoku har døme for alle fire rekneartar og treng sine eigne grunnreglar', () => {
   const topics = ['+', '-', 'x', '/'];
-  for (const variant of ['math4', 'math6']) {
+  for (const variant of ['math4', 'math6', 'math9']) {
     for (const [stage, operation] of topics.entries()) {
       const demo = guides.demonstration(variant, stage);
       assert.equal(demo.clues[0].operation, operation);
@@ -248,7 +248,7 @@ test('Skjult rekneart brukar alle lovlege talkombinasjonar utan å telje same ta
   assert.equal(puzzles.fingerprint(hidden), puzzles.fingerprint(stripped));
 });
 
-for (const id of ['math4', 'math6']) {
+for (const id of ['math4', 'math6', 'math9']) {
   test(id + ' lagar begge modusar på alle nivå og krev slutningar på tvers av bur på Ekstrem', () => {
     const seen = new Set();
     const sizes = new Set();
@@ -288,3 +288,40 @@ for (const id of ['math4', 'math6']) {
     assert.ok(replacement && puzzles.fingerprint(replacement) !== puzzles.fingerprint(puzzle));
   });
 }
+
+test('Mathdoku 9 × 9 har berre rad- og kolonnereglar, og store bur bevarer alle gyldige talkombinasjonar', () => {
+  const cells = [0, 1, 2, 10, 19];
+  const tuple = [6, 9, 5, 6, 3]; // Like seksarar i kvar si rad og kolonne.
+  const givens = Array(81).fill(0);
+  const total = tuple.reduce((product, digit) => product * digit, 1);
+  const cage = { type: 'cage', cells, total };
+  const model = constraints.makeModel({ variant: 'math9', hideOperation: true, clues: [cage] });
+  assert.equal(model.size, 9);
+  assert.deepEqual(model.boxes, []);
+  assert.equal(model.groups.length, 18);
+  assert.ok(!model.peers[0].includes(10));
+  const expected = [];
+  function visit(values) {
+    if (values.length === cells.length) {
+      if (values.reduce((sum, value) => sum + value, 0) === cage.total
+        || values.reduce((product, value) => product * value, 1) === cage.total) {
+        expected.push(...values.map(constraints.bit));
+      }
+      return;
+    }
+    const cell = cells[values.length];
+    for (let digit = 1; digit <= 9; digit++) {
+      if (values.some((value, i) => value === digit && (
+        Math.floor(cells[i] / 9) === Math.floor(cell / 9) || cells[i] % 9 === cell % 9))) continue;
+      visit([...values, digit]);
+    }
+  }
+  visit([]);
+  assert.deepEqual(Array.from(model.constraints[0].tuples), expected);
+  cells.forEach((cell, i) => { givens[cell] = tuple[i]; });
+  assert.equal(search.solve(model, givens, { limit: 1 }).count, 1);
+
+  const entries = ['math4', 'math6', 'math9'].map(variant => ({ puzzle: { variant } }));
+  const guide = Sudoku.print.instructionsFor(entries, new Set(['math'])).byFamily.get('math');
+  assert.match(guide.rules[0], /4 × 4.*6 × 6.*9 × 9.*1–9/);
+});

@@ -14,6 +14,7 @@
     ['killer', 'Sum-sudoku', 9, 3, 3],
     ['math4', 'Mathdoku', 4, 0, 0, 'math'],
     ['math6', 'Mathdoku', 6, 0, 0, 'math'],
+    ['math9', 'Mathdoku', 9, 0, 0, 'math'],
     ['thermo', 'Termometer-sudoku', 9, 3, 3],
     ['arrow', 'Pil-sudoku', 9, 3, 3],
     ['sandwich', 'Sandwich-sudoku', 9, 3, 3],
