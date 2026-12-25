@@ -18,7 +18,7 @@
     sandwich: 'Tala mellom 1 og 9 må gje summen som står utanfor brettet.'
   };
 
-  function connect(root) {
+  function connect(root, share) {
     const get = selector => root.querySelector(selector);
     const playingArea = get('.sdk-play-layout');
     const host = get('.sdk-board');
@@ -280,6 +280,7 @@
       if (action === 'redo') stepForward();
       if (action === 'check') check();
       if (action === 'hint') hint();
+      if (action === 'share' && !share(puzzle)) status.textContent = 'Denne oppgåva kan ikkje delast.';
       if (action === 'use-hint' && suggestion) {
         change(suggestion.cell, { values: suggestion.value });
         board.focusCell(selected);

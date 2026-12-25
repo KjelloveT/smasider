@@ -5,7 +5,7 @@
   const { el, downloadBlob } = global.Vy;
   const { fingerprint, variants, label, levelLabel } = Sudoku.puzzles;
 
-  function connect(root, output) {
+  function connect(root, output, share) {
     const get = selector => root.querySelector(selector);
     const form = get('form');
     const settings = Sudoku.settings.connect(form);
@@ -109,6 +109,9 @@
           rowButton(item, 'Opp', 'up', () => move(item, -1), index === 0),
           rowButton(item, 'Ned', 'down', () => move(item, 1), index + 1 === workbook.length),
           rowButton(item, 'Byt', 'replace', () => generate(1, item), generating),
+          rowButton(item, 'Del', 'share', () => {
+            if (!share(item.puzzle)) status.textContent = 'Denne oppgåva kan ikkje delast.';
+          }),
           rowButton(item, 'PNG', 'png', () => Sudoku.exports.png(item.puzzle)
             .then(blob => downloadBlob(blob, Sudoku.exports.filename(item.puzzle, workbook.indexOf(item) + 1)))
             .catch(() => { status.textContent = 'Biletet kunne ikkje lagast. Prøv att.'; })),

@@ -1,4 +1,4 @@
-/* Framgang for dagsoppgåver og den siste frie oppgåva på denne eininga. */
+/* Framgang for dagsoppgåver, fri øving og delte oppgåver på denne eininga. */
 (function (Sudoku) {
   'use strict';
 
@@ -20,7 +20,13 @@
       const keys = Object.keys(data.days);
       if (keys.length > 120) delete data.days[keys[0]];
     } else if (context.type === 'practice') data.practice = { puzzle, state };
-    else return;
+    else if (context.type === 'shared') {
+      const shared = data.shared ||= {};
+      delete shared[context.key];
+      shared[context.key] = { puzzle, state };
+      const keys = Object.keys(shared);
+      if (keys.length > 8) delete shared[keys[0]];
+    } else return;
     store.setGameState(appId, data);
   }
 
@@ -39,6 +45,11 @@
   Sudoku.session = {
     day: key => read().days[key],
     practice: () => read().practice,
+    shared(key) {
+      const records = read().shared || {};
+      return Object.hasOwn(records, key) ? records[key] : null;
+    },
+    latestShared: () => Object.keys(read().shared || {}).at(-1),
     remember, initialState
   };
 })(globalThis.Sudoku);
