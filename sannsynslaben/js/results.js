@@ -93,7 +93,13 @@
       content.append(strip,bold(r+' raude av '+n+' kuler'),p('Teljaren er '+r+'. Nemnaren er '+n+'.'));
     }else{
       const t=L.ratio(r,n);
-      content.append(bold(fraction(t)+' '+(Math.abs(t.p*10000-Math.round(t.p*10000))<1e-9?'=':'≈')+' '+fmt(t.p)+' · '+percent(t.p)),
+      const decimalExact=(r*10000)%n===0;
+      const pct=percent(t.p);
+      const decimal=fmt(t.p);
+      const equivalent=decimalExact
+        ? fraction(t)+' = '+decimal+' = '+pct
+        : fraction(t)+' ≈ '+decimal+' = '+fmt(Math.round(t.p*10000)/100)+' %';
+      content.append(bold(equivalent),
         hundred(t.p),line(t.p),p('Éi heil rute svarar til eitt prosentpoeng. Ei rute kan òg vere delvis fylt.'));
     }
     const prev=button('Førre',()=>{s.step--;s.render();});
@@ -112,7 +118,7 @@
       p('Sannsyn i eitt forsøk på ein logaritmisk skala. Mellom to strekar blir sannsynet ti gonger så stort.'),
       scale,slider('Tenkt tal forsøk · 10 opphøgd i',s.exponent,70,x=>{s.exponent=x;s.render();},''),
       bold('Reknedøme med 10^'+s.exponent+' uavhengige forsøk'),
-      p('Minst eitt treff · 1 − (1 − p)ᴺ '+(probability===1&&chance<1?'≈ 100 %':percent(probability))),
+      p('Minst eitt treff · 1 − (1 − p)ᴺ. Sannsynet er '+(probability===1&&chance<1?'≈ 100 %':percent(probability))),
       p('Venta tal treff · N × p ≈ '+(n*chance).toExponential(3).replace('.',',')+'. Dette er ei utrekning. Ingen ekstra forsøk er køyrde.'));
   }
   function metric(label,main,extra,value){
