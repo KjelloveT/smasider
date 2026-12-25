@@ -43,9 +43,9 @@
   function math(ids, { hidden = false, shown = true } = {}) {
     const id = ids[0];
     const { topics, rules } = guides.forVariant(id);
-    const items = ids.length > 1 ? [
-      'På 4 × 4-brettet brukar du 1–4. På 6 × 6-brettet brukar du 1–6.', ...rules.slice(1)
-    ] : rules;
+    const sizes = ids.map(variant => puzzles.variants[variant].size).sort((a, b) => a - b);
+    const ranges = sizes.map(size => 'På ' + size + ' × ' + size + '-brettet brukar du 1–' + size + '.');
+    const items = sizes.length > 1 ? [ranges.join(' '), ...rules.slice(1)] : rules;
     return {
       kind: 'math', basename: 'mathdoku', title: 'Slik løyser du ' + (ids.length > 1 ? 'Mathdoku' : puzzles.label({ variant: id })),
       rules: hidden ? [...(shown ? items : items.slice(0, 3)), puzzles.hiddenOperationRule] : items,

@@ -51,7 +51,21 @@
     const distinct = cells.map((cell, index) => cells.slice(0, index).map(other =>
       variant.id === 'killer' || peers[cell].includes(other)));
 
-    function visit(index) {
+    // On a large Mathdoku cage, reject partial sums and products that cannot
+    // reach the target. Keep both possibilities when the operation is hidden.
+    const prune = variant.id === 'math9' && clue.type === 'cage' && cells.length >= 4;
+    const sumAllowed = prune && (clue.operation === '+' || clue.operation === '?');
+    const productAllowed = prune && (clue.operation === 'x' || clue.operation === '?');
+    const maxFactors = productAllowed && Array.from({ length: cells.length + 1 }, (_, i) => size ** i);
+
+    function visit(index, sum = 0, product = 1) {
+      if (prune) {
+        const left = cells.length - index;
+        const sumFits = sumAllowed && sum + left <= clue.total && sum + left * size >= clue.total;
+        const productFits = productAllowed && clue.total % product === 0
+          && product * maxFactors[left] >= clue.total;
+        if (!sumFits && !productFits) return;
+      }
       if (index === cells.length) {
         if (tupleFits(clue, values)) combinations.push(...values.map(bit));
         return;
@@ -62,7 +76,8 @@
       for (let value = start; value <= end; value++) {
         if (distinct[index].some((needed, other) => needed && values[other] === value)) continue;
         values[index] = value;
-        visit(index + 1);
+        if (prune) visit(index + 1, sum + value, product * value);
+        else visit(index + 1);
       }
     }
 

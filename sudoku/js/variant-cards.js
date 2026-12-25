@@ -13,6 +13,7 @@
     killer: ['plusCircle', 'coral', 'Kvart stipla bur har ein sum i hjørnet. Finn ulike tal som til saman gjev summen.'],
     math4: ['plus', 'heather', 'Fire tal skal passe i rader og kolonnar. I kvart bur brukar du rekneteiknet for å treffe talet i hjørnet.'],
     math6: ['scaling', 'sky', 'Reknebur på eit brett med seks tal. Prøv fleire kombinasjonar med pluss, minus, gonging og deling.'],
+    math9: ['grid3x3', 'heather', 'Bruk tala 1–9 éin gong i kvar rad og kolonne. Dei tjukke linjene viser reknebura.'],
     thermo: ['trafficLight', 'coral', 'Les tala frå kula og oppover. Kvart tal langs termometeret må vere større enn det førre.'],
     arrow: ['arrowRight', 'honey', 'Tala langs pila skal leggjast saman. Summen står i sirkelen der pila byrjar.'],
     sandwich: ['layers', 'honey', 'Summen på kanten fortel kva tala mellom 1 og 9 blir til saman. Finn først kvar dei to endane kan stå.'],
@@ -34,7 +35,7 @@
     }
     const stage = id === 'math6' ? 2 : id === 'mini6' ? 2 : 0;
     const demo = Sudoku.guides.demonstration(id, stage);
-    const crop = ['killer', 'math4', 'math6', 'thermo', 'arrow', 'knight', 'king', 'kropki', 'hexa'].includes(id);
+    const crop = ['killer', 'math4', 'math6', 'math9', 'thermo', 'arrow', 'knight', 'king', 'kropki', 'hexa'].includes(id);
     return Sudoku.guides.picture(demo, { compact: crop, decorative: true });
   }
 
