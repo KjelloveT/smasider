@@ -2,175 +2,157 @@
   "app": "frodebrett",
   "version": 1,
   "period": {
-    "edition": "2026-12-19",
-    "from": "2026-12-12",
-    "through": "2026-12-18"
+    "edition": "2026-12-26",
+    "from": "2026-12-19",
+    "through": "2026-12-25"
   },
   "quiz": {
-    "title": "Vekas nyheitsfrøde · 12.–18. des. 2026",
+    "title": "Vekas nyheitsfrøde · 19.–25. des. 2026",
     "categories": [
       {
         "name": "I Noreg",
         "questions": [
           {
             "points": 100,
-            "question": "Kva parti skal velje ein ny leiar etter at Trygve Slagsvold Vedum sa han sluttar?",
-            "answer": "Senterpartiet",
+            "question": "Kva fagområde fekk Rune Støstad ansvar for då han blei utnemnd til statsråd denne veka?",
+            "answer": "Landbruk",
             "options": [
-              "Venstre",
-              "Arbeidarpartiet",
-              "Senterpartiet",
-              "Kristeleg Folkeparti"
+              "Forsvar",
+              "Kultur",
+              "Landbruk",
+              "Samferdsel"
             ],
-            "source": {
-              "title": "Vedum gir seg som partileiar",
-              "publisher": "Dagsavisen",
-              "url": "https://www.dagsavisen.no/nyheter/trygve-slagsvold-vedum-gir-seg-som-sp-leder/10693175",
-              "published": "2026-12-18",
-              "story": "vedum",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/68e581551d90e11a0313a029.jpg",
-            "imageAlt": "Trygve Slagsvold Vedum utanfor NRK.",
+            "image": "json/weekly-media/f1c9549c767b20b23a72b909.jpg",
+            "imageAlt": "Ein mann med blomar møter pressa",
             "imageCredit": {
-              "title": "Trygve Slagsvold Vedum utanfor NRK.",
-              "author": "Lise Åserud / NTB",
-              "publisher": "Dagsavisen",
-              "source": "https://www.dagsavisen.no/nyheter/trygve-slagsvold-vedum-gir-seg-som-sp-leder/10693175",
-              "imageUrl": "https://image.dagsavisen.no/10693339.jpg?imageId=10693339&x=0&y=7.19&cropw=100&croph=85.63&panox=0&panoy=7.19&panow=100&panoh=85.63&width=1200&height=683",
+              "title": "Ein mann med blomar møter pressa",
+              "author": "Terje Bendiksby / NTB",
+              "source": "https://image.dagsavisen.no/10696315.jpg?imageId=10696315&x=0&y=0&cropw=100&croph=71.67&panox=0&panoy=0&panow=100&panoh=71.67&width=1200&height=683",
               "license": "Pressefoto",
               "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Rune Støstad ny minister",
+              "publisher": "Dagsavisen",
+              "url": "https://www.dagsavisen.no/nyheter/store-om-ny-landbruksminister-en-brobygger/10696318",
+              "published": "2026-12-21",
+              "story": "stostad",
+              "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "Kva handlar streiken i FUS-barnehagane om?",
-            "answer": "Pensjon",
+            "question": "Kva tema tok ein elev frå Ålesund opp i Barnas tale på lillejulaftan?",
+            "answer": "Inkludering",
             "options": [
-              "Ferie",
-              "Opningstid",
-              "Matpengar",
-              "Pensjon"
+              "Lekser",
+              "Friminutt",
+              "Inkludering",
+              "Skulemat"
             ],
             "source": {
-              "title": "FUS-streiken vart trappa opp",
-              "publisher": "Utdanningsnytt",
-              "url": "https://www.utdanningsnytt.no/fus-pensjon-streik/fus-streiken-bor-kanskje-takke-nho-for-de-nye-medlemmene/512504",
-              "published": "2026-12-14",
-              "story": "fus",
+              "title": "Tale på TV lillejulaftan",
+              "publisher": "Sunnmørsposten",
+              "url": "https://www.smp.no/nyheter/n/oM6QL7/holdt-tale-paa-tv-lillejulaften",
+              "published": "2026-12-23",
+              "story": "barnastale",
               "importance": "major"
-            },
-            "image": "json/weekly-media/8a372770412de8fb0ebf43a5.jpg",
-            "imageAlt": "Streikemøte i Lillestrøm.",
-            "imageCredit": {
-              "title": "Streikemøte i Lillestrøm.",
-              "author": "Jonas Bucher / Utdanningsnytt",
-              "publisher": "Utdanningsnytt",
-              "source": "https://www.utdanningsnytt.no/fus-pensjon-streik/fus-streiken-bor-kanskje-takke-nho-for-de-nye-medlemmene/512504",
-              "imageUrl": "https://image.utdanningsnytt.no/512556.jpg?imageId=512556&width=1440&height=822&format=jpg",
-              "license": "Pressefoto",
-              "illustration": false,
-              "publicReuseCleared": true
             }
           },
           {
             "points": 300,
-            "question": "Kva gate skal den nye mellombelse vegen i Ålesund avlaste?",
-            "answer": "Sjøgata",
+            "question": "Kvar i Ålesund blei det dekt til ei open julefeiring for folk som ville feire saman med andre?",
+            "answer": "Bystyresalen",
             "options": [
-              "Sjøgata",
-              "Rådstugata",
-              "Kirkegata",
-              "Borgundvegen"
+              "Atlanterhavsparken",
+              "Biblioteket",
+              "Jugendstilsenteret",
+              "Bystyresalen"
             ],
             "source": {
-              "title": "Ny mellombels veg i Ålesund",
+              "title": "Open julefeiring i Ålesund",
               "publisher": "Sunnmørsposten",
-              "url": "https://www.smp.no/nyheter/n/j3zLGn/naa-er-vegen-aapna",
-              "published": "2026-12-17",
-              "story": "road",
+              "url": "https://www.smp.no/nyheter/n/dJm2Vj/her-skal-ingen-feire-jul-alene",
+              "published": "2026-12-24",
+              "story": "julefeiring",
               "importance": "major"
-            },
-            "image": "json/weekly-media/92efef20a284c8cf9656e75b.jpg",
-            "imageAlt": "Vegarbeidar ved den mellombelse vegen i Ålesund.",
-            "imageCredit": {
-              "title": "Vegarbeidar ved den mellombelse vegen i Ålesund.",
-              "author": "Knut M. Tjørstad / Sunnmørsposten",
-              "publisher": "Sunnmørsposten",
-              "source": "https://www.smp.no/nyheter/n/j3zLGn/naa-er-vegen-aapna",
-              "imageUrl": "https://vcdn.polarismedia.no/d557682f-883f-3a1b-8427-3a5f256f5e81?fit=crop&q=80&tight=false&w=1200&h=900",
-              "license": "Pressefoto",
-              "illustration": false,
-              "publicReuseCleared": true
             }
           },
           {
             "points": 400,
-            "question": "Kva fag har den nyvalde rektoren Inger Marie Okkenhaug bakgrunn i?",
-            "answer": "Historie",
+            "question": "Kva grunngav Ryanair avgjerda med då dei varsla at flyselskapet vil slutte å fly frå Gardermoen våren 2027?",
+            "answer": "Høge flyavgifter",
             "options": [
-              "Biologi",
-              "Matematikk",
-              "Musikk",
-              "Historie"
+              "For få pilotar",
+              "Høge flyavgifter",
+              "For korte rullebaner",
+              "Nye passreglar"
             ],
-            "source": {
-              "title": "Første kvinnelege rektor ved Høgskulen i Volda",
-              "publisher": "Sunnmørsposten",
-              "url": "https://www.smp.no/nyheter/n/GPQBdV/okkenhaug-blir-den-foerste-kvinnelege-rektoren",
-              "published": "2026-12-17",
-              "story": "rector",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/e0987854031c253b1a49cfe3.jpg",
-            "imageAlt": "Inger Marie Okkenhaug og Hjalmar Eiksund.",
+            "image": "json/weekly-media/576dcd3baacd7c31d1ecaf80.jpg",
+            "imageAlt": "Passasjerfly på flyplassen",
             "imageCredit": {
-              "title": "Inger Marie Okkenhaug og Hjalmar Eiksund.",
-              "author": "Høgskulen i Volda",
-              "publisher": "Sunnmørsposten",
-              "source": "https://www.smp.no/nyheter/n/GPQBdV/okkenhaug-blir-den-foerste-kvinnelege-rektoren",
-              "imageUrl": "https://www.hivolda.no/sites/default/files/styles/facebook/public/2026-12/Rektorvalg-2026-Okkenhaug-og-Eiksund.png?h=56bf1666&itok=HePIRvZ4",
-              "license": "Illustrasjon",
+              "title": "Passasjerfly på flyplassen",
+              "author": "Johan Nilsson / TT / NTB",
+              "source": "https://akamai.vgc.no/v2/images/72846a0e-fd2e-3efc-bb14-6234d1a3e43b?format=auto&w=1080&s=dcffd66a7313d6eb5f7bf74ad24dc65bb0be097f",
+              "license": "Illustrasjonsbilete",
               "illustration": true,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Ryanair kuttar flyruter frå Gardermoen",
+              "publisher": "Dagsavisen",
+              "url": "https://www.dagsavisen.no/nyheter/ryanair-flytter-flygninger-fra-gardermoen-til-torp/10699642",
+              "published": "2026-12-23",
+              "story": "ryanair",
+              "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "Kva dokument åtvara Skatteetaten denne veka om at svindlarar kan bruke som lokkemiddel når det kjem ut?",
-            "answer": "Skattekortet",
+            "question": "På kva øy har forskarar undersøkt korleis ein ny vindpark kan påverke havørna?",
+            "answer": "Smøla",
             "options": [
-              "Passet",
-              "Førarkortet",
-              "Vitnemålet",
-              "Skattekortet"
+              "Hitra",
+              "Giske",
+              "Harøya",
+              "Smøla"
             ],
+            "image": "json/weekly-media/a76193932b5f305321dc379f.jpg",
+            "imageAlt": "Fugl flyg mellom vindturbinar",
+            "imageCredit": {
+              "title": "Fugl flyg mellom vindturbinar",
+              "author": "Thomas Kvalnes / NINA",
+              "source": "https://kommunikasjon.ntb.no/data/images/public/17847890/19185466/731d1c2f-02da-4416-8219-cda0cdfae3f5-w_960.jpg",
+              "license": "Illustrasjonsbilete",
+              "illustration": true,
+              "publicReuseCleared": true
+            },
             "source": {
-              "title": "Skatteetaten åtvarar mot svindel",
-              "publisher": "Skatteetaten",
-              "url": "https://www.skatteetaten.no/presse/nyhetsrommet/slik-prover-svindlere-a-lure-deg-nar-skattekortet-sendes-ut/",
-              "published": "2026-12-16",
-              "story": "tax",
+              "title": "Havørn og vindkraft på Smøla",
+              "publisher": "NINA",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/19185466/vindkraft-ma-ta-hensyn-til-viktig-havorn?lang=no&publisherId=17847890",
+              "published": "2026-12-22",
+              "story": "havor",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Kva slags anlegg vart omtala då kommunane fekk likelydande innsynskrav denne veka?",
-            "answer": "Vassverk",
+            "question": "Kva utdanning manglar mange av dei unge som står utanfor jobb og utdanning, ifølgje analysen som blei lagd fram 23. desember?",
+            "answer": "Vidaregåande",
             "options": [
-              "Vassverk",
-              "Kraftverk",
-              "Togstasjonar",
-              "Vegbruer"
+              "Mastergrad",
+              "Bachelorgrad",
+              "Doktorgrad",
+              "Vidaregåande"
             ],
             "source": {
-              "title": "Innsynskrav om vassverk",
+              "title": "Utanforskap og utdanning",
               "publisher": "Regjeringa",
-              "url": "https://www.regjeringen.no/no/aktuelt/innsynskrav-om-vannverk-i-flere-kommuner/id3197938/",
-              "published": "2026-12-18",
-              "story": "water",
+              "url": "https://www.regjeringen.no/no/aktuelt/utenforskap-rammer-oftere-de-uten-fullfort-videregaende/id3197859/",
+              "published": "2026-12-23",
+              "story": "utanforskap",
               "importance": "major"
             }
           }
@@ -181,139 +163,155 @@
         "questions": [
           {
             "points": 100,
-            "question": "Kva rolle hadde Noreg på vekas G20-toppmøte?",
-            "answer": "Gjest",
+            "question": "Spania varsla at dei ikkje vil delta i Eurovision 2027. Deltaking frå kva land var grunnen dei oppgav?",
+            "answer": "Israel",
             "options": [
-              "Møteleiar",
-              "Gjest",
-              "Vert",
-              "Fast medlem"
+              "Israel",
+              "Italia",
+              "Finland",
+              "Sverige"
             ],
-            "source": {
-              "title": "Doral-erklæringa frå G20",
-              "publisher": "Det kvite huset",
-              "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
-              "published": "2026-12-15",
-              "story": "g20",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/d3f79b5af42cdcea444c66f0.jpg",
-            "imageAlt": "Jonas Gahr Støre på toppmøtet i Florida.",
+            "image": "json/weekly-media/8b1ea1677317cf51a9f3c960.jpg",
+            "imageAlt": "Artist på ei scene med flagg",
             "imageCredit": {
-              "title": "Jonas Gahr Støre på toppmøtet i Florida.",
-              "author": "Thomas Nilsson / VG",
-              "publisher": "Det kvite huset",
-              "source": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
-              "imageUrl": "https://akamai.vgc.no/v2/images/148fda7a-5f07-3703-ad88-5ebdd9c4435d?format=auto&w=1080&s=b4ccb1d4648b5f4c02e8ba5a1d45f72c4b6bef8e",
-              "license": "Pressefoto",
-              "illustration": false,
+              "title": "Artist på ei scene med flagg",
+              "author": "Fabrice Coffrini / AFP / NTB",
+              "source": "https://akamai.vgc.no/v2/images/0cf66a3f-be82-3568-a41a-091d55ca7ee3?format=auto&w=1080&s=787071eb98f373ec182248b74c8c56e585772e59",
+              "license": "Illustrasjonsbilete",
+              "illustration": true,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Spania boikottar Eurovision",
+              "publisher": "VG",
+              "url": "https://www.vg.no/rampelys/i/2v3lAx/spania-varsler-boikott-av-neste-aars-eurovision",
+              "published": "2026-12-23",
+              "story": "eurovision",
+              "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "Kor mange nye emneområde opna EU for medlemskapsforhandlingar med Ukraina på fredag?",
-            "answer": "To",
+            "question": "I kva land må Meta stoppe salet av smartbriller etter ei ny avgjerd?",
+            "answer": "Nederland",
             "options": [
-              "To",
-              "Fire",
-              "Tre",
-              "Fem"
+              "Danmark",
+              "Nederland",
+              "Belgia",
+              "Portugal"
             ],
+            "image": "json/weekly-media/e8368dda6dc7b2439e79d2b7.jpg",
+            "imageAlt": "Ei hand held eit par smartbriller",
+            "imageCredit": {
+              "title": "Ei hand held eit par smartbriller",
+              "author": "AP / NTB",
+              "source": "https://akamai.vgc.no/v2/images/79750197-28f6-3853-aae1-1c7e4cdeaaf4?format=auto&w=1080&s=6cf20f10ab5324de803f555747c5dc9258f7d6c8",
+              "license": "Illustrasjonsbilete",
+              "illustration": true,
+              "publicReuseCleared": true
+            },
             "source": {
-              "title": "EU opna dei siste forhandlingsområda med Ukraina",
-              "publisher": "Rådet for EU",
-              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
-              "published": "2026-12-18",
-              "story": "ukr",
+              "title": "Meta må stoppe sal av smartbriller",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/Oy3A9q/meta-maa-stanse-salget-av-smartbriller-i-nederland",
+              "published": "2026-12-24",
+              "story": "meta",
               "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "I kva land ligg Gansu og Ningxia, der jorda skalv på måndag?",
-            "answer": "Kina",
+            "question": "Til kva månad i 2027 blei pausen i handelskonflikten mellom USA og Kina forlengd?",
+            "answer": "Juli",
             "options": [
-              "Vietnam",
-              "Kina",
-              "Japan",
-              "India"
+              "Juli",
+              "Mars",
+              "Oktober",
+              "Mai"
             ],
             "source": {
-              "title": "Jordskjelv i Gansu og Ningxia",
-              "publisher": "Reuters",
-              "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
-              "published": "2026-12-14",
-              "story": "quake",
+              "title": "USA og Kina forlengjer handelsavtale",
+              "publisher": "Aftenposten",
+              "url": "https://www.aftenposten.no/verden/i/z0r1Av/usa-og-kina-forlenger-vaapenhvilen-i-handelskrigen",
+              "published": "2026-12-24",
+              "story": "handel",
               "importance": "major"
             }
           },
           {
             "points": 400,
-            "question": "Kor mange land var med i den første runden med støtte frå fondet for klimarelaterte tap og skadar?",
-            "answer": "Fem",
+            "question": "Kva land blokkerte avtalen om at Noreg skal leie OSSE neste år?",
+            "answer": "Georgia",
             "options": [
-              "Fem",
-              "Tre",
-              "Sju",
-              "Ni"
+              "Sveits",
+              "Estland",
+              "Georgia",
+              "Finland"
             ],
             "source": {
-              "title": "Klimafondet starta med støtte til fem land",
-              "publisher": "BBC",
-              "url": "https://www.bbc.co.uk/news/articles/c699eeg377vgo",
-              "published": "2026-12-17",
-              "story": "climate",
+              "title": "Norsk OSSE-leiarskap blokkert",
+              "publisher": "ABC Nyheter",
+              "url": "https://www.abcnyheter.no/nyheter/georgia-blokkerer-avtale-som-gir-norge-osse-lederskap-neste-ar/1771291",
+              "published": "2026-12-22",
+              "story": "osse",
               "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "Kva forskingsprogram knyter EU og India tettare saman etter vekas toppmøte?",
-            "answer": "Horizon Europe",
+            "question": "Kvar blei kong Charles si juletale spelt inn i år?",
+            "answer": "Privatbustaden",
             "options": [
-              "Erasmus+",
-              "Creative Europe",
-              "Digital Europe",
-              "Horizon Europe"
+              "Parlamentet",
+              "Privatbustaden",
+              "Windsor slott",
+              "Westminster Abbey"
             ],
-            "source": {
-              "title": "EU–India-toppmøtet",
-              "publisher": "Rådet for EU",
-              "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/16/",
-              "published": "2026-12-16",
-              "story": "india",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/5e5b54eb41a9423f63277476.jpg",
-            "imageAlt": "Narendra Modi talar under møtet med EU.",
+            "image": "json/weekly-media/9d8937c3fcaaf640453a3388.jpg",
+            "imageAlt": "Kong Charles utanfor ein bygning den 19. desember",
             "imageCredit": {
-              "title": "Narendra Modi talar under møtet med EU.",
-              "author": "EU-kommisjonen / Audiovisual Service",
-              "publisher": "Rådet for EU",
-              "source": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/16/",
-              "imageUrl": "https://ec.europa.eu/avservices/repository/photo/07/12/76/P-071276_00-01_02-HIGH-874545.jpg",
+              "title": "Kong Charles utanfor ein bygning den 19. desember",
+              "author": "Aaron Chown / AFP / NTB",
+              "source": "https://akamai.vgc.no/v2/images/7c6ff71f-0dc0-30ef-b35a-50ed1ff4ebb2?format=auto&w=1080&s=297d0f2ddcb0e3ebf3486ce689dc5c556c52164e",
               "license": "Pressefoto",
               "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Kong Charles si juletale",
+              "publisher": "VG",
+              "url": "https://www.vg.no/rampelys/i/oM6eeR/kong-charles-flytter-juletalen-hjem",
+              "published": "2026-12-19",
+              "story": "charles",
+              "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Kva land sette styringsrenta opp til 1,5 prosent fredag?",
-            "answer": "Japan",
+            "question": "Kva måtte filmen Dune: Part Three sin distributør avlyse i Beijing denne veka?",
+            "answer": "Kinopremieren",
             "options": [
-              "Sverige",
-              "Canada",
-              "Japan",
-              "Australia"
+              "Filminnspelinga",
+              "Lydopptaket",
+              "Kinopremieren",
+              "DVD-salet"
             ],
+            "image": "json/weekly-media/f52e12709ee6ff5c03e8e10a.jpg",
+            "imageAlt": "Kinoplakat utanfor ein kino på dagen visinga blei avlyst",
+            "imageCredit": {
+              "title": "Kinoplakat utanfor ein kino på dagen visinga blei avlyst",
+              "author": "Adek Berry / AFP / NTB",
+              "source": "https://akamai.vgc.no/v2/images/e128dac7-a741-3ad7-a398-212f603131bd?format=auto&w=720&s=b3302375868a02c7046423011c8bb4ae26e0f04d",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": true
+            },
             "source": {
-              "title": "Japans sentralbank sette opp renta",
-              "publisher": "Bank of Japan",
-              "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-              "published": "2026-12-18",
-              "story": "japan",
+              "title": "Dune-premieren avlyst i Kina",
+              "publisher": "VG",
+              "url": "https://www.vg.no/rampelys/i/R1yaqJ/premiere-paa-dune-part-three-avlyst-i-kina",
+              "published": "2026-12-19",
+              "story": "dune",
               "importance": "major"
             }
           }
@@ -324,294 +322,274 @@
         "questions": [
           {
             "points": 100,
-            "question": "Kva kamp går Noreg vidare til etter semifinaletapet mot Frankrike i handball-EM?",
-            "answer": "Bronsefinalen",
+            "question": "Kva land slo Frankrike i EM-finalen i handball for kvinner?",
+            "answer": "Tyskland",
             "options": [
-              "Finalen",
-              "Femteplasskampen",
-              "Sjuandeplasskampen",
-              "Bronsefinalen"
+              "Noreg",
+              "Tyskland",
+              "Danmark",
+              "Sverige"
             ],
-            "source": {
-              "title": "Noreg–Frankrike i EM-semifinalen",
-              "publisher": "Noregs Handballforbund",
-              "url": "https://www.handball.no/nyheter/2026/12/semifinale-kvinner-ehf-euro-2026-norge-frankrike/",
-              "published": "2026-12-18",
-              "story": "handball",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/18b724dad5ba6a005f432447.jpg",
-            "imageAlt": "Spelarar i semifinalen mellom Noreg og Frankrike.",
+            "image": "json/weekly-media/0a6855791143a00cb5192590.jpg",
+            "imageAlt": "Handballspelarar feirar med trofé",
             "imageCredit": {
-              "title": "Spelarar i semifinalen mellom Noreg og Frankrike.",
-              "author": "Beate Oma Dahle / NTB",
-              "publisher": "Noregs Handballforbund",
-              "source": "https://www.handball.no/nyheter/2026/12/semifinale-kvinner-ehf-euro-2026-norge-frankrike/",
-              "imageUrl": "https://www.handball.no/globalassets/2026-bilder-handballjentene/em/1812-nor-fra/20261218-em-2026-norge-frankrike-henny-reistad-foto-beate-oma-dahle-ntb.jpg?width=700&format=webp",
+              "title": "Handballspelarar feirar med trofé",
+              "author": "Bjørn S. Delebekk / VG",
+              "source": "https://akamai.vgc.no/v2/images/7e89249a-32fc-36c4-88a2-f10551a75e1a?format=auto&w=1080&s=1b9c9c1b4de127a27a26788083a429aa5b653a02",
               "license": "Pressefoto",
               "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Handball-EM for kvinner",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/bkzaok/frankrike-vant-em-gullet-i-kvinnehaandball",
+              "published": "2026-12-20",
+              "story": "handball",
+              "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "Kva land kjem Gent frå, laget Brann møtte i årets siste kamp?",
-            "answer": "Belgia",
+            "question": "Kor mange verdscuprenn vann Marius Lindvik i Engelberg helga 19.–20. desember?",
+            "answer": "To",
             "options": [
-              "Sveits",
-              "Frankrike",
-              "Belgia",
-              "Nederland"
+              "Tre",
+              "To",
+              "Eitt",
+              "Fire"
             ],
-            "source": {
-              "title": "Brann møtte Gent i siste kamp i 2026",
-              "publisher": "SK Brann",
-              "url": "https://www.brann.no/nyheter/tap-i-siste-kamp-for-2026",
-              "published": "2026-12-17",
-              "story": "brann",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/149f26d7847e8e3b82fe1fa7.jpg",
-            "imageAlt": "Brann i kamp med Gent.",
+            "image": "json/weekly-media/d5cbeb7424bf2b53f0c70f57.jpg",
+            "imageAlt": "Skihoppar i målområdet",
             "imageCredit": {
-              "title": "Brann i kamp med Gent.",
-              "author": "Kurt Desplenter / Belga / Bildbyrån",
-              "publisher": "SK Brann",
-              "source": "https://www.brann.no/nyheter/tap-i-siste-kamp-for-2026",
-              "imageUrl": "https://www.brann.no/nyheter/tap-i-siste-kamp-for-2026/_/image/ac848012-065f-41e5-91e4-4eea3d39637b:c255d193fbdcda6bf99cea69ad4a168abaa156a8/block-1200-630/BB261217ZF003.jpg?quality=85",
+              "title": "Skihoppar i målområdet",
+              "author": "Philipp Schmidli / AP / NTB",
+              "source": "https://akamai.vgc.no/v2/images/3644d92c-dbec-37d6-9f0d-64384c36edd8?format=auto&w=1080&s=2164f87a5c66c9f753279c2900b17346da53fdd9",
               "license": "Pressefoto",
               "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Lindvik vann igjen",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/kM3yKv/marius-lindvik-i-storform-foer-hoppuka-tok-sin-andre-strake-seier-i-engelberg",
+              "published": "2026-12-20",
+              "story": "lindvik",
+              "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "Kven møtte Bodø/Glimt i siste serierunde, då dei sikra tittelen?",
-            "answer": "Sarpsborg 08",
+            "question": "Kva amerikansk by får eit nytt NBA-lag etter kunngjeringa denne veka?",
+            "answer": "Las Vegas",
             "options": [
-              "Sarpsborg 08",
-              "Viking",
-              "Fredrikstad",
-              "Rosenborg"
+              "Kansas City",
+              "Seattle",
+              "Las Vegas",
+              "San Diego"
             ],
             "source": {
-              "title": "Bodø/Glimt vann Eliteserien",
+              "title": "Ny NBA-klubb",
               "publisher": "VG",
-              "url": "https://www.vg.no/sport/i/JnJPdj/bodoe-glimt-sarpsborg-08-bodoe-glimt-seriemester-2026",
-              "published": "2026-12-13",
-              "story": "bodo",
+              "url": "https://www.vg.no/sport/i/GPQ2vQ/basketball-las-vegas-faar-nba-lag-foerste-nykommer-paa-24-aar",
+              "published": "2026-12-23",
+              "story": "nba",
               "importance": "major"
-            },
-            "image": "json/weekly-media/56f2512b039b26ad8873456e.jpg",
-            "imageAlt": "Kjetil Knutsen etter siste seriekamp.",
-            "imageCredit": {
-              "title": "Kjetil Knutsen etter siste seriekamp.",
-              "author": "Bjørn S. Delebekk / VG",
-              "publisher": "VG",
-              "source": "https://www.vg.no/sport/i/JnJPdj/bodoe-glimt-sarpsborg-08-bodoe-glimt-seriemester-2026",
-              "imageUrl": "https://akamai.vgc.no/v2/images/ee665422-03d8-38cd-a50a-12ff173bb2cc?format=auto&w=720&s=55f6febdfc170bf1220770a8c12ea2bca120c326",
-              "license": "Pressefoto",
-              "illustration": false,
-              "publicReuseCleared": true
             }
           },
           {
             "points": 400,
-            "question": "Kva øving vann Maren Kirkeeide i verdscupen i skiskyting laurdag?",
-            "answer": "Jaktstart",
+            "question": "Kva lag slo Lazio i den italienske supercupfinalen?",
+            "answer": "Inter",
             "options": [
-              "Normaldistanse",
-              "Sprint",
-              "Fellesstart",
-              "Jaktstart"
+              "Juventus",
+              "Milan",
+              "Roma",
+              "Inter"
             ],
-            "source": {
-              "title": "Kirkeeide vann i Le Grand-Bornand",
-              "publisher": "IBU",
-              "url": "https://www.biathlonworld.com/fr/news/kirkeeide-wins-le-grand-bornand-womens-pursuit-26/JSn6vYknOu3jMLfYrcTfl",
-              "published": "2026-12-12",
-              "story": "kirk",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/12ed31063eb8638ccf79100c.jpg",
-            "imageAlt": "Maren Kirkeeide i Le Grand-Bornand.",
+            "image": "json/weekly-media/d855abc7b7dcbf602b79a9e5.jpg",
+            "imageAlt": "Fotballspelar feirar etter finalen",
             "imageCredit": {
-              "title": "Maren Kirkeeide i Le Grand-Bornand.",
-              "author": "IBU / arrangørfoto (samlekreditt i artikkelen)",
-              "publisher": "IBU",
-              "source": "https://www.biathlonworld.com/fr/news/kirkeeide-wins-le-grand-bornand-womens-pursuit-26/JSn6vYknOu3jMLfYrcTfl",
-              "imageUrl": "https://assets.biathlonworld.com/image/upload/c_limit,f_auto,q_auto,w_1200/Website%20Stories/Kirkeeide121226cm16828",
+              "title": "Fotballspelar feirar etter finalen",
+              "author": "Stefano Rellandini / AFP / NTB",
+              "source": "https://images.stream.schibsted.media/users/vgtv/images/1c90eb3d9e1fb81d813ecfedcec388a2.jpg?t[]=800q50",
               "license": "Pressefoto",
               "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Italiensk supercupfinale",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/Vx12kp/danske-senket-inter-i-supercupfinalen",
+              "published": "2026-12-22",
+              "story": "lazio",
+              "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "Kven regisserte den tredje Dune-filmen, som kom på norsk kino denne veka?",
-            "answer": "Denis Villeneuve",
+            "question": "Kva lag slo HamKam over to kampar for å sikre seg den siste plassen i Eliteserien 2027?",
+            "answer": "Kongsvinger",
             "options": [
-              "James Cameron",
-              "Peter Jackson",
-              "Denis Villeneuve",
-              "Christopher Nolan"
+              "Start",
+              "Aalesund",
+              "Bryne",
+              "Kongsvinger"
             ],
+            "image": "json/weekly-media/3646eb074af6aa84d1134dfc.jpg",
+            "imageAlt": "Supportarar på fotballbana etter kvalifiseringa",
+            "imageCredit": {
+              "title": "Supportarar på fotballbana etter kvalifiseringa",
+              "author": "Cornelius Poppe / NTB",
+              "source": "https://images.stream.schibsted.media/users/vgtv/images/f4c7b0a23d0774271bf0bb9be078b762.jpg?t[]=800q50",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": true
+            },
             "source": {
-              "title": "Dune-finale på kino",
-              "publisher": "Subjekt",
-              "url": "https://subjekt.no/2026/12/16/et-storslatt-antiklimaks/",
-              "published": "2026-12-16",
-              "story": "dune",
+              "title": "HamKam heldt plassen",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/Vx1L6l/hamkam-berget-plassen-i-eliteserien-og-satte-ny-klubbrekord",
+              "published": "2026-12-21",
+              "story": "hamkam",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Kva serie kan no vinne sin tredje Humorpris på rad?",
-            "answer": "Evig singel",
+            "question": "Kva lag møter Brattvåg i lokaloppgjeret i tredje serierunde i 2. divisjon i den nye speleplanen?",
+            "answer": "Volda",
             "options": [
-              "Side om side",
-              "Kongen befaler",
-              "Pørni",
-              "Evig singel"
+              "Træff",
+              "Hønefoss",
+              "Os",
+              "Volda"
             ],
             "source": {
-              "title": "Nominasjonane til Humorprisen",
-              "publisher": "VG",
-              "url": "https://www.vg.no/rampelys/i/M517gr/evig-singel-kan-ta-sin-tredje-humorpris-paa-rad",
-              "published": "2026-12-16",
-              "story": "humor",
+              "title": "Brattvåg sin seriestart – reserve",
+              "publisher": "NFF",
+              "url": "https://www.fotball.no/tema/nff-nyheter/2026/spilleplaner-2.-divisjon-menn-og-norsk-tipping-ligaen-2027/",
+              "published": "2026-12-22",
+              "story": "brattvag",
               "importance": "major"
             }
           }
         ]
       },
       {
-        "name": "Teknologi og kvardag",
+        "name": "Spel og teknologi",
         "questions": [
           {
             "points": 100,
-            "question": "Kva heiter hytta der Fortnite-spelarar kan opne gåver under Winterfest?",
-            "answer": "Crackshot’s Cabin",
+            "question": "Kva Pokémon blei tilgjengeleg i shiny-utgåve for første gong i Pokémon GO under Winter Holiday-arrangementet som starta 22. desember?",
+            "answer": "Rolycoly",
             "options": [
-              "Frosty Flights",
-              "Polar Peak",
-              "Happy Hamlet",
-              "Crackshot’s Cabin"
+              "Rolycoly",
+              "Pikachu",
+              "Stunfisk",
+              "Snorunt"
             ],
             "source": {
-              "title": "Winterfest i Fortnite",
-              "publisher": "Epic Games",
-              "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-              "published": "2026-12-17",
-              "story": "fort",
+              "title": "Pokémon GO-vinterevent",
+              "publisher": "Pokémon GO Hub",
+              "url": "https://pokemongohub.net/post/event/pokemon-go-winter-holiday-2026/",
+              "published": "2026-12-24",
+              "story": "pokemon",
               "importance": "major"
-            },
-            "image": "json/weekly-media/dd7cf868382ed426939d565e.jpg",
-            "imageAlt": "Vinterpynt i Fortnite.",
-            "imageCredit": {
-              "title": "Vinterpynt i Fortnite.",
-              "author": "Epic Games / Fortnite",
-              "publisher": "Epic Games",
-              "source": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-              "imageUrl": "https://i.ytimg.com/vi/M6yf0So6L34/maxresdefault.jpg",
-              "license": "Illustrasjon",
-              "illustration": true,
-              "publicReuseCleared": true
             }
           },
           {
             "points": 200,
-            "question": "Kva gamal spelkonsoll høyrer spelet Mr. Nutz til i den nye Nintendo Classics-oppdateringa?",
-            "answer": "Super Nintendo",
+            "question": "Kva gjorde spelarane samtidig då første Unwrapping Day i Roblox Giftsplosion starta?",
+            "answer": "Opna gåver",
             "options": [
-              "GameCube",
-              "Nintendo 64",
-              "Super Nintendo",
-              "Game Boy"
+              "Opna gåver",
+              "Køyrde løp",
+              "Bygde hus",
+              "Fanga fisk"
             ],
             "source": {
-              "title": "Nintendo Classics fekk nye spel",
-              "publisher": "Nintendo",
-              "url": "https://www.nintendo.com/us/whatsnew/new-updates-for-the-nintendo-classics-library-of-games-dec-2026/",
-              "published": "2026-12-14",
-              "story": "nintendo",
-              "importance": "major"
-            }
-          },
-          {
-            "points": 300,
-            "question": "Kva heiter gåvearrangementet Roblox presenterte denne veka?",
-            "answer": "Giftsplosion",
-            "options": [
-              "Winterfest",
-              "Frost Festival",
-              "Giftsplosion",
-              "Egg Hunt"
-            ],
-            "source": {
-              "title": "Giftsplosion vart annonsert",
-              "publisher": "Roblox",
-              "url": "https://www.youtube.com/watch?v=2eNtHHo7Lmg",
-              "published": "2026-12-15",
+              "title": "Roblox Giftsplosion",
+              "publisher": "HappyGamer",
+              "url": "https://happygamer.com/roblox-giftsplosion-unwrapping-day-1-199840/",
+              "published": "2026-12-22",
               "story": "roblox",
               "importance": "major"
             }
           },
           {
-            "points": 400,
-            "question": "Kva er den nye fristen for å melde seg på Norgespris og få ordninga frå 1. januar?",
-            "answer": "20. januar",
+            "points": 300,
+            "question": "Kva aktivitet står i sentrum i spelet Cast n Chill som kom på Xbox denne veka?",
+            "answer": "Fiske",
             "options": [
-              "20. januar",
-              "5. januar",
-              "10. januar",
-              "31. januar"
+              "Hagearbeid",
+              "Klatring",
+              "Fiske",
+              "Ski"
             ],
             "source": {
-              "title": "Fristen for Norgespris er utvida",
-              "publisher": "Regjeringa",
-              "url": "https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/",
-              "published": "2026-12-15",
-              "story": "price",
+              "title": "Cast n Chill på Xbox",
+              "publisher": "Xbox Wire",
+              "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
+              "published": "2026-12-22",
+              "story": "cast",
+              "importance": "major"
+            }
+          },
+          {
+            "points": 400,
+            "question": "Kva butikkgruppe informerte kundane sine denne veka om eit datainnbrot hos ein ekstern leverandør?",
+            "answer": "Coop",
+            "options": [
+              "Normal",
+              "Rema 1000",
+              "Europris",
+              "Coop"
+            ],
+            "source": {
+              "title": "Coop-kundedata hos leverandør",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/Pvyz1X/en-million-coop-kunder-rammet-av-dataangrep",
+              "published": "2026-12-23",
+              "story": "coop",
               "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "Kva månad gjaldt tala Datatilsynet la fram denne veka om den kraftige auken i meldingar?",
-            "answer": "November",
+            "question": "Kva problem opplevde Vipps-brukarar på julaftan?",
+            "answer": "Treige betalingar",
             "options": [
-              "September",
-              "August",
-              "November",
-              "Oktober"
+              "Feil valutakurs",
+              "Treige betalingar",
+              "Dobbel årsavgift",
+              "Uventa reklame"
             ],
             "source": {
-              "title": "Datatilsynet melde om fleire brotmeldingar",
-              "publisher": "Datatilsynet",
-              "url": "https://www.datatilsynet.no/aktuelt/aktuelle-nyheter-2026/kraftig-okning-i-meldinger-om-dataangrep-til-datatilsynet/",
-              "published": "2026-12-15",
-              "story": "privacy",
+              "title": "Vipps-trøbbel på julaftan",
+              "publisher": "Aftenposten",
+              "url": "https://www.aftenposten.no/norge/i/Oy37QA/vipps-troebbel-paa-julaften",
+              "published": "2026-12-24",
+              "story": "vipps",
               "importance": "major"
             }
           },
           {
             "points": 1000,
-            "question": "Kva slags verksemd ønskjer regjeringa å få i gang att i Sydvaranger?",
-            "answer": "Gruvedrift",
+            "question": "Kva slags køyretøy vil Ruter teste som del av kollektivtilbodet på bestilling frå 2027?",
+            "answer": "Sjølvkøyrande bilar",
             "options": [
-              "Gruvedrift",
-              "Skipsbygging",
-              "Fiskeoppdrett",
-              "Vindkraft"
+              "Elektriske sparkesyklar",
+              "Sjølvkøyrande bilar",
+              "Vasscooterar",
+              "Taubaner"
             ],
             "source": {
-              "title": "Regjeringa ønskjer aktivitet i Sydvaranger",
-              "publisher": "Regjeringa",
-              "url": "https://www.regjeringen.no/no/aktuelt/regjeringen-onsker-aktivitet-i-sydvaranger-gruve/id3197945/",
-              "published": "2026-12-18",
-              "story": "mine",
+              "title": "Sjølvkøyrande bilar i Oslo",
+              "publisher": "Aftenposten",
+              "url": "https://www.aftenposten.no/oslo/i/Xo66JW/oslo-byraadet-vil-regulere-selvkjoerende-biler",
+              "published": "2026-12-21",
+              "story": "ruter",
               "importance": "major"
             }
           }
@@ -622,186 +600,178 @@
         "questions": [
           {
             "points": 100,
-            "question": "Kva by skal få den første Taco Bell-restauranten i Noreg?",
-            "answer": "Oslo",
+            "question": "Kva gav Erling Braut Haaland til favorittrestauranten sin på Bryne før jul?",
+            "answer": "Signert drakt",
             "options": [
-              "Bergen",
-              "Trondheim",
-              "Kristiansand",
-              "Oslo"
+              "Signert ball",
+              "Signert drakt",
+              "Signert landslagsjakke",
+              "Signert bok"
             ],
-            "source": {
-              "title": "Taco Bell planlegg første norske restaurant",
-              "publisher": "VG",
-              "url": "https://www.vg.no/nyheter/i/R1y5Ea/taco-bell-skal-aapne-i-oslo",
-              "published": "2026-12-16",
-              "story": "taco",
-              "importance": "minor"
-            },
-            "image": "json/weekly-media/af453b7baa52ffcc4443179d.jpg",
-            "imageAlt": "Arkivfoto av ein Taco Bell-restaurant.",
+            "image": "json/weekly-media/2612557c2c1e75c3b48cdd82.jpg",
+            "imageAlt": "Haaland saman med restaurantpersonalet",
             "imageCredit": {
-              "title": "Arkivfoto av ein Taco Bell-restaurant.",
-              "author": "Justin Sullivan / AFP / NTB",
-              "publisher": "VG",
-              "source": "https://www.vg.no/nyheter/i/R1y5Ea/taco-bell-skal-aapne-i-oslo",
-              "imageUrl": "https://akamai.vgc.no/v2/images/5520e2c4-88c7-3c2a-ab16-ca13ba2effc0?format=auto&w=1080&s=6a8601206cfcb5d7ec445e8c7edb6143f7e2c7f0",
-              "license": "Illustrasjon",
-              "illustration": true,
+              "title": "Haaland saman med restaurantpersonalet",
+              "author": "Privat / VG",
+              "source": "https://akamai.vgc.no/v2/images/6e75d325-99d6-342c-b00e-4c4781651f5d?format=auto&w=1080&s=7524482234c311bf849399e82d760d20fb81c80c",
+              "license": "Pressefoto",
+              "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Haaland gav restaurant gåver",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/0v47r2/haaland-overrasket-bryne-restaurant-med-julegaver",
+              "published": "2026-12-23",
+              "story": "haaland",
+              "importance": "major"
             }
           },
           {
             "points": 200,
-            "question": "I eit arkivintervju Haramsnytt henta fram 18. desember: Kva ville venegjengen på hytta høyre på ved tusenårsskiftet?",
-            "answer": "Radio",
+            "question": "Kva teknologi meinte fagfolk var brukt til nye illustrasjonar av Snekker Andersen som blei fjerna etter kritikk?",
+            "answer": "Kunstig intelligens",
             "options": [
-              "Kassett",
-              "CD-spelar",
-              "Fjernsyn",
-              "Radio"
+              "Kunstig intelligens",
+              "Laserskjering",
+              "Fotokopiering",
+              "3D-printing"
             ],
             "source": {
-              "title": "Haramsnytt publiserte arkivintervju 18. desember",
-              "publisher": "Haramsnytt",
-              "url": "https://haramsnytt.no/tolv-hvs-elevar-om-tusenarsskifte-blir-det-spanande/19.15750",
-              "published": "2026-12-18",
-              "story": "haram",
-              "importance": "minor"
+              "title": "KI-versjonar av Snekker Andersen fjerna",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/0vK2kA/varslet-om-ki-versjoner-av-snekker-andersen-respektloest",
+              "published": "2026-12-23",
+              "story": "snekker",
+              "importance": "major"
             }
           },
           {
             "points": 300,
-            "question": "Kor mange kroner gir forfattaren Jostein Gaarder til Greenpeace?",
-            "answer": "20 millionar",
+            "question": "Kva blei bestemt om grisen Bruno på eit småbruk i Lunner før jul?",
+            "answer": "Slepp slakting",
             "options": [
-              "2 millionar",
-              "20 millionar",
-              "5 millionar",
-              "10 millionar"
+              "Skal flyttast",
+              "Slepp slakting",
+              "Skal slaktast",
+              "Skal seljast"
             ],
-            "source": {
-              "title": "Jostein Gaarder gir pengar til Greenpeace",
-              "publisher": "Greenpeace",
-              "url": "https://www.greenpeace.org/norway/nyheter/greenpeace/jostein-gaarder-gir-20-millioner-til-greenpeace/",
-              "published": "2026-12-16",
-              "story": "gaarder",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/bbe37903ff9d91195053c105.jpg",
-            "imageAlt": "Portrett av Jostein Gaarder.",
+            "image": "json/weekly-media/1a7a112bd4cd043bedaea9fa.jpg",
+            "imageAlt": "Ei kvinne med grisen på småbruket",
             "imageCredit": {
-              "title": "Portrett av Jostein Gaarder.",
-              "author": "Kim Saatvedt / Greenpeace",
-              "publisher": "Greenpeace",
-              "source": "https://www.greenpeace.org/norway/nyheter/greenpeace/jostein-gaarder-gir-20-millioner-til-greenpeace/",
-              "imageUrl": "https://www.greenpeace.org/static/planet4-norway-stateless/2026/12/e9bafcca-gaarder-jostein_1-1024x671.jpg",
-              "license": "Illustrasjon",
-              "illustration": true,
+              "title": "Ei kvinne med grisen på småbruket",
+              "author": "Berit Solstad / VG",
+              "source": "https://akamai.vgc.no/v2/images/d451e313-8f81-3a31-ac48-0075523db377?format=auto&w=1080&s=4938344fc9ae04867e44e7cd21f724bfc6fe2cd0",
+              "license": "Pressefoto",
+              "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Bruno slepp å bli julemiddag",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/3B6p5e/bruno-er-en-slaktegris-som-ikke-skal-spises-til-jul",
+              "published": "2026-12-24",
+              "story": "bruno",
+              "importance": "minor"
             }
           },
           {
             "points": 400,
-            "question": "Kor mange kroner gav NTNU i julegåve til Redd Barna?",
-            "answer": "200 000",
+            "question": "Kva meinte Posten Bring då dei melde om «reint bord» på julaftan?",
+            "answer": "Pakkane utkøyrde",
             "options": [
-              "200 000",
-              "500 000",
-              "100 000",
-              "50 000"
+              "Frakta gratis",
+              "Pakkane utkøyrde",
+              "Pakkevolumet halvert",
+              "Terminalane stengde"
             ],
-            "source": {
-              "title": "NTNU gav årets julegåve",
-              "publisher": "Universitetsavisa",
-              "url": "https://www.universitetsavisa.no/amund-aaseng-stubbrud-ntnu-ntnus-julegave/far-200-000-i-julegave-av-ntnu/472181",
-              "published": "2026-12-17",
-              "story": "ntnu",
-              "importance": "major"
-            },
-            "image": "json/weekly-media/56144e544787cc3ca59ac9c2.jpg",
-            "imageAlt": "Overrekking av julegåva frå NTNU.",
+            "image": "json/weekly-media/07493ff5d2156dc7affd1b62.jpg",
+            "imageAlt": "Medarbeidarar ved logistikksenteret før jul",
             "imageCredit": {
-              "title": "Overrekking av julegåva frå NTNU.",
-              "author": "Marthe Kristine Nes Bjerva / Universitetsavisa",
-              "publisher": "Universitetsavisa",
-              "source": "https://www.universitetsavisa.no/amund-aaseng-stubbrud-ntnu-ntnus-julegave/far-200-000-i-julegave-av-ntnu/472181",
-              "imageUrl": "https://image.universitetsavisa.no/472193.jpg?imageId=472193&x=0&y=8.06&cropw=100&croph=71.67&panox=0&panoy=8.06&panow=100&panoh=71.67&width=1200&height=683",
+              "title": "Medarbeidarar ved logistikksenteret før jul",
+              "author": "Posten Bring",
+              "source": "https://mnd-assets.mynewsdesk.com/image/upload/b_auto,c_pad,f_jpeg,h_630,q_auto:good,w_1200/3x66dbakaripigfspcqj1e",
               "license": "Pressefoto",
               "illustration": false,
               "publicReuseCleared": true
+            },
+            "source": {
+              "title": "Posten melde rent bord",
+              "publisher": "Posten Bring",
+              "url": "https://www.mynewsdesk.com/no/posten-bring/pressreleases/naa-er-det-rent-bord-hos-posten-3491342",
+              "published": "2026-12-24",
+              "story": "posten",
+              "importance": "major"
             }
           },
           {
             "points": 500,
-            "question": "Kor langt gjekk Antoine Cyr då han vann sitt første verdscuprenn i Davos?",
-            "answer": "5 km",
+            "question": "Kva himmelfenomen fekk Noreg på julaftan, det største av sitt slag på ni år?",
+            "answer": "Supermåne",
             "options": [
-              "20 km",
-              "5 km",
-              "50 km",
-              "10 km"
+              "Meteorsverm",
+              "Solformørking",
+              "Måneformørking",
+              "Supermåne"
             ],
             "source": {
-              "title": "Antoine Cyr vann sitt første verdscuprenn",
-              "publisher": "FIS",
-              "url": "https://www.fis-ski.com/cross-country/news/2026-27/cyr-on-fire-in-davos-5k-to-claim-first-world-cup-win",
-              "published": "2026-12-13",
-              "story": "davos",
+              "title": "Supermåne på julaftan",
+              "publisher": "VG",
+              "url": "https://www.vg.no/nyheter/i/7P5wjv/supermaane-paa-julaften-du-skal-vaere-heldig-om-du-ser-den",
+              "published": "2026-12-23",
+              "story": "mane",
               "importance": "major"
-            },
-            "image": "json/weekly-media/6c249acecd67c575b51258a2.jpg",
-            "imageAlt": "Antoine Cyr feirar i mål.",
-            "imageCredit": {
-              "title": "Antoine Cyr feirar i mål.",
-              "author": "FIS / MMNT / Niklas Härtig",
-              "publisher": "FIS",
-              "source": "https://www.fis-ski.com/cross-country/news/2026-27/cyr-on-fire-in-davos-5k-to-claim-first-world-cup-win",
-              "imageUrl": "https://assets.fis-ski.com/f/252177/4000x2667/fd9ba9b3ed/antoine-cyr-davos.jpg",
-              "license": "Pressefoto",
-              "illustration": false,
-              "publicReuseCleared": true
             }
           },
           {
             "points": 1000,
-            "question": "Kva heiter fenomenet i Stillehavet som vart nemnt i samband med langtidsvarselet for vinteren?",
-            "answer": "El Niño",
+            "question": "Frå kva år har den nordamerikanske luftvernkommandoen NORAD hatt tradisjonen med å følgje julenissen på julaftan?",
+            "answer": "1955",
             "options": [
-              "Golfstraumen",
-              "El Niño",
-              "La Niña",
-              "Vestavindsbeltet"
+              "2015",
+              "1975",
+              "1995",
+              "1955"
             ],
+            "image": "json/weekly-media/68c6f7dfe9d2acf1b00b2038.jpg",
+            "imageAlt": "Medarbeidar med nisselue og høyrtelefonar under julevakta",
+            "imageCredit": {
+              "title": "Medarbeidar med nisselue og høyrtelefonar under julevakta",
+              "author": "David Zalubowski / AP / NTB",
+              "source": "https://image.tu.no/7197925.jpg?imageId=7197925&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+              "license": "Pressefoto",
+              "illustration": false,
+              "publicReuseCleared": true
+            },
             "source": {
-              "title": "Langtidsvarsel for resten av vinteren",
-              "publisher": "VG",
-              "url": "https://www.vg.no/nyheter/i/wd838n/langtidsvarsel-for-vinteren-2027-slik-kan-vaeret-bli-i-norge",
-              "published": "2026-12-17",
-              "story": "elnino",
-              "importance": "major"
+              "title": "NORAD følgde nissen på julaftan",
+              "publisher": "Teknisk Ukeblad",
+              "url": "https://www.tu.no/luftfart/usas-luftforsvar-fortsetter-tradisjonen-med-a-folge-julenissens-sledeferd/7197922",
+              "published": "2026-12-25",
+              "story": "norad",
+              "importance": "minor"
             }
           }
         ]
       }
     ],
     "final": {
-      "category": "Sosiale medium",
-      "hint": "Framlegget bruker kalenderåret, ikkje fødselsdagen.",
-      "question": "og Dagens utfordring Alle svaralternativa står i same rekkjefølgje som i utkastet. Finale Frå kva dato i året ein fyller 16, opnar lovforslaget for bruk av dei sosiale media det gjeld?",
-      "answer": "1. januar",
+      "category": "Jul og fred",
+      "hint": "Det handlar om fleire avtalte pausar i høgtida.",
+      "question": "Kor mange korte våpenkviler blei Russland og Ukraina einige om i samband med jule- og nyttårsfeiringa?",
+      "answer": "Tre",
       "options": [
-        "1. januar",
-        "31. desember",
-        "1. august",
-        "1. mars"
+        "Fem",
+        "Fire",
+        "To",
+        "Tre"
       ],
       "source": {
-        "title": "Lovforslag om aldersgrense for sosiale medium",
-        "publisher": "Regjeringa",
-        "url": "https://www.regjeringen.no/no/aktuelt/regjeringa-sender-lov-om-aldersgrense-for-sosiale-medium-til-stortinget/id3197762/",
-        "published": "2026-12-18",
-        "story": "social",
+        "title": "Julevåpenkvile i Ukraina",
+        "publisher": "Aftenposten",
+        "url": "https://www.aftenposten.no/verden/i/bkzbAv/vaapenhvilen-mellom-ukraina-og-russland-har-traadt-i-kraft",
+        "published": "2026-12-23",
+        "story": "ukraina",
         "importance": "major"
       }
     }
@@ -809,118 +779,118 @@
   "dailyWeek": {
     "app": "dagens-utfordring",
     "version": 1,
-    "week": "2026-12-21",
+    "week": "2026-12-28",
     "questions": {
-      "2026-12-21": {
-        "question": "Kven var i streik i FUS denne veka?",
-        "answer": "Barnehagetilsette",
+      "2026-12-28": {
+        "question": "Kva parti høyrer den nye landbruksministeren Rune Støstad til?",
+        "answer": "Ap",
         "options": [
-          "Barnehagetilsette",
-          "Bussjåførar",
-          "Sjukepleiarar",
-          "Reinhaldarar"
+          "Ap",
+          "Sp",
+          "Høgre",
+          "SV"
         ],
         "source": {
-          "title": "FUS-streiken vart trappa opp",
-          "publisher": "Utdanningsnytt",
-          "url": "https://www.utdanningsnytt.no/fus-pensjon-streik/fus-streiken-bor-kanskje-takke-nho-for-de-nye-medlemmene/512504",
-          "published": "2026-12-14"
+          "title": "Rune Støstad ny minister",
+          "publisher": "Dagsavisen",
+          "url": "https://www.dagsavisen.no/nyheter/store-om-ny-landbruksminister-en-brobygger/10696318",
+          "published": "2026-12-21"
         }
       },
-      "2026-12-22": {
-        "question": "I kva valrunde vart Inger Marie Okkenhaug vald til ny rektor ved Høgskulen i Volda?",
-        "answer": "Andre",
-        "options": [
-          "Andre",
-          "Første",
-          "Tredje",
-          "Fjerde"
-        ],
-        "source": {
-          "title": "Første kvinnelege rektor ved Høgskulen i Volda",
-          "publisher": "Sunnmørsposten",
-          "url": "https://www.smp.no/nyheter/n/GPQBdV/okkenhaug-blir-den-foerste-kvinnelege-rektoren",
-          "published": "2026-12-17"
-        }
-      },
-      "2026-12-23": {
-        "question": "Kven møtte Noreg i semifinalen i handball-EM for kvinner?",
+      "2026-12-29": {
+        "question": "Kva land vann EM-gullet i handball for kvinner?",
         "answer": "Frankrike",
         "options": [
           "Frankrike",
-          "Danmark",
-          "Ungarn",
-          "Sverige"
+          "Tyskland",
+          "Noreg",
+          "Danmark"
         ],
         "source": {
-          "title": "Noreg–Frankrike i EM-semifinalen",
-          "publisher": "Noregs Handballforbund",
-          "url": "https://www.handball.no/nyheter/2026/12/semifinale-kvinner-ehf-euro-2026-norge-frankrike/",
-          "published": "2026-12-18"
+          "title": "Handball-EM for kvinner",
+          "publisher": "VG",
+          "url": "https://www.vg.no/sport/i/bkzaok/frankrike-vant-em-gullet-i-kvinnehaandball",
+          "published": "2026-12-20"
         }
       },
-      "2026-12-24": {
-        "question": "Kor mange gåver kan du opne under Fortnite Winterfest 2026?",
-        "answer": "14",
+      "2026-12-30": {
+        "question": "I kva land ligg Engelberg, der Marius Lindvik vann to hoppkonkurransar?",
+        "answer": "Sveits",
         "options": [
-          "14",
-          "7",
-          "10",
-          "24"
+          "Sveits",
+          "Austerrike",
+          "Tyskland",
+          "Italia"
         ],
         "source": {
-          "title": "Winterfest i Fortnite",
-          "publisher": "Epic Games",
-          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-          "published": "2026-12-17"
+          "title": "Lindvik vann igjen",
+          "publisher": "VG",
+          "url": "https://www.vg.no/sport/i/kM3yKv/marius-lindvik-i-storform-foer-hoppuka-tok-sin-andre-strake-seier-i-engelberg",
+          "published": "2026-12-20"
         }
       },
-      "2026-12-25": {
-        "question": "Kven fekk julegåva frå NTNU i år?",
-        "answer": "Redd Barna",
+      "2026-12-31": {
+        "question": "Kva flyplass skal Ryanair framleis fly frå i Noreg etter nedlegginga av Gardermoen-rutene?",
+        "answer": "Torp",
         "options": [
-          "Redd Barna",
-          "Raudekrossen",
-          "Kirkens Bymisjon",
-          "Blå Kors"
+          "Torp",
+          "Værnes",
+          "Flesland",
+          "Sola"
         ],
         "source": {
-          "title": "NTNU gav årets julegåve",
-          "publisher": "Universitetsavisa",
-          "url": "https://www.universitetsavisa.no/amund-aaseng-stubbrud-ntnu-ntnus-julegave/far-200-000-i-julegave-av-ntnu/472181",
-          "published": "2026-12-17"
-        }
-      },
-      "2026-12-26": {
-        "question": "Kva månad er det planlagt at Senterpartiet vel ny leiar?",
-        "answer": "April",
-        "options": [
-          "April",
-          "Januar",
-          "Februar",
-          "Juni"
-        ],
-        "source": {
-          "title": "Vedum gir seg som partileiar",
+          "title": "Ryanair kuttar flyruter frå Gardermoen",
           "publisher": "Dagsavisen",
-          "url": "https://www.dagsavisen.no/nyheter/trygve-slagsvold-vedum-gir-seg-som-sp-leder/10693175",
-          "published": "2026-12-18"
+          "url": "https://www.dagsavisen.no/nyheter/ryanair-flytter-flygninger-fra-gardermoen-til-torp/10699642",
+          "published": "2026-12-23"
         }
       },
-      "2026-12-27": {
-        "question": "Kva vart resultatet då Gent slo Brann i årets siste kamp?",
-        "answer": "2–0",
+      "2027-01-01": {
+        "question": "Kva Pokémon får angrepet Ice Beam+ når han er Mega-utvikla under Winter Holiday?",
+        "answer": "Glalie",
         "options": [
-          "2–0",
-          "1–0",
-          "2–1",
-          "3–1"
+          "Glalie",
+          "Gengar",
+          "Charizard",
+          "Blastoise"
         ],
         "source": {
-          "title": "Brann møtte Gent i siste kamp i 2026",
-          "publisher": "SK Brann",
-          "url": "https://www.brann.no/nyheter/tap-i-siste-kamp-for-2026",
-          "published": "2026-12-17"
+          "title": "Pokémon GO-vinterevent",
+          "publisher": "Pokémon GO Hub",
+          "url": "https://pokemongohub.net/post/event/pokemon-go-winter-holiday-2026/",
+          "published": "2026-12-24"
+        }
+      },
+      "2027-01-02": {
+        "question": "Kva lag møter Brattvåg i første serierunde i 2. divisjon ifølgje den nye speleplanen?",
+        "answer": "Os",
+        "options": [
+          "Os",
+          "Volda",
+          "Træff",
+          "Hønefoss"
+        ],
+        "source": {
+          "title": "Brattvåg sin seriestart – reserve",
+          "publisher": "NFF",
+          "url": "https://www.fotball.no/tema/nff-nyheter/2026/spilleplaner-2.-divisjon-menn-og-norsk-tipping-ligaen-2027/",
+          "published": "2026-12-22"
+        }
+      },
+      "2027-01-03": {
+        "question": "Kva TV-kanal viste Barnas tale på lillejulaftan?",
+        "answer": "TV 2",
+        "options": [
+          "TV 2",
+          "NRK 1",
+          "TVNorge",
+          "TV3"
+        ],
+        "source": {
+          "title": "Tale på TV lillejulaftan",
+          "publisher": "Sunnmørsposten",
+          "url": "https://www.smp.no/nyheter/n/oM6QL7/holdt-tale-paa-tv-lillejulaften",
+          "published": "2026-12-23"
         }
       }
     }
