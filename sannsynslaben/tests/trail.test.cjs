@@ -14,8 +14,8 @@ test('Seks verder med fem ulike oppdrag og gyldige startoppsett',()=>{
   assert.equal(worlds.length,6);
   assert.equal(missions.length,30);
   assert.equal(new Set(missions.map(m=>m.name)).size,30);
-  for(const m of missions){
-    assert.ok(valid(m.id,m.v));
+  for(const m of missions)assert.ok(valid(m.id,m.v)&&m.guess);
+  for(const m of missions.slice(5)){
     assert.ok(m.choices.length>=2&&m.answers.length>=2&&m.why&&m.question&&m.action);
     assert.equal(new Set(m.answers).size,m.answers.length);
   }

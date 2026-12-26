@@ -51,10 +51,8 @@
 .dock-text h2 { font-size:1.4rem; }
 .step-dot { text-decoration:none; color:#000; }
 .step-dot:hover,.step-dot:focus-visible { outline:3px solid var(--vp-focus); }
-.lab .trail-intro,.lab .transition { padding:0; overflow:hidden; gap:0; }
-.lab .trail-intro { grid-template-columns:55% 1fr; }
-.cover { min-height:365px; }
-.cover .vyrde-walk,.pass .vyrde-walk { width:22%; top:45%; left:50%; transform:translate(-50%,-50%); }
+.lab .transition { padding:0; overflow:hidden; gap:0; }
+.pass .vyrde-walk { top:45%; left:50%; transform:translate(-50%,-50%); }
 .story { display:flex; flex-direction:column; text-align:left; align-items:start; gap:15px; padding:clamp(18px,3vw,42px); }
 .story h2,.question h2 { font-size:clamp(1.7rem,3vw,2.45rem); }
 .story h3 { margin:0; }
@@ -90,9 +88,7 @@
 @media(max-width:760px){
  .trail-mode #tabs { padding:5px; gap:5px; }
  .trail-mode #tabs .vp-button { padding:6px; font-size:.9rem; gap:3px; min-height:40px; }
- .lab .trail-intro,.lab .challenge { grid-template-columns:minmax(0,1fr); }
- .cover { min-height:0; aspect-ratio:2.4; }
- .cover .vyrde-walk { width:15%; }
+ .lab .challenge { grid-template-columns:minmax(0,1fr); }
  .story { gap:10px; }
  .islands { grid-template-columns:repeat(2,1fr); gap:7px; }
  .viewport .vertical { aspect-ratio:390/612; background-size:cover; }

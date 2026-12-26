@@ -24,3 +24,11 @@ Køyr `node --test sannsynslaben/tests/*.cjs` frå rota. Testane brukar Node og 
 - Kontroller Vyrde langs stien, Hopp over, mjuk overgang frå skog til fjell og direkte overgang ved redusert rørsle. Sjekk skilt og knutepunkt ved 320, 390, 600, 768, 1024 og 1440 pikslar.
 - Prøv kvar simulator på tavla. Køyr berre A, berre B og så begge med 100 000 forsøk. Ta pause, hald fram, endre innstillingane for B og kontroller at A er uendra. Vis og skjul teori. Del tavla og kontroller at oppsetta følgjer med utan målingar. Hemmeleg pose får nytt innhald.
 - I Meny → Utfordringar → 2.2 skal to raude og to blå gi rett svar, tre raude og éi blå feil. Gjenta med eitt og to trekk både med og utan tilbakelegging.
+
+## Trekkjeskogen
+
+- Framsida og #sti skal vise verdskartet med ein gong. Prøv Start her, Hald fram og å gå direkte til #steg-4 i ein ny nettlesarprofil.
+- Tel med tastatur eller berøring. Ei blå kule skal gi rettleiing. Kvar raud kule skal berre få eitt nummer. Vel farge, trekk éi kule og kontroller at det er ni att. Legg henne tilbake og sjå at ti kuler og ti trekk blir viste kvar for seg.
+- Lag par med fire og seks kuler. Sjekk at det er like mange av kvar farge før ein kan gå vidare.
+- Legg ei raud kule tilbake, og prøv òg å la henne liggje på bordet. Samanlikn 3 av 10 med 2 av 9. Bruk Førre steg og sjå at den same kula ligg på bordet att.
+- Sjå etter at dei ti første trekka frå posen står øvst i rutenettet og at sortering og endra forslag bevarer talet på raude. Prøv på nytt med den same posen. Gjenta med redusert rørsle.

@@ -204,5 +204,5 @@
     }
     return stage;
   }
-  Object.assign(L,{settings,scene,card});
+  Object.assign(L,{settings,scene,card,bowl});
 })(Lab);

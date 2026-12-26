@@ -11,11 +11,11 @@
   // Prediction, practical investigation, reflection and reason. A prediction
   // never gates progress. The reflection always refers to the stated model.
   const missions=[
-    ['Tel kulene','bowl',[3,7,1,1],'Kva farge trur du kjem oftast?','Raud|Blå','Trekk ti gonger. Kvar kule blir lagd tilbake.','Kor mange av dei ti kulene i skåla er raude?','3|7|10','Tre av ti kuler er raude. I ein serie på ti trekk kan du få både fleire og færre enn tre raude.'],
-    ['Lag ein halv','bowl',[1,3,1,1],'Kor mange av fire må vere raude for å få 50 %?','1|2|3','Trykk på kulene for å byte farge. Lag 50 % raude.','Kvifor er sjansen for raud no ein halv ved første trekk?','Like mange raude som blå|Det er fire kuler|Den siste var raud','Halvparten av kulene er raude. Både 2 av 4 og 5 av 10 gir 50 %.'],
-    ['Legg tilbake','bowl',[3,7,1,1],'Ei raud kule blir trekt og lagd tilbake. Kva skjer med sjansen for raud?','Han minkar|Han er den same|Han aukar','Vi har teke ut ei raud kule. Legg henne tilbake i skåla.','Kva er sjansen for raud etter tilbakelegging?','3/10|2/9|3/9','Alle ti kulene er tilbake. Tre av dei er raude. Sjansen er framleis 3/10 = 30 %.'],
-    ['Utan tilbakelegging','bowl',[3,7,2,0],'Vi tek ut ei raud kule. Kva skjer med sjansen for raud når vi lèt henne liggje ute?','Han minkar|Han er den same|Han aukar','Ta ut ei raud kule. Tel kor mange som ligg att.','Kva er sjansen for raud ved neste trekk?','2/9|3/10|2/10','Det er to raude blant ni kuler. Før første trekk var sjansen for to raude på rad 3/10 × 2/9 = 1/15.'],
-    ['Hemmeleg pose','bag',[],'I posen er det ti kuler. Trur du det er flest raude eller blå?','Raude|Blå|Like mange','Trekk med tilbakelegging. Juster forslaget ditt før du opnar posen.','Kan du alltid finne det nøyaktige innhaldet frå ti trekk?','Nei|Ja','Ulike posar kan gi den same serien. Fleire trekk gir ofte eit betre overslag.'],
+    ['Tel kulene','bowl',[3,7,1,1],'Kva farge er det størst sjanse for å trekkje?'],
+    ['Lag ein halv','bowl',[1,3,1,1],'Korleis kan du gi begge fargane like stor sjanse?'],
+    ['Legg tilbake','bowl',[3,7,1,1],'Kva skjer med sjansen når du legg kula tilbake?'],
+    ['Utan tilbakelegging','bowl',[3,7,2,0],'Kva skjer når ei raud kule blir liggjande på bordet?'],
+    ['Hemmeleg pose','bag',[],'Kan du finne ut kva som er i posen utan å sjå?'],
     ['Kron eller mynt','coin',[50],'Kva side kjem oftast på tjue kast med ein rettferdig mynt?','Kron|Mynt|Like mange','Kast mynten tjue gonger. Sjå etter fleire like på rad.','Etter fem kron på rad, kva er sjansen for kron på neste kast?','50 %|Mindre enn 50 %|Meir enn 50 %','Kasta er uavhengige. Mynten hugsar ikkje dei førre kasta.'],
     ['Ein seksar','die',[6],'Kor mange seksarar ventar du på seks kast?','Ingen|Éin|Fleire','Kast seks gonger. Prøv gjerne fleire seriar.','Må du få ein seksar på seks kast?','Nei|Ja','Kvart kast gir 1/6 sjanse. Éin seksar i snitt tyder ikkje éin i kvar serie.'],
     ['To terningar','dice',[6,7],'Kor mange ulike ordna par kan du få med to vanlege terningar?','12|21|36','Finn paret der A viser 2 og B viser 5. Vel ruta i tabellen.','Kor mange ordna par er det i alt?','36|12|11','For kvar av dei seks radene er det seks kolonnar. (2, 5) og (5, 2) er ulike par.'],
@@ -42,7 +42,7 @@
     ['Sju av 34','numbers',[34,7],'Trur du at du får alle rette på 1 000 forsøk?','Ja|Nei','Vi vel 1 til 7 og trekkjer sju ulike tal frå 34. Prøv 1 000 gonger.','Kva tyder null fulle treff?','Det kan framleis skje|Det er umogleg|Neste gong må det skje','Eitt av 5 379 616 utval gir alle rette. Forsøka er uavhengige.'],
     ['52 kort','shuffle',[52],'Kan to stokkingar gi nøyaktig same rekkje?','Ja|Nei','Stokk 52 kort. Sjå kor mange som hamnar på same plass.','Kva må stemme for at heile rekkja skal vere lik?','Alle 52 plassane|Berre første og siste kort|At alle korta er med','Vi har 52 val først, så 51, så 50 og vidare ned til 1. Det gir 52! ulike rekkjer. Berre éi er heilt lik startrekkja.']
   ].map(([name,id,v,guess,choices,action,question,answers,why])=>({
-    name,id,v,guess,choices:choices.split('|'),action,question,answers:answers.split('|'),why
+    name,id,v,guess,choices:choices?.split('|'),action,question,answers:answers?.split('|'),why
   }));
   Object.assign(L,{missions,worlds});
 })(Lab);

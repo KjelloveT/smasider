@@ -39,23 +39,15 @@
     });
     return panel(row(h('Alle verdene'),nav('Sjå kartet','kart','map')),grid);
   }
-  function landing(done,next){
-    const w=Math.floor(next/5),fresh=!done.size,all=done.size===30;
-    const cover=landscape(w,'cover');
-    cover.append(L.mascot());
-    const text=box('story',bold('Verd '+(w+1)+' av 6'),h(worlds[w][0]),p(worlds[w][1]),
-      fresh?null:steps(w,done),el('h3','',all?'Du har fullført alle 30 oppdraga!':missions[next].name),
-      all?p('Du kan gå tilbake og prøve alle oppdraga igjen.'):p(missions[next].guess),
-      nav(fresh?'Start her':all?'Vel ei verd':'Hald fram',all?'kart':'verd-'+(w+1)+'-'+(next%5+1),'arrowRight','primary'));
-    const intro=panel(cover,text);intro.classList.add('trail-intro');
-    host.append(intro,shelf(done));
-  }
   function dock(index,done,atlas){
     const m=missions[index],w=Math.floor(index/5);
-    const text=box('dock-text',bold(atlas?'Du er i '+worlds[w][0]:'Oppdrag '+(index%5+1)+' av 5'+(done.has(index)?' · Ferdig':'')),
-      h(m.name),atlas?null:p(m.guess));
+    const all=atlas&&done.size===missions.length;
+    const text=box('dock-text',bold(all?'Du har fullført alle 30 oppdraga!':atlas?'Neste oppdrag i '+worlds[w][0]:'Oppdrag '+(index%5+1)+' av 5'+(done.has(index)?' · Ferdig':'')),
+      h(all?'Prøv ei verd på nytt':m.name),atlas?null:p(m.guess));
+    const start=done.size?'Hald fram':'Start her';
+    const label=atlas?(all?'Til Trekkjeskogen':start):(done.has(index)?'Prøv igjen':'Start oppdraget');
     const bar=panel(art(m.id),text,atlas?steps(w,done):button('Del oppdraget',()=>L.copyRoute('steg-'+(index+1)),'quiet'),
-      nav(atlas?'Hald fram':done.has(index)?'Prøv igjen':'Start oppdraget',atlas?'verd-'+(w+1)+'-'+(index%5+1):'steg-'+(index+1),'arrowRight','primary'));
+      nav(label,atlas?'verd-'+(w+1)+'-'+(index%5+1):'steg-'+(index+1),'arrowRight','primary'));
     bar.classList.add('dock');return bar;
   }
   function transition(w){
@@ -66,7 +58,7 @@
     view.classList.add('transition');host.append(view);
   }
   function menu(done){
-    host.append(panel(h('Sannsynslaben'),row(nav('Mi verd','sti','footprints'),nav('Verdskart','kart','map'),nav('Open tavle','tavle','presentation')),
+    host.append(panel(h('Sannsynslaben'),row(nav('Verdskart','kart','map'),nav('Open tavle','tavle','presentation')),
       row(nav('Utforsk','utforsk','compass'),nav('Lær','laer','bookOpen'),nav('Utfordringar','oppdrag','target'),nav('Undervisning','undervisning','graduationCap')),
       p('Denne nettlesaren hugsar berre kva oppdrag du har fullført.'),
       button('Slett framgang',async()=>{
@@ -93,8 +85,7 @@
     const previous=last;last={page,w};
     if(teacher)stopBoard=L.openBoard(host,route);
     else if(page==='meny')menu(done);
-    else if(page==='sti')landing(done,next);
-    else if(page==='kart')host.append(journey(-1,Math.floor(next/5),done),dock(next,done,true));
+    else if(page==='sti'||page==='kart')host.append(journey(-1,Math.floor(next/5),done),dock(next,done,true));
     else if(page==='overgang')transition(w);
     else if(page==='reise'){
       const route='verd-'+(w+2);
@@ -109,14 +100,15 @@
       host.append(view,dock(w*5+k,done,false));
       if(previous?.page==='reise'&&!L.reduced.matches)view.animate([{opacity:.45,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:500});
     }else if(page==='steg'){
-      L.activity(w,host,i=>{
+      const activity=w<5?L.forest:L.activity;
+      activity(w,host,i=>{
         location.hash=i===29?'sti':i%5===4?'overgang-'+(1+Math.floor(i/5)):'verd-'+(1+Math.floor(i/5))+'-'+(i%5+2);
       },complete);
     }
     root.scrollIntoView({block:'start'});
-    tabs.firstChild.focus({preventScroll:true});
+    if(page!=='steg'||w>=5)tabs.firstChild.focus({preventScroll:true});
     return true;
   }
-  L.mobile.addEventListener('change',()=>{if(['verd','kart'].includes(last?.page))trailRoute(location.hash.slice(1));});
+  L.mobile.addEventListener('change',()=>{if(['sti','verd','kart'].includes(last?.page))trailRoute(location.hash.slice(1));});
   L.trailRoute=trailRoute;
 })(Lab);
