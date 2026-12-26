@@ -58,6 +58,18 @@
       "desc": ["Seks steg med nye oppgåver frå Vyrdepil kvar dag. Løys dei på tid og finn nye spel å prøve."]
     },
     {
+      "id": "sannsynslaben",
+      "name": "Sannsynslaben",
+      "href": "sannsynslaben/index.html",
+      "cat": "matematikk_programmering",
+      "btn": "Prøv eit forsøk",
+      "img": "sannsynslaben/art/bowl.png",
+      "audience": ["Mellomtrinnet", "Ungdomstrinnet", "Lærarar"],
+      "desc": [
+        "Trekk kuler, kast terningar og løys dørmysteriet. Gjett først og sjå korleis resultata endrar seg når du prøver mange gonger."
+      ]
+    },
+    {
       "id": "sudoku",
       "name": "Sudoku",
       "href": "sudoku/index.html",
