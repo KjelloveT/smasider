@@ -52,12 +52,13 @@
       chart);
   }
   function buildBars(s){
-    const bars=document.querySelector('.bars');
+    const root=s.root||document;
+    const bars=root.querySelector('.bars');
     if(!bars)return;
     bars.scrollIntoView({block:'center'});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const next={};
-    for(const cell of document.querySelectorAll('.matrix .sum')){
+    for(const cell of root.querySelectorAll('.matrix .sum')){
       const n=cell.dataset.sum;
       const tiles=bars.querySelectorAll('[data-sum="'+n+'"] .block');
       const index=next[n]||0;
@@ -174,5 +175,5 @@
     }
     return group;
   }
-  Object.assign(L,{guide,results,metric,buildBars});
+  Object.assign(L,{guide,results,metric,buildBars,graph,bars,tree,scaling});
 })(Lab);
