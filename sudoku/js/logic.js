@@ -233,16 +233,32 @@
   }
 
   function difficulty(stats, variant) {
-    // På 4 × 4 held det oftast med einslege kandidatar. Fleire avhengige
-    // rundar med slike plasseringar gjev dei tre nivåa for mini-brettet.
-    if (variant.id === 'mini4') return stats.waves < 2 ? 'easy' : stats.waves < 3 ? 'medium' : 'hard';
+    // Små brett har få avanserte grep. Mål kor mange rundar med
+    // avhengige plasseringar som må til på eit glissent brett.
+    if (variant.id === 'mini4') {
+      if (stats.empty >= 11 && stats.waves >= 5) return 'extreme';
+      return stats.waves < 2 ? 'easy' : stats.waves < 3 ? 'medium' : 'hard';
+    }
     const scale = Math.max(1, stats.empty / 55);
     const deduction = (1.6 * stats.hidden + 1.4 * stats.clue + 0.9 * stats.narrow) / scale;
     const math = variant.family === 'math';
     if (math && stats.crossCage) return 'extreme';
+    if (!math) {
+      // Tel par og kryssande grupper tyngre enn einslege tal. Variantane
+      // med mange ekstra spor treng fleire steg også på vanlege brett.
+      const effort = deduction + 3 * stats.advanced / scale;
+      if (variant.id === 'mini6') {
+        if (stats.empty >= 24 && (stats.waves >= 9 || effort >= 9)) return 'extreme';
+        if (stats.empty >= 22 && stats.waves >= 7) return 'hard';
+      } else if (variant.id === 'classic') {
+        if (stats.advanced >= 8 || (stats.empty >= 59 && effort >= 25)) return 'extreme';
+      } else if (variant.id === 'killer') {
+        if (stats.advanced && effort >= 75) return 'extreme';
+      } else if (effort >= (['sandwich', 'kropki'].includes(variant.id) ? 65 : 32)) return 'extreme';
+    }
     const hard = math && variant.size === 4 ? 4.8 : math ? 6.8 : 5.8;
     if (stats.advanced || deduction >= hard) return 'hard';
-    if (deduction >= (math ? 3.5 : 1.45) || stats.waves >= 7) return 'medium';
+    if (deduction >= (math ? 3.5 : 1.45) || stats.waves >= (variant.id === 'mini6' ? 5 : 7)) return 'medium';
     return 'easy';
   }
 

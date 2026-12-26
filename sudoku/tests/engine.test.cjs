@@ -71,6 +71,7 @@ test('Skil mellom inga, éi og fleire løysingar, og eit søk som blei avbrote',
 for (const variant of Object.values(puzzles.variants)) {
   test(variant.id + ' har nye og eintydige oppgåver på alle nivå', () => {
     const seen = new Set();
+    assert.deepEqual(puzzles.levelsFor(variant.id), ['easy', 'medium', 'hard', 'extreme']);
     for (const level of puzzles.levelsFor(variant.id)) {
       for (const seed of [7, 19, 109, 431]) {
         const puzzle = generate(variant.id, level, seed, { excluded: seen });
