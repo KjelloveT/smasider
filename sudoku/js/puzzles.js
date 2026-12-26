@@ -113,7 +113,7 @@
   }
 
   function levelsFor(id) {
-    return Object.keys(levels).filter(level => level !== 'extreme' || variants[id]?.family === 'math');
+    return Object.hasOwn(variants, id) ? Object.keys(levels) : [];
   }
 
   function levelLabel(puzzle) {

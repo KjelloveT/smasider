@@ -31,7 +31,7 @@
     for (const cell of witness) board[cell] = 0;
     if (witness.length && analyze(model, board).status !== 'solved') return null;
     const order = shuffle(model.cells.filter(cell => !witness.includes(cell)), random);
-    const fraction = { easy: 0.24, medium: 0.34, hard: 0.42 }[level] + random() * 0.065;
+    const fraction = { easy: 0.24, medium: 0.34, hard: 0.42, extreme: 0.58 }[level] + random() * 0.065;
     const minimum = Math.ceil(model.cells.length * fraction);
     let hasTarget = null;
     let beyondTarget = 0;
@@ -82,7 +82,12 @@
 
   function generate(id, level, seed, options = {}) {
     if (!Sudoku.puzzles.levelsFor(id).includes(level)) return null;
-    const attemptLimit = level === 'extreme' ? (id === 'math9' ? 180 : 1000) : 20;
+    const extremeMath = level === 'extreme' && Sudoku.puzzles.variants[id].family === 'math';
+    // Sjeldne brett treng fleire forsøk. Arbeidstråden brukar eigne,
+    // korte bolkar slik at ein kan stanse produksjonen av eit hefte.
+    let attemptLimit = 20;
+    if (extremeMath) attemptLimit = id === 'math9' ? 180 : 1000;
+    else if (level === 'extreme') attemptLimit = id === 'classic' ? 240 : 60;
     const { attempts = attemptLimit, excluded = new Set() } = options;
     const hideOperation = Sudoku.puzzles.variants[id].family === 'math' && options.hideOperation === true;
     const random = rng(seed);
@@ -93,13 +98,13 @@
       const regions = id === 'jigsaw' ? jigsawRegions(solution, random) : null;
       if (id === 'jigsaw' && !regions) continue;
       const generated = buildClues(layout, solution, random, level);
-      if (level === 'extreme' && !generated.some(clue => clue.cells.length >= 4)) continue;
+      if (extremeMath && !generated.some(clue => clue.cells.length >= 4)) continue;
       const clues = hideOperation ? generated.map(({ type, cells, total }) => ({ type, cells, total })) : generated;
       if ((id === 'arrow' || id === 'thermo') && clues.length < 3) continue;
       if (id === 'kropki' && new Set(clues.map(dot => dot.color)).size !== 2) continue;
       const puzzle = { variant: id, level, clues, ...(regions && { regions }), ...(hideOperation && { hideOperation }) };
       const model = makeModel(puzzle);
-      if (level === 'extreme') {
+      if (extremeMath) {
         if (!hasAmbiguousLargeCage(model)) continue;
         const result = fromCages(model, puzzle, solution, excluded);
         if (result) return result;
