@@ -83,6 +83,7 @@
     const killer = layout.variant.id === 'killer';
     const pending = new Set(shuffle(layout.cells, random));
     const cages = [];
+    let longMinus = false;
     while (pending.size) {
       const start = pending.values().next().value;
       pending.delete(start);
@@ -105,7 +106,11 @@
         if (values[0] !== values[1]) options.push('-');
         if (Number.isInteger(cageTotal(values, '/')) && values[0] !== values[1]) options.push('/');
       }
-      const operation = cells.length === 1 ? '=' : killer ? '+' : randomItem(options, random);
+      const longMinusPossible = !killer && cells.length >= 3 && cageTotal(values, '-') > 0;
+      if (longMinusPossible) options.push('-');
+      const operation = cells.length === 1 ? '=' : killer ? '+'
+        : longMinusPossible && !longMinus ? '-' : randomItem(options, random);
+      if (cells.length >= 3 && operation === '-') longMinus = true;
       cages.push({ type: 'cage', cells, operation, total: cageTotal(values, operation) });
     }
     return cages;

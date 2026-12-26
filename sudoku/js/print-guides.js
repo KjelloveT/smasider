@@ -40,15 +40,18 @@
     };
   }
 
-  function math(ids, { hidden = false, shown = true } = {}) {
+  function math(ids, { hidden = false, shown = true, longSubtraction = false } = {}) {
     const id = ids[0];
-    const { topics, rules } = guides.forVariant(id);
+    const { topics } = guides.forVariant(id);
+    const rules = guides.rulesForPuzzle({ variant: id, longSubtraction });
     const sizes = ids.map(variant => puzzles.variants[variant].size).sort((a, b) => a - b);
     const ranges = sizes.map(size => 'På ' + size + ' × ' + size + '-brettet brukar du 1–' + size + '.');
     const items = sizes.length > 1 ? [ranges.join(' '), ...rules.slice(1)] : rules;
     return {
       kind: 'math', basename: 'mathdoku', title: 'Slik løyser du ' + (ids.length > 1 ? 'Mathdoku' : puzzles.label({ variant: id })),
-      rules: hidden ? [...(shown ? items : items.slice(0, 3)), puzzles.hiddenOperationRule] : items,
+      rules: hidden
+        ? [...new Set([...(shown ? items : items.slice(0, 3)),
+          ...guides.rulesForPuzzle({ variant: id, hideOperation: true, longSubtraction }).slice(3)])] : items,
       exampleTitle: 'Dei fire rekneteikna',
       examples: topics.map((topic, stage) => example(id, stage, topic, true))
     };

@@ -82,14 +82,15 @@
 
   function generate(id, level, seed, options = {}) {
     if (!Sudoku.puzzles.levelsFor(id).includes(level)) return null;
-    const extremeMath = level === 'extreme' && Sudoku.puzzles.variants[id].family === 'math';
+    const math = Sudoku.puzzles.variants[id].family === 'math';
+    const extremeMath = level === 'extreme' && math;
     // Sjeldne brett treng fleire forsøk. Arbeidstråden brukar eigne,
     // korte bolkar slik at ein kan stanse produksjonen av eit hefte.
-    let attemptLimit = 20;
-    if (extremeMath) attemptLimit = id === 'math9' ? 180 : 1000;
+    let attemptLimit = id === 'math4' ? 72 : 20;
+    if (extremeMath) attemptLimit = { math4: 3500, math6: 1000, math9: 180 }[id];
     else if (level === 'extreme') attemptLimit = id === 'classic' ? 240 : 60;
     const { attempts = attemptLimit, excluded = new Set() } = options;
-    const hideOperation = Sudoku.puzzles.variants[id].family === 'math' && options.hideOperation === true;
+    const hideOperation = math && options.hideOperation === true;
     const random = rng(seed);
     const layout = makeLayout(id);
     for (let attempt = 0; attempt < attempts; attempt++) {
@@ -98,11 +99,13 @@
       const regions = id === 'jigsaw' ? jigsawRegions(solution, random) : null;
       if (id === 'jigsaw' && !regions) continue;
       const generated = buildClues(layout, solution, random, level);
+      if (math && !generated.some(clue => clue.cells.length >= 3 && clue.operation === '-')) continue;
       if (extremeMath && !generated.some(clue => clue.cells.length >= 4)) continue;
       const clues = hideOperation ? generated.map(({ type, cells, total }) => ({ type, cells, total })) : generated;
       if ((id === 'arrow' || id === 'thermo') && clues.length < 3) continue;
       if (id === 'kropki' && new Set(clues.map(dot => dot.color)).size !== 2) continue;
-      const puzzle = { variant: id, level, clues, ...(regions && { regions }), ...(hideOperation && { hideOperation }) };
+      const puzzle = { variant: id, level, clues, ...(regions && { regions }),
+        ...(math && { longSubtraction: true }), ...(hideOperation && { hideOperation }) };
       const model = makeModel(puzzle);
       if (extremeMath) {
         if (!hasAmbiguousLargeCage(model)) continue;

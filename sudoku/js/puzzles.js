@@ -124,12 +124,19 @@
     + 'I bur med to ruter kan du òg trekkje det minste talet frå det største eller dele det største på det minste. '
     + 'Eit bur med éi rute viser talet som skal stå der.';
 
+  const hiddenLongOperationRule = 'Skjult rekneart: Eit bur viser berre måltalet. Prøv pluss, gonging eller minus. '
+    + 'Deling er òg mogleg i eit bur med to ruter. Eit bur med éi rute viser talet direkte.';
+  const longSubtractionRule = 'I eit minusbur trekkjer du summen av dei andre tala frå det største talet. '
+    + 'Til dømes er 4 − 2 − 1 = 1.';
+
   function fingerprint(puzzle) {
     return [puzzle.variant, puzzle.givens.map(value => symbol(value) || '0').join(''),
       JSON.stringify(puzzle.regions || []), JSON.stringify(puzzle.hideOperation
         ? (puzzle.clues || []).map(({ type, cells, total }) => ({ type, cells, total }))
-        : puzzle.clues || [])].join('|') + (puzzle.hideOperation ? '|skjult' : '');
+        : puzzle.clues || [])].join('|')
+      + (puzzle.hideOperation ? '|skjult' : '') + (puzzle.longSubtraction ? '|minus-fleire' : '');
   }
 
-  Sudoku.puzzles = { variants, levels, levelsFor, levelLabel, hiddenOperationRule, makeLayout, symbol, symbols, label, fingerprint };
+  Sudoku.puzzles = { variants, levels, levelsFor, levelLabel, hiddenOperationRule, hiddenLongOperationRule,
+    longSubtractionRule, makeLayout, symbol, symbols, label, fingerprint };
 })(globalThis);

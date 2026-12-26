@@ -21,17 +21,23 @@
 
   function cageTotal(values, operation) {
     if (operation === '=') return values[0];
-    if (operation === '-') return Math.abs(values[0] - values[1]);
-    if (operation === '/') return Math.max(...values) / Math.min(...values);
+    if (operation === '-') return values.length >= 2
+      ? 2 * Math.max(...values) - cageTotal(values, '+') : NaN;
+    if (operation === '/') return values.length === 2
+      ? Math.max(values[0], values[1]) / Math.min(values[0], values[1]) : NaN;
     if (operation === 'x') return values.reduce((total, value) => total * value, 1);
     return values.reduce((total, value) => total + value, 0);
   }
 
-  const cageOperations = [['='], ['+', 'x', '-', '/'], ['+', 'x']];
+  const operationsByLength = [['='], ['+', 'x', '-', '/'], ['+', 'x']];
+  const longOperations = ['+', 'x', '-'];
 
-  function tupleFits(clue, values) {
+  function cageOperations(length, longSubtraction) {
+    return length >= 3 && longSubtraction ? longOperations : operationsByLength[Math.min(2, length - 1)];
+  }
+
+  function tupleFits(clue, values, operations) {
     if (clue.type === 'cage') {
-      const operations = clue.operation === '?' ? cageOperations[Math.min(2, values.length - 1)] : [clue.operation];
       return operations.some(operation => cageTotal(values, operation) === clue.total);
     }
     if (clue.type === 'arrow') return values[0] === cageTotal(values.slice(1), '+');
@@ -43,7 +49,7 @@
     return false;
   }
 
-  function makeTuples(layout, clue) {
+  function makeTuples(layout, clue, longSubtraction) {
     const { size, variant, peers } = layout;
     const cells = clue.cells;
     const combinations = [];
@@ -51,23 +57,33 @@
     const distinct = cells.map((cell, index) => cells.slice(0, index).map(other =>
       variant.id === 'killer' || peers[cell].includes(other)));
 
-    // On a large Mathdoku cage, reject partial sums and products that cannot
-    // reach the target. Keep both possibilities when the operation is hidden.
+    let operations;
+    if (clue.type === 'cage') {
+      const allowed = cageOperations(cells.length, longSubtraction);
+      operations = clue.operation === '?' ? allowed : [clue.operation];
+      if (operations.some(operation => !allowed.includes(operation))) return new Uint16Array(0);
+    }
+    // Reject partial totals that cannot reach the target in a large cage.
     const prune = variant.id === 'math9' && clue.type === 'cage' && cells.length >= 4;
-    const sumAllowed = prune && (clue.operation === '+' || clue.operation === '?');
-    const productAllowed = prune && (clue.operation === 'x' || clue.operation === '?');
+    const sumAllowed = prune && operations.includes('+');
+    const productAllowed = prune && operations.includes('x');
+    const minusAllowed = prune && operations.includes('-');
     const maxFactors = productAllowed && Array.from({ length: cells.length + 1 }, (_, i) => size ** i);
 
-    function visit(index, sum = 0, product = 1) {
+    function visit(index, sum = 0, product = 1, largest = 0) {
       if (prune) {
         const left = cells.length - index;
         const sumFits = sumAllowed && sum + left <= clue.total && sum + left * size >= clue.total;
         const productFits = productAllowed && clue.total % product === 0
           && product * maxFactors[left] >= clue.total;
-        if (!sumFits && !productFits) return;
+        // The largest digit is either already present or still to come.
+        const minusFits = minusAllowed && (left
+          ? Math.max(2 * largest - sum - left, size - sum - left + 1) >= clue.total
+          : 2 * largest - sum === clue.total);
+        if (!sumFits && !productFits && !minusFits) return;
       }
       if (index === cells.length) {
-        if (tupleFits(clue, values)) combinations.push(...values.map(bit));
+        if (tupleFits(clue, values, operations)) combinations.push(...values.map(bit));
         return;
       }
       const increasing = clue.type === 'thermo';
@@ -76,7 +92,7 @@
       for (let value = start; value <= end; value++) {
         if (distinct[index].some((needed, other) => needed && values[other] === value)) continue;
         values[index] = value;
-        if (prune) visit(index + 1, sum + value, product * value);
+        if (prune) visit(index + 1, sum + value, product * value, Math.max(largest, value));
         else visit(index + 1);
       }
     }
@@ -144,13 +160,15 @@
 
   function makeModel(puzzle) {
     const layout = Sudoku.puzzles.makeLayout(puzzle.variant, puzzle.regions);
-    const hidden = layout.variant.family === 'math' && puzzle.hideOperation;
+    const math = layout.variant.family === 'math';
+    const hidden = math && puzzle.hideOperation;
+    const longSubtraction = math && puzzle.longSubtraction === true;
     const constraints = (puzzle.clues || []).map(original => {
       const clue = hidden && original.type === 'cage' ? { ...original, operation: '?' } : original;
       return {
         clue,
         cells: clue.cells,
-        tuples: clue.type === 'sandwich' ? null : makeTuples(layout, clue),
+        tuples: clue.type === 'sandwich' ? null : makeTuples(layout, clue, longSubtraction),
         supports: clue.type === 'sandwich' ? sandwichSupports : tupleSupports
       };
     });
@@ -162,5 +180,5 @@
       !active ? 0 : values[cell] ? bit(values[cell]) : model.full);
   }
 
-  Sudoku.constraints = { bit, valueOf, single, count, digits, cageTotal, makeModel, domainsFor };
+  Sudoku.constraints = { bit, valueOf, single, count, digits, cageTotal, cageOperations, makeModel, domainsFor };
 })(globalThis.Sudoku);

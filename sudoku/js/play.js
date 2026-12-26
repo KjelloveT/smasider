@@ -172,7 +172,13 @@
         return 'Sjå på bura som kryssar ' + name + '. Stryk dei burkombinasjonane som gjer at eit tal må stå to gonger der.';
       }
       if (step.clue.type === 'cage' && puzzle.hideOperation) {
+        if (puzzle.longSubtraction && step.clue.cells.length >= 3) {
+          return 'Prøv pluss, gonging og minus. For minus trekkjer du summen av resten frå det største talet.';
+        }
         return 'Samanlikn måltalet med alle rekneartane som passar til storleiken på buret.';
+      }
+      if (step.clue.type === 'cage' && step.clue.operation === '-' && step.clue.cells.length >= 3) {
+        return 'Trekk summen av resten frå det største talet. Skilnaden skal vere måltalet i buret.';
       }
       return clueNames[step.clue.type];
     }

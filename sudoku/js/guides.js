@@ -83,8 +83,13 @@
 
   function rulesForPuzzle(puzzle) {
     const { rules } = forVariant(puzzle.variant);
-    if (!puzzle.hideOperation) return rules;
-    return [...rules.slice(0, 3), Sudoku.puzzles.hiddenOperationRule];
+    const { hiddenOperationRule, hiddenLongOperationRule, longSubtractionRule } = Sudoku.puzzles;
+    const base = puzzle.hideOperation
+      ? [...rules.slice(0, 3), puzzle.longSubtraction ? hiddenLongOperationRule : hiddenOperationRule] : rules;
+    if (!puzzle.longSubtraction) return base;
+    const updated = puzzle.hideOperation ? base : base.map(rule => rule === guides.math.extra[1]
+      ? 'Deling gjeld bur med to ruter. Del det største talet på det minste.' : rule);
+    return [...updated, longSubtractionRule];
   }
 
   function ruleList(items, className = 'sdk-rules') {
@@ -110,7 +115,7 @@
 
   const arithmetic = [
     ['+', 'Trekk tala du ser frå summen i hjørnet. Då finn du talet som manglar.', ' + '],
-    ['-', 'Prøv å trekkje det minste talet frå det største. Skilnaden skal vere talet i hjørnet.', ' − '],
+    ['-', 'Trekk summen av dei andre tala frå det største. Skilnaden skal vere talet i hjørnet.', ' − '],
     ['x', 'Del talet i hjørnet på tala du ser. Då finn du faktoren som manglar.', ' × '],
     ['/', 'Prøv å dele det største talet på det minste. Svaret skal vere talet i hjørnet.', ' ÷ ']
   ];
