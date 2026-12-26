@@ -1,0 +1,138 @@
+.lab.trail-mode { max-width:1200px; margin-inline:auto; gap:14px; }
+.trail-mode .vp-app-intro, .lab #notice:empty { display:none; }
+.trail-mode #lab { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.trail-mode #tabs { padding:6px 12px; }
+.trail-mode #tabs a:first-child { margin-right:auto; }
+.lab-icon,.step-dot,.stone { display:grid; place-items:center; }
+.lab .land { background-size:cover; background-position:center; position:relative; }
+.viewport { position:relative; overflow:hidden; border:3px solid var(--vp-frame); border-radius:var(--vp-radius); isolation:isolate; }
+.viewport .land { aspect-ratio:16/9; background-size:100% 100%; }
+.land>svg { position:absolute; width:100%; height:100%; inset:0; fill:none; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.edge { stroke:#513a21; stroke-width:22; }
+.sand { stroke:#fbe2a7; stroke-width:17; }
+.dashes { stroke:#81532c; stroke-width:4; stroke-dasharray:1 12; }
+.atlas .edge { stroke-width:14; }
+.atlas .sand { stroke-width:11; }
+.atlas .dashes { stroke-width:3; stroke-dasharray:1 9; }
+.waypoint,.vyrde-walk { position:absolute; transform:translate(-50%,-50%); }
+.waypoint { text-decoration:none; color:var(--vp-ink); display:grid; place-items:center; }
+.waypoint:focus-visible { outline:4px solid var(--vp-focus); outline-offset:4px; z-index:5; }
+.waypoint b,.atlas .waypoint,.map-name { background:var(--vp-wood); border:3px solid var(--vp-frame); border-radius:9px; box-shadow:0 3px var(--vp-frame); }
+.waypoint b { position:absolute; top:calc(100% + 11px); white-space:nowrap; padding:5px 10px; font-size:clamp(.875rem,1.45vw,1.1rem); }
+.stone,.step-dot { width:clamp(44px,5vw,64px); aspect-ratio:1; background:var(--vp-paper); border:3px solid var(--vp-frame); border-radius:50%; font-weight:900; font-size:1.4rem; box-shadow:0 4px var(--vp-frame); }
+.stone.past,.step-dot.past { background:var(--vp-moss); }
+.lab .waypoint:is(:hover,[aria-current]) :is(b,.stone),.atlas .waypoint:is(:hover,[aria-current]) { background:var(--vp-honey); }
+.waypoint[aria-current] .stone,.atlas .waypoint[aria-current] { outline:4px solid var(--vp-paper); outline-offset:3px; }
+.atlas .waypoint { display:flex; gap:8px; padding:6px 12px 6px 6px; }
+.atlas .waypoint b { position:static; border:0; box-shadow:none; background:transparent; padding:0; font-size:clamp(.9rem,1.65vw,1.3rem); }
+.atlas .waypoint .stone,.step-dot { width:34px; box-shadow:none; border-width:2px; font-size:1rem; outline:0; }
+.atlas .visited b::after { content:' ✓'; }
+.map-head { position:absolute; top:12px; left:12px; right:12px; display:flex; gap:10px; align-items:start; pointer-events:none; }
+.map-head a,.map-head .map-name { pointer-events:auto; }
+.map-name { text-align:left; padding:8px 16px; font-size:.85rem; }
+.map-name h2 { font-size:clamp(1.15rem,2vw,1.7rem); }
+.viewport .skip-walk { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); }
+.vyrde-walk { pointer-events:none; width:8%; aspect-ratio:384/368; transform:translate(-50%,-132%) scaleX(var(--dir,1)); filter:drop-shadow(0 3px 2px #14282099); }
+.atlas .vyrde-walk { width:7%; transform:translate(-50%,calc(-100% - 25px)) scaleX(var(--dir,1)); }
+.vyrde-walk img { position:absolute; width:100%; height:100%; inset:0; }
+.vyrde-body { clip-path:inset(0 0 14% 0); }
+.vyrde-left { clip-path:inset(85% 50% 0 0); transform-origin:32% 85%; }
+.vyrde-right { clip-path:inset(85% 0 0 50%); transform-origin:68% 85%; }
+@media(prefers-reduced-motion:no-preference){
+ .walking .vyrde-body { animation:bob .36s ease-in-out infinite alternate; }
+ .walking .vyrde-left { animation:stride .36s ease-in-out infinite alternate; }
+ .walking .vyrde-right { animation:stride .36s ease-in-out infinite alternate-reverse; }
+ @keyframes bob { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
+ @keyframes stride { from { transform:translate(-4%,-3%) rotate(18deg); } to { transform:translate(4%,0) rotate(-10deg); } }
+}
+.lab .dock { display:flex; gap:18px; align-items:center; flex-wrap:wrap; text-align:left; }
+.dock>img { width:98px; height:76px; }
+.dock-text { flex:1 1 240px; }
+.dock-text h2 { font-size:1.4rem; }
+.step-dot { text-decoration:none; color:#000; }
+.step-dot:hover,.step-dot:focus-visible { outline:3px solid var(--vp-focus); }
+.lab .trail-intro,.lab .transition { padding:0; overflow:hidden; gap:0; }
+.lab .trail-intro { grid-template-columns:55% 1fr; }
+.cover { min-height:365px; }
+.cover .vyrde-walk,.pass .vyrde-walk { width:22%; top:45%; left:50%; transform:translate(-50%,-50%); }
+.story { display:flex; flex-direction:column; text-align:left; align-items:start; gap:15px; padding:clamp(18px,3vw,42px); }
+.story h2,.question h2 { font-size:clamp(1.7rem,3vw,2.45rem); }
+.story h3 { margin:0; }
+.story p,.prompt p { font-size:clamp(1rem,1.5vw,1.25rem); }
+.islands { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.lab .island { text-decoration:none; color:#000; padding:0 0 8px; display:grid; gap:4px; overflow:hidden; border-width:2px; }
+.island:is(:hover,:focus-visible){ background:var(--vp-honey); outline:3px solid var(--vp-focus); }
+.thumb { aspect-ratio:1.45; }
+.pass { display:flex; position:relative; }
+.pass>.land { width:50%; aspect-ratio:1.6; }
+.pass .vyrde-walk { width:13%; }
+.transition .story+.story { background:var(--vp-sky); }
+.lab .challenge { display:grid; grid-template-columns:1fr 1fr; align-items:center; text-align:left; gap:16px; min-height:420px; }
+.lab .prompt { text-align:left; justify-items:start; gap:16px; }
+.lab .prompt .vp-button { min-width:min(250px,100%); }
+.phase { padding:8px 16px; font-weight:750; border-radius:8px; }
+.phase[aria-current] { background:var(--vp-honey); }
+.card-positions { display:grid; grid-template-columns:repeat(13,1fr); font-size:clamp(.7rem,2vw,1rem); gap:3px; }
+.card-positions span { padding-block:4px; background:var(--vp-wood); }
+.card-positions .picked { background:var(--vp-honey); }
+.mission-grid,.pair-grid { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:4px; align-items:center; }
+.lab :is(.mission-grid,.pair-grid) button { padding:4px 1px; gap:0; min-height:42px; }
+.lab :is(.mission-grid,.pair-grid) button[aria-pressed=true]{ border-style:dashed; }
+.lab .mission>.lab-row:first-child { justify-content:space-between; }
+@media(max-width:990px){
+ .islands { grid-template-columns:repeat(3,1fr); }
+ .atlas .waypoint { padding:4px; gap:4px; }
+ .map-head .map-name { padding:5px 8px; }
+ .map-head a.vp-button { font-size:.9rem; padding:6px; }
+ .lab .dock>img { display:none; }
+ .lab .dock { gap:10px; }
+}
+@media(max-width:760px){
+ .trail-mode #tabs { padding:5px; gap:5px; }
+ .trail-mode #tabs .vp-button { padding:6px; font-size:.9rem; gap:3px; min-height:40px; }
+ .lab .trail-intro,.lab .challenge { grid-template-columns:minmax(0,1fr); }
+ .cover { min-height:0; aspect-ratio:2.4; }
+ .cover .vyrde-walk { width:15%; }
+ .story { gap:10px; }
+ .islands { grid-template-columns:repeat(2,1fr); gap:7px; }
+ .viewport .vertical { aspect-ratio:390/612; background-size:cover; }
+ .trail-mode .viewport:has(.vertical),.viewport:has(.vertical)+.dock { width:min(100%,410px); margin:auto; }
+ .vertical .vyrde-walk { width:14%; transform:translate(-50%,-135%) scaleX(var(--dir,1)); }
+ .vertical .stone { width:42px; height:42px; font-size:18px; }
+ .vertical .waypoint b { width:max-content; max-width:min(42vw,170px); white-space:normal; text-align:center; font-size:clamp(.76rem,3.5vw,.9rem); border-width:2px; padding:5px; top:50%; transform:translateY(-50%); left:calc(100% + 8px); }
+ .vertical .waypoint:nth-of-type(3) b { max-width:min(36vw,145px); }
+ .vertical .waypoint:is(:nth-of-type(2),:nth-of-type(5),:nth-of-type(6)) b { left:auto;right:calc(100% + 8px); }
+ .map-head { justify-content:space-between; top:6px; right:6px; left:6px; }
+ .map-name>strong { display:none; }
+ .map-head .map-name h2 { font-size:1rem; }
+ .map-head a.vp-button { min-height:36px; }
+ .lab .dock-text { flex:1 1 130px; }
+ .lab .dock-text p,.dock .lab-row { display:none; }
+ .lab .dock-text h2 { font-size:1.1rem; }
+ .lab .dock-text>strong { font-size:.84rem; }
+ .lab .dock>a { width:100%; }
+ .lab .dock { padding:10px; }
+ .atlas .waypoint { padding:0; border-radius:50%; }
+ .atlas .waypoint :is(b,.lab-icon){ display:none; }
+ .atlas .vyrde-walk { width:10%; }
+ .atlas-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:12px; }
+ .lab .atlas-list a { padding:4px; font-size:.9rem; }
+ .phase { padding:4px; font-size:.9rem; }
+ .mission .lab-row { gap:6px; }
+ .mission .lab-row:first-child strong { width:100%; order:-1; }
+ .lab .mission .vp-button { padding:6px; }
+ .lab .pair-grid .vp-button { font-size:.9rem; border-width:2px; padding:0; min-height:34px; }
+ .pair-grid { gap:2px; font-size:.8rem; }
+ .lab .challenge { min-height:0; gap:5px; }
+ .lab .challenge .lab-panel { padding:3px; }
+ .lab .prompt { gap:10px; }
+ .lab .prompt .vp-button { width:100%; }
+}
+@media(max-width:435px){
+ .trail-mode #tabs .lab-icon { display:none; }
+ .trail-mode #tabs .vp-button { font-size:clamp(.76rem,3.55vw,.92rem); }
+ .map-head { gap:4px; }
+ .map-head .map-name { padding:5px; }
+ .map-head .vp-button .lab-icon { display:none; }
+ .lab .island { font-size:.9rem; }
+}
