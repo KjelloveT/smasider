@@ -1,0 +1,119 @@
+{
+  "app": "dagens-utfordring",
+  "version": 1,
+  "week": "2026-12-28",
+  "questions": {
+    "2026-12-28": {
+      "question": "Kva parti høyrer den nye landbruksministeren Rune Støstad til?",
+      "answer": "Ap",
+      "options": [
+        "Ap",
+        "Sp",
+        "Høgre",
+        "SV"
+      ],
+      "source": {
+        "title": "Rune Støstad ny minister",
+        "publisher": "Dagsavisen",
+        "url": "https://www.dagsavisen.no/nyheter/store-om-ny-landbruksminister-en-brobygger/10696318",
+        "published": "2026-12-21"
+      }
+    },
+    "2026-12-29": {
+      "question": "Kva land vann EM-gullet i handball for kvinner?",
+      "answer": "Frankrike",
+      "options": [
+        "Frankrike",
+        "Tyskland",
+        "Noreg",
+        "Danmark"
+      ],
+      "source": {
+        "title": "Handball-EM for kvinner",
+        "publisher": "VG",
+        "url": "https://www.vg.no/sport/i/bkzaok/frankrike-vant-em-gullet-i-kvinnehaandball",
+        "published": "2026-12-20"
+      }
+    },
+    "2026-12-30": {
+      "question": "I kva land ligg Engelberg, der Marius Lindvik vann to hoppkonkurransar?",
+      "answer": "Sveits",
+      "options": [
+        "Sveits",
+        "Austerrike",
+        "Tyskland",
+        "Italia"
+      ],
+      "source": {
+        "title": "Lindvik vann igjen",
+        "publisher": "VG",
+        "url": "https://www.vg.no/sport/i/kM3yKv/marius-lindvik-i-storform-foer-hoppuka-tok-sin-andre-strake-seier-i-engelberg",
+        "published": "2026-12-20"
+      }
+    },
+    "2026-12-31": {
+      "question": "Kva flyplass skal Ryanair framleis fly frå i Noreg etter nedlegginga av Gardermoen-rutene?",
+      "answer": "Torp",
+      "options": [
+        "Torp",
+        "Værnes",
+        "Flesland",
+        "Sola"
+      ],
+      "source": {
+        "title": "Ryanair kuttar flyruter frå Gardermoen",
+        "publisher": "Dagsavisen",
+        "url": "https://www.dagsavisen.no/nyheter/ryanair-flytter-flygninger-fra-gardermoen-til-torp/10699642",
+        "published": "2026-12-23"
+      }
+    },
+    "2027-01-01": {
+      "question": "Kva Pokémon får angrepet Ice Beam+ når han er Mega-utvikla under Winter Holiday?",
+      "answer": "Glalie",
+      "options": [
+        "Glalie",
+        "Gengar",
+        "Charizard",
+        "Blastoise"
+      ],
+      "source": {
+        "title": "Pokémon GO-vinterevent",
+        "publisher": "Pokémon GO Hub",
+        "url": "https://pokemongohub.net/post/event/pokemon-go-winter-holiday-2026/",
+        "published": "2026-12-24"
+      }
+    },
+    "2027-01-02": {
+      "question": "Kva lag møter Brattvåg i første serierunde i 2. divisjon ifølgje den nye speleplanen?",
+      "answer": "Os",
+      "options": [
+        "Os",
+        "Volda",
+        "Træff",
+        "Hønefoss"
+      ],
+      "source": {
+        "title": "Brattvåg sin seriestart – reserve",
+        "publisher": "NFF",
+        "url": "https://www.fotball.no/tema/nff-nyheter/2026/spilleplaner-2.-divisjon-menn-og-norsk-tipping-ligaen-2027/",
+        "published": "2026-12-22"
+      }
+    },
+    "2027-01-03": {
+      "question": "Kva TV-kanal viste Barnas tale på lillejulaftan?",
+      "answer": "TV 2",
+      "options": [
+        "TV 2",
+        "NRK 1",
+        "TVNorge",
+        "TV3"
+      ],
+      "source": {
+        "title": "Tale på TV lillejulaftan",
+        "publisher": "Sunnmørsposten",
+        "url": "https://www.smp.no/nyheter/n/oM6QL7/holdt-tale-paa-tv-lillejulaften",
+        "published": "2026-12-23"
+      }
+    }
+  }
+}
