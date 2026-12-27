@@ -1,0 +1,14 @@
+.mountain-scene,.mountain-table { display:grid; gap:10px; }
+.mountain-scene>.lab-art { width:min(45%,175px); margin-inline:auto; }
+.mountain-casts { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; }
+.mountain-token {
+  display:grid; place-items:center; aspect-ratio:1; border:2px solid var(--vp-frame);
+  border-radius:var(--vp-radius); background:var(--vp-wood); font-weight:800;
+}
+.mountain-token.hit { background:var(--vp-honey); border-width:3px; }
+.mountain-token.blank { border-style:dashed; background:var(--vp-stone); }
+.mountain-grid { width:100%; table-layout:fixed; text-align:center; }
+.mountain-grid td { background:var(--vp-wood); font-variant-numeric:tabular-nums; }
+.mountain-grid td.match { background:var(--vp-honey); outline:2px solid var(--vp-focus); outline-offset:-2px; font-weight:800; }
+.mountain-grid td .vp-button { min-width:0; width:100%; min-height:38px; padding-inline:0; }
+.mountain-grid td.match button { outline:2px solid var(--vp-focus); outline-offset:-4px; }

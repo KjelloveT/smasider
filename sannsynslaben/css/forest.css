@@ -151,3 +151,5 @@
   .forest-value { grid-template-rows:auto 3rem; }
   .forest-value>span { font-size:.8rem; }
 }
+
+.forest-bag-round { display:grid; gap:6px; }

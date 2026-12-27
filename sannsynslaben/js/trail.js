@@ -102,7 +102,7 @@
       host.append(view,dock(id,done,false));
       if(previous?.page==='reise'&&!L.reduced.matches)view.animate([{opacity:.45,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:500});
     }else if(page==='steg'){
-      const activity=missions[w].world===0?L.forest:L.activity;
+      const activity=missions[w].world===0?L.forest:L.worldLessons[w]??L.activity;
       activity(w,host,i=>{location.hash=L.afterMission(i);},complete);
     }
     root.scrollIntoView({block:'start'});

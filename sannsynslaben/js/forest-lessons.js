@@ -165,7 +165,7 @@
         const batch=L.range(n).map(()=>L.trial('bag',[s.secret]));
         const before=n===90?s.draws:[];
         const draws=before.concat(batch.map(t=>t.hit));
-        play(batch,before,()=>n===100?update({draws}):advance({draws,afterTen:n===90?s.estimate:null}));
+        play(batch,before,()=>n===100?update({repeatDraws:draws}):advance({draws,afterTen:n===90?s.estimate:null}));
       }
       function estimate(s,label,fn){
         const control=delta=>{
@@ -202,8 +202,10 @@
           'I posen var det '+redCount(s.secret)+' '+(s.secret===1?'kule':'kuler')+'. Du fekk raudt '+count(s.draws)+' av 100 gonger.',
           reveal(s),choices([['Ja, alltid','Vi legg kula tilbake. Då kan vi trekkje den same kula fleire gonger, og rekkja kan bli annleis.'],['Nei, det kan variere',{}]])),
         (s,show)=>show('Trekka gir oss eit overslag',
-          'Før du trekte, gjetta du på '+redCount(s.guess)+'. Etter 10 trekk gjetta du på '+redCount(s.afterTen)+', og etter 100 på '+redCount(s.estimate)+'. Mange trekk gir ofte eit betre overslag. Først då vi opna posen, visste vi svaret sikkert.',
-          [V.hundred(s.draws),contents('I posen',total(s.secret,10))],
+          'I den første runden: Før du trekte, gjetta du på '+redCount(s.guess)+'. Etter 10 trekk gjetta du på '+redCount(s.afterTen)+', og etter 100 på '+redCount(s.estimate)+'. Mange trekk gir ofte eit betre overslag. Først då vi opna posen, visste vi svaret sikkert.',
+          [box('forest-bag-round',bold('Første runde · 100 trekk'),V.hundred(s.draws)),
+            s.repeatDraws?box('forest-bag-round',bold('Ny runde · 100 trekk'),V.hundred(s.repeatDraws)):null,
+            contents('I posen',total(s.secret,10))],
           button('Trekk 100 frå same pose',()=>draw(s,100),'tool'))
       ];
     }

@@ -1,0 +1,19 @@
+# Vidare arbeid med Sannsynsstien
+
+Grunnlag er b7107a38bccdf88ced3f257845c80c4ac0db64d2, squash-merge av PR #187. Produksjonen returnerte 200 og viste dei nye skogmodulane. Framsida og endringsloggen samsvara på 2.4.1. Arbeidet ligg i den separate arbeidskopien sannsynsverder på feat/sannsynslaben-verder.
+
+| Etappe | Status | Neste kontroll |
+| --- | --- | --- |
+| Didaktisk standard | Skriven | Bruk han som sjekkliste etter kvar verd |
+| Hemmeleg pose | Ferdig testa | Dei første 100 trekka ligg fast ved det første estimatet, med nyaste serie under |
+| Kastetind | Ferdig testa | Fem oppdrag med mynt, seksar, ordna par og summar |
+| Snurrsletta | Ventar | Sektor, vinkel og sjanse frå same data |
+| Haustbrua | Ventar | Med og utan tilbakelegging, union og trekk i tre |
+| Dørberget | Ventar | Regelen til verten og samanlikna strategiar |
+| Stjernevika | Ventar | Rekkjer, utval og svært små sannsyn |
+| Felles regresjon | Ventar | Kart, alle direkte lenkjer, Open tavle, lydprøver og lokal framgang |
+
+Opne ei samla PR for gjennomgang når verda er ferdig testa. Hald fram lokalt fram til då. Ingen ny lyd i denne etappen.
+
+
+Kastetind og pose: 37 automatiske testar bestod. Edge køyrde alle fem oppdraga ved 320 og 918 px, med direkte lenkjer, gissing, øving, to feilforsøk, rett svar, overgang og ingen konsollfeil. To nye posarundar beheldt første serie. Open tavle opna. Neste arbeid er Snurrsletta via same oppdragsramme og eksisterande hjulmodell.

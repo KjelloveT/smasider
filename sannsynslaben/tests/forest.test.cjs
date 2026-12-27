@@ -165,7 +165,10 @@ test('Juster gjettinga etter ti og hundre trekk utan å endre posen eller trekka
     run(6);
     assert.equal(state.secret,secret);
     assert.deepEqual(lessons.playback.before,[]);
-    assert.deepEqual(lessons.playback.batch.map(t=>t.hit),state.draws);
-    assert.equal(state.draws.length,100);
+    assert.deepEqual(state.draws,sample);
+    assert.deepEqual(lessons.playback.batch.map(t=>t.hit),state.repeatDraws);
+    assert.equal(state.repeatDraws.length,100);
+    assert.equal(lessons[6](state).visual[0].children[0],'Første runde · 100 trekk');
+    assert.equal(lessons[6](state).visual[1].children[0],'Ny runde · 100 trekk');
   }
 });
