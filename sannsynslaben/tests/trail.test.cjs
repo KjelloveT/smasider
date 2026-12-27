@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;
 require('../../js/vyrdepil-util.js');
 for(const name of ['model','missions','experiment','board'])require('../js/'+name+'.js');
-const {matchesTarget,missions,worlds,valid,defaults,decodeBoard,experiment,theory}=Lab;
+const {matchesTarget,missions,worlds,worldSteps,nextMission,afterMission,valid,defaults,decodeBoard,experiment,theory}=Lab;
 
 test('Oppdrag 2.2 vurderer skåla, uavhengig av trekkreglane',()=>{
   for(const count of [1,2])for(const replace of [0,1]){
@@ -10,15 +10,44 @@ test('Oppdrag 2.2 vurderer skåla, uavhengig av trekkreglane',()=>{
     assert.ok(!matchesTarget('bowl',[3,1,count,replace],[1,2]));
   }
 });
-test('Seks verder med fem ulike oppdrag og gyldige startoppsett',()=>{
+test('Seks verder med 32 ulike oppdrag og gyldige startoppsett',()=>{
   assert.equal(worlds.length,6);
-  assert.equal(missions.length,30);
-  assert.equal(new Set(missions.map(m=>m.name)).size,30);
+  assert.equal(missions.length,32);
+  assert.equal(new Set(missions.map(m=>m.name)).size,32);
+  assert.deepEqual(worldSteps.map(ids=>ids.length),[7,5,5,5,5,5]);
+  assert.deepEqual(worldSteps.flat().sort((a,b)=>a-b),Lab.range(missions.length));
   for(const m of missions)assert.ok(valid(m.id,m.v)&&m.guess);
-  for(const m of missions.slice(5)){
+  for(const m of missions.filter(m=>m.world!==0)){
     assert.ok(m.choices.length>=2&&m.answers.length>=2&&m.why&&m.question&&m.action);
     assert.equal(new Set(m.answers).size,m.answers.length);
   }
+});
+test('Trekkjeskogen får to nye oppdrag utan å endre gamle delingslenkjer eller lagra framgang',()=>{
+  assert.deepEqual(worldSteps[0],[0,1,2,3,4,30,31]);
+  for(let id=5;id<30;id++){
+    assert.equal(missions[id].world,Math.floor(id/5));
+    assert.equal(missions[id].number,id%5+1);
+  }
+  const done=new Set(Lab.range(30));
+  assert.equal(nextMission(done),30);
+  assert.equal(afterMission(4),'verd-1-6');
+  done.add(30);
+  assert.equal(nextMission(done),31);
+  assert.equal(afterMission(30),'verd-1-7');
+  assert.equal(afterMission(31),'overgang-1');
+  done.add(31);
+  assert.equal(nextMission(done),0);
+  assert.equal(afterMission(29),'sti');
+});
+test('Hald fram følgjer heile stien og kan hoppe over einskildoppdrag som er ferdige',()=>{
+  const done=new Set([3,30,6]);
+  for(const ids of worldSteps)for(const id of ids){
+    if(done.has(id))continue;
+    assert.equal(nextMission(done),id);
+    assert.equal(nextMission(done,missions[id].world),id);
+    done.add(id);
+  }
+  assert.equal(nextMission(done,1),5);
 });
 test('Utvalde fasitar stemmer med modellen',()=>{
   for(const [i,f] of [[3,'1/15'],[8,'1/6'],[9,'1/8'],[10,'1/3'],[11,'1/2'],[16,'1/17'],[19,'1/15'],[23,'2/3'],[24,'99/100'],[25,'1/6'],[27,'1/10'],[28,'1/5379616']]){

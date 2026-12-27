@@ -19,6 +19,8 @@
 .waypoint:focus-visible { outline:4px solid var(--vp-focus); outline-offset:4px; z-index:5; }
 .waypoint b,.atlas .waypoint,.map-name { background:var(--vp-wood); border:3px solid var(--vp-frame); border-radius:9px; box-shadow:0 3px var(--vp-frame); }
 .waypoint b { position:absolute; top:calc(100% + 11px); white-space:nowrap; padding:5px 10px; font-size:clamp(.875rem,1.45vw,1.1rem); }
+.forest-map:not(.vertical) .waypoint:nth-of-type(6) b { width:11em; white-space:normal; text-wrap:balance; line-height:1.2; }
+.forest-map:not(.vertical) .waypoint:last-of-type b { top:auto; bottom:calc(100% + 11px); }
 .stone,.step-dot { width:clamp(44px,5vw,64px); aspect-ratio:1; background:var(--vp-paper); border:3px solid var(--vp-frame); border-radius:50%; font-weight:900; font-size:1.4rem; box-shadow:0 4px var(--vp-frame); }
 .stone.past,.step-dot.past { background:var(--vp-moss); }
 .lab .waypoint:is(:hover,[aria-current]) :is(b,.stone),.atlas .waypoint:is(:hover,[aria-current]) { background:var(--vp-honey); }
@@ -98,6 +100,12 @@
  .vertical .waypoint b { width:max-content; max-width:min(42vw,170px); white-space:normal; text-align:center; font-size:clamp(.76rem,3.5vw,.9rem); border-width:2px; padding:5px; top:50%; transform:translateY(-50%); left:calc(100% + 8px); }
  .vertical .waypoint:nth-of-type(3) b { max-width:min(36vw,145px); }
  .vertical .waypoint:is(:nth-of-type(2),:nth-of-type(5),:nth-of-type(6)) b { left:auto;right:calc(100% + 8px); }
+ .viewport .vertical.forest-map { aspect-ratio:390/776; }
+ .vertical.forest-map .vyrde-walk { width:11.5%; transform:translate(-50%,calc(-100% - 21px)) scaleX(var(--dir,1)); }
+ .vertical.forest-map .waypoint:nth-of-type(4) b { max-width:min(35vw,138px); }
+ .vertical.forest-map .waypoint:nth-of-type(5) b { left:calc(100% + 8px); right:auto; }
+ .vertical.forest-map .waypoint:nth-of-type(8) b { left:auto; right:calc(100% + 8px); }
+ .viewport:has(.vertical.forest-map) .skip-walk { left:10px; transform:none; }
  .map-head { justify-content:space-between; top:6px; right:6px; left:6px; }
  .map-name>strong { display:none; }
  .map-head .map-name h2 { font-size:1rem; }

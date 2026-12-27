@@ -1,6 +1,6 @@
 (function(L){
   'use strict';
-  const {el,box,navButton:nav,button,bold,worlds,missions}=L;
+  const {el,box,navButton:nav,button,bold,worlds,missions,worldSteps}=L;
   // Coordinates in the painted landscape. The same SVG geometry drives the walk.
   const fjord=[[139,224],[482,192],[817,177],[731,372],[501,500],[144,467]];
   const crossings=[
@@ -11,7 +11,7 @@
     'M501 500 Q428 493 380 498 C320 500 327 449 270 455 L144 467'
   ];
   const points=[
-    [[126,362],[296,457],[488,343],[765,292],[943,414],[1075,179]],
+    [[103,282],[245,520],[310,259],[488,343],[765,292],[923,501],[1081,401],[1075,145]],
     [[139,469],[323,303],[557,428],[754,242],[957,333],[1092,140]],
     [[155,405],[326,257],[502,449],[703,346],[878,472],[1077,310]],
     [[136,371],[333,474],[474,277],[698,433],[910,318],[1050,167]],
@@ -19,6 +19,7 @@
     [[162,323],[337,464],[540,343],[731,468],[915,319],[1060,197]]
   ];
   const portrait=[[119,112],[245,199],[184,295],[104,398],[210,480],[301,558]];
+  const forestPortrait=[[111,135],[303,202],[194,304],[194,410],[94,476],[316,551],[100,666],[296,733]];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const mobile=matchMedia('(max-width: 760px)');
   function pathBetween([x,y],[u,v],vertical,bridge){
@@ -44,17 +45,20 @@
   }
   function journey(world,selected,done,from=null,onArrival=null){
     const atlas=world<0,vertical=!atlas&&mobile.matches;
-    const [width,height]=atlas?[1000,562.5]:vertical?[390,612]:[1200,675];
-    const pts=atlas?fjord:vertical?portrait:points[world];
+    const [width,height]=atlas?[1000,562.5]:vertical?[390,world===0?776:612]:[1200,675];
+    const pts=atlas?fjord:!vertical?points[world]:world===0?forestPortrait:portrait;
     const field=landscape(world,atlas?'atlas':vertical?'vertical':'');
-    if(vertical&&world===0)field.style.backgroundImage='url(art/vertical.jpg)';
+    if(world===0){
+      field.classList.add('forest-map');
+      if(vertical)field.style.backgroundImage='url(art/vertical.jpg)';
+    }
     const outer=box('viewport',field);
     const svg=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
     const canvas=svg('svg');
     canvas.setAttribute('viewBox',`0 0 ${width} ${height}`);
     canvas.setAttribute('preserveAspectRatio','none');
     canvas.setAttribute('aria-hidden','true');
-    const paths=atlas?crossings:pts.slice(1).map((to,i)=>pathBetween(pts[i],to,vertical,!vertical&&world===0&&i===2));
+    const paths=atlas?crossings:pts.slice(1).map((to,i)=>pathBetween(pts[i],to,vertical,!vertical&&world===0&&i===3));
     const track=svg('path');
     track.setAttribute('d',paths.join(' '));
     for(const cls of ['edge','sand','dashes']){
@@ -67,9 +71,9 @@
       node.style.top=(100*y/height)+'%';
     }
     pts.forEach((pt,i)=>{
-      const exit=!atlas&&i===5;
-      const id=world*5+i;
-      const passed=!exit&&(atlas?missions.slice(i*5,i*5+5).every((_,j)=>done.has(i*5+j)):done.has(id));
+      const exit=!atlas&&i===worldSteps[world].length;
+      const id=atlas?null:worldSteps[world][i];
+      const passed=!exit&&(atlas?worldSteps[i].every(step=>done.has(step)):done.has(id));
       const name=atlas?worlds[i][0]:exit?world===5?'Verdskart':'Til '+worlds[world+1][0]:missions[id].name;
       const url=atlas?'verd-'+(i+1):exit?world===5?'kart':'overgang-'+(world+1):'verd-'+(world+1)+'-'+(i+1);
       const a=el('a','waypoint');

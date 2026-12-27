@@ -6,18 +6,19 @@
     const mission=L.missions[index],path=[];
     const [red,blue]=mission.v;
     let state={balls:index===4?[]:Vy.shuffle(V.total(red,red+blue)),out:null,
-      counted:[],draws:[],estimate:5,secret:index===4?1+L.randomInt(9):null};
+      counted:[],draws:[],series:[],estimate:5,secret:index===4?1+L.randomInt(9):null};
     const live=el('div','forest-status');
     live.setAttribute('role','status');
     host.replaceChildren(live);
     let message='',solved=false;
 
-    function update(patch,tip=''){
+    function update(patch,tip='',drawn=null){
       state={...state,...patch};
       message=tip;
       render(false);
+      if(drawn!==null)V.drawAndReturn(host,drawn);
     }
-    function advance(patch={},moving=null){
+    function advance(patch={},moving=null,reply=null){
       const source=moving===null?null:host.querySelector('[data-ball="'+moving+'"] img')?.getBoundingClientRect();
       let old;
       if(index===4&&path.length===3&&!L.reduced.matches){
@@ -27,7 +28,7 @@
         }
       }
       path.push(state);
-      state={...state,...patch};
+      state={...state,reply,...patch};
       message='';
       if(path.length===lessons.length-1){
         solved=true;
@@ -42,12 +43,24 @@
       message='';
       render(true);
     }
-    const lessons=L.forestLessons(index,{
+    function choices(options,expected){
+      const group=box('forest-choices',...options.map(([label,result])=>button(label,()=>{
+        if(typeof result==='string')return update({},'Ikkje heilt. Du svarte «'+label+'». '+result);
+        advance(result,null,{
+          question:host.querySelector('.forest-question').textContent,
+          label,correct:expected===undefined||label===expected,expected
+        });
+      },'tool')));
+      group.setAttribute('role','group');
+      group.setAttribute('aria-labelledby','forest-question');
+      return group;
+    }
+    const build=index<5?L.forestLessons:L.forestMath;
+    const lessons=build(index,{
       advance,update,tip:text=>update({},text),
       next:(label,patch,move)=>button(label,()=>advance(patch,move),'primary'),
       action:(label,fn)=>button(label,fn,'primary'),
-      choices:options=>box('forest-choices',...options.map(([label,response])=>
-        button(label,typeof response==='function'?response:()=>update({},response),'tool'))),
+      choices,
       step:(tag,title,help,visual,...actions)=>({tag,title,help,visual,actions})
     });
 
@@ -55,39 +68,63 @@
       const pos=path.length;
       const {tag,title,help,visual,actions}=lessons[pos](state);
       const prev=document.activeElement;
-      const keep=!newStep&&host.contains(prev)?prev.dataset.ball??prev.getAttribute('aria-label')??prev.textContent:null;
+      const key=node=>node.dataset.ball??node.dataset.control??node.getAttribute('aria-label')??node.textContent;
+      const keep=!newStep&&host.contains(prev)?key(prev):null;
       const header=box('forest-head',
-        nav('Til stien','verd-1-'+(index+1),'arrowLeft'),
-        box('forest-heading',el('span','','Trekkjeskogen · Oppdrag '+(index+1)+' av 5'),h(mission.name)),
+        nav('Til stien','verd-1-'+mission.number,'arrowLeft'),
+        box('forest-heading',el('span','','Trekkjeskogen · Oppdrag '+mission.number+' av '+L.worldSteps[0].length),h(mission.name)),
         button('Del oppdraget',()=>L.copyRoute('steg-'+(index+1)),'quiet'));
-      const progress=box('forest-progress',...lessons.map((_,i)=>el('span',i<pos||solved?'past':i===pos?'now':'')));
+      const practice=index===31;
+      const total=lessons.length-(practice?1:0);
+      const progress=box('forest-progress',...L.range(total).map((_,i)=>el('span',i<pos||solved?'past':i===pos?'now':'')));
       progress.setAttribute('aria-hidden','true');
-      const lead=box('forest-lead',bold('Steg '+(pos+1)+' av '+lessons.length+' · '+tag),progress);
+      const label=practice?(solved?'Oppsummering':'Øving '+(pos+1)+' av '+total):'Steg '+(pos+1)+' av '+total;
+      const lead=box('forest-lead',bold(label+' · '+tag),progress);
       const question=el('h3','forest-question',title);
       question.tabIndex=-1;
-      const intro=box('forest-intro',lead,question,p(help));
-      const feedback=el('p','forest-feedback',message);
-      const instructions=intro.lastChild;
+      question.id='forest-question';
+      const intro=box('forest-intro',lead);
+      const instructions=box('forest-instructions');
       instructions.id='forest-instructions';
+      if(state.reply){
+        const {question:asked,label,correct,expected}=state.reply;
+        const verdict=correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
+        instructions.append(box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict)));
+      }
+      const prompt=title.endsWith('?');
+      if(!prompt)intro.append(question);
+      if(help)instructions.append(p(help));
+      intro.append(instructions);
       question.setAttribute('aria-describedby',instructions.id);
-      const tools=box('forest-tools',feedback,...actions);
+      const feedback=el('p','forest-feedback',message);
+      feedback.id='forest-feedback';
+      const tools=box('forest-tools',prompt?question:null,...actions,feedback);
       if(solved){
-        tools.append(button(index===4?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
-          button('Prøv igjen',()=>forest(index,host,finish,mark),'quiet'));
+        tools.append(button(index===31?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
+          button(practice?'Ny øvingsrunde':'Start oppdraget på nytt',()=>forest(index,host,finish,mark),'quiet'));
       }else if(pos)tools.append(button('Førre steg',back,'quiet'));
       const scene=box('forest-visual',...visual);
       const body=box('forest-work',intro,scene,tools);
+      if(index===0&&solved)body.classList.add('forest-rounds');
       const card=box('vp-panel vp-panel--plain forest-lesson',header,body);
-      card.dataset.lesson=index+1;
+      VyrdepilDesign.initSelections(card);
+      card.dataset.lesson=mission.number;
       card.dataset.step=pos+1;
       if(host.firstElementChild===live)host.prepend(card);
       else host.firstElementChild.replaceWith(card);
-      live.textContent=newStep?'':message||[title,...[...card.querySelectorAll('.forest-caption,.forest-counter strong,.forest-totals')].map(n=>n.innerText)].join('. ');
-      if(newStep){
+      live.textContent=newStep?'':message||[title,...[...card.querySelectorAll('.forest-caption,.forest-counter strong,.forest-totals,.forest-solution,.forest-readout')].slice(0,4).map(n=>n.innerText)].join('. ');
+      if(state.solution){
+        tools.querySelector('button').focus({preventScroll:true});
+      }else if(message&&card.querySelector('input')){
+        const field=card.querySelector('input');
+        field.setAttribute('aria-invalid','true');
+        field.focus({preventScroll:true});
+        field.select();
+      }else if(newStep){
         question.focus({preventScroll:true});
         if(body.getBoundingClientRect().top<0)body.scrollIntoView({block:'start'});
       }else if(keep!=null){
-        const match=[...card.querySelectorAll('button')].find(b=>(b.dataset.ball??b.getAttribute('aria-label')??b.textContent)===keep);
+        const match=[...card.querySelectorAll('button')].find(b=>key(b)===keep);
         (match&&!match.disabled?match:question).focus({preventScroll:true});
       }
     }

@@ -40,9 +40,33 @@
     ['Eitt kort til','shuffle',[4],'Kor mange plassar kan det fjerde kortet setjast inn på?','3|4|6','Vel alle stadene du kan setje inn kort 4 utan å flytte om på dei tre andre.','Kor mange rekkjer gir fire ulike kort?','24|12|16','Kvar av dei seks opphavlege rekkjene gir fire nye. 6 × 4 = 24.'],
     ['Finn alle par','numbers',[5,2],'Tel 1 og 3 som det same paret som 3 og 1?','Ja|Nei','Finn alle para med to ulike tal frå 1 til 5. Rekkefølgja tel ikkje.','Kor mange par fann du?','10|20|25','Det finst 5 × 4 ordna trekk. Kvart par er talt to gonger. 20 delt på 2 er 10.'],
     ['Sju av 34','numbers',[34,7],'Trur du at du får alle rette på 1 000 forsøk?','Ja|Nei','Vi vel 1 til 7 og trekkjer sju ulike tal frå 34. Prøv 1 000 gonger.','Kva tyder null fulle treff?','Det kan framleis skje|Det er umogleg|Neste gong må det skje','Eitt av 5 379 616 utval gir alle rette. Forsøka er uavhengige.'],
-    ['52 kort','shuffle',[52],'Kan to stokkingar gi nøyaktig same rekkje?','Ja|Nei','Stokk 52 kort. Sjå kor mange som hamnar på same plass.','Kva må stemme for at heile rekkja skal vere lik?','Alle 52 plassane|Berre første og siste kort|At alle korta er med','Vi har 52 val først, så 51, så 50 og vidare ned til 1. Det gir 52! ulike rekkjer. Berre éi er heilt lik startrekkja.']
+    ['52 kort','shuffle',[52],'Kan to stokkingar gi nøyaktig same rekkje?','Ja|Nei','Stokk 52 kort. Sjå kor mange som hamnar på same plass.','Kva må stemme for at heile rekkja skal vere lik?','Alle 52 plassane|Berre første og siste kort|At alle korta er med','Vi har 52 val først, så 51, så 50 og vidare ned til 1. Det gir 52! ulike rekkjer. Berre éi er heilt lik startrekkja.'],
+    ['Éin sjanse, tre skrivemåtar','bowl',[3,7,1,1],'Korleis kan du skrive den same sjansen som brøk, desimaltal og prosent?'],
+    ['Øv på sannsyn','bowl',[3,7,1,1],'Bygg skåler, les rutenett og samanlikn sjansar i 16 øvingar.']
   ].map(([name,id,v,guess,choices,action,question,answers,why])=>({
     name,id,v,guess,choices:choices?.split('|'),action,question,answers:answers?.split('|'),why
   }));
-  Object.assign(L,{missions,worlds});
+  // Indeksane er faste i lagra framgang og delte lenkjer. Berre denne lista
+  // avgjer rekkjefølgja langs stien og oppdragsnummeret i kvar verd.
+  const worldSteps=[
+    [0,1,2,3,4,30,31],
+    [5,6,7,8,9],
+    [10,11,12,13,14],
+    [15,16,17,18,19],
+    [20,21,22,23,24],
+    [25,26,27,28,29]
+  ];
+  worldSteps.forEach((ids,world)=>ids.forEach((id,i)=>{
+    Object.assign(missions[id],{world,number:i+1});
+  }));
+  function nextMission(done,world){
+    const ids=world===undefined?worldSteps.flat():worldSteps[world];
+    return ids.find(id=>!done.has(id))??ids[0];
+  }
+  function afterMission(id){
+    const {world,number}=missions[id];
+    if(number<worldSteps[world].length)return 'verd-'+(world+1)+'-'+(number+1);
+    return world===worlds.length-1?'sti':'overgang-'+(world+1);
+  }
+  Object.assign(L,{missions,worlds,worldSteps,nextMission,afterMission});
 })(Lab);

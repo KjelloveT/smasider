@@ -19,7 +19,8 @@
   }
   function strip(values){
     const line=box('forest-strip',...values.map(dot));
-    line.style.setProperty('--length',values.length);
+    // Ni att i skåla skal la den tiande plassen stå tom.
+    line.style.setProperty('--length',values.length===9?10:values.length);
     line.setAttribute('role','img');
     line.setAttribute('aria-label',values.map(x=>x===null?'ukjend':colour(x)).join(', '));
     return line;
@@ -32,8 +33,8 @@
     const red=count(values);
     return line(title,total(red,values.length),redCount(red)+' og '+(values.length-red)+' blå',ratio);
   }
-  function history(results){
-    return line('Trekka dine',results,redCount(count(results))+' av '+results.length+' trekk');
+  function history(results,title='Trekka dine'){
+    return line(title,results,redCount(count(results))+' av '+results.length+' trekk');
   }
   function pairs(values){
     const n=values.length,red=count(values),rows=range(n/2);
@@ -104,6 +105,20 @@
     return box('forest-stage forest-sample',grid,box('forest-totals',bold(sorted?'Sortert etter farge':'Alle 100 trekka'),
       el('span','',redCount(count(results))),el('span','',100-count(results)+' blå')));
   }
+  // Eit trekk er ferdig med ein gong. Rørsla er berre ei vising av det.
+  function drawAndReturn(host,id){
+    if(L.reduced.matches)return;
+    const ball=host.querySelector('[data-ball="'+id+'"]');
+    const tray=host.querySelector('.empty-place');
+    if(!ball||!tray)return;
+    ball.classList.add('travelling');
+    const a=ball.getBoundingClientRect(),b=tray.getBoundingClientRect();
+    const dx=b.x-a.x+(b.width-a.width)/2,dy=b.y-a.y+(b.height-a.height)/2;
+    const home={translate:'0 0'},lift={translate:dx*.5+'px '+(dy*.5-32)+'px'};
+    const table={translate:dx+'px '+dy+'px'};
+    ball.animate([home,lift,{...table,offset:.32},{...table,offset:.68},lift,home],
+      {duration:1100,easing:'ease-in-out'}).onfinish=()=>ball.classList.remove('travelling');
+  }
   function moveBall(host,old){
     if(!old||L.reduced.matches)return;
     const target=host.querySelector('[data-ball="'+old.id+'"]');
@@ -125,5 +140,5 @@
         {duration:650,easing:'ease-in-out'});
     }
   }
-  L.forestView={redCount,fraction,strip,line,contents,history,pairs,halves,bowl,bag,hundred,moveBall,sortDraws,total,count};
+  L.forestView={redCount,fraction,strip,line,contents,history,pairs,halves,bowl,bag,hundred,drawAndReturn,moveBall,sortDraws,total,count};
 })(Lab);
