@@ -9,9 +9,9 @@ Grunnlag er b7107a38bccdf88ced3f257845c80c4ac0db64d2, squash-merge av PR #187. P
 | Kastetind | Ferdig testa | Fem oppdrag med mynt, seksar, ordna par og summar |
 | Snurrsletta | Ferdig testa | Sektor, vinkel og sjanse frå same data |
 | Haustbrua | Ferdig testa | Med og utan tilbakelegging, union og trekk i tre |
-| Dørberget | Pågår | Regelen til verten og samanlikna strategiar |
-| Stjernevika | Ventar | Rekkjer, utval og svært små sannsyn |
-| Felles regresjon | Ventar | Kart, alle direkte lenkjer, Open tavle, lydprøver og lokal framgang |
+| Dørberget | Ferdig testa | Regelen til verten og samanlikna strategiar |
+| Stjernevika | Ferdig testa | Rekkjer, utval og svært små sannsyn |
+| Felles regresjon | Pågår | Kart, alle direkte lenkjer, Open tavle, lydprøver og lokal framgang |
 
 Opne ei samla PR for gjennomgang når verda er ferdig testa. Hald fram lokalt fram til då. Ingen ny lyd i denne etappen.
 
@@ -20,3 +20,6 @@ Kastetind og pose: 37 automatiske testar bestod. Edge køyrde alle fem oppdraga 
 
 
 Snurrsletta og Haustbrua: 37 automatiske testar bestod. Edge ved 320 og 918 px gjekk gjennom alle ti oppdraga via direkte lenkjer. Byggjemål, serielengder, feilrespons, fasit, vegval, 51 attverande kort, neste oppdrag og overgang vart kontrollerte utan konsollfeil. Kastetind vart testa på nytt etter at tala i den smale tabellen fekk meir plass.
+
+
+Dørberget og Stjernevika: Alle ti oppdraga bestod ved 320 og 918 px i Edge med direkte lenkjer, rette og galne svar, oppdragsbyte og ingen konsollfeil. Opna og valde dører, summerte strategirundar, kortplasseringar og svært liten sjanse vart kontrollerte. Eit nytt rutetesttilfelle stadfestar at alle 25 oppdraga er registrerte i den stegvise løysinga. No 38 automatiske testar. Alle ti tavlesimulatorane bestod med uavhengig A/B, 100 000 forsøk, pause, framhald, delingslenkje, nullstilling og regresjon av 2.2. Siste lokale skogtest køyrer.
