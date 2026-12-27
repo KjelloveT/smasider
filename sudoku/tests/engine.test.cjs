@@ -26,7 +26,7 @@ function validateClue(clue, puzzle, model) {
     case 'cage': {
       assert.ok(connected(clue.cells, model));
       const operation = {
-        '=': () => a, '+': () => total(values), '-': () => Math.abs(a - b),
+        '=': () => a, '+': () => total(values), '-': () => 2 * Math.max(...values) - total(values),
         'x': () => values.reduce((product, value) => product * value, 1),
         '/': () => Math.max(a, b) / Math.min(a, b)
       }[clue.operation];
@@ -240,7 +240,19 @@ test('Skjult rekneart brukar alle lovlege talkombinasjonar utan å telje same ta
   assert.equal(check(long, [0, 1, 2, 3], [1, 2, 3, 4]), 1);
   assert.equal(check(long, [0, 1, 2, 3], [2, 3, 4, 1]), 0);
 
-  const shown = generate('math4', 'hard', 10);
+  // A pre-existing board loses uniqueness if its displayed operators are removed.
+  const shown = {
+    variant: 'math4', level: 'hard', givens: Array(16).fill(0),
+    clues: [
+      { type: 'cage', cells: [10, 14, 15], operation: 'x', total: 12 },
+      { type: 'cage', cells: [2, 6], operation: '-', total: 2 },
+      { type: 'cage', cells: [4, 8], operation: '/', total: 3 },
+      { type: 'cage', cells: [12, 13], operation: '-', total: 1 },
+      { type: 'cage', cells: [3, 7, 11], operation: 'x', total: 6 },
+      { type: 'cage', cells: [5, 9], operation: '/', total: 2 },
+      { type: 'cage', cells: [0, 1], operation: '+', total: 7 },
+    ]
+  };
   assert.equal(search.solve(constraints.makeModel(shown), shown.givens).count, 1);
   const hidden = { ...shown, hideOperation: true };
   assert.equal(search.solve(constraints.makeModel(hidden), shown.givens).count, 2);

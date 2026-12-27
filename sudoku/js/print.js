@@ -38,7 +38,8 @@
       family, family === 'math'
         ? Sudoku.printGuides.math([...ids], {
           hidden: entries.some(({ puzzle }) => ids.has(puzzle.variant) && puzzle.hideOperation),
-          shown: entries.some(({ puzzle }) => ids.has(puzzle.variant) && !puzzle.hideOperation)
+          shown: entries.some(({ puzzle }) => ids.has(puzzle.variant) && !puzzle.hideOperation),
+          longSubtraction: entries.some(({ puzzle }) => ids.has(puzzle.variant) && puzzle.longSubtraction)
         })
         : Sudoku.printGuides.variant([...ids])
     ]));

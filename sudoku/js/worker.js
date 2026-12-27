@@ -11,6 +11,7 @@ function work(current) {
   const seed = Math.floor(current.random() * 0x7fffffff);
   const extreme = current.level === 'extreme';
   const largeMath = current.variant === 'math9';
+  const smallMath = current.variant === 'math4';
   const puzzle = Sudoku.generate(current.variant, current.level, seed, {
     attempts: extreme && !largeMath ? 5 : 3, excluded: current.excluded, hideOperation: current.hideOperation
   });
@@ -21,7 +22,7 @@ function work(current) {
     postMessage({ id: current.id, type: 'puzzle', puzzle, index: current.index });
   } else current.misses++;
 
-  const missLimit = extreme ? (largeMath ? 60 : 200) : 12;
+  const missLimit = extreme ? (largeMath ? 60 : smallMath ? 700 : 200) : smallMath ? 24 : 12;
   if (current.index === current.amount || current.misses >= missLimit) {
     postMessage({ id: current.id, type: 'done', total: current.index });
     job = null;

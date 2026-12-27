@@ -1,11 +1,10 @@
-/* Version 1 shares the exact visible definition. Keep its layout and clue
-   semantics when introducing a future format. Never serialise play state. */
+/* Both versions share only the visible definition. Version 1 keeps
+   subtraction in two-cell cages. Version 2 allows it in larger Mathdoku cages. */
 (function (Sudoku) {
   'use strict';
 
   const { variants, makeLayout, levelsFor, symbols } = Sudoku.puzzles;
   const prefix = '#oppgave=';
-  const version = '1.';
   const maxLength = 8192;
 
   function range(value, min, max) {
@@ -45,17 +44,16 @@
     });
   }
 
-  function decodeCages(layout, records, hidden) {
+  function decodeCages(layout, records, hidden, longSubtraction) {
     const killer = layout.variant.id === 'killer';
     const clues = [];
     for (const item of records) {
       if (!list(item, hidden ? 2 : 3)) return null;
       const [cells, total, operation] = item;
       if (!validCells(cells, layout, 1, killer ? 4 : 5) || !connected(cells, layout)) return null;
-      const ops = cells.length === 1 ? ['='] : killer ? ['+'] : cells.length === 2
-        ? ['+', 'x', '-', '/'] : ['+', 'x'];
-      const max = killer ? cells.length * layout.size : cells.length === 1 ? layout.size
-        : layout.size ** cells.length;
+      const ops = killer && cells.length > 1 ? ['+'] : Sudoku.constraints.cageOperations(cells.length, longSubtraction);
+      const max = operation === '-' ? layout.size - cells.length + 1
+        : killer ? cells.length * layout.size : layout.size ** cells.length;
       if (!range(total, 1, max) || (!hidden && !ops.includes(operation))) return null;
       clues.push({ type: 'cage', cells, total, ...(!hidden && { operation }) });
     }
@@ -112,12 +110,14 @@
     return clues;
   }
 
-  function unpack(data) {
+  function unpack(data, longSubtraction) {
     if (!list(data, 6)) return null;
     const [variant, level, start, hidden, regions, records] = data;
     if (typeof variant !== 'string' || !Object.hasOwn(variants, variant) || !levelsFor(variant).includes(level)) return null;
     const layout = makeLayout(variant);
-    if (hidden !== 0 && !(hidden === 1 && layout.variant.family === 'math')) return null;
+    const math = layout.variant.family === 'math';
+    if (longSubtraction && !math) return null;
+    if (hidden !== 0 && !(hidden === 1 && math)) return null;
     if (typeof start !== 'string' || start.length !== layout.active.length || !/^[0-9A-G]+$/.test(start)) return null;
     const givens = Array.from(start, digit => digit === '0' ? 0 : symbols.indexOf(digit) + 1);
     if (!layout.cells.some(cell => !givens[cell])
@@ -128,21 +128,22 @@
     } else if (!list(regions, 0)) return null;
     if (!list(records, 0, layout.cells.length)) return null;
     let clues = null;
-    if (layout.variant.family === 'math' || variant === 'killer') clues = decodeCages(layout, records, hidden);
+    if (math || variant === 'killer') clues = decodeCages(layout, records, hidden, longSubtraction);
     else if (variant === 'arrow' || variant === 'thermo') clues = decodePaths(layout, records, variant);
     else if (variant === 'kropki') clues = decodeDots(layout, records);
     else if (variant === 'sandwich') clues = decodeSandwiches(layout, records);
     else if (!records.length) clues = [];
     return clues && { variant, level, givens, clues, ...(hidden && { hideOperation: true }),
-      ...(regions.length && { regions }) };
+      ...(longSubtraction && { longSubtraction: true }), ...(regions.length && { regions }) };
   }
 
   function encode(puzzle) {
     const start = puzzle.givens.map(value => symbols[value - 1] || '0').join('');
     const data = [puzzle.variant, puzzle.level, start, puzzle.hideOperation ? 1 : 0, puzzle.regions || [], packClues(puzzle)];
-    if (!unpack(data)) return null;
+    const longSubtraction = puzzle.longSubtraction === true;
+    if (!unpack(data, longSubtraction)) return null;
     const token = btoa(JSON.stringify(data)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    const hash = prefix + version + token;
+    const hash = prefix + (longSubtraction ? '2.' : '1.') + token;
     return hash.length <= maxLength ? hash : null;
   }
 
@@ -151,11 +152,12 @@
   }
 
   function decode(hash) {
-    if (hash.length > maxLength || !hash.startsWith(prefix + version)) return null;
-    const token = hash.slice((prefix + version).length);
-    if (!/^[A-Za-z0-9_-]+$/.test(token)) return null;
+    if (hash.length > maxLength || !matches(hash)) return null;
+    const match = /^([12])\.([A-Za-z0-9_-]+)$/.exec(hash.slice(prefix.length));
+    if (!match) return null;
+    const [, version, token] = match;
     try {
-      return unpack(JSON.parse(atob(token.replace(/-/g, '+').replace(/_/g, '/'))));
+      return unpack(JSON.parse(atob(token.replace(/-/g, '+').replace(/_/g, '/'))), version === '2');
     } catch {
       return null;
     }
