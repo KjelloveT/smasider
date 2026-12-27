@@ -10,5 +10,26 @@
 .mountain-grid { width:100%; table-layout:fixed; text-align:center; }
 .mountain-grid td { background:var(--vp-wood); font-variant-numeric:tabular-nums; }
 .mountain-grid td.match { background:var(--vp-honey); outline:2px solid var(--vp-focus); outline-offset:-2px; font-weight:800; }
-.mountain-grid td .vp-button { min-width:0; width:100%; min-height:38px; padding-inline:0; }
+.mountain-grid td .vp-button { min-width:0; width:100%; min-height:42px; padding-inline:0; font-size:.9rem; white-space:nowrap; }
+.mountain-grid .vp-selection-mark { display:none; }
+.mountain-grid button[aria-pressed="true"] { text-decoration:underline; text-decoration-thickness:2px; }
 .mountain-grid td.match button { outline:2px solid var(--vp-focus); outline-offset:-4px; }
+.wheel-parts { display:grid; grid-template-columns:repeat(var(--parts),minmax(0,1fr)); gap:1px; }
+.wheel-part { text-align:center; font-weight:800; padding-block:4px; }
+.wheel-part-0 { background:#f2b2a0; }
+.wheel-part-1 { background:var(--vp-sky); }
+.wheel-part-2 { background:var(--vp-honey); }
+.wheel-values,.wheel-edit { display:grid; gap:8px; }
+.bridge-deck,.bridge-suit,.bridge-tiles { display:grid; gap:6px; }
+.bridge-cards { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:2px; }
+.bridge-cards .playing { min-width:0; font-size:clamp(.72rem,1.18vw,1.1rem); padding-inline:1px; white-space:nowrap; }
+.bridge-cards .empty { font-style:italic; background:var(--vp-stone); }
+.bridge-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.bridge-tiles .bridge-hit { background:var(--vp-moss); }
+@media(max-width:760px){
+  .bridge-cards { grid-template-columns:repeat(7,minmax(0,1fr)); }
+}
+.door-lesson { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.door-face { display:grid; gap:4px; align-content:end; justify-items:center; padding:4px; background:var(--vp-wood); border-radius:var(--vp-radius); }
+.door-face .lab-art { width:min(100%,110px); }
+.door-cases { display:grid; gap:8px; }

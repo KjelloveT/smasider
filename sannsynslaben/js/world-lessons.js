@@ -14,7 +14,7 @@
       const group=box('forest-choices',...answers.map((answer,i)=>button(answer,()=>{
         if(hints&&i!==0){
           const level=s.hintLevel??0;
-          api.hint(s,hints[Math.min(level,hints.length-1)]);
+          api.hint(s,'Ikkje heilt. '+hints[Math.min(level,hints.length-1)]);
           return;
         }
         api.advance({},null,{question:title,label:answer,correct:i===0,expected:answers[0]});
