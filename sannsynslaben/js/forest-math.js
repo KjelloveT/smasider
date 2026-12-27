@@ -7,6 +7,42 @@
     const views=[item('Brøk',V.fraction(a,b)),item('Desimaltal',bold(fmt(p))),item('Prosent',bold(percent(p)))];
     return box('forest-readout',...views.slice(0,parts).flatMap((view,i)=>i?[bold('='),view]:[view]));
   }
+  // Her er nemnaren alltid 4, 5 eller 10. Alle delane gir heile hundredelar.
+  function places(a,b){
+    const [whole,decimals]=(a/b).toFixed(2).split('.');
+    const [tenths,hundredths]=decimals;
+    const table=el('table','forest-places');
+    const header=table.createTHead().insertRow(),digits=table.createTBody().insertRow();
+    const values=['',whole,',',tenths,hundredths];
+    ['Tiarar','Einarar','','Tidelar','Hundredelar'].forEach((name,i)=>{
+      const label=el('th','',name);
+      label.scope='col';
+      if(!name)label.setAttribute('aria-label','Komma');
+      header.append(label);
+      const digit=digits.insertCell();
+      if(values[i])digit.append(bold(values[i]));
+      if(values[i]>'0'&&values[i]<='9')digit.className='used';
+    });
+    const parts=[];
+    if(whole==='1')parts.push('1 heil');
+    if(tenths!=='0')parts.push(tenths+(tenths==='1'?' tidel':' tidelar'));
+    if(hundredths!=='0')parts.push(hundredths+' hundredelar');
+    table.createCaption().textContent=whole+','+decimals+' = '+(parts.join(' + ')||'0');
+    return table;
+  }
+  L.forestMathMotion=(oldCard,newCard)=>{
+    if(!oldCard||L.reduced.matches)return;
+    const selector='.forest-readout .forest-value strong, .forest-places td strong';
+    const previous=oldCard.querySelectorAll(selector);
+    newCard.querySelectorAll(selector).forEach((digit,i)=>{
+      if(!previous[i]||previous[i].textContent===digit.textContent)return;
+      digit.animate([
+        {transform:'translateY(.35em) rotateX(-78deg)'},
+        {transform:'translateY(-.06em) rotateX(10deg)',offset:.72},
+        {transform:'none'}
+      ],{duration:320,easing:'ease-out'});
+    });
+  };
   function grid(a,b,caption){
     return box('forest-grid',L.hundred(a/b),bold(caption));
   }
@@ -27,8 +63,8 @@
           box('forest-parts',V.fraction(3,10),box('forest-meaning',bold('Teljar · raude kuler'),bold('Nemnar · alle kuler')))],
         next('Sjå desimaltalet')),
       s=>step('Desimaltal','Tre tidelar er 0,3',
-        'Brøkstreken tyder delt på. 3 delt på 10 er 0,3. Det første sifferet etter komma viser kor mange tidelar du har.',
-        [V.bowl(s),V.contents('Kvar kule er ein tidel',s.balls),equivalent(3,10,2)],
+        'Brøkstreken tyder delt på. 3 delt på 10 er 0,3. Sjå på 3-talet rett etter komma. Det står på tidelsplassen. Vi kan òg skrive 0,30.',
+        [V.contents('Kvar kule er ein tidel',s.balls),places(3,10),equivalent(3,10,2)],
         next('Sjå prosenten')),
       s=>step('Prosent','Éin tidel fyller ei heil rad',
         'Prosent tyder «av hundre». Tenk deg ti ruter for kvar kule. Tre raude kuler gir då 30 raude ruter av 100. Det er 30 %. Sjansen er den same.',
@@ -36,7 +72,7 @@
         next('Prøv med fire kuler',chance(1,4))),
       s=>step('Ein firedel','Kor mange prosent er éin firedel?',
         'No er det fire kuler. Kvar kule får like mange av dei hundre rutene. Éi av kulene er raud. 1 delt på 4 er 0,25.',
-        [V.bowl(s),grid(1,4,'Ein firedel av hundre ruter'),equivalent(1,4,2)],
+        [V.contents('I skåla',s.balls),grid(1,4,'Ein firedel av hundre ruter'),places(1,4),equivalent(1,4,2)],
         choices([['4 %','Fire er talet på kuler. Kor mange ruter får kvar kule?'],
           ['25 %',{}],['40 %','Fire tidelar er meir enn ein firedel. Tel heile rader og rutene i den neste rada.']])),
       s=>{
@@ -53,7 +89,7 @@
         });
         return step('Utforsk','Same sjanse, tre skrivemåtar',
           'Éin firedel er 25 hundredelar. Det er 0,25 eller 25 %. Prøv gjerne å lage ein halv med både fire og ti kuler. Bruk − og + for å byte farge.',
-          [V.contents('I skåla',s.balls),b===10?rows(a):grid(a,b,(100*a/b)+' av 100 ruter er raude'),equivalent(a,b)],
+          [V.contents('I skåla',s.balls),b===10?rows(a):grid(a,b,(100*a/b)+' av 100 ruter er raude'),places(a,b),equivalent(a,b)],
           box('forest-counter',change(-1),bold(V.redCount(a)+' av '+b),change(1)),box('forest-choices',...options),
           a*2===b?box('forest-reply',bold('Ein halv! '+a+' av '+b+' er 50 %.')):null);
       }
@@ -109,18 +145,27 @@
 
   function exercise(q,s,last,{step,update,next}){
     const visual=picture(q,s,update);
-    const show=(...actions)=>step(q.tag,q.question,q.help,visual,...actions);
+    const show=(...actions)=>{
+      const screen=step(q.tag,q.question,q.help,visual,...actions);
+      if(s.hintLevel&&!s.solution){
+        const current=q.kind==='build'?V.count(buildState(q,s)):null;
+        screen.hint=L.forestHints.render(q,s,current);
+      }
+      return screen;
+    };
     if(s.solution){
       const solved=box('forest-solution forest-reply',bold('Rett! '+s.solution),el('span','',q.why));
       const proceed=next(last?'Oppsummer øvinga':'Neste oppgåve',
-        {built:null,written:null,selected:null,solution:null});
+        {built:null,written:null,selected:null,solution:null,hintLevel:0});
       return show(solved,proceed);
     }
     function submit(value,description){
-      if(P.accepts(q,value))return update({solution:description});
+      if(P.accepts(q,value))return update({solution:description,hintLevel:0});
       const empty=value===''||Array.isArray(value)&&!value.length;
-      const msg=empty?'Legg inn eit svar. ':'Ikkje heilt. Du svarte «'+description+'». ';
-      update({written:typeof value==='string'?value:null},msg+q.hint);
+      if(empty)return update({written:null},q.kind==='match'?'Vel minst eitt svar.':'Skriv eit svar først.');
+      const hintLevel=Math.min((s.hintLevel||0)+1,4);
+      const msg=q.kind==='match'||q.kind==='build'?'Ikkje heilt.':'Ikkje heilt. Du svarte «'+description+'».';
+      update({written:typeof value==='string'?value:null,hintLevel},msg);
     }
     if(q.kind==='build'){
       const n=V.count(buildState(q,s));

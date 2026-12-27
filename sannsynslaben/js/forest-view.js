@@ -94,7 +94,7 @@
     return scene;
   }
   function bag(open){
-    const picture=art('bag');
+    const picture=art(open?'bag-open':'bag');
     picture.alt=open?'Posen er opna':'Lukka pose med ti kuler';
     return box('forest-stage forest-bag',picture,open?null:strip(Array(10).fill(null)));
   }
@@ -106,7 +106,7 @@
       el('span','',redCount(count(results))),el('span','',100-count(results)+' blå')));
   }
   // Eit trekk er ferdig med ein gong. Rørsla er berre ei vising av det.
-  function drawAndReturn(host,id){
+  function drawAndReturn(host,id,duration=1100){
     if(L.reduced.matches)return;
     const ball=host.querySelector('[data-ball="'+id+'"]');
     const tray=host.querySelector('.empty-place');
@@ -116,8 +116,10 @@
     const dx=b.x-a.x+(b.width-a.width)/2,dy=b.y-a.y+(b.height-a.height)/2;
     const home={translate:'0 0'},lift={translate:dx*.5+'px '+(dy*.5-32)+'px'};
     const table={translate:dx+'px '+dy+'px'};
-    ball.animate([home,lift,{...table,offset:.32},{...table,offset:.68},lift,home],
-      {duration:1100,easing:'ease-in-out'}).onfinish=()=>ball.classList.remove('travelling');
+    const motion=ball.animate([home,lift,{...table,offset:.32},{...table,offset:.68},lift,home],
+      {duration,easing:'ease-in-out'});
+    motion.onfinish=()=>ball.classList.remove('travelling');
+    return motion;
   }
   function moveBall(host,old){
     if(!old||L.reduced.matches)return;

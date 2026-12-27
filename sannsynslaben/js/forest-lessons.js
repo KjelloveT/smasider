@@ -14,7 +14,7 @@
   ];
 
   function forestLessons(index,api){
-    const {step,advance,update,tip,choices,next,action}=api;
+    const {step,advance,update,tip,choices,next,action,play}=api;
     const lesson=[counting,half,replace,keep,bag][index]();
     const tags=steps[index];
     return lesson.map((build,i)=>s=>build(s,(...args)=>step(tags[i],...args)));
@@ -26,17 +26,21 @@
         if(s.counted.includes(i))return;
         update({counted:[...s.counted,i]});
       }
-      function draw(s){
+      function trialBall(s){
         const trial=L.trial('bowl',L.missions[0].v);
         const order=[true,false].flatMap(hit=>L.range(s.balls.length).filter(i=>s.balls[i]===hit));
-        update({draws:[...s.draws,trial.hit]},'',order[trial.cards[0]]);
+        return {hit:trial.hit,slot:order[trial.cards[0]]};
+      }
+      function draw(s){
+        const {hit,slot}=trialBall(s);
+        update({draws:[...s.draws,hit]},'',slot);
       }
       function results(s){
         const series=[s.draws,...s.series];
         const rows=box('forest-series',...series.map((values,i)=>history(values,'Runde '+(i+1))).reverse());
         rows.setAttribute('role','region');
         rows.setAttribute('aria-label','Alle rundane dine, den nyaste først');
-        return [bowl(s),contents('I skåla',s.balls),rows];
+        return [bowl(s,{table:true}),contents('8 kuler i skåla',s.balls),rows];
       }
       return [
         (s,show)=>{
@@ -44,13 +48,13 @@
           const tally=all?contents('I skåla',s.balls):line('Du har funne',
             s.balls.map((_,i)=>i<n?true:null),redCount(n));
           return show(all?'Du fann alle tre!':'Finn dei raude kulene',
-            all?'Under skåla ser du dei same ti kulene, sorterte etter farge.':
+            all?'Under skåla ser du dei same åtte kulene, sorterte etter farge.':
               'Trykk på dei raude kulene, éi om gongen. Kvar kule du tel, får eit nummer.',
             [bowl(s,{pick:i=>pick(s,i),mark:true}),tally],
             all?next('Samanlikn fargane'):button('Vis meg ei raud kule',()=>pick(s,s.balls.findIndex((hit,i)=>hit&&!s.counted.includes(i))),'quiet'));
         },
         (s,show)=>show('Kva farge er det størst sjanse for å få?',
-          'Du skal trekkje éi kule utan å sjå. Kvar av dei ti kulene har like stor sjanse til å bli trekt.',
+          'Du skal trekkje éi kule utan å sjå. Kvar av dei åtte kulene har like stor sjanse til å bli trekt.',
           [bowl(s),contents('I skåla',s.balls)],
           choices([['Raud',{}],['Blå',{}]],'Blå')),
         (s,show)=>{
@@ -60,18 +64,18 @@
           const control=n===10?next('Samanlikn med skåla'):action('Trekk kule '+(n+1)+' av 10',()=>draw(s));
           control.dataset.control='draw';
           return show('Trekk éi kule om gongen',
-            'Det er 7 blå og 3 raude kuler. Vi trekkjer ti gonger for å sjå om vi får akkurat tre raude. Vi legg kula tilbake etter kvart trekk.',
+            'Vi har åtte kuler i skåla. Vi legg kula tilbake etter kvart trekk. Då kan du trekkje så mange gonger du vil. No prøver vi ti gonger.',
             [bowl(s,{table:true}),record],control);
         },
-        (s,show)=>show('Må du få raudt akkurat tre gonger?',
-          'Det er 3 raude i skåla. Du fekk raudt '+count(s.draws)+' av 10 gonger. Tenk på kva som kan skje om du prøver på nytt.',
-          results(s),choices([['Ja, alltid tre',count(s.draws)===3?'Du fekk tre denne gongen. Kan den same raude kula bli trekt fleire gonger?':'Sjå på runde 1. Du fekk eit anna tal enn tre, sjølv om skåla var den same.'],
+        (s,show)=>show('Må du få like mange raude i neste runde?',
+          'Denne gongen fekk du raudt '+count(s.draws)+' av 10 gonger. I skåla er det framleis 3 raude av 8 kuler.',
+          results(s),choices([['Ja, alltid like mange','Tenk på den første kula. Sidan vi legg henne tilbake, kan vi trekkje akkurat den same kula fleire gonger.'],
             ['Nei, det kan variere',{}]])),
         (s,show)=>show('Same sjanse, ulike resultat',
-          'Vi legg kula tilbake etter kvart trekk. Då er sjansen for raud alltid 3 av 10. Den same kula kan bli trekt fleire gonger. Samanlikn radene. Den nyaste runden står øvst.',
+          'Vi legg kula tilbake etter kvart trekk. Sjansen for raud er difor 3 av 8 på kvart trekk. Den same kula kan bli trekt fleire gonger. Samanlikn radene. Den nyaste runden står øvst.',
           results(s),button('Trekk ti nye med tilbakelegging',()=>{
-            const batch=L.range(10).map(()=>L.trial('bowl',L.missions[0].v).hit);
-            update({series:[...s.series,batch]});
+            const batch=L.range(10).map(()=>trialBall(s));
+            play(batch,[],()=>update({series:[...s.series,batch.map(t=>t.hit)]}));
           },'tool'))
       ];
     }
@@ -158,8 +162,10 @@
 
     function bag(){
       function draw(s,n){
-        const extra=L.range(n).map(()=>L.trial('bag',[s.secret]).hit);
-        advance({draws:s.draws.concat(extra),afterTen:n===90?s.estimate:null});
+        const batch=L.range(n).map(()=>L.trial('bag',[s.secret]));
+        const before=n===90?s.draws:[];
+        const draws=before.concat(batch.map(t=>t.hit));
+        play(batch,before,()=>n===100?update({draws}):advance({draws,afterTen:n===90?s.estimate:null}));
       }
       function estimate(s,label,fn){
         const control=delta=>{
@@ -172,8 +178,8 @@
       }
       const reveal=s=>[V.bag(true),contents('I posen',total(s.secret,10)),contents('Ditt siste forslag',total(s.estimate,10))];
       return [
-        (s,show)=>show('Kor mange raude er gøymde?',
-          'Posen har ti kuler. Nokre er raude og resten blå. Bruk − og + for å gjette. Du treng ikkje treffe.',
+        (s,show)=>show('Giss kor mange raude kuler det ligg i den lukka posen.',
+          'Det er ti kuler i posen. Nokre er raude og resten blå. Bruk − og +.',
           [V.bag(false)],estimate(s,'Gå til første trekk',()=>advance({guess:s.estimate}))),
         (s,show)=>show('Leit etter spor',
           'Du gjetta på '+redCount(s.guess)+'. Trekk ti gonger utan å sjå i posen. Vi legg kula tilbake kvar gong.',
@@ -198,7 +204,7 @@
         (s,show)=>show('Trekka gir oss eit overslag',
           'Før du trekte, gjetta du på '+redCount(s.guess)+'. Etter 10 trekk gjetta du på '+redCount(s.afterTen)+', og etter 100 på '+redCount(s.estimate)+'. Mange trekk gir ofte eit betre overslag. Først då vi opna posen, visste vi svaret sikkert.',
           [V.hundred(s.draws),contents('I posen',total(s.secret,10))],
-          button('Trekk 100 frå same pose',()=>update({draws:L.range(100).map(()=>L.trial('bag',[s.secret]).hit)}),'tool'))
+          button('Trekk 100 frå same pose',()=>draw(s,100),'tool'))
       ];
     }
   }

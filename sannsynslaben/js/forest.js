@@ -58,6 +58,7 @@
     const build=index<5?L.forestLessons:L.forestMath;
     const lessons=build(index,{
       advance,update,tip:text=>update({},text),
+      play:(batch,before,finishRound)=>L.forestMedia.play(host,batch,before,finishRound),
       next:(label,patch,move)=>button(label,()=>advance(patch,move),'primary'),
       action:(label,fn)=>button(label,fn,'primary'),
       choices,
@@ -66,7 +67,7 @@
 
     function render(newStep){
       const pos=path.length;
-      const {tag,title,help,visual,actions}=lessons[pos](state);
+      const {tag,title,help,visual,actions,hint}=lessons[pos](state);
       const prev=document.activeElement;
       const key=node=>node.dataset.ball??node.dataset.control??node.getAttribute('aria-label')??node.textContent;
       const keep=!newStep&&host.contains(prev)?key(prev):null;
@@ -83,20 +84,24 @@
       const question=el('h3','forest-question',title);
       question.tabIndex=-1;
       question.id='forest-question';
-      const intro=box('forest-intro',lead);
+      const intro=box('forest-intro');
       const instructions=box('forest-instructions');
       instructions.id='forest-instructions';
       if(state.reply){
         const {question:asked,label,correct,expected}=state.reply;
         const verdict=correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
-        instructions.append(box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict)));
+        const reply=box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict));
+        reply.id='forest-reply';
+        intro.append(reply);
       }
-      const prompt=title.endsWith('?');
+      intro.append(lead);
+      const prompt=title.endsWith('?')||(index===4&&pos===0);
       if(!prompt)intro.append(question);
       if(help)instructions.append(p(help));
       intro.append(instructions);
-      question.setAttribute('aria-describedby',instructions.id);
-      const feedback=el('p','forest-feedback',message);
+      question.setAttribute('aria-describedby',(state.reply?'forest-reply ':'')+instructions.id);
+      if(index===1&&(pos===2||pos===4))intro.append(L.forestMedia.listen(pos===2?'ein-halv':'tre-par'));
+      const feedback=box('forest-feedback',message?p(message):null,hint);
       feedback.id='forest-feedback';
       const tools=box('forest-tools',prompt?question:null,...actions,feedback);
       if(solved){
@@ -110,9 +115,11 @@
       VyrdepilDesign.initSelections(card);
       card.dataset.lesson=mission.number;
       card.dataset.step=pos+1;
-      if(host.firstElementChild===live)host.prepend(card);
-      else host.firstElementChild.replaceWith(card);
-      live.textContent=newStep?'':message||[title,...[...card.querySelectorAll('.forest-caption,.forest-counter strong,.forest-totals,.forest-solution,.forest-readout')].slice(0,4).map(n=>n.innerText)].join('. ');
+      const old=host.firstElementChild;
+      if(old===live)host.prepend(card);
+      else old.replaceWith(card);
+      if(index===30&&!newStep)L.forestMathMotion(old,card);
+      live.textContent=newStep?'':message?feedback.innerText:[title,...[...card.querySelectorAll('.forest-caption,.forest-counter strong,.forest-totals,.forest-solution,.forest-readout')].slice(0,4).map(n=>n.innerText)].join('. ');
       if(state.solution){
         tools.querySelector('button').focus({preventScroll:true});
       }else if(message&&card.querySelector('input')){
@@ -127,6 +134,7 @@
         const match=[...card.querySelectorAll('button')].find(b=>key(b)===keep);
         (match&&!match.disabled?match:question).focus({preventScroll:true});
       }
+      if(message&&hint&&feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'nearest'});
     }
     render(true);
   }

@@ -11,7 +11,7 @@
   // Prediction, practical investigation, reflection and reason. A prediction
   // never gates progress. The reflection always refers to the stated model.
   const missions=[
-    ['Tel kulene','bowl',[3,7,1,1],'Kva farge er det størst sjanse for å trekkje?'],
+    ['Tel kulene','bowl',[3,5,1,1],'Kva farge er det størst sjanse for å trekkje?'],
     ['Lag ein halv','bowl',[1,3,1,1],'Korleis kan du gi begge fargane like stor sjanse?'],
     ['Legg tilbake','bowl',[3,7,1,1],'Kva skjer med sjansen når du legg kula tilbake?'],
     ['Utan tilbakelegging','bowl',[3,7,2,0],'Kva skjer når ei raud kule blir liggjande på bordet?'],

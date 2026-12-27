@@ -20,6 +20,7 @@ function setup(index){
   const lessons=Lab.forestLessons(index,{
     step:(tag,title,help,visual,...actions)=>({tag,title,help,visual,actions}),
     update:apply,tip:hint=>({hint}),advance:apply,
+    play:(batch,before,done)=>{lessons.playback={batch,before};done();},
     action:Lab.button,next:(label,patch)=>Lab.button(label,()=>apply(patch)),
     choices:(options,expected)=>({answers:Object.fromEntries(options),expected})
   });
@@ -29,7 +30,7 @@ function setup(index){
 
 test('Eit nummer per raud kule, sjølv når den same blir vald to gonger',()=>{
   const lessons=setup(0),start=lessons[0];
-  const state={balls:total(3,10),counted:[]};
+  const state={balls:total(3,8),counted:[]};
   assert.ok(start(state).visual[0].pick(3).hint);
   start(state).visual[0].pick(0);
   state.counted=lessons.change.counted;
@@ -40,17 +41,17 @@ test('Eit nummer per raud kule, sjølv når den same blir vald to gonger',()=>{
 });
 test('Ti einskilde trekk viser rett kule og legg henne tilbake kvar gong',t=>{
   const lessons=setup(0);
-  const balls=Object.freeze([false,true,false,false,false,true,false,false,true,false]);
+  const balls=Object.freeze([false,true,false,false,false,true,false,true]);
   const state={balls,out:null,draws:[]};
   assert.equal(lessons[1](state).actions[0].expected,'Blå');
   // Vel same raude kule to gonger. Motoren reknar dei raude først.
-  const picks=[1,1,9,3,0,4,7,2,8,6],slots=[5,5,9,0,1,2,6,8,7,4];
+  const picks=[1,1,7,3,0,4,7,2,5,6],slots=[5,5,6,0,1,2,6,7,3,4];
   const trial=Lab.trial;
   let calls=0;
   t.mock.method(Lab,'trial',(id,v)=>{
     assert.equal(id,'bowl');
-    assert.deepEqual(v,[3,7,1,1]);
-    return trial(id,v,n=>{assert.equal(n,10);return picks[calls++];});
+    assert.deepEqual(v,[3,5,1,1]);
+    return trial(id,v,n=>{assert.equal(n,8);return picks[calls++];});
   });
   for(let i=0;i<10;i++){
     const {actions,visual}=lessons[2](state);
@@ -69,16 +70,18 @@ test('Ti einskilde trekk viser rett kule og legg henne tilbake kvar gong',t=>{
 });
 test('Alle rundar blir ståande i rekkjefølgje med dei nyaste ti trekka øvst',()=>{
   const lessons=setup(0);
-  const state={balls:total(3,10),draws:total(3,10),series:[]};
+  const state={balls:total(3,8),draws:total(3,10),series:[]};
   const history=[[state.draws.slice(),'Runde 1']];
   const choices=lessons[3](state).actions[0].answers;
-  assert.equal(typeof choices['Ja, alltid tre'],'string');
+  assert.equal(typeof choices['Ja, alltid like mange'],'string');
   assert.deepEqual(choices['Nei, det kan variere'],{});
   for(let i=2;i<=50;i++){
     lessons[4](state).actions[0].run();
     Object.assign(state,lessons.change);
     const values=state.series.at(-1);
     assert.equal(values.length,10);
+    assert.deepEqual(lessons.playback.batch.map(draw=>state.balls[draw.slot]),values);
+    assert.deepEqual(lessons.playback.batch.map(draw=>draw.hit),values);
     assert.ok(values.every(hit=>typeof hit==='boolean'));
     history.unshift([values.slice(),'Runde '+i]);
   }
@@ -139,12 +142,16 @@ test('Juster gjettinga etter ti og hundre trekk utan å endre posen eller trekka
     run(1);
     const first=state.draws.slice();
     assert.equal(first.length,10);
+    assert.deepEqual(lessons.playback.batch.map(t=>t.hit),first);
     run(2,'+');
     assert.equal(state.estimate,6);
     assert.deepEqual(state.draws,first);
     run(2);
     assert.equal(state.draws.length,100);
     assert.deepEqual(state.draws.slice(0,10),first);
+    assert.deepEqual(lessons.playback.before,first);
+    assert.equal(lessons.playback.batch.length,90);
+    assert.deepEqual(lessons.playback.batch.map(t=>t.hit),state.draws.slice(10));
     const sample=state.draws.slice();
     assert.deepEqual(lessons[4](state).visual[0][0],total(count(sample),100));
     run(4,'−');
@@ -154,6 +161,8 @@ test('Juster gjettinga etter ti og hundre trekk utan å endre posen eller trekka
     assert.deepEqual(lessons[5](state).visual[1][1],total(secret,10));
     run(6);
     assert.equal(state.secret,secret);
+    assert.deepEqual(lessons.playback.before,[]);
+    assert.deepEqual(lessons.playback.batch.map(t=>t.hit),state.draws);
     assert.equal(state.draws.length,100);
   }
 });

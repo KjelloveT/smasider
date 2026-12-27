@@ -1,0 +1,51 @@
+/* Eitt støttebilete om gongen under svaret. */
+.forest-feedback:has(.forest-hint) { display:grid; gap:5px; min-width:0; overflow-wrap:anywhere; }
+.forest-hint,.hint-panel,.hint-pair {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:7px;
+  min-width:0;
+  line-height:1.35;
+}
+.hint-panel {
+  text-align:center;
+  align-content:center;
+  padding:10px;
+  border-radius:var(--vp-radius);
+  background:var(--vp-paper);
+}
+.hint-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hint-pair>.hint-panel { padding:6px 2px; background:var(--vp-wood); }
+.forest-hint .hundred { width:min(100%,96px); gap:1px; margin:0 auto; }
+.forest-hint .forest-strip { gap:2px; }
+.forest-hint .forest-strip>* { max-width:34px; }
+.hint-panel .forest-fraction { font-size:1.08rem; }
+.hint-equation,.hint-digits {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  font-variant-numeric:tabular-nums;
+}
+.hint-equation>.hundred { flex:0 1 86px; margin:0 6px 0 0; }
+.hint-equation>strong { text-wrap:balance; }
+.hint-choice { padding:4px 10px; background:var(--vp-moss); border-radius:var(--vp-radius); }
+
+/* Skiljestrekane ligg inni felta så 2/4 og 5/10 har same lengd. */
+.hint-bar { display:flex; height:24px; }
+.hint-bar>* { flex:1; box-shadow:inset -1px 0 var(--vp-paper); }
+.hint-bar--blue .other { background:radial-gradient(circle,#fff9e9 1.4px,transparent 1.8px) 0 0/8px 8px #006372; }
+.hint-bar--blue .part { opacity:.45; }
+.hint-digits { align-items:start; flex-wrap:nowrap; gap:8px; }
+.hint-place { display:grid; min-width:0; gap:3px; }
+.hint-place strong,.hint-digits>strong { font-size:1.5rem; }
+.hint-place strong { background:var(--vp-sky); border-radius:4px; }
+.hint-place:last-child strong { background:var(--vp-moss); }
+.hint-place span { font-size:.88rem; }
+@media(max-width:400px){
+  .forest-feedback:has(.forest-hint) { padding:9px 7px; }
+  .hint-panel { padding:8px 5px; }
+  .hint-pair .hint-equation { gap:3px; }
+  .hint-equation>.hundred { flex-basis:74px; }
+}

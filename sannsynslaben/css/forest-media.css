@@ -1,0 +1,23 @@
+.forest-listen { justify-self:start; }
+.forest-intro>.forest-reply { margin-bottom:4px; }
+.forest-visual:has(.forest-series) .forest-tray { display:none; }
+.forest-visual:has(.forest-series)>.forest-line .forest-strip { grid-template-columns:repeat(10,minmax(0,1fr)); }
+.draw-view { display:grid; gap:10px; min-width:0; }
+.draw-record { padding:10px; border-radius:var(--vp-radius); background:var(--vp-moss); font-variant-numeric:tabular-nums; }
+.draw-record .forest-hundred { width:min(220px,100%); margin:auto; }
+.draw-bag { padding:clamp(58px,7vw,90px) 6px 6px; }
+.draw-pocket { position:relative; width:clamp(124px,15vw,174px); aspect-ratio:1; }
+.draw-pocket .lab-art { position:absolute; inset:0; width:100%; height:100%; max-height:none; }
+.draw-pocket .lab-art:last-child { clip-path:polygon(0 18%,26% 25%,40% 29%,53% 30%,69% 26%,100% 17%,100% 100%,0 100%); }
+.draw-pocket .lab-art:nth-child(2):not(:last-child) { width:29%; height:29%; top:33%; left:35%; }
+.draw-fast { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); }
+.draw-fast .unseen { min-height:0; font-size:0; border:1px solid #839782; background:var(--vp-wood); }
+.draw-fast .forest-hundred .forest-strip>* { width:100%; max-width:none; aspect-ratio:1; }
+.draw-fast .draw-pocket { width:min(100%,160px); }
+.draw-fast .draw-record { padding:8px; }
+.draw-fast .forest-stage { padding-top:30px; }
+.draw-fast .forest-caption { display:grid; justify-items:center; justify-content:center; }
+@media(max-width:420px){
+  .draw-fast { gap:6px; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); }
+  .draw-fast .draw-record { padding:6px; }
+}
