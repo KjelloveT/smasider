@@ -38,6 +38,7 @@ test('Eit nummer per raud kule, sjølv når den same blir vald to gonger',()=>{
   start(state).visual[0].pick(0);
   assert.equal(lessons.change,null);
   assert.deepEqual(state.counted,[0]);
+  assert.equal(start({...state,counted:[0,1,2]}).actions[0].label,'Neste steg');
 });
 test('Ti einskilde trekk viser rett kule og legg henne tilbake kvar gong',t=>{
   const lessons=setup(0);
@@ -65,7 +66,7 @@ test('Ti einskilde trekk viser rett kule og legg henne tilbake kvar gong',t=>{
     assert.equal(state.out,null);
     assert.deepEqual(state.draws,slots.slice(0,i+1).map(j=>balls[j]));
   }
-  assert.equal(lessons[2](state).actions[0].label,'Samanlikn med skåla');
+  assert.equal(lessons[2](state).actions[0].label,'Neste steg');
   assert.equal(calls,10);
 });
 test('Alle rundar blir ståande i rekkjefølgje med dei nyaste ti trekka øvst',()=>{
@@ -93,6 +94,7 @@ test('Ein halv krev like mange av kvar farge både for fire og seks kuler',()=>{
   for(const [i,n] of [[1,4],[3,6]])for(let r=0;r<=n;r++){
     const screen=lessons[i]({balls:total(r,n)});
     assert.equal(Boolean(screen.actions[0]),r===n/2);
+    if(r===n/2)assert.equal(screen.actions[0].label,'Neste steg');
   }
 });
 test('Den raude kula på bordet tel korkje som raud eller som tilgjengeleg',()=>{
@@ -114,6 +116,7 @@ test('Ved tilbakelegging er sjansen 3 av 10 igjen, både med knappen og med kula
   lessons[1](state).visual[0].pick(2);
   Object.assign(state,lessons.change);
   const {visual,actions}=lessons[2](state);
+  assert.equal(actions[0].label,'Legg kula tilbake');
   assert.deepEqual(visual[2][1],total(2,9));
   for(const putBack of [visual[0].returnBall,actions[0].run]){
     putBack();

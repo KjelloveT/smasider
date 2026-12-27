@@ -87,29 +87,31 @@
       const intro=box('forest-intro');
       const instructions=box('forest-instructions');
       instructions.id='forest-instructions';
+      let reply;
       if(state.reply){
         const {question:asked,label,correct,expected}=state.reply;
         const verdict=correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
-        const reply=box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict));
+        reply=box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict));
         reply.id='forest-reply';
-        intro.append(reply);
       }
-      intro.append(lead);
       const prompt=title.endsWith('?')||(index===4&&pos===0);
-      if(!prompt)intro.append(question);
+      if(!prompt){
+        const clip=index===1&&(pos===2?'ein-halv':pos===4?'tre-par':null);
+        intro.append(clip?box('forest-title',question,L.forestMedia.listen(clip)):question);
+      }
       if(help)instructions.append(p(help));
       intro.append(instructions);
       question.setAttribute('aria-describedby',(state.reply?'forest-reply ':'')+instructions.id);
-      if(index===1&&(pos===2||pos===4))intro.append(L.forestMedia.listen(pos===2?'ein-halv':'tre-par'));
       const feedback=box('forest-feedback',message?p(message):null,hint);
       feedback.id='forest-feedback';
       const tools=box('forest-tools',prompt?question:null,...actions,feedback);
+      const navigation=box('forest-navigation');
       if(solved){
-        tools.append(button(index===31?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
+        navigation.append(button(index===31?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
           button(practice?'Ny øvingsrunde':'Start oppdraget på nytt',()=>forest(index,host,finish,mark),'quiet'));
-      }else if(pos)tools.append(button('Førre steg',back,'quiet'));
+      }else if(pos)navigation.append(button('Førre steg',back,'quiet'));
       const scene=box('forest-visual',...visual);
-      const body=box('forest-work',intro,scene,tools);
+      const body=box('forest-work',lead,reply,intro,scene,tools,navigation);
       if(index===0&&solved)body.classList.add('forest-rounds');
       const card=box('vp-panel vp-panel--plain forest-lesson',header,body);
       VyrdepilDesign.initSelections(card);

@@ -1,5 +1,8 @@
-.forest-listen { justify-self:start; }
-.forest-intro>.forest-reply { margin-bottom:4px; }
+.forest-title { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:center; }
+.forest-listen { display:contents; }
+.forest-listen button { grid-area:1 / 1; }
+.forest-audio-error { grid-column:1 / -1; grid-row:2; }
+.forest-audio-error:empty { display:none; }
 .forest-visual:has(.forest-series) .forest-tray { display:none; }
 .forest-visual:has(.forest-series)>.forest-line .forest-strip { grid-template-columns:repeat(10,minmax(0,1fr)); }
 .draw-view { display:grid; gap:10px; min-width:0; }

@@ -51,7 +51,7 @@
             all?'Under skåla ser du dei same åtte kulene, sorterte etter farge.':
               'Trykk på dei raude kulene, éi om gongen. Kvar kule du tel, får eit nummer.',
             [bowl(s,{pick:i=>pick(s,i),mark:true}),tally],
-            all?next('Samanlikn fargane'):button('Vis meg ei raud kule',()=>pick(s,s.balls.findIndex((hit,i)=>hit&&!s.counted.includes(i))),'quiet'));
+            all?next('Neste steg'):button('Vis og tel éi raud kule',()=>pick(s,s.balls.findIndex((hit,i)=>hit&&!s.counted.includes(i))),'quiet'));
         },
         (s,show)=>show('Kva farge er det størst sjanse for å få?',
           'Du skal trekkje éi kule utan å sjå. Kvar av dei åtte kulene har like stor sjanse til å bli trekt.',
@@ -61,7 +61,7 @@
           const n=s.draws.length;
           const label=n?'Trekk '+n+' · '+(s.draws[n-1]?'Raud':'Blå'):'Trekka dine';
           const record=line(label,s.draws.concat(Array(10-n).fill(null)),n+' av 10 trekk');
-          const control=n===10?next('Samanlikn med skåla'):action('Trekk kule '+(n+1)+' av 10',()=>draw(s));
+          const control=n===10?next('Neste steg'):action('Trekk kule '+(n+1)+' av 10',()=>draw(s));
           control.dataset.control='draw';
           return show('Trekk éi kule om gongen',
             'Vi har åtte kuler i skåla. Vi legg kula tilbake etter kvart trekk. Då kan du trekkje så mange gonger du vil. No prøver vi ti gonger.',
@@ -92,7 +92,7 @@
           balanced?'Sjå på para. Kvart par har éi raud og éi blå kule.':
           'Trykk på ei kule i skåla for å byte farge. Få éi raud og éi blå i kvart par.',
           [bowl(s,{pick:swap}),V.pairs(s.balls)],
-          balanced?next(n===4?'Sjå kva ein halv tyder':'Sjekk dei seks kulene'):null);
+          balanced?next('Neste steg'):null);
       }
       return [
         (s,show)=>show('Kor mange må vere raude?',
@@ -102,7 +102,7 @@
         (s,show)=>build(s,show,4),
         (s,show)=>show('To av fire er ein halv',
           'I kvart par er éi av to kuler raud. Då er halvparten av alle kulene raude. Ein halv kan vi òg skrive som 50 %.',
-          [bowl(s),V.halves(s.balls)],next('Prøv med seks kuler',{balls:total(1,6)})),
+          [bowl(s),V.halves(s.balls)],next('Neste steg',{balls:total(1,6)})),
         (s,show)=>build(s,show,6),
         (s,show)=>show('Tre av seks er òg ein halv',
           'Du laga tre par. Kvart par har éi raud kule. Sjansen for raud er framleis 50 %, sjølv om det er fleire kuler.',
@@ -180,7 +180,7 @@
       return [
         (s,show)=>show('Giss kor mange raude kuler det ligg i den lukka posen.',
           'Det er ti kuler i posen. Nokre er raude og resten blå. Bruk − og +.',
-          [V.bag(false)],estimate(s,'Gå til første trekk',()=>advance({guess:s.estimate}))),
+          [V.bag(false)],estimate(s,'Neste steg',()=>advance({guess:s.estimate}))),
         (s,show)=>show('Leit etter spor',
           'Du gjetta på '+redCount(s.guess)+'. Trekk ti gonger utan å sjå i posen. Vi legg kula tilbake kvar gong.',
           [V.bag(false),contents('Ditt forslag',total(s.guess,10))],action('Trekk ti gonger',()=>draw(s,10))),

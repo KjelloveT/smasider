@@ -1,14 +1,30 @@
 /* Spørsmål og svaralternativ står samla, også når skåla får eiga rad. */
-.lab .forest-lesson { padding:0; overflow:hidden; }
+.lab .forest-lesson { padding:0; overflow:clip; }
 .forest-head { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--vp-wood); padding:12px 20px; border-bottom:2px solid var(--vp-frame); }
 .forest-heading { display:grid; text-align:center; font-size:.94rem; }
 .forest-heading h2 { font-size:clamp(1.2rem,2vw,1.55rem); }
-.forest-work { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); grid-template-areas:"visual intro" "visual tools"; grid-template-rows:auto 1fr; column-gap:clamp(18px,3vw,44px); row-gap:18px; padding:clamp(14px,2.5vw,32px); }
-.forest-intro,.forest-tools,.forest-estimate { display:grid; align-content:start; gap:14px; text-align:left; }
-.forest-intro { grid-area:intro; }
-.forest-tools { grid-area:tools; }
-.forest-tools>.vp-button--quiet { justify-self:start; }
-.forest-lead { display:grid; gap:7px; }
+.forest-work {
+  --task-fill:color-mix(in srgb,var(--vp-sky) 60%,var(--vp-paper));
+  --task-pad:clamp(12px,1.65vw,20px);
+  display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  grid-template-areas:"visual lead" "visual reply" "visual intro" "visual tools" "visual nav";
+  grid-template-rows:auto auto auto auto 1fr;
+  column-gap:clamp(18px,3vw,44px); padding:clamp(14px,2.5vw,32px);
+}
+.forest-intro,.forest-tools,.forest-estimate,.forest-navigation { display:grid; align-content:start; gap:14px; text-align:left; min-width:0; }
+.forest-intro,.forest-tools { background:var(--task-fill); padding:var(--task-pad); }
+.forest-intro { grid-area:intro; padding-bottom:0; border-radius:var(--vp-radius) var(--vp-radius) 0 0; }
+.forest-tools { grid-area:tools; border-radius:0 0 var(--vp-radius) var(--vp-radius); }
+.forest-tools:has(>.forest-feedback:only-child:empty) { padding-top:0; }
+.forest-navigation { grid-area:nav; }
+.forest-navigation:not(:empty) { margin-top:14px; }
+:is(.forest-tools,.forest-navigation)>.vp-button--quiet { justify-self:start; }
+.forest-lead {
+  grid-area:lead; display:grid; gap:7px; position:sticky; top:0; z-index:4;
+  background:var(--vp-paper); padding-block:4px 12px;
+}
+.forest-work>.forest-reply { grid-area:reply; margin-bottom:12px; }
+.forest-work :is(button,input,.forest-question) { scroll-margin-top:4rem; }
 .forest-progress { display:flex; gap:4px; }
 .forest-progress span { height:8px; background:var(--vp-stone); flex:1; border-radius:4px; }
 .forest-progress .past { background:#33634b; }
@@ -69,11 +85,17 @@
   .forest-head { padding:8px; gap:5px; flex-wrap:wrap; }
   .forest-head .vp-button { font-size:.86rem; padding:6px; min-height:38px; }
   .forest-heading { width:100%; order:-1; font-size:.84rem; }
-  .forest-work { grid-template-areas:"intro" "visual" "tools"; grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:12px; padding:12px; }
+  .forest-work {
+    --task-pad:10px;
+    grid-template-areas:"lead" "reply" "intro" "visual" "tools" "nav";
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto; padding:12px;
+  }
+  .forest-intro,.forest-tools { padding:var(--task-pad); border-radius:var(--vp-radius); }
+  .forest-tools:has(>.forest-feedback:only-child:empty) { display:none; }
   .forest-work p { font-size:1rem; line-height:1.36; }
   .lab .forest-work .forest-question { font-size:1.3rem; }
   .forest-visual,.forest-intro,.forest-tools,.forest-estimate { gap:9px; }
-  .forest-visual { width:min(100%,430px); margin:auto; }
+  .forest-visual { width:min(100%,430px); margin:10px auto; }
   .forest-stage { padding:20px 6px 10px; }
   .forest-stage .glass { max-width:304px; }
   .forest-tray { padding:4px; font-size:.82rem; }
@@ -84,12 +106,12 @@
   .forest-visual:has(.forest-odds)>.forest-line { grid-template-columns:minmax(0,1fr) 2.25rem; }
   .forest-strip { gap:2px; }
   .forest-rounds {
-    grid-template-areas:"intro" "scene" "composition" "tools" "rounds";
+    grid-template-areas:"lead" "reply" "intro" "scene" "composition" "tools" "nav" "rounds";
   }
   .forest-rounds .forest-visual { display:contents; }
-  .forest-rounds .forest-visual>* { width:min(100%,430px); margin:auto; }
+  .forest-rounds .forest-visual>* { width:min(100%,430px); margin:10px auto 0; }
   .forest-rounds .forest-visual>.forest-stage { grid-area:scene; }
-  .forest-rounds .forest-visual>.forest-line { grid-area:composition; }
+  .forest-rounds .forest-visual>.forest-line { grid-area:composition; margin-bottom:10px; }
   .forest-rounds .forest-series { grid-area:rounds; }
   .forest-caption { font-size:.86rem; }
   .forest-fraction { font-size:1.07rem; }

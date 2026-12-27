@@ -8,12 +8,14 @@
     const audio=el('audio');
     audio.preload='none';
     audio.src='audio/'+name+'.mp3';
-    const label=el('span');
+    const errorMessage=el('span','forest-audio-error');
+    errorMessage.setAttribute('role','status');
     const icon=el('span','lab-icon');
     icon.setAttribute('aria-hidden','true');
     function setPlaying(playing){
-      icon.innerHTML=ICON(playing?'stop':'volume',18);
-      label.textContent=playing?'Stopp opplesinga':'Høyr teksten';
+      icon.innerHTML=ICON(playing?'stop':'volume',22);
+      control.title=playing?'Stopp opplesinga':'Høyr teksten';
+      control.setAttribute('aria-label',control.title);
     }
     const control=button('',async()=>{
       if(!audio.paused){
@@ -21,18 +23,20 @@
         audio.currentTime=0;
         return;
       }
+      errorMessage.textContent='';
       try{await audio.play();}
       catch(error){
         if(!control.isConnected||error.name==='AbortError')return;
         setPlaying(false);
-        label.textContent='Kunne ikkje spele av. Prøv igjen';
+        errorMessage.textContent='Kunne ikkje spele av. Prøv igjen.';
       }
     },'quiet');
+    control.classList.add('vp-button--icon');
     setPlaying(false);
     audio.onplaying=()=>setPlaying(true);
     audio.onpause=audio.onended=()=>setPlaying(false);
-    control.append(icon,label);
-    return box('forest-listen',control,audio);
+    control.append(icon);
+    return box('forest-listen',control,audio,errorMessage);
   }
 
   function openBag(){
@@ -88,6 +92,7 @@
     const view=box('draw-view'+(size===100?' draw-fast':''),stage,log.node);
     scene.replaceChildren(view);
     card.classList.remove('forest-rounds');
+    card.querySelector('.forest-navigation').replaceChildren();
     intro.replaceChildren(el('h3','forest-question',before.length?'90 trekk til':batch.length+' trekk med tilbakelegging'),
       L.p('Kvar kule går tilbake i '+target+' før vi trekkjer den neste.'));
     let i=0,current=null,stopped=false;
