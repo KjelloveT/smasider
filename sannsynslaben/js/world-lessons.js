@@ -19,9 +19,9 @@
         }
         api.advance({},null,{question:title,label:answer,correct:i===0,expected:answers[0]});
       },'tool')));
-      // The fixed distractor order is rotated between questions.
+      // Keep each question's order steady while varying the correct position.
       if(hints){
-        for(let i=0;i<key.length%answers.length;i++)group.append(group.firstChild);
+        for(let i=0;i<title.length%answers.length;i++)group.append(group.firstChild);
       }
       group.setAttribute('role','group');
       group.setAttribute('aria-labelledby','forest-question');
