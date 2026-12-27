@@ -21,14 +21,14 @@
       b.setAttribute('aria-pressed',!s&&page===title);
       tabs.append(b);
     }
-    const toggle=button(board?'Avslutt tavle':'Tavlemodus',()=>{
+    const toggle=button(board?'Vanleg storleik':'Forstørr',()=>{
       board=!board;main.classList.toggle('board',board);nav();tabs.scrollIntoView();tabs.lastChild.focus({preventScroll:true});
     },'positive');
-    tabs.append(toggle);VyrdepilDesign.initSelections(tabs);
+    tabs.prepend(L.navButton("Sannsynsstien","sti","map"),L.navButton("Open tavle","tavle","presentation"));tabs.append(toggle);VyrdepilDesign.initSelections(tabs);
   }
   function home(title){
     stop();s=null;page=title;nav();note('');
-    history.replaceState(null,'',location.pathname);
+    history.replaceState(null,'','#'+['utforsk','laer','oppdrag','undervisning'][['Utforsk','Lær','Utfordringar','Undervisning'].indexOf(title)]);
     const list=box('lab-panel');
     if(title==='Utforsk'){
       list.className='catalog';
@@ -130,7 +130,7 @@
       s.feedback=(ok?'Det stemmer! ':'Prøv igjen. ')+reason;
       render();note(s.feedback);
     }
-    if(target)card.append(button('Prøv løysinga',()=>check(s.model.p===target[0]/target[1])));
+    if(target)card.append(button('Prøv løysinga',()=>check(L.matchesTarget(id,s.v,target))));
     else card.append(p('Svar ut frå startoppsettet.'),row(...((i+j)%2?[answer,wrong]:[wrong,answer]).map(a=>button(a,()=>check(a===answer)))));
     card.append(row(button('Hint',()=>{s.show=true;render();note(reason);}),
       button('Start oppdraget på nytt',()=>open(id,v,s.task)),
@@ -240,7 +240,12 @@
     catch{const input=el('input','vp-input');input.readOnly=true;input.value=url;input.setAttribute('aria-label','Delingslenkje');host.prepend(input);input.select();}
   }
   function route(){
-    if(!location.hash)return home('Utforsk');
+    stop();
+    board=false;
+    main.classList.remove('board');
+    if(L.trailRoute(location.hash.slice(1)))return;
+    const legacy=['utforsk','laer','oppdrag','undervisning'].indexOf(location.hash.slice(1));
+    if(legacy>=0)return home(['Utforsk','Lær','Utfordringar','Undervisning'][legacy]);
     try{
       if(location.hash.length>500)throw Error();
       const payload=JSON.parse(decodeURIComponent(location.hash.slice(1)));

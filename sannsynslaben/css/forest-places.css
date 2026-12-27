@@ -1,0 +1,32 @@
+.forest-places {
+  width:100%;
+  text-align:center;
+  border-spacing:3px 0;
+  font-variant-numeric:tabular-nums;
+}
+.forest-places th,.forest-places td {
+  padding:5px 2px;
+  background:var(--vp-stone);
+}
+.forest-places th {
+  font-size:clamp(.84rem,1.5vw,1rem);
+  border-radius:var(--vp-radius) var(--vp-radius) 0 0;
+}
+.forest-places td {
+  font-size:1.7rem;
+  line-height:1.25;
+  border-radius:0 0 var(--vp-radius) var(--vp-radius);
+}
+.forest-places :is(th,td):nth-child(3) { background:none; width:5%; }
+.forest-places :is(th,td):nth-child(n+4) { background:var(--vp-sky); }
+.forest-places td.used { background:var(--vp-honey); }
+.forest-places caption {
+  caption-side:bottom;
+  padding-top:7px;
+  font-weight:700;
+}
+.forest-places td strong,.forest-readout .forest-value strong { display:inline-block; }
+@media(max-width:360px){
+  .forest-places { border-spacing:2px 0; }
+  .forest-places th { padding-inline:0; }
+}

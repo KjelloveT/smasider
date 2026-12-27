@@ -134,5 +134,10 @@
     if(s.n<=100 || s.n%Math.pow(10,Math.max(0,Math.floor(Math.log10(s.n))-1))===0)
       s.points.push([s.n,s.hits/s.n]);
   }
-  root.Lab={names,defaults,valid,randomInt,choose,theory,ratio,population,doors,range,trial,series,record};
+  // Building tasks describe the composition, regardless of draws per trial.
+  function matchesTarget(id,v,[num,den]){
+    const total=id==='bowl'?v[0]+v[1]:v[0]+v[1]+v[2];
+    return total>0 && v[0]*den===total*num;
+  }
+  root.Lab={matchesTarget,names,defaults,valid,randomInt,choose,theory,ratio,population,doors,range,trial,series,record};
 })(globalThis);
