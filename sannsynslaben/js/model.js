@@ -139,5 +139,5 @@
     const total=id==='bowl'?v[0]+v[1]:v[0]+v[1]+v[2];
     return total>0 && v[0]*den===total*num;
   }
-  root.Lab={matchesTarget,names,defaults,valid,randomInt,choose,theory,ratio,population,doors,range,trial,series,record};
+  root.Lab={matchesTarget,names,defaults,valid,randomInt,factorial,choose,theory,ratio,population,doors,range,trial,series,record};
 })(globalThis);

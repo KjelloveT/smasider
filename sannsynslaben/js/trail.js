@@ -12,7 +12,7 @@
   function complete(index){
     const done=progress();
     done.add(index);
-    VyrdepilStorage.setGameState(key,{version:1,done:[...done].sort((a,b)=>a-b)});
+    VyrdepilStorage.setGameState(key,{version:1,paths:[...L.paths.completed()],done:[...done].sort((a,b)=>a-b)});
   }
   function replace(route){
     history.replaceState(null,'','#'+route);
@@ -62,7 +62,7 @@
       p('Denne nettlesaren hugsar berre kva oppdrag du har fullført.'),
       button('Slett framgang',async()=>{
         if(await Vy.confirmAction('Vil du slette framgangen på Sannsynsstien på denne eininga?','Slett framgang','Slett')){
-          VyrdepilStorage.clearGameState(key);location.hash='sti';
+          L.paths.clear();VyrdepilStorage.clearGameState(key);location.hash='sti';
         }
       },'danger')),shelf(done));
   }
@@ -70,21 +70,24 @@
     stopBoard?.();stopBoard=null;
     const route=hash||'sti';
     const [page,a,b]=route.split('-'),w=Number(a)-1;
-    const trail=/^(sti|kart|meny|tavle(?:-.*)?|(?:reise|overgang)-[1-5])$/.test(route)
+    const extra=L.paths.parse(route);
+    const trail=!!extra||/^veg-[1-6]$/.test(route)||/^(sti|kart|meny|tavle(?:-.*)?|(?:reise|overgang)-[1-5])$/.test(route)
       ||(/^verd-[1-6](?:-[1-9])?$/.test(route)&&(!b||Number(b)<=worldSteps[w].length))
       ||(/^steg-[1-9]\d?$/.test(route)&&w<missions.length);
     root.classList.toggle('trail-mode',trail);
     if(!trail){root.classList.remove("teaching");last=null;return false;}
     document.querySelector('#notice').textContent='';
     const done=progress(),next=L.nextMission(done);
-    const teacher=page==='tavle';
+    const teacher=page==='tavle'||extra?.teacher===true;
     tabs.replaceChildren(nav(teacher?'Open tavle':'Sannsynsstien',teacher?'tavle':'sti',teacher?'presentation':'footprints'),
       teacher?nav('Til elevstien','sti','map'):nav('Open tavle','tavle','presentation'),
       nav('Meny','meny','menu'));
     host.replaceChildren();host.scrollIntoView({block:'start'});
     root.classList.toggle('teaching',teacher);
     const previous=last;last={page,w};
-    if(teacher)stopBoard=L.openBoard(host,route);
+    if(extra)L.paths.lesson(host,extra);
+    else if(page==='veg')L.paths.fork(host,w);
+    else if(teacher)stopBoard=L.openBoard(host,route);
     else if(page==='meny')menu(done);
     else if(page==='sti'||page==='kart')host.append(journey(-1,missions[next].world,done),dock(next,done,true));
     else if(page==='overgang')transition(w);
@@ -99,14 +102,18 @@
         previous?.page==='steg'&&missions[previous.w].world===w?missions[previous.w].number-1:null;
       last.k=k;
       const view=journey(w,k,done,start);
-      host.append(view,dock(id,done,false));
+      const practice=L.paths.practiceLink(w);
+      const links=row(nav('Øv meir · '+(w?'8':'16')+' øvingar',practice,'footprints'),
+        nav('Fordjuping – meir krevjande','veg-'+(w+1),'compass'));
+      links.classList.add('fork-links');
+      host.append(links,view,dock(id,done,false));
       if(previous?.page==='reise'&&!L.reduced.matches)view.animate([{opacity:.45,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:500});
     }else if(page==='steg'){
       const activity=missions[w].world===0?L.forest:L.worldLessons[w]??L.activity;
       activity(w,host,i=>{location.hash=L.afterMission(i);},complete);
     }
     root.scrollIntoView({block:'start'});
-    if(page!=='steg'||missions[w].world!==0)tabs.firstChild.focus({preventScroll:true});
+    if(!extra&&(page!=='steg'||missions[w].world!==0))tabs.firstChild.focus({preventScroll:true});
     return true;
   }
   L.mobile.addEventListener('change',()=>{if(['sti','verd','kart'].includes(last?.page))trailRoute(location.hash.slice(1));});
