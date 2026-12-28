@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | chess.js 1.4.0 | Jeff Hlywa og bidragsytarar, BSD-2-Clause. [Utgjeving](https://www.npmjs.com/package/chess.js/v/1.4.0) | `_libs/chess-js-1.4.0/chess.mjs` er byteidentisk med `package/dist/esm/chess.js` i npm-pakka. Same fil er med i Sjakkbrettet 1.7. `source/chess-js-1.4.0.tar.gz` er den publiserte npm-pakka. `source/chess-js-1.4.0-source.tar.gz` inneheld den tagga kjelda med TypeScript, grammatikk, byggjefil og låsefil. |
 | Stockfish.js 19.0.2 Lite Single | Stockfish-bidragsytarane, Nathan Rugg og Chess.com, GPLv3. [Utgjeving v19.0.2](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2) | Uendra JS og WASM frå dei to utgjevingsfilene, i `sjakk/vendor/stockfish-19.0.2/` slik at arbeidstråden ligg innanfor den fråkopla ruta. Den samsvarande, komplette tagga kjelda ligg i `source/stockfish-js-19.0.2.tar.gz`. |
+| Stockfish.js 19.0.2 Full Single | Same GPLv3-utgjeving. Fullnettet `nn-1a298aa575a0.nnue` er CC0. | Valfri nedlasting frå same nettstad. Distribuerte SHA-256 og reproduksjonskommando står i `source/install-full.py` og [FULLMOTOR.md](source/FULLMOTOR.md). [Korresponderande kjelde for Full](source/stockfish-full-kjelde.tar.gz). |
 | `nn-61e7af4bb97d.nnue` | Chris Bao (sscg13), offisielt Stockfish-nett, CC0. [Lisens](https://github.com/official-stockfish/networks/blob/master/LICENSE), [nettfil](https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue) | Redigerbar vektfil frå Sjakkbrettet 1.7, med sjekksum som samsvarer med det versjonsbundne filnamnet i Stockfish-kjelda. WASM-fila har nettet innebygt. |
 | Cburnett | Colin M. L. Burnett, GPL-2.0-or-later. [Lisensoversikt](https://github.com/lichess-org/lila/blob/eab0a91b911ee3ff50b29743fe017000c4e68932/COPYING.md), [SVG-kjelde](https://github.com/lichess-org/lila/tree/eab0a91b911ee3ff50b29743fe017000c4e68932/public/piece/cburnett) | Tolv redigerbare originalar i `pieces/` med GPLv2-tekst. Ti identiske SVG-filer frå Sjakkbrettet. Dei to løparane kjem direkte frå den siterte revisjonen. GPLv3 er vald i kombinasjon med Sjakkstien. |
 | Lichess-opningar | [chess-openings](https://github.com/lichess-org/chess-openings), CC0 | Dei fem TSV-filene i `source/` er frå Sjakkbrettet 1.7 si kjeldesamling. Byggjefila indekserer lovleg UCI-trekkrekkje og stillingsnøkkel. 3 865 oppslagslinjer. |
@@ -13,7 +14,7 @@
 | Lichess-nøtter | [Lichess Open Database](https://database.lichess.org/#puzzles), CC0 | Utdrag frå `lichess_db_puzzle.csv.zst`, henta 28. desember 2026. `source/puzzles.csv` bevarer dei 300 grunnradene med ID, FEN, innleiande trekk, løysing, rating, uvisse, popularitet, tal på forsøk og tema. Parti-ID, nettadresser og dagsdato er fjerna. |
 | Sjakkbrettet 1.7 | Arkiv lagra 15. desember 2026. SHA-256 `30149f981080259bd89c95c99218378e4cbae8d8435048a2e2f8d518434e5ff1`. | Berre dei stadfesta komponentane over er førte vidare. Den gamle Windows-appen, eigen programkode, opningstekstar, historienotisar og partipersondata er haldne utanfor. |
 
-Sjekksummar per fil ligg i [source/SHA256SUMS](source/SHA256SUMS). Dei fyrste 45 000 CSV-linjene i nøtteutdraget (med hovudraden) hadde SHA-256 `a38af3c72b6b5924d9b2ef83f6a1a5935aafcd9959cbfc7ab516e8185e610f3d`. Grunnutvalet har 75 nøtter per kombinasjon av side og matt i eitt/to. Den utvida pakka har 675 fleire per kombinasjon med same reint lokale format. `source/puzzles-extra.csv` inneheld rågrunnlaget for utvidinga. Ved matt i to går løysingstreet gjennom kvart lovleg forsvar og kvar alternativ løysing innan fristen.
+Sjekksummar per fil ligg i [source/SHA256SUMS](source/SHA256SUMS). Dei fyrste 45 000 CSV-linjene i nøtteutdraget (med hovudraden) hadde SHA-256 `a38af3c72b6b5924d9b2ef83f6a1a5935aafcd9959cbfc7ab516e8185e610f3d`. Grunnutvalet har 75 nøtter per kombinasjon av side og matt i eitt/to. Den utvida pakka har 675 fleire per kombinasjon med same reint lokale format. `source/puzzles-extra.csv` inneheld rågrunnlaget for utvidinga. Ved matt i to går løysingstreet gjennom kvart lovleg forsvar og kvar alternativ løysing innan fristen. Den separate `source/puzzles-theme.csv` kjem frå same CC0-eksport, henta 28. desember 2026. Det er ni valfrie temapakkar à 3 000, med 1 500 kvite og 1 500 svarte oppgåver i kvar. Dei valde radene omfattar opning, midtspel, sluttspel, bakre rad, kongeangrep og offer. Alle er graderte mattoppgåver. Pakke-ID-en i siste kolonne fastset fordeling ved nytt bygg.
 
 ## Korresponderande kjelde
 
@@ -24,6 +25,7 @@ Pakk ut i ei ny mappe. Bruk adressa `http://127.0.0.1:8173/sjakk/` når du køyr
 ```sh
 node sjakk/source/build-data.mjs
 node sjakk/source/build-extra-pack.mjs
+node sjakk/source/build-theme-packs.mjs
 node sjakk/source/build-cache.mjs
 sha256sum -c sjakk/source/SHA256SUMS
 node --test sjakk/tests/*.test.mjs

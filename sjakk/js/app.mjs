@@ -4,7 +4,7 @@ import { findTurningPoints } from './turning-points.mjs';
 import { openingCourses, deeperPositions, OpeningExercise } from './training.mjs';
 import { Board } from './board.mjs';
 import { Game, importGame, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
-import { Engine, ENGINE } from './engine.mjs';
+import { Engine } from './engine.mjs';
 import { PositionEditor } from './editor.mjs';
 import { Exercise, makeRound } from './exercises.mjs';
 import { groups, lessons } from './lessons.mjs';
@@ -20,6 +20,9 @@ import { byId, button, clockText, closeDialog, element, readMoves, resultText, s
 
 const local = preferences();
 const studyEngine = new Engine();
+const studyFull = new Engine('full');
+function cancelStudySearch() { studyEngine.cancel(); studyFull.cancel(); }
+const selectedReviewEngine = () => review?.full ? studyFull : studyEngine;
 const modes = {
   learn: 'Lær sjakk', play: 'Spel', puzzles: 'Løys ei nøtt',
   teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Opning, sluttspel og strategi'
@@ -83,7 +86,7 @@ function externalLink(label, href) {
 
 function open(next, lessonIndex = 0) {
   session?.stop();
-  studyEngine.cancel();
+  cancelStudySearch();
   session = exercise = review = editor = round = teacherPreview = null;
   teacherMarks = [];
   teacherMarking = false;
@@ -201,9 +204,11 @@ async function openPuzzles() {
     const goal = selectField('Vel nøttepakke', [['0', 'Fem blanda'], ['1', 'Matt i eitt'], ['2', 'Matt i to']]);
     const side = selectField('Side', [['', 'Begge fargar'], ['w', 'Kvit'], ['b', 'Svart']]);
     let bank = puzzles;
+    let activeTheme = null;
     const controls = element('div', '', 'chess-actions');
     const start = () => {
-      round = makeRound(bank, Number(goal.select.value), side.select.value, local.state.completed);
+      round = makeRound(bank, activeTheme?.mate || Number(goal.select.value), side.select.value, local.state.completed);
+      if (!round.length) { note('Pakka har ingen nøtter med desse vala.'); return; }
       openPuzzle(0);
     };
     const extra = button('Hent utvida mattpakke', async () => {
@@ -213,6 +218,8 @@ async function openPuzzles() {
         if (view !== request) return;
         if (pack.version !== 1 || pack.puzzles.length !== 2700) throw new Error('Pakka er ufullstendig.');
         bank = [...puzzles, ...pack.puzzles];
+        activeTheme = null;
+        goal.select.disabled = false;
         extra.textContent = '3 000 nøtter klare';
         note('Den utvida pakka er klar. Vel «Start fem nøtter» for å trekkje frå heile samlinga.');
       } catch {
@@ -224,6 +231,40 @@ async function openPuzzles() {
     controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', start, 'primary'), extra);
     showSetup(controls);
     start();
+    loadData('temapakkar.json').then(catalog => {
+      if (view !== request || catalog.version !== 1 || !Array.isArray(catalog.packs)) return;
+      const packs = catalog.packs.filter(pack => /^[a-z-]+-[123]$/.test(pack.id) && pack.count === 3000);
+      const choose = selectField('Valfri temapakke', packs.map(pack => [pack.id,
+        pack.title + ' · ' + Math.ceil(pack.bytes / 1024) + ' kB']));
+      const fetchPack = button('Hent vald temapakke', async () => {
+        const selectedPack = packs.find(pack => pack.id === choose.select.value);
+        if (!selectedPack) return;
+        fetchPack.disabled = true;
+        try {
+          const data = await loadData(selectedPack.id + '.json');
+          if (view !== request) return;
+          if (data.version !== 1 || data.puzzles.length !== selectedPack.count || !data.puzzles.every(item =>
+              item.mate === selectedPack.mate && item.tags.includes(selectedPack.tag))) throw new Error('Feil pakke.');
+          activeTheme = selectedPack;
+          bank = data.puzzles;
+          goal.select.disabled = true;
+          start();
+          note(selectedPack.title + ' er vald. Du kan halde fram med fem nye nøtter etter denne runden.');
+        } catch {
+          if (view === request) note('Temapakka er utilgjengeleg. Den førre pakka er framleis vald.');
+        } finally {
+          fetchPack.disabled = false;
+        }
+      }, 'tool');
+      const basic = button('Bruk grunnpakka', () => {
+        bank = puzzles;
+        activeTheme = null;
+        goal.select.disabled = false;
+        start();
+      });
+      if (packs.length) controls.append(choose.wrapper, fetchPack, basic);
+    }).catch(() => {});
+
   } catch (error) {
     if (request === view) showSetup(element('p', error.message), button('Prøv att', openPuzzles));
   }
@@ -294,7 +335,7 @@ function startReview(source, options = {}) {
 }
 
 function reviewAt(node) {
-  studyEngine.cancel();
+  cancelStudySearch();
   review.analysisRun++;
   review.analysis = '';
   review.node = node;
@@ -312,7 +353,7 @@ async function reviewTurningPoints() {
   current.turningPoints = null;
   note('Leitar etter vendepunkt …');
   try {
-    current.turningPoints = await findTurningPoints(current.source, studyEngine, {
+    current.turningPoints = await findTurningPoints(current.source, selectedReviewEngine(), {
       running, update: (done, all) => note('Undersøkt ' + done + ' av ' + all + ' stillingar …')
     });
     if (running()) note('Gjennomgangen er klar.');
@@ -388,7 +429,7 @@ function playMove(notation) {
   if (!game.legal.some(move => uci(move) === notation)) { note('Trekket er ulovleg i denne stillinga.'); return; }
   selected = null;
   if (session) {
-    studyEngine.cancel();
+    cancelStudySearch();
     session.make(notation);
     if (session.config.auto && !session.config.machine) flipped = session.game.turn === 'b';
     render();
@@ -399,7 +440,7 @@ function playMove(notation) {
   } else if (exercise) {
     complete(exercise.move(notation));
   } else if (review) {
-    studyEngine.cancel();
+    cancelStudySearch();
     review.analysis = '';
     const move = game.move(notation, { study: true });
     reviewAt(review.tree.add(review.node, move));
@@ -600,6 +641,14 @@ function reviewActions() {
     ['Neste trekk', () => reviewAt(review.node.children[0]), 'tool', !review.node.children.length],
     ...(review.branch ? [['Attende til partiet', () => reviewAt(review.tree.main[Math.min(review.ply, review.source.line.length)])]] : []),
     ['Motorvurdering', runReview, 'tool'],
+    [review.full ? 'Byt til Lite i analysen' : 'Vel Full i analysen (99 MB)', () => {
+      cancelStudySearch();
+      review.analysisRun++;
+      review.full = !review.full;
+      review.analysis = '';
+      review.turningPoints = null;
+      note(review.full ? 'Full er vald. Nedlastinga byrjar når du startar ei motorvurdering.' : 'Lite er vald for neste motorvurdering.');
+    }, 'tool'],
     ['Finn vendepunkt', reviewTurningPoints, 'tool', review.source.line.length < 2],
     ['Last ned PGN', () => exportText(review.tree.exportPgn(), 'sjakkparti.pgn')],
     ['Last ned FEN', () => exportText(getGame().chess.fen() + '\n', 'stilling.fen')],
@@ -622,23 +671,25 @@ async function runReview() {
   const key = game.chess.fen();
   if (game.chess.isCheckmate() || game.chess.isStalemate()) { note(resultText(game.result)); return; }
   const played = current.node.children[0]?.move;
-  current.analysisRun++;
-  note('Undersøkjer stillinga med ' + ENGINE + ' …');
+  const ticket = ++current.analysisRun;
+  const engine = selectedReviewEngine();
+  const currentSearch = () => review === current && current.analysisRun === ticket && game.chess.fen() === key && review.position === game;
+  note('Undersøkjer stillinga med ' + engine.label + ' …');
   try {
-    const result = await studyEngine.search(game, { nodes: 18000 });
-    if (review !== current || game.chess.fen() !== key || review.position !== game) return;
+    const result = await engine.search(game, { nodes: 18000 });
+    if (!currentSearch()) return;
     const move = game.legal.find(candidate => uci(candidate) === result.move);
-    let text = ENGINE + ' føretrekkjer ' + nameMove(move) + '. ' + scoreText(result.info);
+    let text = engine.label + ' føretrekkjer ' + nameMove(move) + '. ' + scoreText(result.info);
     if (played && uci(played) !== result.move) {
-      const context = await studyEngine.search(game, { nodes: 18000, rootMove: uci(played) });
-      if (review !== current || game.chess.fen() !== key || review.position !== game) return;
+      const context = await engine.search(game, { nodes: 18000, rootMove: uci(played) });
+      if (!currentSearch()) return;
       text += ' Spela trekk: ' + nameMove(played) + '. ' + scoreText(context.info);
     }
     review.analysis = text;
     review.suggestion = { node: review.node, moves: result.info?.pv || [result.move] };
     note('Motorvurderinga er klar.');
   } catch (error) {
-    if (review === current && error.name !== 'AbortError') note(error.message);
+    if (currentSearch() && error.name !== 'AbortError') note(error.message);
   }
 }
 
@@ -725,7 +776,10 @@ function renderExtra(game) {
     list.push(element('h3', 'Vendepunkt'), element('p', 'Motoren samanlikna spelte trekk og alternativ i ' + sampled + ' stillingar.'));
     if (!points.length) list.push(element('p', 'Motoren fann ingen tydelege utslag i dette utvalet.'));
     list.push(...points.map(point => button('Prøv att før ' + point.played.san + ' · halvtrekk ' + (point.ply + 1),
-      () => reviewAt(review.tree.main[point.ply]), 'tool')));
+      () => {
+        reviewAt(review.tree.main[point.ply]);
+        note('Finn eit alternativ. Spel det på brettet eller sjå kva motoren føreslår.');
+      }, 'tool')));
   }
   if (review.analysis) list.push(element('p', review.analysis));
   byId('extra').replaceChildren(...list);
@@ -807,7 +861,7 @@ byId('play-legal').addEventListener('click', () => playMove(byId('legal-moves').
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     session?.pause();
-    studyEngine.cancel();
+    cancelStudySearch();
   }
 });
 let lastTick = performance.now();
