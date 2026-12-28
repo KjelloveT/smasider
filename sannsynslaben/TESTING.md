@@ -34,3 +34,11 @@ Køyr `node --test sannsynslaben/tests/*.cjs` frå rota. Testane brukar Node og 
 - Følg kulene ut og inn av den opne posen ved 10, 90 og 100 trekk. Byt side medan avspelinga står på pause. Juster forslaget etter ti trekk. Sjå etter at dei ti første trekka frå posen står øvst i rutenettet og at sortering og endra forslag bevarer talet på raude. Prøv på nytt med den same posen. Gjenta med redusert rørsle.
 - Opne #steg-31. Sjekk at tre av ti kuler svarar til tre raude rader, 0,3 og 30 %. Byt mellom fire, fem og ti kuler. Sjekk plassane for tidelar og hundredelar. Berre tal som endrar seg, skal rulle, og berre utan redusert rørsle.
 - Opne #steg-32. Løys dei 16 øvingane. Prøv likeverdige brøkar, nemnar lik null, komma og punktum, meir enn eitt val og feil svar. Prøv fire feil svar på rad i kvar øving. Sjekk at kvart bilete byggjer på tala i oppgåva, og at eleven får ny hjelp utan at bileta hopar seg opp. Prøv Førre steg og sjå at tala står fast. Gå vidare til Kastetind (#steg-6) og kontroller at berre fullførte oppdrag blir lagra.
+
+## Tilfeldig vandring og Galtonbrett
+
+- Opne Kastetind og vel «Utforsk tilfeldig vandring». Prøv også «Utforsk», «Open tavle» og snarvegen etter Galtonbrettet 2. Direkte inngangar er `#vandring` og `#galton`.
+- Start på null. Etter n uavhengige, rettferdige val gir k høgresteg plass 2k − n. Det er C(n,k) vegar dit av 2ⁿ like sannsynlege vegar. Oppsettet `walk` har forma [n, k, vising] der n er 2–10, k er 0–n og vising er 0 eller 1.
+- Sjekk at avspeling, visingsbyte og eigne konstruksjonar ikkje tel nye turar. Fire steg og mål null skal gi 6/16 = 3/8 = 0,375 = 37,5 %. Prøv to rette rekkjefølgjer, feil svar, tre hint og ein likeverdig brøk.
+- Kontroller alle måla i begge visingar. Prøv tastatur, smal skjerm, forstørring av teljetreet, deling i ny fane, skjult teori, A/B, pause, framhald og nullstilling.
+- For å måle førehandsvisinga, pakk ut `git archive HEAD` i ei tom mappe, køyr `node .github/frodebrett/daily-news.mjs MAPPE` som i Azure og summer filstorleikane i byte.

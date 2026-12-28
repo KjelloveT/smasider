@@ -1,7 +1,7 @@
 (function(L){
   'use strict';
   const {el,row,box,panel,button,fold,art,bold,p,h,navButton:nav,names,defaults,range,valid}=L;
-  const titles=['Skål','Mynt','Éin terning','To terningar','Lukkehjul','Pose','Korttrekk','Dører','Stokking','Taltrekking'];
+  const titles=['Skål','Mynt','Éin terning','To terningar','Lukkehjul','Pose','Korttrekk','Dører','Stokking','Taltrekking','Vandring'];
   const initial=[['bowl',[3,7,1,1],false],['dice',[6,7],false]];
   const sizes=[1,10,100,1000];
   function decode(route){
@@ -19,6 +19,7 @@
   }
   function event(s){
     const [a,b,c]=s.v;
+    if(s.id==='walk')return L.walkGoal(s.v);
     return {bowl:c===1?'raud kule':'to raude',bag:'raud kule',die:'få '+a,dice:'sum '+b,coin:'kron',
       wheel:'raud',monty:'byte vinn',cards:a===1?'hjarter':'to hjarter',shuffle:'same rekkje',numbers:'alle rette'}[s.id];
   }
@@ -98,6 +99,7 @@
         }
       }
       const content=box('lab-panel',n>1?L.graph(s):p('Grafen kjem etter to forsøk.'),t);
+      if(s.id==='walk')content.prepend(L.walkChart(s));
       const bars=L.bars(s);if(bars)content.append(bars);
       if(s.show){
         if(['bowl','cards'].includes(s.id)){
@@ -114,7 +116,7 @@
       const name=h(label(i)+' · '+names[id][0]+' · '+event(s));
       const details=fold('Innstillingar for '+label(i),L.settings(s,s.change));
       const [a,b,c,d]=v;
-      const summary={bowl:a+' raude · '+b+' blå · '+c+' trekk '+(d?'med':'utan')+' tilbakelegging',
+      const summary={walk:a+' steg · like stor sjanse til begge sider',bowl:a+' raude · '+b+' blå · '+c+' trekk '+(d?'med':'utan')+' tilbakelegging',
         cards:a+' trekk '+(b?'med':'utan')+' tilbakelegging',bag:'10 kuler · med tilbakelegging',
         dice:'6 og '+a+' sider',die:'6 sider',wheel:'Raud '+a+' · Blå '+b+' · Gul '+c,coin:show?a+' % sjanse for kron':'To sider',
         monty:a+' dører · verten opnar berre tomme dører',numbers:b+' av '+a,shuffle:a+' ulike kort'}[id];
@@ -128,6 +130,7 @@
       const reveal=button(show?'Skjul teori':id==='bag'?'Opne posen':'Vis teori',()=>{s.show=!show;render();},'compact');
       // Keep the matrix in the expandable analysis area on a two-column board.
       const scene=L.scene(s);
+      if(id==='walk'&&remaining)scene.querySelectorAll('button').forEach(b=>b.disabled=true);
       const chart=dataPanel(s);
       if(id==='dice'&&show){
         const matrix=scene.querySelector('.matrix');
@@ -189,7 +192,7 @@
       const rack=box('rack');
       for(const [i,id] of Object.keys(names).entries()){
         const pick=select(titles[i],()=>change(editing,id),slots[editing].id===id);
-        pick.prepend(art(id));rack.append(pick);
+        pick.prepend(id==='walk'?L.walkIcon():art(id));rack.append(pick);
       }
       const top=panel(row(bold('Vel forsøk '+label(editing)),button(dual?'Vis berre A':'Vis A og B',()=>{
         cancel();dual=!dual;editing=0;selected=dual?2:0;render();

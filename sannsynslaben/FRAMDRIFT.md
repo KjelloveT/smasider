@@ -1,5 +1,21 @@
 # Vidare arbeid med Sannsynsstien
 
+## Frå avstikkar til fri simulator
+
+Før denne etappen hadde Utforsk og Open tavle ti forsøk. Skål, pose, mynt, éin og to terningar, hjul, korttrekk, dører, stokking og talutval hadde eigne modellar. Dei 32 oppdraga, dei 12 avstikkarane og dei 56 øvingane gav styrt arbeid. To-terningmatrisa fanst både i Kastetind og som del av forsøket med to terningar. Galtonbrettet hadde to styrte oppdrag med tre og fire val.
+
+Forsøk 11 er tilfeldig vandring i Kastetind. Etter det andre Galton-oppdraget kan eleven gå vidare til det frie brettet. Dei to visingane brukar dei same registrerte vala. Elevane kan byggje ein veg, telje vegar og skrive ein brøk for kvar av 63 kombinasjonar av lengd og mål. Dei kan også samanlikne A og B på tavla. Ingen nye krav til framgang.
+
+### Vidare etappar
+
+1. Forskarverkstad. La elevane formulere ei hypotese og samanlikne seriar med same modell før dei endrar éin parameter.
+2. Utvida lærarverktøy. Prøv ut kva klassen treng utover dagens deling, to tavlefelt og skjult teori.
+3. Programmering. Knyt val, løkker og teljarar til eit kjent forsøk. Samanlikn resultat med den same matematiske modellen.
+
+Kontroller plassen i Azure med den ferdige distribusjonen før kvar etappe.
+
+## Historikk
+
 Grunnlag er b7107a38bccdf88ced3f257845c80c4ac0db64d2, squash-merge av PR #187. Produksjonen returnerte 200 og viste dei nye skogmodulane. Framsida og endringsloggen samsvara på 2.4.1. Arbeidet ligg i den separate arbeidskopien sannsynsverder på feat/sannsynslaben-verder.
 
 | Etappe | Status | Neste kontroll |

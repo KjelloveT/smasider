@@ -11,6 +11,7 @@
   }
   function settings(s,change){
     const {id,v}=s,[a,b,c,d]=v;
+    if(id==='walk')return L.walkSettings(s,change);
     const form=box('lab-panel');
     function step(i,title){
       const control=delta=>{
@@ -127,6 +128,7 @@
   function scene(s){
     const {id,v,data,show}=s,[a,b,c]=v,t=data.last;
     const stage=box('scene');
+    if(id==='walk')stage.append(L.walkScene(s));
     if(id==='bowl')stage.append(bowl(s));
     if(id==='bag'){
       stage.append(art('bag'),row(...range(10).map(i=>art(color(i>=(show?s.secret:s.estimate))))));

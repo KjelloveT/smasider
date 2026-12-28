@@ -1,5 +1,5 @@
 .teaching .board-pair,.rack,.board-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.rack { grid-template-columns:repeat(10,minmax(0,1fr)); gap:5px; }
+.rack { grid-template-columns:repeat(11,minmax(0,1fr)); gap:5px; }
 .lab .rack .vp-button { flex-direction:column; padding:4px; gap:3px; font-size:.93rem; }
 .rack .lab-art { width:70px; height:48px; }
 .lab.teaching .lab-panel { gap:8px; padding:10px; }
