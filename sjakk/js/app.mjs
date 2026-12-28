@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { Variations } from './variations.mjs';
+import { findTurningPoints } from './turning-points.mjs';
 import { Board } from './board.mjs';
 import { Game, importGame, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
 import { Engine, ENGINE } from './engine.mjs';
@@ -106,7 +108,7 @@ function open(next, lessonIndex = 0) {
   if (next === 'learn') openLesson(lessonIndex);
   if (next === 'puzzles') openPuzzles();
   if (next === 'teacher') openTeacher(0);
-  if (next === 'import') showSetup(importForm(game => startReview(game)),
+  if (next === 'import') showSetup(importForm((game, tree) => startReview(game, { tree })),
     button('Bygg ei stilling', openEditor, 'tool'));
   if (next === 'openings') openOpenings();
 }
@@ -253,10 +255,9 @@ async function openOpenings() {
 
 function startReview(source, options = {}) {
   open('review');
-  review = { source, position: options.retry ? source.at(options.ply) : null,
-    ply: options.ply ?? source.line.length, ...options };
-  review.position ||= source.at(review.ply);
-  if (review.ply === source.line.length) review.position.adjudication = source.adjudication;
+  const tree = options.tree || new Variations(source);
+  const node = tree.main[options.ply ?? source.line.length];
+  review = { ...options, source, tree, node, position: tree.gameAt(node), ply: node.ply, analysisRun: 0 };
   if (options.name) byId('activity-title').textContent = options.name;
   activate();
   if (options.retry) note('Prøv eit alternativ før du opnar motorvurderinga.');
@@ -269,14 +270,32 @@ function startReview(source, options = {}) {
   }
 }
 
-function reviewAt(ply) {
+function reviewAt(node) {
   studyEngine.cancel();
+  review.analysisRun++;
   review.analysis = '';
-  review.ply = ply;
-  review.position = review.source.at(ply);
-  if (ply === review.source.line.length) review.position.adjudication = review.source.adjudication;
+  review.node = node;
+  review.ply = node.ply;
+  review.branch = review.tree.main[node.ply] !== node;
+  review.position = review.tree.gameAt(node);
   selected = null;
   note('');
+}
+
+async function reviewTurningPoints() {
+  const current = review;
+  const run = ++current.analysisRun;
+  const running = () => review === current && current.analysisRun === run;
+  current.turningPoints = null;
+  note('Leitar etter vendepunkt …');
+  try {
+    current.turningPoints = await findTurningPoints(current.source, studyEngine, {
+      running, update: (done, all) => note('Undersøkt ' + done + ' av ' + all + ' stillingar …')
+    });
+    if (running()) note('Gjennomgangen er klar.');
+  } catch (error) {
+    if (running() && error.name !== 'AbortError') note(error.message);
+  }
 }
 
 function showPromotion(moves) {
@@ -360,7 +379,7 @@ function playMove(notation) {
     studyEngine.cancel();
     review.analysis = '';
     const move = game.move(notation, { study: true });
-    review.branch = true;
+    reviewAt(review.tree.add(review.node, move));
     note('', move);
   }
 }
@@ -551,11 +570,12 @@ async function playHint() {
 
 function reviewActions() {
   return [
-    ['Førre trekk', () => reviewAt(review.ply - 1), 'tool', review.ply === 0],
-    ['Neste trekk', () => reviewAt(review.ply + 1), 'tool', review.ply >= review.source.line.length],
-    ...(review.branch ? [['Attende til partiet', () => { review.branch = false; reviewAt(review.ply); }]] : []),
+    ['Førre trekk', () => reviewAt(review.node.parent), 'tool', !review.node.parent],
+    ['Neste trekk', () => reviewAt(review.node.children[0]), 'tool', !review.node.children.length],
+    ...(review.branch ? [['Attende til partiet', () => reviewAt(review.tree.main[Math.min(review.ply, review.source.line.length)])]] : []),
     ['Motorvurdering', runReview, 'tool'],
-    ['Last ned PGN', () => exportText(getGame().exportPgn(), 'sjakkparti.pgn')],
+    ['Finn vendepunkt', reviewTurningPoints, 'tool', review.source.line.length < 2],
+    ['Last ned PGN', () => exportText(review.tree.exportPgn(), 'sjakkparti.pgn')],
     ['Last ned FEN', () => exportText(getGame().chess.fen() + '\n', 'stilling.fen')],
     ['Del stillinga', () => share(positionFragment(getGame()), 'Del stillinga',
       'Lenkja inneheld brikkene, sida i trekket, rettane og teljarane.') ]
@@ -575,7 +595,8 @@ async function runReview() {
   const game = review.position;
   const key = game.chess.fen();
   if (game.chess.isCheckmate() || game.chess.isStalemate()) { note(resultText(game.result)); return; }
-  const played = !review.branch && current.source.line[current.ply];
+  const played = current.node.children[0]?.move;
+  current.analysisRun++;
   note('Undersøkjer stillinga med ' + ENGINE + ' …');
   try {
     const result = await studyEngine.search(game, { nodes: 18000 });
@@ -588,6 +609,7 @@ async function runReview() {
       text += ' Spela trekk: ' + nameMove(played) + '. ' + scoreText(context.info);
     }
     review.analysis = text;
+    review.suggestion = { node: review.node, moves: result.info?.pv || [result.move] };
     note('Motorvurderinga er klar.');
   } catch (error) {
     if (review === current && error.name !== 'AbortError') note(error.message);
@@ -652,6 +674,32 @@ function renderExtra(game) {
   }
   if (review.plans && !review.branch && review.ply === review.source.line.length) {
     list.push(...review.plans.map(text => element('p', text)));
+  }
+  const choices = review.node.children;
+  if (choices.length > 1) {
+    const panel = element('div', '', 'chess-actions');
+    panel.append(...choices.map(node => button(node.move.san, () => reviewAt(node), 'tool')));
+    list.push(element('h3', 'Vel ei trekkgrein'), panel);
+  }
+  if (review.suggestion?.node === review.node) {
+    list.push(button('Legg motorlinja i treet', () => {
+      const node = review.node;
+      let next = node;
+      const continuation = review.tree.gameAt(node);
+      for (const uciMove of review.suggestion.moves) {
+        const move = continuation.move(uciMove, { study: true });
+        if (!move) break;
+        next = review.tree.add(next, move);
+      }
+      reviewAt(next);
+    }, 'tool'));
+  }
+  if (review.turningPoints) {
+    const { sampled, points } = review.turningPoints;
+    list.push(element('h3', 'Vendepunkt'), element('p', 'Motoren samanlikna spelte trekk og alternativ i ' + sampled + ' stillingar.'));
+    if (!points.length) list.push(element('p', 'Motoren fann ingen tydelege utslag i dette utvalet.'));
+    list.push(...points.map(point => button('Prøv att før ' + point.played.san + ' · halvtrekk ' + (point.ply + 1),
+      () => reviewAt(review.tree.main[point.ply]), 'tool')));
   }
   if (review.analysis) list.push(element('p', review.analysis));
   byId('extra').replaceChildren(...list);
@@ -756,6 +804,6 @@ if (shared?.teacher && teacherIds.includes(shared.teacher)) {
   startReview(shared.game);
 } else if (shared?.error) {
   open('import');
-  showSetup(element('p', 'Stillinga i lenkja er ugyldig.'), importForm(game => startReview(game)));
+  showSetup(element('p', 'Stillinga i lenkja er ugyldig.'), importForm((game, tree) => startReview(game, { tree })));
 }
 startOffline(() => !session || Boolean(session.game.result));

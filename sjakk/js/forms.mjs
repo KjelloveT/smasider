@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { byId, button, element, selectField, setOptions } from './ui.mjs';
 import { importGame } from './game.mjs';
+import { importVariations } from './variations.mjs';
 
 function checkbox(label) {
   const field = element('label', '', 'vp-choice');
@@ -100,7 +101,11 @@ export function importForm(open) {
       const result = importGame(text.value);
       if (result.simplified) {
         feedback('PGN-fila inneheld kommentarar eller sidegreiner. Du kan opne hovudlinja. Originalteksten blir verande i feltet til du går vidare.');
-        status.append(document.createTextNode(' '), button('Opne hovudlinja', () => open(result.game)));
+        status.append(document.createTextNode(' '), button('Opne hovudlinja', () => open(result.game)),
+          button('Opne med variantar', () => {
+            try { open(result.game, importVariations(text.value, result.game)); }
+            catch (error) { feedback(error.message); }
+          }));
       } else {
         open(result.game);
       }
