@@ -241,8 +241,8 @@
 
         const samandrag = document.createElement('summary');
         samandrag.textContent = maal.length === 1
-            ? 'Kompetansemål'
-            : `Kompetansemål (${maal.length})`;
+            ? 'Læreplan og lokale mål'
+            : `Læreplan og lokale mål (${maal.length})`;
         boks.appendChild(samandrag);
 
         const liste = document.createElement('ul');

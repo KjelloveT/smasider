@@ -858,7 +858,7 @@
       },
       "loype": {
         "tittel": "Bygg ein likningsløysar",
-        "maal": "eit program som løyser `3x + 7 = maal` for kva mål som helst, og som seier ifrå når svaret ikkje er eit heilt tal",
+        "maal": "eit program som søkjer etter ei heiltalsløysing på 3x + 7 = maal for x frå −100 til 100",
         "steg": [
           {
             "tekst": "Fyrst set vi opp venstresida som ein funksjon.",
@@ -920,6 +920,38 @@
               "fn": "loys",
               "args": [
                 4
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [
+                502
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [
+                497
+              ],
+              "vent": 100
+            },
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [
+                -503
+              ],
+              "vent": -100
+            },
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [
+                -508
               ],
               "vent": null
             }
@@ -1143,7 +1175,7 @@
       "kompetansemaal": [
         "8. trinn: utforske og generalisere geometriske mønster og tallmønster med eigne ord og algebraisk",
         "10. trinn: modellere situasjonar, presentere resultata og vurdere kor gyldige modellane er",
-        "10. trinn: lese og forklare tekstbasert programkode i Python"
+        "Lokalt læringsmål: lese og forklare tekstbasert programkode i Python"
       ],
       "tekst": [
         {

@@ -82,7 +82,7 @@ const OrmRunner = (function () {
             case 'klar':
                 klar = true;
                 clearTimeout(stilleTimer);
-                cb.onKlar?.(m.versjon);
+                cb.onKlar?.(m.versjon, m.pyodideVersjon);
                 break;
             case 'oppstartsfeil':
                 clearTimeout(stilleTimer);

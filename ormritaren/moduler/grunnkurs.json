@@ -305,14 +305,24 @@
               "stdin": [
                 "12"
               ],
-              "vent": "Kor mange kroner? 12\n24"
+              "berre_utskrift": true,
+              "vent": "24"
             },
             {
               "type": "utskrift",
               "stdin": [
                 "5"
               ],
-              "vent": "Kor mange kroner? 5\n10"
+              "berre_utskrift": true,
+              "vent": "10"
+            },
+            {
+              "type": "utskrift",
+              "stdin": [
+                "0"
+              ],
+              "berre_utskrift": true,
+              "vent": "0"
             }
           ],
           "loeysing": "kroner = int(input(\"Kor mange kroner? \"))\nprint(kroner * 2)"
@@ -337,8 +347,8 @@
         {
           "id": "input-3",
           "type": "rett",
-          "tekst": "Programmet skal spørje om eit tal og skrive ut det dobbelte, men det ryk med ein feilmelding. Rett det.",
-          "startkode": "tal = input(\"Skriv eit tal: \")\nprint(tal * 2 + 1)",
+          "tekst": "Programmet skal spørje om eit heiltal og skrive ut det dobbelte. Med 5 som inndata skriv det ut 55. Rett typen slik at Python kan rekne med talet.",
+          "startkode": "tal = input(\"Skriv eit heiltal: \")\nprint(tal + tal)",
           "hint": [
             "Les feilmeldinga. Kva **type** er `tal`?",
             "`input` gjev tekst. Pakk det i `int()` for å få eit tal."
@@ -349,10 +359,35 @@
               "stdin": [
                 "5"
               ],
-              "vent": "Skriv eit tal: 5\n11"
+              "berre_utskrift": true,
+              "vent": "10"
+            },
+            {
+              "type": "utskrift",
+              "stdin": [
+                "0"
+              ],
+              "berre_utskrift": true,
+              "vent": "0"
+            },
+            {
+              "type": "utskrift",
+              "stdin": [
+                "8"
+              ],
+              "berre_utskrift": true,
+              "vent": "16"
+            },
+            {
+              "type": "utskrift",
+              "stdin": [
+                "-3"
+              ],
+              "berre_utskrift": true,
+              "vent": "-6"
             }
           ],
-          "loeysing": "tal = int(input(\"Skriv eit tal: \"))\nprint(tal * 2 + 1)"
+          "loeysing": "tal = int(input(\"Skriv eit heiltal: \"))\nprint(2 * tal)"
         }
       ],
       "oppsummering": "`input` spør brukaren og gjev deg **alltid tekst**. Skal du rekne med svaret, pakkar du det i `int` for heiltal eller `float` for desimaltal."
@@ -684,7 +719,7 @@
             "proev": "Byt 1000 med 1000000. Kor mange doblingar trengst då? Gjett fyrst, køyr etterpå."
           }
         ],
-        "maal": "eit program som finn ut kor mange gonger du må doble 1 krone for å passere 1000"
+        "maal": "eit program som finn ut kor mange gonger du må doble 1 krone for å nå minst 1000"
       },
       "oppgaver": [
         {
@@ -1054,7 +1089,7 @@
       "id": "feilmeldingar",
       "tittel": "Når noko går gale",
       "kompetansemaal": [
-        "10. trinn: lese og forklare tekstbasert programkode i Python",
+        "Lokalt læringsmål: lese og forklare tekstbasert programkode i Python",
         "8. trinn: utforske korleis algoritmar kan skapast, testast og forbetrast ved hjelp av programmering"
       ],
       "tekst": [
@@ -1111,7 +1146,7 @@
             "kode": "def areal(lengd, breidd):\n    return lengd * breidd\n\nprint(areal(3, 4))"
           }
         ],
-        "maal": "eit program med tre feil som du rettar ein om gongen"
+        "maal": "eit program med to feil som du rettar ein om gongen"
       },
       "oppgaver": [
         {

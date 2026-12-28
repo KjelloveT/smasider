@@ -25,6 +25,7 @@ Køyr:  python verifiser_ormritaren.py
        python verifiser_ormritaren.py sannsyn      (berre éin modul)
 """
 
+import ast
 import io
 import json
 import contextlib
@@ -39,26 +40,15 @@ GJENTAK_TILFELDIG = 5          # køyringar per oppgåve som bruker random
 TIDSGRENSE_STEG = 2_000_000    # bytecode-steg før vi kallar det ei evig løkke
 
 
-def legg_inn_attrapper():
-    """Attrapper for matplotlib og turtle.
+def legg_inn_grafikk():
+    """Bruk Agg og den same skilpadda som i nettlesaren, med lokal mottakar."""
+    import matplotlib
 
-    Elevane køyrer i Pyodide, der begge finst. Lokalt gjer dei det ikkje — og
-    utan attrapper kunne vi ikkje verifisert ei einaste oppgåve i modulen om
-    grafar, som er nettopp der ein feil er lettast å gjere.
-
-    Oppgåvene måler aldri kva som blir teikna, berre kva koden reknar ut, så
-    ein attrapp som ikkje gjer noko er nok. Sjølve teikninga blir kontrollert
-    i nettlesaren.
-    """
-    class Attrapp(types.ModuleType):
-        def __getattr__(self, namn):
-            if namn.startswith("__"):
-                raise AttributeError(namn)
-            return lambda *a, **k: None
-
-    for namn in ["matplotlib", "matplotlib.pyplot", "turtle"]:
-        sys.modules.setdefault(namn, Attrapp(namn))
-    sys.modules["matplotlib"].pyplot = sys.modules["matplotlib.pyplot"]
+    matplotlib.use("Agg")
+    bridge = types.ModuleType("_ormbru")
+    bridge.teikn = lambda commands: None
+    sys.modules["_ormbru"] = bridge
+    sys.path.insert(0, str(ROT / "ormritaren" / "py"))
 
 
 def hent_rettemotor():
@@ -73,7 +63,8 @@ def hent_rettemotor():
 class Rapport:
     def __init__(self):
         self.feil = []
-        self.tal = {"loeysing": 0, "startkode": 0, "les": 0, "loype": 0}
+        self.tal = dict.fromkeys(("loeysing", "startkode", "les", "loype", "doeme",
+                                 "steg", "alternativ", "variant", "avvist"), 0)
 
     def klag(self, modul, leksjon, oppgave, kva, detalj=""):
         self.feil.append((modul, leksjon, oppgave, kva, detalj))
@@ -92,6 +83,8 @@ def køyr_med_grense(fn):
     resultat = {}
 
     def sporing(ramme, hending, arg):
+        if ramme.f_code.co_filename != "<program>":
+            return None
         sporing.steg += 1
         if sporing.steg > TIDSGRENSE_STEG:
             raise TimeoutError("køyrde for lenge — ei løkke som aldri sluttar?")
@@ -129,6 +122,18 @@ def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
                 rapport.klag(m_id, l_id, o["id"], kva,
                              "; ".join(d.get("melding", "") for d in daarleg))
                 break
+
+        variant = ast.unparse(ast.parse(o["loeysing"]))
+        rapport.tel("variant")
+        if not all(r["ok"] for r in json.loads(køyr_med_grense(
+                lambda: motor.koyr_testar(variant, testar_json)))):
+            rapport.klag(m_id, l_id, o["id"], "FORMATVARIANT AVVIST")
+
+    for invalid in ("", "if : # plt.show()"):
+        rapport.tel("avvist")
+        if all(r["ok"] for r in json.loads(køyr_med_grense(
+                lambda: motor.koyr_testar(invalid, testar_json)))):
+            rapport.klag(m_id, l_id, o["id"], "UGYLDIG PROGRAM GODTEKE")
 
     if "startkode" in o:
         rapport.tel("startkode")
@@ -196,11 +201,24 @@ def sjekk_les_oppgave(o, rapport, m_id, l_id):
 
     # Ein distraktor som òg er rett gjer oppgåva umogleg å svare rett på.
     for i, alt in enumerate(o["alternativ"]):
+        rapport.tel("alternativ")
         if i == o["rett"]:
             continue
         if passar(o["kode"], alt, stdin_svar):
             rapport.klag(m_id, l_id, o["id"], "TVETYDIG",
                          f"alternativ «{alt}» stemmer òg")
+
+
+def sjekk_undervisningskode(kode, expected, rapport, modul, lesson, part):
+    from matplotlib import pyplot as plt
+
+    try:
+        _, error = køyr_med_grense(lambda: køyr_og_fang(kode, ["4"] * 10))
+    finally:
+        plt.close("all")
+    if error != expected:
+        rapport.klag(modul, lesson, "", f"{part} GAV UVENTA RESULTAT",
+                     f"Venta {expected or 'inga feilmelding'}, fekk {error or 'inga feilmelding'}")
 
 
 def sjekk_modul(motor, sti, rapport):
@@ -209,6 +227,11 @@ def sjekk_modul(motor, sti, rapport):
 
     for leksjon in data["leksjonar"]:
         l_id = leksjon["id"]
+
+        if leksjon.get("doeme"):
+            rapport.tel("doeme")
+            expected = "NameError" if l_id == "feilmeldingar" else None
+            sjekk_undervisningskode(leksjon["doeme"]["kode"], expected, rapport, m_id, l_id, "DØMET")
 
         loype = leksjon.get("loype")
         rapport.tel("loype")
@@ -220,6 +243,11 @@ def sjekk_modul(motor, sti, rapport):
             if not loype.get("steg"):
                 rapport.klag(m_id, l_id, "", "LØYPE UTAN STEG")
 
+            for index, step in enumerate(loype.get("steg", []), 1):
+                rapport.tel("steg")
+                expected = {1: "SyntaxError", 3: "NameError"}.get(index) if l_id == "feilmeldingar" else None
+                sjekk_undervisningskode(step["kode"], expected, rapport, m_id, l_id, f"STEG {index}")
+
         for o in leksjon.get("oppgaver", []):
             if o["type"] == "les":
                 sjekk_les_oppgave(o, rapport, m_id, l_id)
@@ -230,7 +258,7 @@ def sjekk_modul(motor, sti, rapport):
 
 
 def main():
-    legg_inn_attrapper()
+    legg_inn_grafikk()
     motor = hent_rettemotor()
     katalog = json.loads((MODULMAPPE / "index.json").read_text(encoding="utf-8"))
 
@@ -252,7 +280,9 @@ def main():
     t = rapport.tal
     print()
     print(f"  {t['loeysing']} løysingar, {t['startkode']} startkodar, "
-          f"{t['les']} les-oppgåver, {t['loype']} løyper")
+          f"{t['les']} les-oppgåver ({t['alternativ']} alternativ)")
+    print(f"  {t['doeme']} døme, {t['loype']} løyper, {t['steg']} løypesteg")
+    print(f"  {t['variant']} formatvariantar og {t['avvist']} tomme eller ugyldige program")
     print()
 
     if rapport.feil:

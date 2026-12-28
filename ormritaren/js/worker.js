@@ -179,7 +179,10 @@ async function start() {
     const turtle = await (await fetch(TURTLE_URL)).text();
     pyodide.FS.writeFile('/home/pyodide/turtle.py', turtle);
 
-    meld('klar', { versjon: pyodide.version });
+    meld('klar', {
+        versjon: pyodide.runPython("__import__('platform').python_version()"),
+        pyodideVersjon: pyodide.version
+    });
 }
 
 /* ---- bibliotek --------------------------------------------------------- */

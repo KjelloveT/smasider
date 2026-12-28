@@ -109,7 +109,7 @@ const OrmLeksjon = (function () {
             const maal = document.createElement('details');
             maal.className = 'orm-maal';
             const s = document.createElement('summary');
-            s.textContent = 'Kompetansemål';
+            s.textContent = 'Læreplan og lokale mål';
             maal.appendChild(s);
             const ul = document.createElement('ul');
             ul.className = 'orm-maalliste';
@@ -238,18 +238,19 @@ const OrmLeksjon = (function () {
         innhald.appendChild(rad);
 
         const vis = (n, skrivKode) => {
-            loypesteg = Math.max(0, Math.min(n, t.steg.length - 1));
-            const steg = t.steg[loypesteg];
+            const index = Math.max(0, Math.min(n, t.steg.length - 1));
+            const steg = t.steg[index];
+            if (skrivKode) {
+                const previousCode = index > 0 ? t.steg[index - 1].kode : '';
+                if (vert.opneLoypesteg(steg.kode, nyeLinjer(previousCode, steg.kode)) === false) return;
+            }
+            loypesteg = index;
             OrmTekst.set(tekst, steg.tekst);
             OrmTekst.set(proev, steg.proev || '');
             proev.hidden = !steg.proev;
             teljar.textContent = `Steg ${loypesteg + 1} av ${t.steg.length}`;
             foerre.disabled = loypesteg === 0;
             neste.disabled = loypesteg === t.steg.length - 1;
-            if (skrivKode) {
-                const foerreKode = loypesteg > 0 ? t.steg[loypesteg - 1].kode : '';
-                vert.opneLoypesteg(steg.kode, nyeLinjer(foerreKode, steg.kode));
-            }
         };
 
         foerre.addEventListener('click', () => vis(loypesteg - 1, true));

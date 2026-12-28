@@ -8,9 +8,12 @@ eigentleg var rett — og då rettar vi feil svar til grønt, som er verre enn �
 ikkje rette i det heile.
 """
 
+import builtins
 import contextlib
 import io
+import random
 import json
+import math
 import sys
 import traceback
 import types
@@ -18,33 +21,39 @@ import types
 PROGRAM_FILE = "<program>"
 
 
-def _ferskt_program(src, stdin_svar):
-    """Lagar ein ny __main__ og køyrer koden i han. Returnerer (modul, utskrift)."""
+def _ferskt_program(program, test):
+    """Køyr eit kompilert program i ein ny modul med førehandsvalde svar."""
     modul = types.ModuleType("__main__")
-    modul.__dict__["__name__"] = "__main__"
-    modul.__dict__["__file__"] = PROGRAM_FILE
+    modul.__file__ = PROGRAM_FILE
+    previous_main = sys.modules.get("__main__")
     sys.modules["__main__"] = modul
 
-    # Ingen kan svare på input() under retting, så vi matar inn på førehand.
-    # Eit namn i modulen sin eigen ordbok skuggar for builtins.
-    att = list(stdin_svar or [])
+    answers = iter(test.get("stdin") or [])
+    answer_count = 0
 
-    def _input(prompt=""):
-        svar = att.pop(0) if att else ""
-        # Skriv same samtalen som arbeidsflata viser eleven: ledeteksten slik
-        # CPython sjølv skriv han, og så svaret, slik eit terminalvindauge
-        # ekkar det du tastar. Då er ein fasit kopiert rett frå utskrifta
-        # i editoren den same teksten som rettinga samanliknar mot.
-        print(f"{prompt}{svar}")
-        return svar
+    def input_answer(prompt=""):
+        nonlocal answer_count
+        try:
+            answer = next(answers)
+        except StopIteration:
+            raise EOFError("Programmet bad om fleire svar enn prøva har.") from None
+        answer_count += 1
+        if not test.get("berre_utskrift"):
+            print(f"{prompt}{answer}")
+        return answer
 
-    modul.__dict__["input"] = _input
+    modul.__builtins__ = {**vars(builtins), "input": input_answer}
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            exec(program, modul.__dict__)  # noqa: S102
+    finally:
+        if previous_main is None:
+            del sys.modules["__main__"]
+        else:
+            sys.modules["__main__"] = previous_main
 
-    ut = io.StringIO()
-    with contextlib.redirect_stdout(ut):
-        exec(compile(src, PROGRAM_FILE, "exec"), modul.__dict__)  # noqa: S102
-
-    return modul, ut.getvalue()
+    return modul, out.getvalue(), answer_count
 
 
 def _normaliser(tekst):
@@ -74,17 +83,214 @@ def _hent_funksjon(modul, namn):
     return fn, None
 
 
-def _ein_test(src, test):
-    typ = test.get("type")
+@contextlib.contextmanager
+def _controlled_draws(draws):
+    """Feed zero-based outcomes to the bounded draws in random's standard API."""
+    if draws is None:
+        yield
+        return
 
-    # Sjekk av framgangsmåte — treng ikkje køyre koden.
+    index = 0
+    generator = random._inst
+    previous = generator._randbelow
+
+    def draw(bound):
+        nonlocal index
+        if index == len(draws):
+            raise ValueError("Programmet trekte fleire tilfeldige verdiar enn prøva venta.")
+        expected_bound, outcome = draws[index]
+        index += 1
+        if bound != expected_bound:
+            raise ValueError(f"Trekket hadde {bound} moglege utfall, venta {expected_bound}.")
+        return outcome
+
+    generator._randbelow = draw
+    try:
+        yield
+        if index != len(draws):
+            raise ValueError(f"Programmet gjorde {index} tilfeldige trekk, venta {len(draws)}.")
+    finally:
+        generator._randbelow = previous
+
+
+def _same_answer(actual, expected):
+    if type(actual) is bool or type(expected) is bool:
+        return type(actual) is type(expected) and actual == expected
+    if isinstance(actual, (list, tuple)) and isinstance(expected, (list, tuple)):
+        return (len(actual) == len(expected)
+                and all(_same_answer(a, e) for a, e in zip(actual, expected)))
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        return (actual.keys() == expected.keys()
+                and all(_same_answer(actual[key], value) for key, value in expected.items()))
+    return actual == expected
+
+
+def _point_close(actual, expected):
+    return len(actual) == len(expected) and all(
+        math.isclose(float(a), float(e), rel_tol=1e-9, abs_tol=1e-9)
+        for a, e in zip(actual, expected)
+    )
+
+
+def _points_close(actual, expected):
+    return len(actual) == len(expected) and all(
+        _point_close(a, e) for a, e in zip(actual, expected)
+    )
+
+
+def _method_test(modul, test):
+    fn, error = _hent_funksjon(modul, test["fn"])
+    if error:
+        return {"ok": False, "metode": True, "melding": error}
+
+    args = test["args"]
+    method = test["metode"]
+    previous_profile = sys.getprofile()
+    previous_trace = sys.gettrace()
+    calls = set()
+    found_counts = False
+    expected_counts = {}
+    if method == "ordbok":
+        for item in args[0]:
+            expected_counts[item] = expected_counts.get(item, 0) + 1
+
+    def profile(frame, event, arg):
+        if frame.f_code.co_filename == PROGRAM_FILE and event == "c_call":
+            if arg is builtins.sum or arg is builtins.len:
+                calls.add(arg)
+        if event == "call" and frame.f_globals.get("__name__") == "statistics":
+            calls.add("statistics")
+
+    def trace(frame, event, arg):
+        nonlocal found_counts
+        if previous_trace is not None:
+            previous_trace(frame, event, arg)
+        if frame.f_code.co_filename != PROGRAM_FILE:
+            return None
+        if event in ("line", "return"):
+            found_counts |= any(
+                isinstance(value, dict) and value == expected_counts
+                for value in frame.f_locals.values()
+            )
+        return trace
+
+    try:
+        sys.setprofile(profile)
+        if method == "ordbok":
+            sys.settrace(trace)
+        _kall(fn, args)
+    finally:
+        sys.setprofile(previous_profile)
+        if method == "ordbok":
+            sys.settrace(previous_trace)
+    if method == "sum_og_len":
+        ok = builtins.sum in calls and builtins.len in calls
+        message = "Bruk både sum og len medan funksjonen køyrer."
+    else:
+        ok = found_counts
+        message = "Vis oppteljinga i ei ordbok med tala som nøklar."
+    if "statistics" in calls:
+        ok = False
+        message = "Gjer utrekninga i funksjonen utan å kalle statistics."
+    return {"ok": ok, "metode": True, "melding": message}
+
+
+def _figure_test(program, test):
+    from matplotlib import pyplot as plt
+
+    shown = []
+    visited = plt.show
+
+    def show(*args, **kwargs):
+        for number in plt.get_fignums():
+            for axes in plt.figure(number).axes:
+                if not axes.get_visible():
+                    continue
+                bars = sorted(
+                    (bar.get_x() + bar.get_width() / 2, bar.get_height())
+                    for bar in axes.patches if bar.get_visible() and bar.get_width() > 0
+                    and math.isclose(bar.get_y(), 0, abs_tol=1e-9)
+                )
+                lines = [list(zip(line.get_xdata(), line.get_ydata())) for line in axes.lines
+                         if line.get_visible() and line.get_alpha() != 0
+                         and line.get_linestyle() not in ("None", " ", "")]
+                shown.append((axes.get_xlim(), axes.get_ylim(), bars, lines))
+        plt.close("all")
+
+    plt.close("all")
+    plt.show = show
+    try:
+        _ferskt_program(program, test)
+    finally:
+        plt.show = visited
+        plt.close("all")
+
+    expected = test["vent"]
+    for xlim, ylim, bars, lines in shown:
+        if "ylim" in test and not _point_close(ylim, test["ylim"]):
+            continue
+        if not all(min(xlim) <= x <= max(xlim) and min(ylim) <= y <= max(ylim)
+                   for x, y in expected):
+            continue
+        if test["form"] == "soyler" and _points_close(bars, expected):
+            return {"ok": True}
+        if test["form"] == "linje" and any(
+            _points_close(points, expected) or _points_close(points[::-1], expected)
+            for points in lines
+        ):
+            return {"ok": True}
+
+    message = "Programmet må vise ein figur." if not shown else (
+        "Sjekk punkta eller søylehøgdene og kontroller at aksane viser alle verdiane."
+    )
+    if "ylim" in test:
+        message += f" Y-aksen skal gå frå {test['ylim'][0]} til {test['ylim'][1]}."
+    return {"ok": False, "melding": message}
+
+
+def _turtle_test(program, test):
+    import turtle
+
+    events = []
+    previous = (turtle._teikn, turtle._BUFFER, turtle._standard)
+    turtle._teikn = events.extend
+    turtle._BUFFER = []
+    turtle._standard = None
+    try:
+        _ferskt_program(program, test)
+        turtle.tøm()
+    finally:
+        turtle._teikn, turtle._BUFFER, turtle._standard = previous
+
+    lines = []
+    for event in events:
+        if event["k"] == "tøm":
+            lines.clear()
+        if event["k"] == "linje":
+            start = (event["x1"], event["y1"])
+            end = (event["x2"], event["y2"])
+            if not _point_close(start, end):
+                lines.append((*start, *end))
+    if _points_close(lines, test["vent"]):
+        return {"ok": True}
+    return {"ok": False, "melding": "Sjekk startpunkt og sluttpunkt på streken, og kva tid pennen er nede."}
+
+
+def _ein_test(src, program, test):
+    typ = test.get("type")
+    if typ == "figur":
+        return _figure_test(program, test)
+    if typ == "turtle":
+        return _turtle_test(program, test)
+    modul, utskrift, answer_count = _ferskt_program(program, test)
+    if typ == "metode":
+        return _method_test(modul, test)
+
     if typ == "inneheld":
         if test["vent"] in src:
             return {"ok": True}
         return {"ok": False,
                 "melding": test.get("grunn", f"Koden må innehalde «{test['vent']}»")}
-
-    modul, utskrift = _ferskt_program(src, test.get("stdin"))
 
     if typ == "koyrer":
         # Ingen fasit — vi sjekkar berre at koden går gjennom utan å kaste.
@@ -95,6 +301,8 @@ def _ein_test(src, test):
     if typ == "utskrift":
         fekk = _normaliser(utskrift)
         vente = _normaliser(test["vent"])
+        if test.get("berre_utskrift") and answer_count != len(test.get("stdin", [])):
+            return {"ok": False, "melding": "Programmet må lese inn alle svara i prøva."}
         if fekk == vente:
             return {"ok": True}
         return {"ok": False, "melding": "Utskrifta stemmer ikkje.",
@@ -110,7 +318,7 @@ def _ein_test(src, test):
         if feil:
             return {"ok": False, "melding": feil}
         fekk = _kall(fn, test.get("args", []))
-        if fekk == test["vent"]:
+        if _same_answer(fekk, test["vent"]):
             return {"ok": True}
         kall = f"{test['fn']}({', '.join(repr(a) for a in test.get('args', []))})"
         return {"ok": False, "melding": f"{kall} gav feil svar.",
@@ -132,11 +340,10 @@ def _ein_test(src, test):
             if namn not in modul.__dict__:
                 return {"ok": False, "melding": f"Fann ingen variabel som heiter {namn}."}
             fekk = modul.__dict__[namn]
-        try:
-            avvik = abs(float(fekk) - float(test["vent"]))
-        except (TypeError, ValueError):
-            return {"ok": False, "melding": "Svaret er ikkje eit tal.",
+        if type(fekk) not in (int, float):
+            return {"ok": False, "melding": "Svaret må vere eit tal.",
                     "fekk": repr(fekk), "vente": repr(test["vent"])}
+        avvik = abs(fekk - test["vent"])
         if avvik <= slingring:
             return {"ok": True}
         return {"ok": False,
@@ -151,15 +358,20 @@ def koyr_testar(src, testar_json):
     testar = json.loads(testar_json)
     resultat = []
 
+    try:
+        program = compile(src, PROGRAM_FILE, "exec")
+    except SyntaxError as exc:
+        return json.dumps([{
+            "ok": False, "type": type(exc).__name__,
+            "melding": f"Koden har ein syntaksfeil på linje {exc.lineno}: {exc.msg}",
+            "linje": exc.lineno, "stopp": True,
+        }])
+
     for test in testar:
         try:
-            resultat.append(_ein_test(src, test))
-        except SyntaxError as exc:
-            resultat.append({
-                "ok": False, "type": type(exc).__name__,
-                "melding": f"Koden har ein syntaksfeil på linje {exc.lineno}: {exc.msg}",
-                "stopp": True,
-            })
+            with _controlled_draws(test.get("trekk")):
+                answer = _ein_test(src, program, test)
+            resultat.append(answer)
         except BaseException as exc:  # noqa: BLE001 — elevkode kan kaste kva som helst
             eigne = [r for r in traceback.extract_tb(exc.__traceback__)
                      if r.filename == PROGRAM_FILE]

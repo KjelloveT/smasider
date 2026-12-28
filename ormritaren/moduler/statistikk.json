@@ -216,7 +216,7 @@
         {
           "id": "snitt-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `snitt` som tek imot ei liste med tal og returnerer gjennomsnittet. Bruk `sum` og `len` — ikkje `statistics`.",
+          "tekst": "Lag ein funksjon `snitt` som tek imot ei liste med tal og returnerer gjennomsnittet. Bruk `sum` og `len` — ikkje `statistics`. Lista har minst eitt tal. Utrekninga og metoden blir vurderte kvar for seg.",
           "startkode": "def snitt(tal):\n    # skriv koden her\n",
           "hint": [
             "`return sum(tal) / len(tal)`"
@@ -254,6 +254,18 @@
                 ]
               ],
               "vent": 7
+            },
+            {
+              "type": "metode",
+              "metode": "sum_og_len",
+              "fn": "snitt",
+              "args": [
+                [
+                  6,
+                  11,
+                  16
+                ]
+              ]
             }
           ],
           "loeysing": "def snitt(tal):\n    return sum(tal) / len(tal)"
@@ -377,7 +389,7 @@
         {
           "id": "type-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `finn_typetal` som tek imot ei liste og returnerer verdien som går att **flest gonger**. Bruk ei ordbok til å telje opp fyrst.",
+          "tekst": "Lag ein funksjon `finn_typetal` som tek imot ei liste og returnerer verdien som går att **flest gonger**. Bruk ei ordbok til å telje opp fyrst. Lista er ikkje tom. Ved lik frekvens, returner den verdien som står fyrst av dei som deler fyrsteplassen.",
           "startkode": "def finn_typetal(liste):\n    tel = {}\n    # tel opp kvar verdi her\n\n    # finn så verdien med høgast tal\n",
           "hint": [
             "Fyrst same oppteljinga som i løypa: `tel[x] = tel.get(x, 0) + 1`",
@@ -421,6 +433,34 @@
                 ]
               ],
               "vent": 5
+            },
+            {
+              "type": "kall",
+              "fn": "finn_typetal",
+              "args": [
+                [
+                  5,
+                  2,
+                  2,
+                  5
+                ]
+              ],
+              "vent": 5
+            },
+            {
+              "type": "metode",
+              "metode": "ordbok",
+              "fn": "finn_typetal",
+              "args": [
+                [
+                  5,
+                  2,
+                  5,
+                  7,
+                  2,
+                  5
+                ]
+              ]
             }
           ],
           "loeysing": "def finn_typetal(liste):\n    tel = {}\n    for x in liste:\n        tel[x] = tel.get(x, 0) + 1\n\n    beste = liste[0]\n    for verdi in tel:\n        if tel[verdi] > tel[beste]:\n            beste = verdi\n    return beste"
@@ -726,9 +766,22 @@
           ],
           "testar": [
             {
-              "type": "inneheld",
-              "vent": "plt.show()",
-              "grunn": "Figuren blir ikkje vist utan plt.show()"
+              "type": "figur",
+              "form": "soyler",
+              "vent": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
             }
           ],
           "loeysing": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [4, 7, 2])\nplt.title(\"Eit diagram\")\nplt.show()"
@@ -742,7 +795,7 @@
       "kompetansemaal": [
         "9. trinn: samanlikne og argumentere for korleis framstillingar av tal og data kan brukast for å fremje ulike synspunkt",
         "9. trinn: tolke og kritisk vurdere statistiske framstillingar frå media og lokalsamfunnet",
-        "10. trinn: lese og forklare tekstbasert programkode i Python"
+        "Lokalt læringsmål: lese og forklare tekstbasert programkode i Python"
       ],
       "tekst": [
         {
@@ -852,7 +905,7 @@
         {
           "id": "bilete-3",
           "type": "rett",
-          "tekst": "Figuren skal vise tala ærleg, med y-aksen frå null. No er han kutta slik at små skilnader ser store ut. Rett det.",
+          "tekst": "Figuren skal vise tala ærleg, med y-aksen frå null. No er han kutta slik at små skilnader ser store ut. Rett det. Vis y-aksen frå 0 til 100.",
           "startkode": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [80, 81, 83])\nplt.ylim(79, 84)\nplt.show()",
           "hint": [
             "Kvar startar y-aksen no?",
@@ -860,14 +913,26 @@
           ],
           "testar": [
             {
-              "type": "inneheld",
-              "vent": "plt.ylim(0",
-              "grunn": "Y-aksen skal starte på null"
-            },
-            {
-              "type": "inneheld",
-              "vent": "plt.show()",
-              "grunn": "Figuren må visast"
+              "type": "figur",
+              "form": "soyler",
+              "vent": [
+                [
+                  1,
+                  80
+                ],
+                [
+                  2,
+                  81
+                ],
+                [
+                  3,
+                  83
+                ]
+              ],
+              "ylim": [
+                0,
+                100
+              ]
             }
           ],
           "loeysing": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [80, 81, 83])\nplt.ylim(0, 100)\nplt.show()"
@@ -881,7 +946,7 @@
       "kompetansemaal": [
         "9. trinn: tolke og kritisk vurdere statistiske framstillingar frå media og lokalsamfunnet",
         "9. trinn: samanlikne og argumentere for korleis framstillingar av tal og data kan brukast for å fremje ulike synspunkt",
-        "10. trinn: lese og forklare tekstbasert programkode i Python"
+        "Lokalt læringsmål: lese og forklare tekstbasert programkode i Python"
       ],
       "tekst": [
         {
@@ -929,7 +994,7 @@
           },
           {
             "tekst": "Og reknar det om til prosent.",
-            "kode": "minutt = [15, 20, 25, 30, 45, 62, 70, 90]\nover = 0\nfor m in minutt:\n    if m > 60:\n        over = over + 1\n\ndel = over / len(minutt) * 100\nprint(round(del, 1), \"prosent brukar meir enn ein time\")",
+            "kode": "minutt = [15, 20, 25, 30, 45, 62, 70, 90]\nover = 0\nfor m in minutt:\n    if m > 60:\n        over = over + 1\n\nprosentdel = over / len(minutt) * 100\nprint(round(prosentdel, 1), \"prosent brukar meir enn ein time\")",
             "proev": "Er påstanden sann? Kva ville skjedd om utvalet berre var dei tre siste elevane?"
           }
         ]

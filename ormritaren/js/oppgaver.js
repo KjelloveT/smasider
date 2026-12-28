@@ -116,7 +116,9 @@ const OrmOppgaver = (function () {
         svarboks.hidden = false;
 
         const feila = resultat.filter(r => !r.ok);
-        const rett = feila.length === 0;
+        const rett = resultat.length > 0 && feila.length === 0;
+        const methods = resultat.filter(r => r.metode);
+        const answers = resultat.filter(r => !r.metode);
 
         boks.classList.toggle('orm-oppgave-rett', rett);
         svarboks.className = 'orm-svar ' + (rett ? 'orm-svar-rett' : 'orm-svar-feil');
@@ -124,10 +126,15 @@ const OrmOppgaver = (function () {
         const tittel = document.createElement('p');
         tittel.className = 'orm-svartittel';
         tittel.textContent = rett
-            ? 'Rett! Alle testane gjekk gjennom.'
+            ? 'Svaret stemde i alle prøvene.'
             : (feila.length === 1 ? 'Ikkje heilt enno:' : `${feila.length} ting stemmer ikkje:`);
         svarboks.appendChild(tittel);
 
+        if (methods.length && answers.length && answers.every(r => r.ok) && !rett) {
+            const answerStatus = document.createElement('p');
+            answerStatus.textContent = 'Resultatet stemde. Prøv no metoden frå oppgåva.';
+            svarboks.appendChild(answerStatus);
+        }
         if (rett) {
             vert.loest(oppgave.id);
             hjelp?.avslør();
@@ -210,6 +217,7 @@ const OrmOppgaver = (function () {
         svarKnapp.type = 'button';
         svarKnapp.className = 'vp-button btn orm-btn-sjekk';
         svarKnapp.textContent = 'Svar';
+        gruppe.addEventListener('change', () => { svarKnapp.disabled = false; });
         knappar.appendChild(svarKnapp);
         kropp.appendChild(knappar);
 
@@ -218,6 +226,7 @@ const OrmOppgaver = (function () {
         svarboks.hidden = true;
         kropp.appendChild(svarboks);
 
+        svarboks.setAttribute('role', 'status');
         svarKnapp.addEventListener('click', () => {
             const valt = gruppe.querySelector('input:checked');
             if (!valt) {
@@ -237,7 +246,16 @@ const OrmOppgaver = (function () {
             tittel.textContent = rett ? 'Rett!' : 'Ikkje heilt.';
             svarboks.appendChild(tittel);
 
-            if (oppgave.forklaring) {
+            const lastAnswer = document.createElement('p');
+            lastAnswer.textContent = 'Sist svart: ' + oppgave.alternativ[Number(valt.value)];
+            svarboks.appendChild(lastAnswer);
+
+            if (!rett) {
+                const retry = document.createElement('p');
+                retry.textContent = 'Følg koden éi linje om gongen. Endre gjerne valet før du prøver igjen.';
+                svarboks.appendChild(retry);
+            }
+            if (rett && oppgave.forklaring) {
                 const f = document.createElement('p');
                 f.className = 'orm-svarforklaring';
                 OrmTekst.set(f, oppgave.forklaring);
@@ -249,12 +267,13 @@ const OrmOppgaver = (function () {
             const proev = document.createElement('button');
             proev.type = 'button';
             proev.className = 'vp-button btn orm-btn-liten';
-            proev.textContent = 'Køyr koden og sjå sjølv';
+            proev.textContent = 'Hent koden';
             proev.addEventListener('click', () => vert.opneKode(oppgave.kode, oppgave.id));
             svarboks.appendChild(proev);
 
             if (rett) vert.loest(oppgave.id);
-            svarKnapp.disabled = true;
+            svarKnapp.textContent = rett ? 'Svar' : 'Prøv igjen';
+            svarKnapp.disabled = rett;
         });
     }
 

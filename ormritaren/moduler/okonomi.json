@@ -47,7 +47,7 @@
       ],
       "doeme": {
         "kode": "pris = 200\nvekstfaktor = 1.20\n\nprint(\"Start:    \", pris)\nprint(\"Etter 1 år:\", round(pris * vekstfaktor, 2))\nprint(\"Etter 2 år:\", round(pris * vekstfaktor ** 2, 2))\nprint(\"Etter 3 år:\", round(pris * vekstfaktor ** 3, 2))",
-        "oppmoding": "Byt vekstfaktoren til `0.80` — altså 20 prosent ned. Kjem prisen tilbake til 200 etter ein opp og ein ned?"
+        "oppmoding": "Start med 100 kr. Gong fyrst med 1,10 og så med 0,90. Kvifor blir det 99 kr? Prøv òg ein prosentendring på null."
       },
       "loype": {
         "tittel": "Rekn ut vekstfaktoren sjølv",
@@ -313,6 +313,10 @@
         {
           "type": "avsnitt",
           "tekst": "Dette er eit godt døme på noko som er vanskeleg å rekne på papiret, men enkelt å programmere. Du treng ikkje formelen når du kan la maskina gjere kvart steg."
+        },
+        {
+          "type": "merk",
+          "tekst": "Nominell årsrente på 3 % svarar her til 0,03 / 12 per månad. Om 3 % er effektiv årsrente og det ikkje er gebyr, må månadsfaktoren opphøgd i 12 bli 1,03."
         }
       ],
       "doeme": {
@@ -346,8 +350,8 @@
         {
           "id": "maaned-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `maanader_til` som tek imot eit mål og eit månadleg innskot, og returnerer kor mange månader du må spare. Rekn **utan** rente.",
-          "startkode": "def maanader_til(maal, innskot):\n    sparing = 0\n    maanader = 0\n    # skriv lykkja her\n    return maanader\n",
+          "tekst": "Lag ein funksjon `maanader_til` som tek imot eit mål og eit månadleg innskot, og returnerer kor mange månader du må spare. Rekn **utan** rente. Returner 0 om målet alt er nådd, og None om det står att å spare og innskotet er null eller negativt.",
+          "startkode": "def maanader_til(maal, innskot):\n    if maal <= 0:\n        return 0\n    if innskot <= 0:\n        return None\n    sparing = 0\n    maanader = 0\n    # skriv lykkja her\n    return maanader\n",
           "hint": [
             "`while sparing < maal:` og så legg du til innskotet",
             "Hugs å telje månadene inni lykkja."
@@ -379,9 +383,36 @@
                 1000
               ],
               "vent": 2
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_til",
+              "args": [
+                0,
+                0
+              ],
+              "vent": 0
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_til",
+              "args": [
+                500,
+                0
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_til",
+              "args": [
+                500,
+                -20
+              ],
+              "vent": null
             }
           ],
-          "loeysing": "def maanader_til(maal, innskot):\n    sparing = 0\n    maanader = 0\n    while sparing < maal:\n        sparing = sparing + innskot\n        maanader = maanader + 1\n    return maanader"
+          "loeysing": "def maanader_til(maal, innskot):\n    if maal <= 0:\n        return 0\n    if innskot <= 0:\n        return None\n    sparing = 0\n    maanader = 0\n    while sparing < maal:\n        sparing = sparing + innskot\n        maanader = maanader + 1\n    return maanader"
         },
         {
           "id": "maaned-2",
@@ -431,19 +462,19 @@
         },
         {
           "type": "kode",
-          "kode": "gjeld = 50000\nrente = 0.005      # 0,5 prosent i månaden\nterming = 2000\n\nrente_denne = gjeld * rente\navdrag = terming - rente_denne\ngjeld = gjeld - avdrag\nprint(round(gjeld, 2))"
+          "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\n\nrente_denne = gjeld * rente\nbetaling = min(terming, gjeld + rente_denne)\navdrag = betaling - rente_denne\ngjeld = gjeld + rente_denne - betaling\nprint(round(gjeld, 2))"
         },
         {
           "type": "merk",
-          "tekst": "Er terminbeløpet **mindre** enn renta, går gjelda opp sjølv om du betalar. Det er slik folk hamnar i gjeldsfeller — og det er lett å sjå når du simulerer det."
+          "tekst": "Betaler du akkurat renta, står gjelda stille. Betaler du mindre, veks ho. Modellen bruker fast, ikkje-negativ månadsrente og krev ei betaling som er større enn renta den fyrste månaden."
         },
         {
           "type": "avsnitt",
-          "tekst": "For å sjå heile nedbetalinga køyrer vi ei lykkje til gjelda er borte, og tel kor mykje vi har betalt til saman."
+          "tekst": "Siste gongen betaler vi berre det vi skuldar etter renta. Vi rundar berre tala vi viser. Med 50 000 kr, månadsrente 0,005 og terminbeløp 2 000 kr blir det 27 betalingar, til saman 53 546,85 kr. Av dette er 3 546,85 kr renter."
         }
       ],
       "doeme": {
-        "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\nbetalt = 0\nmaanader = 0\n\nwhile gjeld > 0:\n    gjeld = gjeld + gjeld * rente\n    gjeld = gjeld - terming\n    betalt = betalt + terming\n    maanader = maanader + 1\n\nprint(\"Månader:\", maanader)\nprint(\"Betalt i alt:\", round(betalt, 2))\nprint(\"Av det var renter:\", round(betalt - 50000, 2))",
+        "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\nstartgjeld = gjeld\nbetalt = 0\nmaanader = 0\n\nif gjeld > 0 and (rente < 0 or terming <= gjeld * rente):\n    print(\"Ingen nedbetaling med desse tala.\")\nelse:\n    while gjeld > 0:\n        rente_denne = gjeld * rente\n        betaling = min(terming, gjeld + rente_denne)\n        avdrag = betaling - rente_denne\n        gjeld = gjeld + rente_denne - betaling\n        betalt += betaling\n        maanader += 1\n    print(\"Månader:\", maanader)\n    print(\"Siste betaling:\", round(betaling if maanader else 0, 2))\n    print(\"Betalt i alt:\", round(betalt, 2))\n    print(\"Av det var renter:\", round(betalt - startgjeld, 2))",
         "oppmoding": "Byt terminbeløpet til 3000. Kor mykje mindre betalar du til saman — og kvifor er skilnaden større enn du kanskje trur?"
       },
       "loype": {
@@ -456,15 +487,15 @@
           },
           {
             "tekst": "Fyrste månad: rekn ut renta, og sjå kor mykje som er att til å betale ned.",
-            "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\n\nrente_denne = gjeld * rente\navdrag = terming - rente_denne\nprint(\"Rente:\", round(rente_denne, 2), \" Avdrag:\", round(avdrag, 2))"
+            "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\n\nrente_denne = gjeld * rente\nbetaling = min(terming, gjeld + rente_denne)\navdrag = betaling - rente_denne\nprint(\"Rente:\", round(rente_denne, 2), \"Avdrag:\", round(avdrag, 2))"
           },
           {
             "tekst": "Så trekkjer vi avdraget frå gjelda.",
-            "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\n\nrente_denne = gjeld * rente\navdrag = terming - rente_denne\ngjeld = gjeld - avdrag\nprint(\"Ny gjeld:\", round(gjeld, 2))"
+            "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\n\nrente_denne = gjeld * rente\nbetaling = min(terming, gjeld + rente_denne)\navdrag = betaling - rente_denne\ngjeld = gjeld + rente_denne - betaling\nprint(\"Ny gjeld:\", round(gjeld, 2))"
           },
           {
             "tekst": "Og gjentek til gjelda er borte.",
-            "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\nmaanad = 0\n\nwhile gjeld > 0:\n    rente_denne = gjeld * rente\n    avdrag = terming - rente_denne\n    gjeld = gjeld - avdrag\n    maanad = maanad + 1\n    if maanad <= 3 or gjeld <= 0:\n        print(\"Månad\", maanad, \"— rente\", round(rente_denne, 2),\n              \"avdrag\", round(avdrag, 2), \"att\", round(max(gjeld, 0), 2))",
+            "kode": "gjeld = 50000\nrente = 0.005\nterming = 2000\nmaanad = 0\n\nprint(\"Månad | Rente | Betaling | Avdrag | Restgjeld\")\nif gjeld > 0 and (rente < 0 or terming <= gjeld * rente):\n    print(\"Ingen nedbetaling med desse tala.\")\nelse:\n    while gjeld > 0:\n        rente_denne = gjeld * rente\n        betaling = min(terming, gjeld + rente_denne)\n        avdrag = betaling - rente_denne\n        gjeld = gjeld + rente_denne - betaling\n        maanad += 1\n        print(maanad, round(rente_denne, 2), round(betaling, 2),\n              round(avdrag, 2), round(gjeld, 2), sep=\" | \")",
             "proev": "Sjå på dei tre fyrste månadene: kor mykje av dei 2000 gjekk til renter? Blir den delen større eller mindre etter kvart?"
           }
         ]
@@ -473,8 +504,8 @@
         {
           "id": "laan-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `maanader_paa_laan` som tek imot gjeld, månadsrente (som desimaltal) og terminbeløp, og returnerer kor mange månader det tek å betale ned.",
-          "startkode": "def maanader_paa_laan(gjeld, rente, terming):\n    maanader = 0\n    # skriv lykkja her\n    return maanader\n",
+          "tekst": "Lag ein funksjon `maanader_paa_laan` som tek imot gjeld, månadsrente (som desimaltal) og terminbeløp, og returnerer kor mange månader det tek å betale ned. Returner 0 om gjelda alt er betalt, og None dersom renta er negativ eller terminbeløpet er mindre enn eller lik den fyrste renta.",
+          "startkode": "def maanader_paa_laan(gjeld, rente, terming):\n    if gjeld <= 0:\n        return 0\n    if rente < 0 or terming <= gjeld * rente:\n        return None\n    maanader = 0\n    # skriv lykkja her\n    return maanader\n",
           "hint": [
             "Kvar runde: legg til renta, trekk frå terminbeløpet, tel opp.",
             "`while gjeld > 0:`"
@@ -499,9 +530,59 @@
                 500
               ],
               "vent": 2
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                0,
+                0.01,
+                0
+              ],
+              "vent": 0
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                0.01,
+                10
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                0.01,
+                8
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                0,
+                -1
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                -0.01,
+                200
+              ],
+              "vent": null
             }
           ],
-          "loeysing": "def maanader_paa_laan(gjeld, rente, terming):\n    maanader = 0\n    while gjeld > 0:\n        gjeld = gjeld + gjeld * rente\n        gjeld = gjeld - terming\n        maanader = maanader + 1\n    return maanader"
+          "loeysing": "def maanader_paa_laan(gjeld, rente, terming):\n    if gjeld <= 0:\n        return 0\n    if rente < 0 or terming <= gjeld * rente:\n        return None\n    maanader = 0\n    while gjeld > 0:\n        rente_denne = gjeld * rente\n        betaling = min(terming, gjeld + rente_denne)\n        gjeld = gjeld + rente_denne - betaling\n        maanader += 1\n    return maanader"
         },
         {
           "id": "laan-2",
@@ -520,8 +601,8 @@
         {
           "id": "laan-3",
           "type": "rett",
-          "tekst": "Programmet skal telje kor mange månader det tek å betale ned lånet, men det gløymer å leggje til renta. Difor blir svaret for lågt. Rett det.",
-          "startkode": "def maanader_paa_laan(gjeld, rente, terming):\n    maanader = 0\n    while gjeld > 0:\n        gjeld = gjeld - terming\n        maanader = maanader + 1\n    return maanader",
+          "tekst": "Programmet skal telje kor mange månader det tek å betale ned lånet, men det gløymer å leggje til renta. Difor blir svaret for lågt. Rett det. Returner 0 om gjelda alt er betalt, og None dersom renta er negativ eller terminbeløpet er mindre enn eller lik den fyrste renta.",
+          "startkode": "def maanader_paa_laan(gjeld, rente, terming):\n    if gjeld <= 0:\n        return 0\n    if rente < 0 or terming <= gjeld * rente:\n        return None\n    maanader = 0\n    while gjeld > 0:\n        gjeld = gjeld - terming\n        maanader = maanader + 1\n    return maanader",
           "hint": [
             "Kvar månad veks gjelda med renta **før** du betalar.",
             "Legg inn `gjeld = gjeld + gjeld * rente` fyrst i lykkja."
@@ -546,9 +627,59 @@
                 1000
               ],
               "vent": 23
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                0,
+                0.01,
+                0
+              ],
+              "vent": 0
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                0.01,
+                10
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                0.01,
+                8
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                0,
+                -1
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "maanader_paa_laan",
+              "args": [
+                1000,
+                -0.01,
+                200
+              ],
+              "vent": null
             }
           ],
-          "loeysing": "def maanader_paa_laan(gjeld, rente, terming):\n    maanader = 0\n    while gjeld > 0:\n        gjeld = gjeld + gjeld * rente\n        gjeld = gjeld - terming\n        maanader = maanader + 1\n    return maanader"
+          "loeysing": "def maanader_paa_laan(gjeld, rente, terming):\n    if gjeld <= 0:\n        return 0\n    if rente < 0 or terming <= gjeld * rente:\n        return None\n    maanader = 0\n    while gjeld > 0:\n        rente_denne = gjeld * rente\n        betaling = min(terming, gjeld + rente_denne)\n        gjeld = gjeld + rente_denne - betaling\n        maanader += 1\n    return maanader"
         }
       ],
       "oppsummering": "På eit lån går betalinga fyrst til renta, resten til gjelda. Er terminbeløpet lågare enn renta, veks gjelda sjølv om du betalar."
@@ -822,7 +953,7 @@
         {
           "id": "saml-3",
           "type": "rett",
-          "tekst": "Funksjonen skal finne det **billegaste** tilbodet, men han finn det dyraste. Rett samanlikninga.",
+          "tekst": "Funksjonen skal finne det **billegaste** tilbodet, men han finn det dyraste. Rett samanlikninga. Ved lik kostnad skal du returnere namnet på det fyrste av dei like tilboda.",
           "startkode": "def billegast(tilbod):\n    beste = None\n    beste_total = 0\n    for t in tilbod:\n        total = t[\"terming\"] * t[\"maanader\"] + t[\"gebyr\"]\n        if beste is None or total > beste_total:\n            beste = t[\"namn\"]\n            beste_total = total\n    return beste",
           "hint": [
             "Sjå på teiknet i samanlikninga.",
@@ -849,6 +980,48 @@
                 ]
               ],
               "vent": "A"
+            },
+            {
+              "type": "kall",
+              "fn": "billegast",
+              "args": [
+                [
+                  {
+                    "namn": "A",
+                    "terming": 399,
+                    "maanader": 24,
+                    "gebyr": 500
+                  },
+                  {
+                    "namn": "B",
+                    "terming": 299,
+                    "maanader": 36,
+                    "gebyr": -1000
+                  }
+                ]
+              ],
+              "vent": "B"
+            },
+            {
+              "type": "kall",
+              "fn": "billegast",
+              "args": [
+                [
+                  {
+                    "namn": "B",
+                    "terming": 299,
+                    "maanader": 36,
+                    "gebyr": 0
+                  },
+                  {
+                    "namn": "A",
+                    "terming": 299,
+                    "maanader": 36,
+                    "gebyr": 0
+                  }
+                ]
+              ],
+              "vent": "B"
             }
           ],
           "loeysing": "def billegast(tilbod):\n    beste = None\n    beste_total = 0\n    for t in tilbod:\n        total = t[\"terming\"] * t[\"maanader\"] + t[\"gebyr\"]\n        if beste is None or total < beste_total:\n            beste = t[\"namn\"]\n            beste_total = total\n    return beste"
@@ -862,7 +1035,7 @@
       "kompetansemaal": [
         "10. trinn: planleggje, utføre og presentere eit utforskande arbeid knytt til personleg økonomi",
         "10. trinn: hente ut og tolke relevant informasjon og reflektere over moglege konsekvensar ved kjøp og sal, renter på sparing, lån og kredittkjøp",
-        "10. trinn: lese og forklare tekstbasert programkode i Python"
+        "Lokalt læringsmål: lese og forklare tekstbasert programkode i Python"
       ],
       "tekst": [
         {
@@ -908,7 +1081,7 @@
           },
           {
             "tekst": "Og kor lenge tek det å spare til noko?",
-            "kode": "inntekter = {\"lommepengar\": 500, \"jobb\": 1200}\nutgifter = {\"mobil\": 199, \"buss\": 350}\n\natt = sum(inntekter.values()) - sum(utgifter.values())\nmaal = 12000\n\nsparing = 0\nmaanader = 0\nwhile sparing < maal:\n    sparing = sparing + att\n    maanader = maanader + 1\n\nprint(\"Du har\", att, \"att kvar månad\")\nprint(\"Du treng\", maanader, \"månader for å spare\", maal)",
+            "kode": "inntekter = {\"lommepengar\": 500, \"jobb\": 1200}\nutgifter = {\"mobil\": 199, \"buss\": 350}\n\natt = sum(inntekter.values()) - sum(utgifter.values())\nmaal = 12000\n\nif att < 0:\n    print(\"Underskot:\", -att, \"kr kvar månad\")\nelif att == 0:\n    print(\"Balanse. Det blir ingenting å spare.\")\nelse:\n    sparing = 0\n    maanader = 0\n    while sparing < maal:\n        sparing = sparing + att\n        maanader = maanader + 1\n\n    print(\"Du har\", att, \"att kvar månad\")\n    print(\"Du treng\", maanader, \"månader for å spare\", maal)",
             "proev": "Legg til ei utgift på 399 i månaden — eit avbetalingskjøp. Kor mykje lengre tid tek sparinga då?"
           }
         ]

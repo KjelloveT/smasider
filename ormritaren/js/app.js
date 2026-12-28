@@ -86,8 +86,9 @@ for i in range(1, 6):
         OrmLeksjon.init({
             opneKode: (kode) => opneKode(kode),
             opneLoypesteg: (kode, nye) => {
-                opneKode(kode);
+                if (!opneKode(kode)) return false;
                 OrmEditor.markerNyeLinjer(nye);
+                return true;
             }
         });
 
@@ -141,8 +142,9 @@ for i in range(1, 6):
         OrmLeksjon.init({
             opneKode: (kode) => opneKode(kode),
             opneLoypesteg: (kode, nye) => {
-                opneKode(kode);
+                if (!opneKode(kode)) return false;
                 OrmEditor.markerNyeLinjer(nye);
+                return true;
             }
         });
 
@@ -231,13 +233,15 @@ for i in range(1, 6):
      *  utforsking skal ikkje straffast med tap av arbeid. */
     function opneKode(kode, oppgaveId) {
         if (ulagraEndringar &&
-            !confirm('Du har endra koden. Hente inn den nye koden likevel?')) return;
+            !confirm('Du har endra koden. Hente inn den nye koden likevel?')) return false;
         OrmEditor.set(kode);
         OrmEditor.reinsk();
         ulagraEndringar = false;
         oppdaterLagreknapp();
         visFane('kode');
         if (oppgaveId) el.arbeidsflate.dataset.oppgave = oppgaveId;
+        else delete el.arbeidsflate.dataset.oppgave;
+        return true;
     }
 
     /* ---- motoren ------------------------------------------------------- */
@@ -248,9 +252,10 @@ for i in range(1, 6):
 
         OrmRunner.init({
             onFramdrift: (steg) => OrmUI.status(steg, 'ventar'),
-            onKlar: (versjon) => {
+            onKlar: (versjon, pyodideVersjon) => {
                 OrmUI.status('Klar', 'klar');
                 el.pythonVersjon.textContent = versjon ? `· Python ${versjon}` : '';
+                el.pythonVersjon.title = pyodideVersjon ? 'Pyodide ' + pyodideVersjon : '';
                 el.koyrKnapp.disabled = false;
             },
             onOppstartsfeil: (melding) => {
