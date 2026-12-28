@@ -51,7 +51,7 @@ class CollectionTest(unittest.TestCase):
         page.on('pageerror', lambda error: errors.append(error.stack))
         self.addCleanup(lambda: self.assertEqual(errors, []))
         page.goto(self.base, wait_until='domcontentloaded')
-        expect(page.locator('.daily-code')).to_have_text('#2027-001')
+        expect(page.locator('.daily-date')).to_have_attribute('datetime', '2027-01-01')
         return page
 
     def open(self, page, game, action='Start'):
@@ -60,7 +60,34 @@ class CollectionTest(unittest.TestCase):
 
     def home(self, page, count):
         page.get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
-        expect(page.locator('.daily-count')).to_have_text(f'{count} av 8 fullførte')
+        expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(count)
+        tiers = {1: ('bronse', '2 utfordringar att til sølv.'), 3: ('sølv', '2 utfordringar att til gull.'),
+                 5: ('gull', '3 utfordringar att til diamant.'), 8: ('diamant', 'Du fullførte alle åtte utfordringane.')}
+        if count not in tiers:
+            expect(page.get_by_role('dialog')).to_have_count(0)
+            return
+        name, next_step = tiers[count]
+        dialog = page.get_by_role('dialog', name=f'Gratulerer med {name}!')
+        expect(dialog).to_be_visible()
+        expect(dialog.locator('#daily-award-copy')).to_have_text(next_step)
+        expect(dialog.locator('.daily-medal-code')).to_have_text('127')
+        expect(dialog.get_by_role('button')).to_be_focused()
+        page.keyboard.press('Tab')
+        expect(dialog.get_by_role('button')).to_be_focused()
+        if count == 1:
+            self.capture(page, 'Mobil – gratulasjonen.png')
+        page.keyboard.press('Escape')
+        expect(dialog).not_to_be_visible()
+        expect(page.locator('.daily-action').first).to_be_focused()
+        if count == 1:
+            self.capture(page, 'Mobil – etter første dagsmerke.png')
+            page.reload(wait_until='domcontentloaded')
+            expect(dialog).not_to_be_visible()
+
+    def capture(self, page, name):
+        output = os.environ.get('DAILY_SCREENSHOTS')
+        if output:
+            page.screenshot(path=Path(output, name))
 
     def grid(self, page, name):
         self.open(page, name)
@@ -98,8 +125,11 @@ class CollectionTest(unittest.TestCase):
             for link in page.locator('.daily-card a').all():
                 link.focus()
                 self.assertTrue(link.evaluate('el => el.matches(":focus-visible")'))
-        page.get_by_role('link', name='Merkesamlinga mi').click()
-        expect(page.get_by_role('heading', name='Dagsmerka dine')).to_be_visible()
+            expect(page.locator('.daily-medals')).to_be_hidden()
+            expect(page.get_by_text('Ikkje starta', exact=True)).to_have_count(0)
+            expect(page.locator('progress, .daily-count, .daily-next')).to_have_count(0)
+            if width == 1280:
+                self.capture(page, 'PC – Dagens utfordringar.png')
 
     def test_cached_game_and_live_status_in_two_tabs(self):
         page = self.player()
@@ -108,7 +138,7 @@ class CollectionTest(unittest.TestCase):
         other = page.context.new_page()
         other.clock.install(time=datetime.fromisoformat('2026-12-31T23:05:00+00:00'))
         other.goto(self.base, wait_until='domcontentloaded')
-        expect(other.locator('.daily-count')).to_have_text('0 av 8 fullførte')
+        expect(other.locator('.daily-medals')).to_be_hidden()
         self.open(page, 'Talsmia')
         page.wait_for_function("caches.match(location.href.split('#')[0]).then(Boolean)")
         page.context.set_offline(True)
@@ -116,18 +146,28 @@ class CollectionTest(unittest.TestCase):
         expression = page.evaluate('DagensOppgaver.numbers(DagensSamling.today()).witnesses[0]')
         page.get_by_label('Rekneuttrykket ditt').fill(expression)
         page.get_by_role('button', name='Sjekk svaret').click()
-        expect(other.locator('.daily-count')).to_have_text('1 av 8 fullførte')
+        expect(other.locator('.daily-action[aria-label="Resultat Talsmia"]')).to_be_visible()
+        expect(other.locator('.daily-medals img')).to_have_count(1)
+        # Bring the game tab forward before returning to the collection.
+        page.bring_to_front()
+        if other.get_by_role('dialog').count():
+            other.get_by_role('button', name='Hald fram', exact=True).click()
+            page.bring_to_front()
         page.context.set_offline(False)
-        self.home(page, 1)
+        page.get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
+        expect(page.locator('.daily-action[aria-label="Resultat Talsmia"]')).to_be_visible()
         page.clock.set_fixed_time(datetime.fromisoformat('2027-01-01T23:01:00+00:00'))
-        expect(page.locator('.daily-code')).to_have_text('#2027-002')
-        expect(page.locator('.daily-count')).to_have_text('0 av 8 fullførte')
+        expect(page.locator('.daily-date')).to_have_attribute('datetime', '2027-01-02')
+        expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(0)
+        expect(page.locator('.daily-medals img')).to_have_count(1)
+        expect(page.get_by_role('dialog')).to_have_count(0)
         page.goto(self.base + 'talsmia/#dagens=2027-01-01/talsmia')
         expect(page.get_by_text('Denne lenkja gjeld ein annan dag.', exact=False)).to_be_visible()
         expect(page.get_by_label('Rekneuttrykket ditt')).to_have_count(0)
 
     def test_play_all_eight_and_advance_medal(self):
-        page = self.player(zone='America/Los_Angeles')
+        page = self.player(width=390, zone='America/Los_Angeles')
+        self.capture(page, 'Mobil – før første dagsmerke.png')
         self.open(page, 'Duldord')
         expect(page.get_by_text('Duldord nr. 151.')).to_be_visible()
         old = page.evaluate('DuldordState.wordForIndex(149)')
@@ -152,7 +192,7 @@ class CollectionTest(unittest.TestCase):
         page.wait_for_timeout(1400)
         page.keyboard.press('Escape')
         self.home(page, 1)
-        expect(page.locator('.daily-earned')).to_contain_text('Bronsemerket')
+        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Bronse'))
 
         self.open(page, 'Talsmia')
         expression = page.evaluate('DagensOppgaver.numbers(DagensSamling.today()).witnesses[0]')
@@ -167,13 +207,13 @@ class CollectionTest(unittest.TestCase):
         }''')
         page.get_by_role('button', name=answer, exact=True).click()
         self.home(page, 3)
-        expect(page.locator('.daily-earned')).to_contain_text('Sølvmerket')
+        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Sølv'))
 
         self.grid(page, 'Sudoku')
         self.home(page, 4)
         self.grid(page, 'Mathdoku')
         self.home(page, 5)
-        expect(page.locator('.daily-earned')).to_contain_text('Gullmerket')
+        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Gull'))
 
         self.open(page, 'Ordsmia')
         word = page.evaluate('DagensOppgaver.letters(DagensSamling.today()).witness')
@@ -205,10 +245,45 @@ class CollectionTest(unittest.TestCase):
                     skips.first.click()
             page.get_by_role('button', name='Sjå resultat' if step == 5 else 'Neste steg', exact=False).click()
         self.home(page, 8)
-        expect(page.locator('.daily-earned')).to_contain_text('Diamantmerket')
+        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Diamant'))
         page.get_by_role('link', name='Merkesamlinga mi').click()
         expect(page.locator('.daily-history li')).to_have_count(1)
         expect(page.locator('.daily-history')).to_contain_text('Diamant')
+
+    def test_old_progress_and_simultaneous_home_tabs(self):
+        page = self.player()
+        page.evaluate("""() => {
+          VyrdepilStorage.recordDailyChallenge('2026-12-31', 'vyrderunden', 2);
+          VyrdepilStorage.recordDailyChallenge('2027-01-01', 'vyrderunden', 2);
+          VyrdepilStorage.recordDailyChallenge('2027-01-01', 'duldord', 2);
+        }""")
+        page.reload(wait_until='domcontentloaded')
+        expect(page.locator('.daily-medals img')).to_have_count(2)
+        expect(page.get_by_role('dialog')).to_have_count(0)
+
+        second = page.context.new_page()
+        second.clock.install(time=datetime.fromisoformat('2026-12-31T23:05:00+00:00'))
+        second.goto(self.base, wait_until='domcontentloaded')
+        game = page.context.new_page()
+        game.clock.install(time=datetime.fromisoformat('2026-12-31T23:05:00+00:00'))
+        game.goto(self.base + 'talsmia/#dagens=2027-01-01/talsmia', wait_until='domcontentloaded')
+        expression = game.evaluate('DagensOppgaver.numbers(DagensSamling.today()).witnesses[0]')
+        game.get_by_label('Rekneuttrykket ditt').fill(expression)
+        game.get_by_role('button', name='Sjekk svaret').click()
+        for tab in [page, second]:
+            expect(tab.locator('.daily-medals img').first).to_have_attribute('alt', re.compile('^Sølv'))
+        game.close()
+        page.bring_to_front()
+        page.wait_for_function("""() => localStorage.getItem('VyrdepilStorage:daily-award:1:2027-01-01:3') === 'shown'""")
+        self.assertEqual(sum(tab.get_by_role('dialog', name='Gratulerer med sølv!').count()
+                             for tab in [page, second]), 1)
+        for tab in [page, second]:
+            tab.reload(wait_until='domcontentloaded')
+            expect(tab.locator('.daily-medals img')).to_have_count(2)
+            expect(tab.get_by_role('dialog')).to_have_count(0)
+        page.get_by_role('link', name='Merkesamlinga mi').click()
+        expect(page.locator('.daily-streaks')).to_contain_text('Dagleg rekkje 2 dagar')
+        expect(page.locator('.daily-history li')).to_have_count(2)
 
 
 if __name__ == '__main__':

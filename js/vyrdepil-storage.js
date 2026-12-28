@@ -12,6 +12,7 @@
 const VyrdepilStorage = (function() {
     const ROOT_KEY = 'VyrdepilStorage';
     const DAILY_PREFIX = ROOT_KEY + ':daily:1:';
+    const DAILY_AWARD_PREFIX = ROOT_KEY + ':daily-award:1:';
     const dailyMemory = new Map();
     const BRAGD_VERSION = 1;
     const ASSET_DB = 'VyrdepilAssets';
@@ -668,12 +669,40 @@ const VyrdepilStorage = (function() {
         return Array.from(entries.values());
     }
 
+    function queueDailyAward(date, threshold) {
+        const key = DAILY_AWARD_PREFIX + date + ':' + threshold;
+        try {
+            if (localStorage.getItem(key) === null) localStorage.setItem(key, 'pending');
+        } catch { /* The challenge itself has its own storage fallback. */ }
+    }
+
+    function withDailyAwardLock(announce) {
+        if (navigator.locks) return navigator.locks.request('vyrdepil-daily-award', announce);
+        // A read/write transaction serialises announcements in browsers without Web Locks.
+        return assetTransaction('readwrite', function (store) {
+            const request = store.count();
+            request.addEventListener('success', announce, { once: true });
+            return request;
+        });
+    }
+
+    function claimDailyAward(date, threshold) {
+        const key = DAILY_AWARD_PREFIX + date + ':' + threshold;
+        try {
+            if (localStorage.getItem(key) !== 'pending') return false;
+            localStorage.setItem(key, 'shown');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
     function clearAll() {
         try {
             localStorage.removeItem(ROOT_KEY);
             for (let index = localStorage.length - 1; index >= 0; index--) {
                 const key = localStorage.key(index);
-                if (key?.startsWith(DAILY_PREFIX)) localStorage.removeItem(key);
+                if (key?.startsWith(DAILY_PREFIX) || key?.startsWith(DAILY_AWARD_PREFIX)) localStorage.removeItem(key);
             }
             dailyMemory.clear();
         } catch (error) {
@@ -715,6 +744,9 @@ const VyrdepilStorage = (function() {
         importBragdData,
         recordDailyChallenge,
         getDailyChallenges,
+        queueDailyAward,
+        claimDailyAward,
+        withDailyAwardLock,
         getStatus,
         getAllData,
         getRecoveryRaw,

@@ -13,47 +13,40 @@
   padding: clamp(.6rem, 1.7vw, 1.15rem);
   margin-block: 0 1.4rem;
 }
-.daily-banner { background: var(--daily-green); border-radius: .65rem; overflow: hidden; }
-.daily-banner-line { display: flex; justify-content: space-between; gap: .5em; padding: .25rem .65rem; background: var(--daily-yellow); font-size: .77rem; font-weight: 800; text-transform: uppercase; }
-.daily-presenter { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(.45rem, 1.4vw, 1rem); align-items: center; padding: .45rem .7rem; }
-.daily-presenter > img { width: clamp(62px, 9vw, 110px); height: auto; }
-.daily-title { font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.08; }
+.daily-presenter { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(.5rem, 1.4vw, 1rem); align-items: center; margin-bottom: .65rem; }
+.daily-presenter > img { width: clamp(56px, 8vw, 96px); height: auto; }
+.daily-title { font-size: clamp(1.32rem, 3vw, 2.2rem); line-height: 1.08; }
 .daily-presenter :is(p,h1), .daily-card :is(h3,p) { margin: 0; }
-.daily-welcome { font-weight: 750; }
-.daily-date, .daily-week { font-size: .88rem; }
-.daily-week { font-weight: 650; }
-.daily-next, .daily-earned { display: flex; align-items: center; gap: .35rem; }
-.daily-next { font-size: .87rem; font-weight: 800; }
-.daily-scoreboard { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1.15fr; align-items: center; gap: .4rem .8rem; margin-block: .7rem; }
-.daily-scoreboard strong { font-size: clamp(1rem, 1.7vw, 1.4rem); display: block; }
-.daily-scoreboard p { margin: 0; }
-.daily-count { font-weight: 750; }
-.daily-scoreboard progress { width: 100%; accent-color: #85512c; height: .75rem; display: block; }
-.daily-medal { display: inline-grid; position: relative; flex: none; width: clamp(46px, 5vw, 66px); line-height: 1; }
+.daily-date, .daily-week { font-size: .86rem; }
+.daily-medals { display: flex; align-items: center; gap: .32rem; overflow-x: auto; width: fit-content; max-width: 100%; padding: .15rem .2rem; margin: 0 0 .6rem; border-radius: .4rem; }
+.daily-medals:focus-visible { outline: 2px solid #6b3f24; outline-offset: 1px; }
+.daily-medals[hidden], .daily-card-status[hidden] { display: none; }
+.daily-medal { --daily-medal-width: clamp(44px, 5vw, 62px); display: inline-grid; position: relative; flex: none; width: var(--daily-medal-width); line-height: 1; }
 .daily-medal img { display: block; width: 100%; height: auto; }
-.daily-medal-code { position: absolute; inset: 50% 0 auto; text-align: center; color: #142820; font-size: .85rem; }
+.daily-medal-code { position: absolute; inset: 62% 0 auto; transform: translateY(-50%); text-align: center; color: #142820; font-size: calc(var(--daily-medal-width) * .22); line-height: .93; }
 .daily-medal-code b { display: block; }
-.daily-medal-code b + b { margin-top: 1px; font-size: .67rem; }
-.daily-medal--muted { filter: grayscale(1); opacity: .8; }
-.daily-thresholds { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: .25rem 0 .55rem; font-size: .85rem; font-weight: 750; }
+.daily-medal-code b + b { margin-top: .08em; font-size: .75em; }
+.daily-celebration { width: min(24rem, calc(100% - 2rem)); padding: 1.25rem; text-align: center; }
+.daily-award-art .daily-medal { --daily-medal-width: 88px; }
+.daily-celebration h2 { margin: .55rem 0 .3rem; }
+.daily-celebration p { margin: 0 0 .85rem; }
+.daily-celebration button { min-height: 44px; }
 .daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .55rem; }
-.daily-card { display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; padding: 0 .35rem .35rem; background: #fffdf4; border-radius: .5rem; overflow: hidden; text-align: center; }
+.daily-card { display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; padding: 0 .35rem .35rem; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
 .daily-card--peach { --daily-card-color: var(--daily-peach); }
 .daily-card--green { --daily-card-color: var(--daily-green); }
 .daily-card--blue { --daily-card-color: var(--daily-blue); }
 .daily-card--lilac { --daily-card-color: #e6dcef; }
 .daily-card--yellow { --daily-card-color: var(--daily-yellow); }
-.daily-card-art { position: relative; display: flex; flex-direction: column-reverse; align-items: center; gap: .1rem; padding: .22rem .25rem; background: var(--daily-card-color); margin: 0 -.35rem .25rem; }
+.daily-card-art { position: relative; display: flex; flex-direction: column-reverse; align-items: center; gap: .1rem; padding: .22rem .25rem; background: color-mix(in srgb, var(--daily-card-color), #142820 5%); margin: 0 -.35rem .3rem; }
 .daily-card-art img { object-fit: contain; }
 .daily-card-plus { position: absolute; bottom: .2rem; left: calc(50% + 15px); line-height: 1; background: var(--daily-card-color); padding: 0 .13rem; }
 .daily-tag { background: #fffdf4; font-size: .67rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .35rem; }
 .daily-card h3 { font-size: clamp(.91rem, 1.25vw, 1.05rem); line-height: 1.2; }
 .daily-card-status { font-size: .76rem; padding: .2rem 0; }
-.daily-action { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .45rem; font-weight: 800; font-size: .85rem; color: #142820; background: var(--daily-card-color); border-radius: .35rem; text-decoration: none; }
+.daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .45rem; font-weight: 800; font-size: .85rem; color: #142820; background: color-mix(in srgb, var(--daily-card-color), #142820 4%); margin-top: .2rem; border-radius: .35rem; text-decoration: none; }
 .daily-action::after { content: '›' / ''; font-size: 1.1em; }
 .daily-action:focus-visible, .daily-action:hover { outline-offset: -3px; outline: 2px solid #6b3f24; text-decoration: underline; }
-.daily-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
-.daily-bottom small { font-size: .8rem; }
 .daily-return { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 .8rem; }
 .daily-return p, .daily-return h2 { flex-basis: 100%; margin: 0; }
 .daily-return [hidden], .daily-empty[hidden] { display: none; }
@@ -69,13 +62,6 @@
   .daily-card-plus { left: 42px; }
   .daily-card h3, .daily-card p { padding-inline: .15rem; }
   .daily-presenter { grid-template-columns: auto minmax(0, 1fr); padding-inline: .4rem; }
-  .daily-next:not(:empty) { grid-column: 2; }
-  .daily-next .daily-medal { width: 33px; }
-  .daily-next .daily-medal-code { font-size: .68rem; }
-  .daily-next .daily-medal-code b + b { font-size: .52rem; margin-top: 0; }
-  .daily-scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .daily-earned { order: -2; }
-  .daily-count-wrap { order: -1; }
 }
 
 .daily-game { margin-block: 1rem; }
@@ -91,9 +77,5 @@
 
 .daily-active > :not(.daily-game) { display: none; }
 
-.daily-thresholds span::before { content: ''; display: inline-block; width: .7em; height: .7em; margin-right: .22rem; border: 1px solid #142820; border-radius: 50%; background: #ba815d; }
-.daily-thresholds span:nth-child(2)::before { background: #c4d1d2; }
-.daily-thresholds span:nth-child(3)::before { background: #e6b63c; }
-.daily-thresholds span:nth-child(4)::before { background: #a2cedf; }
 
 .daily-expired > :not(.daily-return) { display: none; }

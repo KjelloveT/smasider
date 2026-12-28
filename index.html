@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="css/vyrdepil-design.css?v=1.9">
     <link rel="stylesheet" href="css/vyrdepil-home.css?v=15">
     <script src="js/vyrdepil-icons.js" defer></script>
-    <script src="js/vyrdepil-storage.js?v=3" defer></script>
+    <script src="js/vyrdepil-storage.js?v=4" defer></script>
     <script src="js/vyrdepil-bragd.js?v=5" defer></script>
     <script src="js/vyrdepil-util.js?v=1.2" defer></script>
     <script src="dagens-utfordring/js/calendar.js?v=2" defer></script>
-    <link rel="stylesheet" href="css/dagens-samling.css">
-    <script src="js/dagens-samling.js" defer></script>
-    <script src="js/dagens-samling-ui.js" defer></script>
+    <link rel="stylesheet" href="css/dagens-samling.css?v=2">
+    <script src="js/dagens-samling.js?v=2" defer></script>
+    <script src="js/dagens-samling-ui.js?v=2" defer></script>
     <script src="js/vyrdepil-design.js?v=1.1" defer></script>
     <script src="js/home-background.js?v=2" defer></script>
     <script src="js/home.js?v=5" defer></script>
@@ -28,35 +28,23 @@
     <main id="main" class="vp-shell vp-home-main">
 
         <section id="dagens-utfordringar" class="daily-hub" aria-labelledby="dailyTitle">
-            <header class="daily-banner">
-                <div class="daily-banner-line"><span>Vyrde presenterer</span><span class="daily-code"></span></div>
-                <div class="daily-presenter">
-                    <img src="_resources/dagens-utfordringar/Vyrde-programleiar.webp" width="512" height="504" alt="">
-                    <div>
-                        <h1 id="dailyTitle" class="daily-title">Dagens utfordringar</h1>
-                        <p class="daily-welcome">Velkomen! Klar for dagens runde?</p>
-                        <time class="daily-date"></time>
-                        <p class="daily-week">Vanskegrada aukar gjennom veka.</p>
-                    </div>
-                    <div class="daily-next" aria-label="Neste dagsmerke"></div>
+            <header class="daily-presenter">
+                <img src="_resources/dagens-utfordringar/Vyrde-programleiar.webp" width="512" height="504" alt="">
+                <div>
+                    <h1 id="dailyTitle" class="daily-title">Dagens utfordringar</h1>
+                    <time class="daily-date"></time>
+                    <p class="daily-week">Vanskegrada aukar gjennom veka.</p>
                 </div>
             </header>
-            <div class="daily-scoreboard">
-                <div class="daily-earned"></div>
-                <p><strong class="daily-streak">0</strong> dagar på rad</p>
-                <p><strong class="daily-school">0</strong> dagar i skulevekerekkja</p>
-                <div class="daily-count-wrap">
-                    <p class="daily-count" role="status">0 av 8 fullførte</p>
-                    <progress aria-label="Fullførte utfordringar" max="8" value="0"></progress>
-                </div>
-            </div>
-            <p class="daily-thresholds"><span>1 Bronse</span><span>3 Sølv</span><span>5 Gull</span><span>8 Diamant</span></p>
+            <a class="daily-medals" href="merke.html#dagsmerke" aria-label="Merkesamlinga mi" hidden></a>
             <ul class="daily-cards" aria-label="Dagens åtte spel"></ul>
             <noscript>Slå på JavaScript for å spele dagens utfordringar.</noscript>
-            <div class="daily-bottom">
-                <small>Ny dag kl. 00.00 norsk tid · Framgang lagra i denne nettlesaren</small>
-                <a href="merke.html#dagsmerke" class="vp-button vp-button--tool">Merkesamlinga mi</a>
-            </div>
+            <dialog class="vp-dialog daily-celebration" aria-labelledby="daily-award-title" aria-describedby="daily-award-copy">
+                <div class="daily-award-art"></div>
+                <h2 id="daily-award-title" class="vp-heading"></h2>
+                <p id="daily-award-copy"></p>
+                <button type="button" class="vp-button vp-button--primary" autofocus>Hald fram</button>
+            </dialog>
         </section>
 
         <section class="vp-home-hero-layout" aria-labelledby="homeTitle">

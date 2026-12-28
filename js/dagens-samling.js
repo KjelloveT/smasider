@@ -51,9 +51,22 @@
     return { date: match[1], id: match[2], current: match[1] === today() };
   }
 
+  function countCompleted(day = {}) {
+    return Object.values(day).filter(entry => entry.status >= rank.complete).length;
+  }
+
   function store(id, date, status, result) {
     if (!ids.has(id) || !Object.hasOwn(rank, status) || date < start || date !== today()) return;
-    return VyrdepilStorage.recordDailyChallenge(date, id, rank[status], result);
+    if (status === 'started') return VyrdepilStorage.recordDailyChallenge(date, id, rank[status], result);
+    const before = records()[date];
+    const stored = VyrdepilStorage.recordDailyChallenge(date, id, rank[status], result);
+    if (!stored || before?.[id]?.status >= rank.complete) return stored;
+    const previous = countCompleted(before);
+    const earned = countCompleted(records()[date]);
+    for (const [threshold] of tiers) {
+      if (previous < threshold && earned >= threshold) VyrdepilStorage.queueDailyAward(date, threshold);
+    }
+    return stored;
   }
 
   function records() {
@@ -127,5 +140,5 @@
     return nav;
   }
 
-  global.DagensSamling = { games, tiers, rank, today, valid, info, tier, href, route, store, records, streaks, navigation, start };
+  global.DagensSamling = { games, tiers, rank, today, valid, info, tier, href, route, store, records, countCompleted, streaks, navigation, start };
 })(globalThis);

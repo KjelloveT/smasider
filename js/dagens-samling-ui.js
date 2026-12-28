@@ -12,11 +12,11 @@
     return node;
   }
 
-  function badge(date, metal, muted = false) {
+  function badge(date, metal) {
     const info = daily.info(date);
-    const badge = make('span', 'daily-medal' + (muted ? ' daily-medal--muted' : ''));
+    const badge = make('span', 'daily-medal');
     const img = make('img');
-    img.alt = '';
+    img.alt = metal[1] + ' · ' + DagensCalendar.label(date);
     img.width = 74;
     img.height = 95;
     img.src = resource + 'Dagsmerke-' + metal[2] + '.webp';
@@ -28,7 +28,7 @@
   }
 
   function resultText(id, entry) {
-    if (!entry) return 'Ikkje starta';
+    if (!entry) return '';
     if (entry.status === 1) return 'Pågår';
     const label = entry.status === 3 ? 'Løyst' : 'Fullført';
     if (id === 'duldord' && entry.status === 2) return 'Fullført · 6 forsøk';
@@ -60,55 +60,93 @@
     cards.set(id, { status, action });
   }
 
-  const countOf = day => Object.values(day).filter(entry => entry.status > 1).length;
+  const medals = hub?.querySelector('.daily-medals');
+  const dialog = hub?.querySelector('.daily-celebration');
+  let medalRowKey;
+  let awardDate;
+  let checkingAward = false;
+  const focusedOutsideDialog = () => document.activeElement !== document.body && hub.contains(document.activeElement);
+
+  if (dialog) {
+    const close = dialog.querySelector('button');
+    close.addEventListener('click', () => Vy.closeModal(dialog));
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      event.preventDefault();
+      close.focus();
+    });
+    dialog.addEventListener('close', () => {
+      if (!focusedOutsideDialog()) hub.querySelector('.daily-action').focus({ preventScroll: true });
+    });
+  }
+
+  async function congratulate(date, count) {
+    const earned = daily.tier(count);
+    if (!earned || checkingAward || document.hidden || Vy.anyModalOpen()) return;
+    checkingAward = true;
+    function show() {
+      if (document.hidden || Vy.anyModalOpen() || date !== daily.today()) return;
+      const currentCount = daily.countCompleted(daily.records()[date]);
+      const tier = daily.tier(currentCount);
+      if (!tier || !VyrdepilStorage.claimDailyAward(date, tier[0])) return;
+      const next = daily.tiers.find(([minimum]) => minimum > currentCount);
+      const steps = next && next[0] - currentCount;
+      const title = next ? 'Gratulerer med ' + tier[1].toLowerCase() + '!' : 'Gratulerer med diamant!';
+      const message = next ? steps + (steps === 1 ? ' utfordring' : ' utfordringar') + ' att til ' + next[1].toLowerCase() + '.'
+        : 'Du fullførte alle åtte utfordringane.';
+      awardDate = date;
+      dialog.querySelector('.daily-award-art').replaceChildren(badge(date, tier));
+      dialog.querySelector('#daily-award-title').textContent = title;
+      dialog.querySelector('#daily-award-copy').textContent = message;
+      Vy.openModal(dialog);
+    }
+    try {
+      await VyrdepilStorage.withDailyAwardLock(show);
+    } catch {
+      // A blocked lock leaves the saved medal visible in the collection.
+    } finally {
+      checkingAward = false;
+    }
+  }
+
   function render() {
     const date = daily.today();
-    const info = daily.info(date);
     const records = daily.records();
-    const days = Object.keys(records).filter(key => countOf(records[key]));
-    const streak = daily.streaks(days, date);
-    const school = daily.streaks(days, date, true);
+    const days = Object.keys(records).filter(key => daily.countCompleted(records[key])).sort().reverse();
     if (hub) {
-      const progress = records[date] || {};
-      const count = countOf(progress);
-      const earned = daily.tier(count);
-      const next = daily.tiers.find(([min]) => min > count);
+      if (dialog.open && awardDate !== date) Vy.closeModal(dialog);
+      const progress = records[date];
+      const count = daily.countCompleted(progress);
       const dateLabel = hub.querySelector('.daily-date');
       dateLabel.dateTime = date;
       dateLabel.textContent = DagensCalendar.label(date);
-      hub.querySelector('.daily-code').textContent = '#' + info.id;
-      hub.querySelector('.daily-welcome').textContent = count === 8 ? 'Du fullførte alle åtte. Strålande jobba!'
-        : count ? 'Godt jobba! Vel den neste utfordringa når du er klar.' : 'Velkomen! Klar for dagens runde?';
-      const target = hub.querySelector('.daily-next');
-      target.replaceChildren();
-      if (next) {
-        const left = next[0] - count;
-        target.append(badge(date, next, true), make('span', '', next[1] + ' · ' + left + (left === 1 ? ' att' : ' att')));
+      const key = days.map(day => day + ':' + daily.tier(daily.countCompleted(records[day]))[0]).join('|');
+      if (medalRowKey !== key) {
+        medals.replaceChildren(...days.map(day => badge(day, daily.tier(daily.countCompleted(records[day])))));
+        medals.hidden = !days.length;
+        medalRowKey = key;
       }
-      const medal = hub.querySelector('.daily-earned');
-      medal.replaceChildren();
-      if (earned) medal.append(badge(date, earned));
-      medal.append(make('strong', '', earned ? earned[1] + 'merket' : 'Første mål er bronse'));
-      hub.querySelector('.daily-streak').textContent = streak.current;
-      hub.querySelector('.daily-school').textContent = school.current;
-      hub.querySelector('.daily-count').textContent = count + ' av 8 fullførte';
-      hub.querySelector('progress').value = count;
       for (const [id, name, path] of daily.games) {
         const { status, action } = cards.get(id);
-        const entry = progress[id];
+        const entry = progress?.[id];
         status.textContent = resultText(id, entry);
+        status.hidden = !entry;
         const label = entry?.status > 1 ? 'Resultat' : entry ? 'Hald fram' : 'Start';
         action.href = daily.href(id, path, date);
         action.textContent = label;
         action.setAttribute('aria-label', label + ' ' + name);
       }
+      congratulate(date, count);
     }
     if (history) {
+      const streak = daily.streaks(days, date);
+      const school = daily.streaks(days, date, true);
+      history.querySelector('.daily-streaks').textContent = 'Dagleg rekkje ' + streak.current + ' dagar · Skulevekerekkje ' + school.current + ' dagar';
       const list = history.querySelector('.daily-history');
       list.replaceChildren();
       history.querySelector('.daily-longest').textContent = 'Lengste daglege rekkje ' + streak.longest + ' dagar · Lengste skulevekerekkje ' + school.longest + ' dagar';
-      for (const key of days.sort().reverse()) {
-        const count = countOf(records[key]), metal = daily.tier(count);
+      for (const key of days) {
+        const count = daily.countCompleted(records[key]), metal = daily.tier(count);
         const item = make('li');
         item.append(badge(key, metal), make('strong', '', metal[1]), make('span', '', DagensCalendar.label(key)), make('span', '', count + ' av 8 fullførte'));
         list.append(item);
@@ -130,4 +168,6 @@
   window.addEventListener('storage', render);
   window.addEventListener('pageshow', render);
   window.addEventListener('focus', render);
+  document.addEventListener('visibilitychange', render);
+  document.addEventListener('close', event => { if (event.target !== dialog) render(); }, true);
 })();
