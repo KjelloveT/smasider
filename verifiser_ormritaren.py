@@ -30,7 +30,7 @@ import io
 import json
 import contextlib
 import importlib.util
-from itertools import product
+from itertools import permutations, product
 import sys
 import types
 from pathlib import Path
@@ -65,7 +65,8 @@ class Rapport:
     def __init__(self):
         self.feil = []
         self.tal = dict.fromkeys(("loeysing", "startkode", "les", "loype", "doeme",
-                                 "steg", "alternativ", "variant", "avvist", "oving", "kodeoving", "alternativ_kode", "motdoeme", "astra", "bruk", "bru"), 0)
+                                 "steg", "alternativ", "variant", "avvist", "oving", "kodeoving", "alternativ_kode", "motdoeme", "astra", "bruk", "bru",
+                                 "terningrekkjer", "terningvariantar"), 0)
 
     def klag(self, modul, leksjon, oppgave, kva, detalj=""):
         self.feil.append((modul, leksjon, oppgave, kva, detalj))
@@ -170,6 +171,27 @@ def probability_regressions(task):
         yield "femmarar tel òg", result, False
 
 
+def dice_order_regressions(task):
+    """Kvar rekkjefølgje og representative alternativ for seks terningflater."""
+    if not any(test.get("terning") for test in task.get("testar", [])):
+        return
+    reference = task["loeysing"]
+    call = "random.randint(1, 6)"
+    assert call in reference, task["id"]
+    for faces in permutations(range(1, 7)):
+        yield "rekkje " + str(faces), reference.replace(call, f"random.choice({list(faces)})"), True
+    for label, expression, expected in (
+        ("minkande rn", "random.randrange(6, 0, -1)", True),
+        ("nullbasert rn", "random.randrange(6) + 1", True),
+        ("duplikat", "random.choice([1, 2, 3, 4, 4, 6])", False),
+        ("utanfor terningen", "random.choice([1, 2, 3, 4, 5, 7])", False),
+        ("desimaltype", "random.choice([1., 2., 3., 4., 5., 6.])", False),
+        ("boolsk flate", "random.choice([True, 2, 3, 4, 5, 6])", False),
+        ("skeiv fordeling", "random.randrange(7) % 6 + 1", False),
+    ):
+        yield label, reference.replace(call, expression), expected
+
+
 def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
     """skriv og rett: løysinga skal passere, startkoden skal feile."""
     testar_json = json.dumps(o["testar"])
@@ -235,6 +257,13 @@ def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
         cases = json.loads(køyr_med_grense(lambda: motor.koyr_testar(code, testar_json)))
         if (bool(cases) and all(item["ok"] for item in cases)) != expected:
             rapport.klag(m_id, l_id, o["id"], f"ASTRA-PRØVA {label} FEILAR", str(cases))
+
+    dice_tests = json.dumps(o["testar"] + o.get("kodeoving", []))
+    for label, code, expected in dice_order_regressions(o):
+        rapport.tel("terningrekkjer" if label.startswith("rekkje ") else "terningvariantar")
+        cases = json.loads(køyr_med_grense(lambda: motor.koyr_testar(code, dice_tests)))
+        if (bool(cases) and all(item["ok"] for item in cases)) != expected:
+            rapport.klag(m_id, l_id, o["id"], f"TERNINGPRØVA {label} FEILAR", str(cases))
 
     if "startkode" in o:
         rapport.tel("startkode")
@@ -374,6 +403,9 @@ def sjekk_bruk_og_bruer(motor, modules, rapport):
         result = json.loads(køyr_med_grense(lambda: motor.koyr_testar(task["loeysing"], tests)))
         starter = json.loads(køyr_med_grense(lambda: motor.koyr_testar(task["startkode"], tests)))
         rapport.tel("bruk")
+        hints = task.get("hint", [])
+        if len(hints) != 4 or len(set(hints)) != 4 or not all(hints):
+            rapport.klag("bruer", id_, "", "BRUKSOPPGÅVA TRENG FIRE ULIKE HINT")
         if not all(test["ok"] for test in result) or all(test["ok"] for test in starter):
             rapport.klag("bruer", id_, "", "BRUKSOPPGÅVA FEILAR", str(result))
     for name, (_, _, example, _, solution, output, *errors) in support["cards"].items():
@@ -414,6 +446,7 @@ def main():
     print(" ", t["oving"], "nye leseøvingar og", t["kodeoving"], "nye kodeøvingar")
     print(" ", t["alternativ_kode"], "alternative program og", t["motdoeme"], "negative motdøme")
     print(" ", t["astra"], "Astra-regresjonar, med alle 32 fargerekkjene for kvar av fire oppgåver")
+    print(" ", t["terningrekkjer"], "terningrekkjer og", t["terningvariantar"], "andre terningvariantar")
     print(" ", t["bruk"], "bruksoppgåver,", t["bru"], "forkunnskapsbruer")
     print()
 

@@ -245,6 +245,7 @@ self.onmessage = async (e) => {
     }
 
     if (m.type === 'test') {
+        let executing = false;
         try {
             // Testkoden blir lasta fyrst når nokon faktisk rettar ei oppgåve.
             if (!koyrTestar) {
@@ -255,12 +256,16 @@ self.onmessage = async (e) => {
             // Oppgåva kan bruke bibliotek eleven ikkje har henta enno.
             await lastFraaImportar(m.kode);
 
+            executing = true;
+            meld('testkoyring', { id: m.id });
             const svar = koyrTestar(m.kode, JSON.stringify(m.testar));
             meld('testsvar', { id: m.id, resultat: JSON.parse(svar) });
         } catch (feil) {
             meld('testsvar', {
                 id: m.id,
-                resultat: [{ ok: false, melding: String(feil && feil.message || feil) }]
+                resultat: [{ ok: false, melding: executing
+                    ? String(feil && feil.message || feil)
+                    : 'Klarte ikkje førebu rettemotoren eller hente biblioteka. ' + String(feil && feil.message || feil) }]
             });
         }
         return;
@@ -275,6 +280,7 @@ self.onmessage = async (e) => {
             await lastFraaImportar(m.kode);
             pyodide.runPython("import sys\nsys.modules.pop('turtle', None)");
 
+            meld('koyrstart', { stegvis: true });
             const resultat = await koyrStegvis(m.kode);
 
             pyodide.runPython(
@@ -312,6 +318,7 @@ self.onmessage = async (e) => {
             // importen i elevkoden byggje han opp att.
             pyodide.runPython("import sys\nsys.modules.pop('turtle', None)");
 
+            meld('koyrstart', { stegvis: false });
             const resultat = await runUserCode(m.kode);
 
             // Dei siste strekane kan liggje att i bufferen når programmet sluttar.

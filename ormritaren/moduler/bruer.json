@@ -11,9 +11,9 @@
     ],
     "type": [
       "Frå tekst til tal",
-      "input gjev ein str. int gjer om tekst med eit heiltal, float les desimaltal med punktum, og str gjer eit tal om til tekst. type(3) gjev sjølve typen int. Skriv type(3).__name__ for å få berre typenamnet \"int\". Punktum hentar namnet frå typen.",
-      "tekst = \"3\"\nprint(type(tekst).__name__)\nprint(tekst + tekst)",
-      "Gjer om tekst med int før du doblar. Prøv deretter float(\"3.5\") og sjå kva type du får.",
+      "input gjev ein str. int gjer om tekst med eit heiltal, float les desimaltal med punktum, og str gjer eit tal om til tekst. type(3) gjev sjølve typen int. Skriv type(3).__name__ for å få berre typenamnet \"int\". Punktum hentar namnet frå typen. Har teksten komma, kan du bruke tekst.replace(\",\", \".\") for å få ein ny tekst med punktum før float les talet.",
+      "tekst = \"3\"\nprint(type(tekst).__name__)\nprint(tekst + tekst)\ndesimaltekst = \"2,5\".replace(\",\", \".\")\nprint(float(desimaltekst))",
+      "Gjer om tekst med int før du doblar. Prøv deretter float(\"3.5\") og sjå kva type du får. Prøv òg å byte 2,5 med 0,75 i replace-dømet.",
       "tekst = \"3\"\ntal = int(tekst)\nprint(tal + tal)\nprint(type(float(\"3.5\")).__name__)",
       "6\nfloat"
     ],
@@ -193,7 +193,8 @@
       "loekker": [
         "funksjon",
         "liste",
-        "oppdatering"
+        "oppdatering",
+        "append"
       ],
       "val": [
         "vilkaar",
@@ -439,7 +440,8 @@
       ],
       "loekker": [
         "funksjon",
-        "oppdatering"
+        "oppdatering",
+        "append"
       ],
       "while": [
         "oppdatering"
@@ -455,7 +457,8 @@
     },
     "sannsyn": {
       "to-terningar": [
-        "oppdatering"
+        "oppdatering",
+        "append"
       ]
     },
     "funksjonar": {
@@ -501,6 +504,12 @@
           ],
           "vent": 1200
         }
+      ],
+      "hint": [
+        "Sjå etter kva skil dei to skrivemåtane.",
+        "Byt komma med punktum i teksten før du gjer han om til tal.",
+        "\"2,75\".replace(\",\", \".\") gjev \"2.75\", og float kan lese den nye teksten.",
+        "Gjer om den nye teksten, gong med 100 og rund til næraste heile øre."
       ]
     },
     "loekker": {
@@ -543,6 +552,12 @@
             15
           ]
         }
+      ],
+      "hint": [
+        "Vi vil ha summen etter kvar runde, ikkje berre til slutt.",
+        "Hald ein teljar for summen og ei liste for dei førre summane.",
+        "Etter tala 1 og 2 skal lista vere [1, 3].",
+        "I lykkja oppdaterer du summen og bruker append på lista. Returner lista etter lykkja."
       ]
     },
     "val": {
@@ -583,6 +598,12 @@
           ],
           "vent": 0
         }
+      ],
+      "hint": [
+        "Merk dei to stadene der prisen skiftar.",
+        "Prøv nøyaktig 250 og 500 før du skriv vilkåra.",
+        "Ei grense på 500 som skal vere med, bruker >=.",
+        "Sjekk høgaste grensa fyrst, og returner éin pris i kvar grein."
       ]
     },
     "like": {
@@ -618,6 +639,12 @@
           ],
           "vent": -2
         }
+      ],
+      "hint": [
+        "Kva tyder det at uttrykka er ulike?",
+        "Følg intervallet frå venstre til høgre, med endepunkta med.",
+        "Med x = 0 og 1 er x*x lik x. Prøv x = 2.",
+        "Returner fyrste x som gjev ulike verdiar. Vent med None til etter heile lykkja."
       ]
     },
     "likningssett": {
@@ -657,6 +684,12 @@
           ],
           "vent": []
         }
+      ],
+      "hint": [
+        "Kva blir att til tikroningar når du vel kor mange femkroningar du bruker?",
+        "Prøv frå null femkroningar til alle myntane.",
+        "Med fire myntar og to femkroningar er totalsummen 5*2 + 10*2.",
+        "Legg talet på femkroningar i resultatlista berre når summen stemmer."
       ]
     },
     "modellar": {
@@ -689,6 +722,12 @@
           ],
           "vent": 0
         }
+      ],
+      "hint": [
+        "Båe modellane startar på 1.",
+        "Tenk på dobling og fast auke kvar for seg.",
+        "Etter to steg er dobling 4, medan 1 + 2 + 2 er 5.",
+        "Rekn ut potensen og den lineære modellen kvar for seg. Trekk den lineære frå den eksponentielle."
       ]
     },
     "hundre-kast": {
@@ -744,6 +783,12 @@
             0
           ]
         }
+      ],
+      "hint": [
+        "Lag tre boksar og merk kva kast som høyrer til kvar.",
+        "Start med tre nullar, og vel éi boks per kast.",
+        "1 og 2 gjev boks 0, 3 og 4 gjev boks 1. Prøv (auge - 1) // 2.",
+        "Oppdater berre den valde boksen i kvar runde. Returner dei tre teljarane."
       ]
     },
     "to-terningar": {
@@ -794,6 +839,12 @@
             1
           ]
         }
+      ],
+      "hint": [
+        "Finn største moglege sum før du lagar teljarane.",
+        "Lag plass både til indeks 0 og til største sum.",
+        "Med to sider er største sum 4, så lista treng fem plassar.",
+        "La kvar verdi frå den fyrste terningen møte alle verdiar frå den andre. Tel ved indeks a + b."
       ]
     },
     "teoretisk-mot-simulert": {
@@ -865,6 +916,12 @@
           ],
           "vent": 3
         }
+      ],
+      "hint": [
+        "Sjekk (6, 6) og (5, 6) kvar for seg.",
+        "Skriv ned to ja/nei-svar, eitt for kvar terning.",
+        "Ved (6, 6) er båe svara sanne. Ved (5, 6) er dei ulike.",
+        "Tel eit treff når (a == 6) og (b == 6) har ulike verdiar."
       ]
     },
     "datasett": {
@@ -916,6 +973,12 @@
             6
           ]
         }
+      ],
+      "hint": [
+        "Kva skal skje med ein verdi som er lik grensa?",
+        "Gå gjennom originalen utan å sortere.",
+        "Med grense 5 skal 7 og 7 frå [7, 5, 7] båe vere med.",
+        "Bruk append for kvar verdi som er strengt større enn grensa."
       ]
     },
     "gjennomsnitt": {
@@ -959,6 +1022,12 @@
           ],
           "vent": 0
         }
+      ],
+      "hint": [
+        "Før og etter har ulikt tal på målingar.",
+        "Rekn den gamle summen éin gong.",
+        "Med [2,4] og ny verdi 9 går snittet frå 3 til 5.",
+        "Legg den nye verdien til i summen og éin til nemnaren. Trekk det gamle snittet frå det nye."
       ]
     },
     "typetal": {
@@ -1005,6 +1074,12 @@
           ],
           "vent": []
         }
+      ],
+      "hint": [
+        "Vi treng plass til fleire typetal når frekvensane er like.",
+        "Tel kor ofte kvar ulik verdi kjem før du vel noko.",
+        "I [2,4,2,4] har båe teljar 2, så båe må vere med.",
+        "Finn høgaste teljar og sorter berre verdiane som har akkurat den teljaren."
       ]
     },
     "prosent": {
@@ -1046,6 +1121,12 @@
           "vent": 60,
           "slingring": 1e-08
         }
+      ],
+      "hint": [
+        "Den andre prosenten gjeld den endra prisen.",
+        "Gjer kvar prosent om til ein faktor.",
+        "25 % opp gjev 1,25. Ein nedgang på 20 % gjev 0,8.",
+        "Bruk fyrst 1 + auke/100 og så 1 - ned/100. Test faktorane på same startpris."
       ]
     },
     "laan": {
@@ -1096,6 +1177,12 @@
             100
           ]
         }
+      ],
+      "hint": [
+        "Renta kjem før betalinga.",
+        "Finn alt som er skuldig etter renta, før du bestemmer betalinga.",
+        "Ved gjeld 100 og rente 10 kan betalinga høgst vere 110.",
+        "Bruk min til å avgrense betalinga. Trekk betalinga frå gjelda etter renta."
       ]
     },
     "samanlikne": {
@@ -1155,6 +1242,12 @@
           ],
           "vent": []
         }
+      ],
+      "hint": [
+        "I ei liste kan fleire tilbod vere like billege.",
+        "Finn den lågaste totalprisen før du samlar namna.",
+        "Om A kostar 50, B 70 og C 50, skal A og C med i den rekkjefølgja.",
+        "Gå gjennom lista att. Ta med namnet kvar gong prisen er lik den lågaste. Prøv òg ei tom liste."
       ]
     },
     "tabell": {
@@ -1215,6 +1308,12 @@
             ]
           ]
         }
+      ],
+      "hint": [
+        "Skriv éi rad for null minutt for hand.",
+        "I kvar rad kjem begge prisane frå det same minuttalet.",
+        "Ved seks minutt blir prisen for A 10 + 12, for B 16 + 6.",
+        "Lag rada [t, pris_A, pris_B] for kvart t og legg henne i lista."
       ]
     },
     "teikn-graf": {
@@ -1276,6 +1375,12 @@
           ],
           "vent": []
         }
+      ],
+      "hint": [
+        "Kvart x-tal skal gje eitt punkt.",
+        "Rekn ut y før du set begge koordinatane i same liste.",
+        "Når x er 0, er y = 0**2 - 1 = -1.",
+        "Bruk append til å leggje til [x, x*x - 1] for kvart tal utan å byte rekkjefølgje."
       ]
     },
     "stigningstal": {
@@ -1328,6 +1433,12 @@
           ],
           "vent": "fell"
         }
+      ],
+      "hint": [
+        "Spør fyrst om dei to x-verdiane er like.",
+        "Sjå deretter om dei to y-verdiane er like.",
+        "Frå (0,2) til (2,0) er endringa i y negativ medan endringa i x er positiv.",
+        "Etter dei loddrette og vassrette tilfella kan forteiknet til (y2-y1)/(x2-x1) skilje stig frå fell."
       ]
     }
   }

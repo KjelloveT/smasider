@@ -81,6 +81,12 @@ const OrmOppgaver = (function () {
     /* ---- skriv og rett -------------------------------------------------- */
 
     function byggKode(oppgave, kropp, boks) {
+        if ((oppgave.startkode || '').split('\n').some(line => line.trim() === 'pass')) {
+            const placeholder = document.createElement('p');
+            placeholder.className = 'orm-oppgavetekst';
+            OrmTekst.set(placeholder, 'Linje med `pass` gjer ingenting. Ho held plassen open til du skriv di eiga kode der.');
+            kropp.appendChild(placeholder);
+        }
         const knappar = document.createElement('div');
         knappar.className = 'orm-oppgaveknappar';
 
@@ -115,9 +121,11 @@ const OrmOppgaver = (function () {
 
         sjekk.addEventListener('click', async () => {
             sjekk.disabled = true;
-            sjekk.textContent = 'Sjekkar denne oppgåva …';
+            sjekk.textContent = 'Førebur retting …';
             try {
-                const resultat = await vert.sjekk(oppgave);
+                const resultat = await vert.sjekk(oppgave, fase => {
+                    sjekk.textContent = fase === 'kode' ? 'Sjekkar koden …' : 'Førebur retting og sjekkar bibliotek …';
+                });
                 visResultat(svarboks, resultat, oppgave, boks);
             } finally {
                 sjekk.disabled = false;
@@ -370,7 +378,9 @@ const OrmOppgaver = (function () {
             status.textContent = 'Prøver koden i editoren …';
             const { referanse, oppdrag, ...test } = task.kodeoving[index];
             try {
-                const results = await vert.sjekk({ ...task, testar: [test] });
+                const results = await vert.sjekk({ ...task, testar: [test] }, fase => {
+                    status.textContent = fase === 'kode' ? 'Prøver koden …' : 'Førebur prøva og sjekkar bibliotek …';
+                });
                 const outcome = results[0];
                 status.textContent = outcome?.ok
                     ? ('Programmet gav venta resultat i denne øvinga.'

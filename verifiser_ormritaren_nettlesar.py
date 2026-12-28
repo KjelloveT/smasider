@@ -14,7 +14,7 @@ from urllib.parse import urlencode
 
 from playwright.sync_api import expect, sync_playwright
 
-from verifiser_ormritaren import probability_regressions
+from verifiser_ormritaren import dice_order_regressions, probability_regressions
 
 ROOT = Path(__file__).resolve().parent
 MODULES = ROOT / "ormritaren" / "moduler"
@@ -112,6 +112,20 @@ def check_review_regressions(page, base, modules):
             (id_ + "/løysing", task["loeysing"], task["testar"], True),
             (id_ + "/startkode", task["startkode"], task["testar"], False),
         ])
+    check_review_cases(page, cases)
+    print(f"{len(cases)} Astra- og bruksvariantar gjennom faktisk Pyodide-worker.", flush=True)
+    for module in modules:
+        for lesson in module["leksjonar"]:
+            for task in lesson["oppgaver"]:
+                tests = task.get("testar", []) + task.get("kodeoving", [])
+                dice = [(label, source, tests, expected)
+                        for label, source, expected in dice_order_regressions(task)]
+                if dice:
+                    check_review_cases(page, dice)
+                    print(f'{task["id"]}: 720 terningrekkjer og {len(dice) - 720} variantar.', flush=True)
+
+
+def check_review_cases(page, cases):
     failures = page.evaluate("""async cases => {
         const failures = [];
         for (const [id, source, tests, expected] of cases) {
@@ -121,7 +135,70 @@ def check_review_regressions(page, base, modules):
         return failures;
     }""", cases)
     assert not failures, failures
-    print(f"{len(cases)} Astra- og bruksvariantar gjennom faktisk Pyodide-worker.", flush=True)
+
+
+def check_application_hints(page, base, modules):
+    support = read(MODULES / "bruer.json")["apply"]
+    checked = 0
+    for module in modules:
+        for lesson in module["leksjonar"]:
+            lesson_id = lesson["id"]
+            if lesson_id not in support:
+                continue
+            page.goto(route(base, module["id"], lesson_id).replace("kode.html#", f"kode.html?hint={lesson_id}#"))
+            card = page.locator(f'[data-task-id="bruk-{lesson_id}"]')
+            card.locator("xpath=ancestor::details[1]/summary").click()
+            button = card.locator(".orm-btn-hint")
+            expect(button).to_have_text("Eg treng eit lite hint")
+            for count in range(1, 5):
+                button.press("Enter")
+                expect(card.locator(".orm-hintliste p")).to_have_count(count)
+                expect(card.locator(".orm-hintliste pre")).to_have_count(0)
+            expect(button).to_have_text("Vis løysingsforslag")
+            button.press("Enter")
+            expect(card.locator(".orm-hintliste pre")).to_be_visible()
+            checked += 1
+    assert checked == len(support) == 18
+    print(f"{checked} hintstigar prøvde med tastaturet.", flush=True)
+
+
+def check_library_wait(page, base, modules):
+    # Fresh page and worker, so the package has to pass through the route.
+    lesson, task = next((lesson, task) for module in modules if module["id"] == "statistikk"
+                        for lesson in module["leksjonar"] for task in lesson["oppgaver"]
+                        if task["id"] == "diag-3")
+    page.goto(route(base, "statistikk", lesson["id"], task["id"]))
+    expect(page.locator("#pythonVersjon")).to_contain_text("3.14.2", timeout=40_000)
+    card = page.locator('[data-task-id="diag-3"]')
+    button = card.get_by_role("button", name="Sjekk svaret", exact=True)
+    page.evaluate("source => OrmEditor.set(source)", task["loeysing"])
+    delays = []
+
+    def hold_wheel(request):
+        if not delays:
+            delays.append(request.request.url)
+            page.wait_for_timeout(11_000)
+            expect(card.locator(".orm-btn-sjekk")).to_have_text("Førebur retting og sjekkar bibliotek …")
+        request.continue_()
+
+    page.context.route("**/*matplotlib*.whl", hold_wheel)
+    button.click()
+    try:
+        expect(card.locator(".orm-svartittel")).to_have_text("Svaret stemde i alle prøvene.", timeout=105_000)
+        assert len(delays) == 1, "Matplotlib-hjulet passerte ikkje nettlesarruta."
+    finally:
+        page.context.unroute("**/*matplotlib*.whl", hold_wheel)
+    result = page.evaluate("""async () => {
+        const phases = [];
+        const tests = await OrmRunner.test('while True: pass', [{ type: 'koyrer' }],
+                                          phase => phases.push(phase));
+        return { tests, phases };
+    }""")
+    assert result["phases"] == ["foerebuing", "kode"], result
+    assert result["tests"][0]["melding"].startswith("Koden brukte for lang tid"), result
+    expect(page.locator("#pythonVersjon")).to_contain_text("3.14.2", timeout=40_000)
+    expect(page.locator("#status")).to_have_text("Klar", timeout=40_000)
+    print("11 sekund ekstra for Matplotlib: diag-3 godkjend. Evig lykkje stoppa i kodefasen.", flush=True)
 
 
 def check_teacher_preview(page, base, modules):
@@ -264,6 +341,17 @@ def main():
             check_integration(page, base, modules)
             check_teacher_preview(page, base, modules)
             check_review_regressions(page, base, modules)
+            hint_page = browser.new_page(viewport={"width": 390, "height": 844},
+                                         reduced_motion="reduce")
+            try:
+                check_application_hints(hint_page, base, modules)
+            finally:
+                hint_page.close()
+            wait_page = browser.new_page(service_workers="block")
+            try:
+                check_library_wait(wait_page, base, modules)
+            finally:
+                wait_page.close()
             check_pilots(browser, base, args.bilete)
             print(f"Pilotane: {len(PILOTS)} inngangar ved {len(WIDTHS)} breidder.", flush=True)
             result = check_programs(page, base, modules)

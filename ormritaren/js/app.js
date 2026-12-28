@@ -89,7 +89,7 @@ for i in range(1, 6):
 
         OrmOppgaver.init({
             opneKode: (kode, oppgaveId) => opneKode(kode, oppgaveId),
-            sjekk: (oppgave) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || []),
+            sjekk: (oppgave, onFase) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || [], onFase),
             loest: (id) => {
                 if (preview) return;
                 const modul = OrmLeksjon.modul();
@@ -158,7 +158,7 @@ for i in range(1, 6):
 
         OrmOppgaver.init({
             opneKode: (kode, oppgaveId) => opneKode(kode, oppgaveId),
-            sjekk: (oppgave) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || []),
+            sjekk: (oppgave, onFase) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || [], onFase),
             loest: () => {}
         });
 
@@ -306,10 +306,11 @@ for i in range(1, 6):
                 OrmUI.tomUtskrift();
                 OrmGrafikk.tom();
                 OrmEditor.reinsk();
-                OrmUI.status('Køyrer …', 'koyrer');
+                OrmUI.status('Førebur køyring og sjekkar bibliotek …', 'ventar');
                 el.koyrKnapp.disabled = true;
                 el.stoppKnapp.disabled = false;
             },
+            onKoyrstart: () => OrmUI.status('Køyrer …', 'koyrer'),
             onUtskrift: (tekst, erFeil) => OrmUI.skriv(tekst, erFeil),
             onTeikn: (kommandoar) => OrmGrafikk.leggTil(kommandoar),
             onBilete: (base64, axes) => OrmGrafikk.visBilete(base64, axes),
@@ -330,10 +331,10 @@ for i in range(1, 6):
                     OrmUI.status('Ferdig', 'klar');
                 }
             },
-            onStoppa: () => {
+            onStoppa: (manuallyStopped) => {
                 avsluttStegmodus();
                 el.stoppKnapp.disabled = true;
-                OrmUI.skriv('\n— Du stoppa programmet. —\n', true);
+                if (manuallyStopped) OrmUI.skriv('\n— Du stoppa programmet. —\n', true);
                 OrmUI.status('Startar Python på nytt …', 'ventar');
             }
         });

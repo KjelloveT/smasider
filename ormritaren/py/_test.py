@@ -85,8 +85,34 @@ def _hent_funksjon(modul, namn):
     return fn, None
 
 
+def _die_position(frame, face):
+    """Return the position of the requested face in the actual random call.
+
+    The test controls faces, not storage order. An index range 0–5 is valid
+    for programs that add one or use the result as an index themselves.
+    """
+    if frame.f_globals is not random.__dict__:
+        raise ValueError("Bruk eit avgrensa terningkast med choice, randint eller randrange.")
+    if frame.f_code.co_name == "choice":
+        faces = tuple(frame.f_locals["seq"])
+    elif frame.f_code.co_name == "randrange":
+        start = frame.f_locals["start"]
+        stop = frame.f_locals["stop"]
+        step = frame.f_locals["step"]
+        faces = tuple(range(start) if stop is None else range(start, stop, step))
+    else:
+        raise ValueError("Trekket skal velje éi av seks like sannsynlege terningflater.")
+
+    if all(type(value) is int for value in faces):
+        if sorted(faces) == list(range(1, 7)):
+            return faces.index(face)
+        if sorted(faces) == list(range(6)):
+            return faces.index(face - 1)
+    raise ValueError("Terningen skal ha seks ulike heiltalsflater med same sjanse.")
+
+
 @contextlib.contextmanager
-def _controlled_draws(draws, red_count=None):
+def _controlled_draws(draws, red_count=None, die_faces=False):
     """Feed zero-based outcomes to the bounded draws in random's standard API."""
     if draws is None:
         yield
@@ -104,6 +130,8 @@ def _controlled_draws(draws, red_count=None):
         index += 1
         if bound != expected_bound:
             raise ValueError(f"Trekket hadde {bound} moglege utfall, venta {expected_bound}.")
+        if die_faces:
+            return _die_position(sys._getframe(1), outcome + 1)
         if red_count is not None and bound == 5:
             # choice og sample får den faktiske eska. Lågare nivå, til dømes
             # randrange og pop, blir prøvd med uttømmande posisjonskombinasjonar.
@@ -457,7 +485,7 @@ def koyr_testar(src, testar_json):
 
     for test in testar:
         try:
-            with _controlled_draws(test.get("trekk")):
+            with _controlled_draws(test.get("trekk"), die_faces=test.get("terning", False)):
                 answer = _ein_test(src, program, test)
             resultat.append(answer)
         except BaseException as exc:  # noqa: BLE001 — elevkode kan kaste kva som helst

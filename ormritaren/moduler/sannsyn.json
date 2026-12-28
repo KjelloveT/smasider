@@ -285,7 +285,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -307,7 +308,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -333,7 +335,8 @@
                   6,
                   3
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -342,7 +345,8 @@
                 0
               ],
               "vent": 0,
-              "trekk": []
+              "trekk": [],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff",
@@ -371,7 +375,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -397,7 +402,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             }
           ]
         },
@@ -467,7 +473,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -489,7 +496,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -515,7 +523,8 @@
                   6,
                   3
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -524,7 +533,8 @@
                 0
               ],
               "vent": 0,
-              "trekk": []
+              "trekk": [],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff",
@@ -553,7 +563,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -579,7 +590,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             }
           ]
         }
@@ -679,7 +691,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -701,7 +714,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -727,7 +741,8 @@
                   6,
                   3
                 ]
-              ]
+              ],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff / n",
@@ -757,7 +772,8 @@
                   0
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             },
             {
               "type": "naer",
@@ -784,7 +800,8 @@
                   0
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             }
           ]
         },
@@ -854,7 +871,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -876,7 +894,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -902,7 +921,8 @@
                   6,
                   3
                 ]
-              ]
+              ],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff / n",
@@ -932,7 +952,8 @@
                   0
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             },
             {
               "type": "naer",
@@ -959,7 +980,8 @@
                   0
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             }
           ]
         }
@@ -1060,7 +1082,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -1102,7 +1125,8 @@
                   6,
                   4
                 ]
-              ]
+              ],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef andel_sju(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) + random.randint(1, 6) == 7:\n            treff = treff + 1\n    return treff / n",
@@ -1140,7 +1164,8 @@
                   5
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             },
             {
               "type": "naer",
@@ -1175,7 +1200,8 @@
                   5
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             }
           ]
         },
@@ -1267,7 +1293,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -1323,7 +1350,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -1346,7 +1374,8 @@
                 0,
                 0
               ],
-              "trekk": []
+              "trekk": [],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef tel_summar(n):\n    tal = [0] * 13\n    for i in range(n):\n        sum_kast = random.randint(1, 6) + random.randint(1, 6)\n        tal[sum_kast] += 1\n    return tal",
@@ -1397,7 +1426,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -1445,7 +1475,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             }
           ]
         }
@@ -2386,7 +2417,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -2420,7 +2452,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -2462,7 +2495,8 @@
                   6,
                   3
                 ]
-              ]
+              ],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef minst_ein_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 or andre == 6:\n            treff = treff + 1\n    return treff / n",
@@ -2508,7 +2542,8 @@
                   5
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             },
             {
               "type": "naer",
@@ -2551,7 +2586,8 @@
                   5
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             }
           ]
         },
@@ -2637,7 +2673,8 @@
                   6,
                   5
                 ]
-              ]
+              ],
+              "terning": true
             },
             {
               "type": "kall",
@@ -2671,7 +2708,8 @@
                   6,
                   0
                 ]
-              ]
+              ],
+              "terning": true
             }
           ],
           "loeysing": "import random\n\ndef begge_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 and andre == 6:\n            treff = treff + 1\n    return treff / n",
@@ -2717,7 +2755,8 @@
                   5
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             },
             {
               "type": "naer",
@@ -2760,7 +2799,8 @@
                   5
                 ]
               ],
-              "slingring": 1e-07
+              "slingring": 1e-07,
+              "terning": true
             }
           ]
         }

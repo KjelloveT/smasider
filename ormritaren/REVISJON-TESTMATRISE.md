@@ -46,6 +46,20 @@ Med rettemotor og oppgåvedata frå 4c56053 godkjende den same matrisa 7 av dei 
 
 Køyr verifiser_ormritaren.py for dei 145 målretta Astra-prøvene. Verifiser_ormritaren_nettlesar.py køyrer dei same programma i den faktiske Pyodide-workeren og prøver både lærarvisingane i nettlesaren. Førehandsvisingslenkja og dei konkrete Azure-resultata står i PR #193. Sannsynsprøvene dekkjer dei avgrensa trekka frå random-API-et. Algoritmar som byggjer utfallsromma med eigne generatorar krev eigne styrte prøver.
 
+## Oppfølging av Astra si kontroll på 37c2856
+
+Astra fann at 4 984 av 5 760 gyldige terningrekkjer fall i åtte kodeoppgåver. Dei styrte prøvene vel no den fysiske sida som oppgåva treng, ved å finne sida i den faktiske rekkja eller heiltalsrekkjefølgja programmet trekkjer frå. Kontrollane spør etter seks ulike like sannsynlege heiltalsflater.
+
+| Funn | Prøver |
+| --- | --- |
+| S2 hundre-1/3, S3 store-1/3, S4 to-1/3, S8 teo-1/3 | Alle 720 rekkjefølgjer per oppgåve, til saman 5 760 program. Kvart program møter både hovudprøvene og dei to deløvingane |
+| Rettferdig modell og heiltalstype | Per oppgåve 2 rette randrange-variantar og 5 gale program med duplikat, verdi utanfor terningen, desimaltype, boolsk flate eller skeiv modulo. Dei 145 førre Astra-prøvene går framleis |
+| Bruksoppgåvene | Fire steg før løysingsforslaget i kvar av dei 18. CPython sjekkar hintdata og køyrer oppgåvene. Chromium trykkjer fram kvart hint med Enter |
+| Første førekomst | pass blir forklart ved startkoden, replace i den synlege typebrua, og append i forkunnskapsbruene i G4 og S4 |
+| diag-3 og tidsgrense | Ein ny Chromium-worker ventar 11 ekstra sekund på Matplotlib-hjulet og viser førebuing under ventinga. diag-3 skal få grønt etterpå. Ei evig lykkje utløyser kodegrensa først etter at workeren har meldt kodestart |
+
+Køyr dei same CPython- og Chromium-kommandoane ovanfor. Den faktiske Azure-køyringa og storleiken på dei klargjorde nettstadfilene er dokumenterte i PR #193.
+
 ## Oppgåver og testveg
 
 Sjekk `testar` i modulfila for den opphavlege kontrollen, og `oving` eller `kodeoving` for dei nye tilfella. Metode og resultat står kvar for seg i rettinga. Ei øving med anna krav til programmet har eigen instruksjon og eigen testreferanse.
