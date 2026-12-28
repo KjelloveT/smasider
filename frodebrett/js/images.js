@@ -7,7 +7,7 @@
   const embeddedImage = value => typeof value === 'string' && value.length <= 280000
     && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
   Images.isPublished = value => typeof value === 'string'
-    && /^json\/(weekly-media|standard-media)\/[a-f0-9]{24}\.(jpg|png|webp)$/.test(value);
+    && /^json\/(weekly-media|standard-media|annual-media)\/[a-f0-9]{24}\.(jpg|png|webp)$/.test(value);
   Images.valid = value => embeddedImage(value) || Images.isPublished(value);
 
   function creditLink(text, url) {

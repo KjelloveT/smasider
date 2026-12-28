@@ -5,6 +5,12 @@ on:
     branches: [main, preview]
     paths:
       - '.github/frodebrett/**'
+      - 'frodebrett/json/annual/**'
+      - 'frodebrett/json/annual-media/**'
+      - 'frodebrett/js/annual-quizzes.js'
+      - 'frodebrett/js/images.js'
+      - 'frodebrett/index.html'
+      - 'frodebrett/tests/annual-quizzes.test.cjs'
       - '.github/workflows/frodebrett-weekly-news.yml'
       - '.github/workflows/azure-static-web-apps-icy-water-0487ac303.yml'
       - '.github/workflows/frodebrett-tests.yml'
@@ -24,4 +30,4 @@ jobs:
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
           node-version: '24'
-      - run: node --test .github/frodebrett/weekly-news.test.mjs
+      - run: node --test .github/frodebrett/weekly-news.test.mjs frodebrett/tests/annual-quizzes.test.cjs

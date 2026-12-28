@@ -20,3 +20,6 @@ _libs/** -text
 *.woff binary
 *.woff2 binary
 *.seb binary
+
+# Historisk designreferanse; blir liggjande i GitHub, ikkje i nettstadpakken.
+/neobrutalisme_test/** export-ignore

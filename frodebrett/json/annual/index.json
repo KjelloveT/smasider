@@ -1,0 +1,114 @@
+{
+  "year": 2026,
+  "through": "2026-12-27",
+  "boards": [
+    {
+      "file": "2026-generell.json",
+      "title": "Årsfrø 2026 – det store året",
+      "categories": [
+        "I Noreg",
+        "Ute i verda",
+        "Idrettsåret",
+        "Kultur og spel",
+        "Forsking og teknologi",
+        "Snodige nyheiter"
+      ]
+    },
+    {
+      "file": "2026-sport.json",
+      "title": "Idrettsåret 2026",
+      "categories": [
+        "Fotball-VM",
+        "Klubblaga",
+        "Vinter-OL",
+        "Norske bragder",
+        "Rekordar og fart",
+        "Idrettsverda"
+      ]
+    },
+    {
+      "file": "2026-film.json",
+      "title": "Filmåret 2026",
+      "categories": [
+        "Kinofavorittar",
+        "Animasjon og familie",
+        "Noreg på film",
+        "Festivalar og prisar",
+        "Kjende filmunivers",
+        "Andre kinoeventyr"
+      ]
+    },
+    {
+      "file": "2026-noreg.json",
+      "title": "Noreg i 2026",
+      "categories": [
+        "Storting og samfunn",
+        "Pengar og kvardag",
+        "Natur og klima",
+        "Kulturåret",
+        "Idrett i Noreg",
+        "Teknologi og tenester"
+      ]
+    },
+    {
+      "file": "2026-verda.json",
+      "title": "Verda i 2026",
+      "categories": [
+        "Val og nye leiarar",
+        "Verda møtest",
+        "Økonomi og samfunn",
+        "Natur og klima",
+        "Vitskap og helse",
+        "Kultur og store arrangement"
+      ]
+    },
+    {
+      "file": "2026-internett.json",
+      "title": "Internettåret 2026",
+      "categories": [
+        "Memeåret",
+        "Nett på norsk",
+        "Spel og fandom",
+        "Skaparar og video",
+        "E-sport",
+        "Nettet i kvardagen"
+      ]
+    },
+    {
+      "file": "2026-musikk.json",
+      "title": "Musikkåret 2026",
+      "categories": [
+        "Norsk musikk",
+        "Prisfest",
+        "Nye plater",
+        "På scena",
+        "Verdsmusikk",
+        "Musikk overalt"
+      ]
+    },
+    {
+      "file": "2026-teknologi.json",
+      "title": "Teknologiåret 2026",
+      "categories": [
+        "KI-året",
+        "Dingsar og skjermar",
+        "Digital kvardag",
+        "Spel og grafikk",
+        "Rom og forsking",
+        "Robotar og grøn teknologi"
+      ]
+    },
+    {
+      "file": "2026-sunnmore.json",
+      "title": "Årsfrø 2026 – Sunnmøre",
+      "categories": [
+        "Samfunn og politikk",
+        "Veg, sjø og samband",
+        "Arbeidsliv og teknologi",
+        "Sport",
+        "Kultur og folkefest",
+        "Natur og nærmiljø"
+      ]
+    }
+  ]
+}

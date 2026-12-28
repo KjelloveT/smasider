@@ -1,0 +1,1016 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Idrettsåret 2026",
+    "categories": [
+      {
+        "name": "Fotball-VM",
+        "questions": [
+          {
+            "question": "Kor mange landslag deltok i fotball-VM for menn i 2026, det første VM-et med det utvida formatet?",
+            "answer": "48",
+            "options": [
+              "48",
+              "32",
+              "64",
+              "40"
+            ],
+            "source": {
+              "title": "VM-utviding",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+              "published": "2026-06-11",
+              "eventDate": "2026-06-11",
+              "story": "format",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kven scora begge måla då Noreg slo Brasil 2–1 i VM-åttedelsfinalen?",
+            "answer": "Erling Braut Haaland",
+            "options": [
+              "Martin Ødegaard",
+              "Alexander Sørloth",
+              "Erling Braut Haaland",
+              "Antonio Nusa"
+            ],
+            "source": {
+              "title": "Historisk norsk VM-siger",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/articles/haaland-voted-best-goal-round-of-16-hyundai",
+              "published": "2026-07-05",
+              "eventDate": "2026-07-05",
+              "story": "brasil",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kven scora sigersmålet i ekstraomgangane då Spania slo Argentina i VM-finalen?",
+            "answer": "Ferran Torres",
+            "options": [
+              "Rodri",
+              "Ferran Torres",
+              "Lamine Yamal",
+              "Álvaro Morata"
+            ],
+            "source": {
+              "title": "VM-finalen i New York New Jersey",
+              "publisher": "FIFA",
+              "url": "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey",
+              "published": "2026-07-19",
+              "eventDate": "2026-07-19",
+              "story": "final",
+              "importance": "major"
+            },
+            "image": "json/annual-media/c233eff921224503e77ff5d7.jpg",
+            "imageAlt": "Spania feirar med VM-pokalen",
+            "imageCredit": {
+              "title": "Spania feirar med VM-pokalen",
+              "author": "FIFA (fotograf ikkje oppgitt)",
+              "source": "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey",
+              "imageUrl": "https://digitalhub.fifa.com/transform/c9d0a10c-c917-4a63-8a5c-3fb3014097cd/Spain-v-Argentina-Final-FIFA-World-Cup-2026",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "inside.fifa.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva landslag slo ut Noreg i VM-kvartfinalen etter ekstraomgangar?",
+            "answer": "England",
+            "options": [
+              "Argentina",
+              "Frankrike",
+              "Spania",
+              "England"
+            ],
+            "source": {
+              "title": "Den norske kvartfinalen",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+              "published": "2026-07-11",
+              "eventDate": "2026-07-11",
+              "story": "england",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva lite øyrike spela uavgjort 0–0 mot Spania i sin første VM-kamp nokon gong?",
+            "answer": "Kapp Verde",
+            "options": [
+              "Jamaica",
+              "Island",
+              "New Zealand",
+              "Kapp Verde"
+            ],
+            "source": {
+              "title": "Kapp Verde i VM",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/final-tournament-standings",
+              "published": "2026-06-15",
+              "eventDate": "2026-06-15",
+              "story": "cape",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kylian Mbappé vart toppscorar i VM. Kor mange mål scora han?",
+            "answer": "10",
+            "options": [
+              "10",
+              "8",
+              "12",
+              "7"
+            ],
+            "source": {
+              "title": "Toppscoraren i VM",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/adidas-golden-boot-race-top-scorer",
+              "published": "2026-07-19",
+              "eventDate": "2026-07-19",
+              "story": "boot",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Klubblaga",
+        "questions": [
+          {
+            "question": "Kor mange år hadde Arsenal venta på eit nytt Premier League-gull då dei vann i mai?",
+            "answer": "22",
+            "options": [
+              "30",
+              "16",
+              "12",
+              "22"
+            ],
+            "source": {
+              "title": "Arsenal vinn Premier League",
+              "publisher": "Premier League",
+              "url": "https://www.premierleague.com/en/news/4662306",
+              "published": "2026-05-19",
+              "eventDate": "2026-05-19",
+              "story": "arsenal",
+              "importance": "major"
+            },
+            "image": "json/annual-media/122e770539e38426f2d4b538.jpg",
+            "imageAlt": "Premier League si meisterillustrasjon",
+            "imageCredit": {
+              "title": "Premier League si meisterillustrasjon",
+              "author": "Premier League",
+              "source": "https://www.premierleague.com/en/news/4662306",
+              "imageUrl": "https://resources.premierleague.pulselive.com/premierleague/photo/2026/05/19/1e9ccdd0-5390-4c5d-8d70-97a404ab53a7/PL-ARS-CHAMPIONS-16x9.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "premierleague.com"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva vart stillinga då Bodø/Glimt vann heime mot Manchester City i meisterligaen?",
+            "answer": "3–1",
+            "options": [
+              "4–2",
+              "1–0",
+              "2–0",
+              "3–1"
+            ],
+            "source": {
+              "title": "Historisk meisterligakamp på Aspmyra",
+              "publisher": "Bodø/Glimt",
+              "url": "https://www.glimt.no/resultater/kamp?id=2701098",
+              "published": "2026-01-20",
+              "eventDate": "2026-01-20",
+              "story": "glimt",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b8daeb4794716550ef49ea90.jpg",
+            "imageAlt": "Spelarar frå Bodø/Glimt på Aspmyra etter scoring",
+            "imageCredit": {
+              "title": "Spelarar frå Bodø/Glimt på Aspmyra etter scoring",
+              "author": "Mats Torbergsen / NTB",
+              "source": "https://www.abcnyheter.no/sport/bodo/glimt-slo-city/1386841",
+              "imageUrl": "https://image.abcnyheter.no/1386845.webp?format=jpg&height=548&imageId=1386845&width=960",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "abcnyheter.no"
+            },
+            "points": 200
+          },
+          {
+            "question": "På kva norsk stadion vann Barcelona meisterligafinalen for kvinner i mai?",
+            "answer": "Ullevaal stadion",
+            "options": [
+              "Lerkendal stadion",
+              "Ullevaal stadion",
+              "Aspmyra stadion",
+              "Brann stadion"
+            ],
+            "source": {
+              "title": "Meisterligafinalen for kvinner",
+              "publisher": "UEFA",
+              "url": "https://www.uefa.com/womenschampionsleague/news/02a5-20b20887fb85-ff415d20bbb3-1000--barcelona-4-0-ol-lyonnes-ewa-pajor-and-salma-paralluelo-/",
+              "published": "2026-05-23",
+              "eventDate": "2026-05-23",
+              "story": "barca",
+              "importance": "major"
+            },
+            "image": "json/annual-media/36218f852376cf538fde110b.jpg",
+            "imageAlt": "Spel under meisterligafinalen for kvinner",
+            "imageCredit": {
+              "title": "Spel under meisterligafinalen for kvinner",
+              "author": "AFP via Getty Images / UEFA",
+              "source": "https://www.uefa.com/womenschampionsleague/news/02a5-20b20887fb85-ff415d20bbb3-1000--barcelona-4-0-ol-lyonnes-ewa-pajor-and-salma-paralluelo-/",
+              "imageUrl": "https://editorial.uefa.com/resources/02a5-20b23ab5188b-93efea8d4186-1000/format/wide1/topshot-fbl-eur-c1-barcelona-lyon.jpeg?imwidth=158",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "uefa.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva lag vann Eliteserien for menn etter siger mot Sarpsborg 08 i den siste serierunden?",
+            "answer": "Bodø/Glimt",
+            "options": [
+              "Bodø/Glimt",
+              "Lillestrøm",
+              "Rosenborg",
+              "Viking"
+            ],
+            "source": {
+              "title": "Seriegullet i Eliteserien",
+              "publisher": "Bodø/Glimt",
+              "url": "https://www.glimt.no/resultater/kamp?id=8986361",
+              "published": "2026-12-13",
+              "eventDate": "2026-12-13",
+              "story": "elite",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Korleis avgjorde Paris Saint-Germain meisterligafinalen mot Arsenal etter 1–1?",
+            "answer": "Straffesparkkonkurranse",
+            "options": [
+              "Straffesparkkonkurranse",
+              "Mål i andre ekstraomgang",
+              "Mål i første ekstraomgang",
+              "Omspel"
+            ],
+            "source": {
+              "title": "Paris forsvarte meisterligatittelen",
+              "publisher": "UEFA",
+              "url": "https://www.uefa.com/uefachampionsleague/news/02a5-20c02e59f219-15e92acdc717-1000--/",
+              "published": "2026-05-30",
+              "eventDate": "2026-05-30",
+              "story": "psg",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Katarina Dybvik Sunde vart kåra til årets spelar av med- og motspelarane sine. Kor mange seriemål scora ho for AaFK i 2026?",
+            "answer": "28",
+            "options": [
+              "28",
+              "18",
+              "22",
+              "34"
+            ],
+            "source": {
+              "title": "Årets spelar i Toppserien",
+              "publisher": "NISO",
+              "url": "https://www.niso.no/aaretsspillertoppserien26",
+              "published": "2026-11-18",
+              "eventDate": "2026-11-18",
+              "story": "sunde",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Vinter-OL",
+        "questions": [
+          {
+            "question": "Kor mange gullmedaljar vann Johannes Høsflot Klæbo i vinter-OL i Italia?",
+            "answer": "6",
+            "options": [
+              "5",
+              "7",
+              "4",
+              "6"
+            ],
+            "source": {
+              "title": "Historisk langrennsgull",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+              "published": "2026-02-21",
+              "eventDate": "2026-02-21",
+              "story": "klaebo",
+              "importance": "major"
+            },
+            "image": "json/annual-media/54bfdf72fe8eb1c411d46f5c.jpg",
+            "imageAlt": "Skiløpar løftar armane ved mål",
+            "imageCredit": {
+              "title": "Skiløpar løftar armane ved mål",
+              "author": "Julia Piatkowska / FIS",
+              "source": "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/4974x2938/fc4dc40b02/klaebo-six.JPG",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "fis-ski.com"
+            },
+            "points": 100
+          },
+          {
+            "question": "I kva grein vann Lucas Pinheiro Braathen Brasil sitt første OL-gull i vinteridrett?",
+            "answer": "Storslalåm",
+            "options": [
+              "Slalåm",
+              "Super-G",
+              "Storslalåm",
+              "Utfor"
+            ],
+            "source": {
+              "title": "Første vinter-OL-medalje for Brasil",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/alpine-skiing/news/2025-26/olympic-champion-pinheiro-braathen-makes-games-history-for-brazil",
+              "published": "2026-02-14",
+              "eventDate": "2026-02-14",
+              "story": "braathen",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2a9098fa2a87d1c505ac1ac7.jpg",
+            "imageAlt": "Medaljevinnarar i alpint på podiet",
+            "imageCredit": {
+              "title": "Medaljevinnarar i alpint på podiet",
+              "author": "Mine Kasapoglu / FIS / ActionPress",
+              "source": "https://www.fis-ski.com/alpine-skiing/news/2025-26/olympic-champion-pinheiro-braathen-makes-games-history-for-brazil",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/1680x1120/3ec1898394/mmm03581-lympic-champion-pinheiro-braathen-makes-games-history-for-brazil.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "fis-ski.com"
+            },
+            "points": 200
+          },
+          {
+            "question": "Anna Odine Strøm tok eit historisk gull i ei hoppøving som for første gong var på OL-programmet for kvinner. Kva øving?",
+            "answer": "Stor bakke",
+            "options": [
+              "Stor bakke",
+              "Lagkonkurranse i hopp",
+              "Normal bakke",
+              "Skiflyging"
+            ],
+            "source": {
+              "title": "Første individuelle olympiske kvinnestorbakke",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/ski-jumping/news/2025-26/stroem-strikes-gold-again-in-historic-olympic-large-hill-podium",
+              "published": "2026-02-15",
+              "eventDate": "2026-02-15",
+              "story": "strom",
+              "importance": "major"
+            },
+            "image": "json/annual-media/e75e4af642f4688000a57a6b.jpg",
+            "imageAlt": "Tre olympiske medaljevinnarar i hopp",
+            "imageCredit": {
+              "title": "Tre olympiske medaljevinnarar i hopp",
+              "author": "FIS / ActionPress",
+              "source": "https://www.fis-ski.com/ski-jumping/news/2025-26/stroem-strikes-gold-again-in-historic-olympic-large-hill-podium",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/1680x1120/3a6f01cff7/kvandal-stroem-prevc-medal-bite-large-hill-olympics-milano-cortina.JPG",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "fis-ski.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva amerikanar vann singelkonkurransen i kunstløp for kvinner i Italia?",
+            "answer": "Alysa Liu",
+            "options": [
+              "Alysa Liu",
+              "Isabeau Levito",
+              "Bradie Tennell",
+              "Amber Glenn"
+            ],
+            "source": {
+              "title": "Olympisk kvinnetittel i kunstløp",
+              "publisher": "ISU",
+              "url": "https://results.isu.org/results/season2526/owg2026/CAT002RS.htm",
+              "published": "2026-02-19",
+              "eventDate": "2026-02-19",
+              "story": "liu",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva land tok sølv berre eit halvt sekund bak Noreg då Jens Lurås Oftebro tok sitt tredje OL-gull i kombinert?",
+            "answer": "Finland",
+            "options": [
+              "Italia",
+              "Austerrike",
+              "Tyskland",
+              "Finland"
+            ],
+            "source": {
+              "title": "Oftebro tok tre gull i kombinert",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/nordic-combined/news/2025-26/oftebro-snatches-olympic-hat-trick-in-exciting-nordic-nombined-finale",
+              "published": "2026-02-19",
+              "eventDate": "2026-02-19",
+              "story": "oftebro",
+              "importance": "major"
+            },
+            "image": "json/annual-media/d45b29917b02ac89fd513fff.jpg",
+            "imageAlt": "Norsk kombinertlag med medaljane",
+            "imageCredit": {
+              "title": "Norsk kombinertlag med medaljane",
+              "author": "Julia Piatkowska / FIS",
+              "source": "https://www.fis-ski.com/nordic-combined/news/2025-26/oftebro-snatches-olympic-hat-trick-in-exciting-nordic-nombined-finale",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/6000x4000/6eb667209d/team-sprint-nc-gold.JPG",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "fis-ski.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mange år hadde USA venta på eit nytt OL-gull i ishockey for menn då dei slo Canada?",
+            "answer": "46",
+            "options": [
+              "60",
+              "36",
+              "24",
+              "46"
+            ],
+            "source": {
+              "title": "USA vann OL-finalen i ishockey",
+              "publisher": "IIHF",
+              "url": "https://www.iihf.com/en/events/2026/olympic-m/gamecenter/recap/68705/30-can-vs-usa",
+              "published": "2026-02-22",
+              "eventDate": "2026-02-22",
+              "story": "usahockey",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Norske bragder",
+        "questions": [
+          {
+            "question": "Kva vart resultatet då Noreg vann sin første VM-medalje i ishockey for menn i bronsekampen mot Canada?",
+            "answer": "3–2",
+            "options": [
+              "3–2",
+              "2–1",
+              "5–3",
+              "4–2"
+            ],
+            "source": {
+              "title": "Første norske VM-medalje i ishockey",
+              "publisher": "IIHF",
+              "url": "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+              "published": "2026-05-31",
+              "eventDate": "2026-05-31",
+              "story": "hockey",
+              "importance": "major"
+            },
+            "image": "json/annual-media/42b146556512ae88a057457b.jpg",
+            "imageAlt": "Ishockeyspelarar under bronsekampen",
+            "imageCredit": {
+              "title": "Ishockeyspelarar under bronsekampen",
+              "author": "Matt Zambonin / IIHF",
+              "source": "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+              "imageUrl": "https://images.iihf.com/-/archive/b4350c58affa4a709107c175c863b184/assets/b35fda5d373d050f7a0a024e8e690767.jpg?format=webp&hmac=092b73aeff93395b21527ac5a1ce46a41db2384e7d502ab73b6837adf17abf57&quality=80&rmode=max&width=2000",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "iihf.com"
+            },
+            "points": 100
+          },
+          {
+            "question": "På kva distanse vann Henriette Jæger individuelt EM-gull i Birmingham?",
+            "answer": "400 meter",
+            "options": [
+              "400 meter",
+              "100 meter",
+              "200 meter",
+              "800 meter"
+            ],
+            "source": {
+              "title": "Jæger vann EM-gull",
+              "publisher": "European Athletics",
+              "url": "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
+              "published": "2026-08-15",
+              "eventDate": "2026-08-15",
+              "story": "jaeger",
+              "importance": "major"
+            },
+            "image": "json/annual-media/528fc2f0be4b1a13b7427cab.jpg",
+            "imageAlt": "Friidrettsutøvar feirar ved mål",
+            "imageCredit": {
+              "title": "Friidrettsutøvar feirar ved mål",
+              "author": "Sona Maleterova / Getty Images",
+              "source": "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
+              "imageUrl": "https://res.cloudinary.com/european-athletics/image/upload/q_auto:good/w_1200,h_630,c_fill,f_jpg/v1786821504/Website/GettyImages-2290621605.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "birmingham26.com"
+            },
+            "points": 200
+          },
+          {
+            "question": "I kva øving vann Vilde Nilsen sitt første gull i Paralympics?",
+            "answer": "Sprint i langrenn",
+            "options": [
+              "Sprint i langrenn",
+              "Skiskyting",
+              "10 km i langrenn",
+              "20 km i langrenn"
+            ],
+            "source": {
+              "title": "Vilde Nilsen sitt første Paralympics-gull",
+              "publisher": "IPC",
+              "url": "https://www.paralympic.org/feature/milano-cortina-2026-history-para-cross-country",
+              "published": "2026-03-10",
+              "eventDate": "2026-03-10",
+              "story": "vilde",
+              "importance": "major"
+            },
+            "image": "json/annual-media/e54c790bc15641ce5115430a.jpg",
+            "imageAlt": "Vilde Nilsen feirar i målområdet i Tesero, 10. mars 2026",
+            "imageCredit": {
+              "title": "Vilde Nilsen feirar i målområdet i Tesero, 10. mars 2026",
+              "author": "Alex Grimm / Getty Images",
+              "source": "https://www.paralympic.org/es/feature/milano-cortina-2026-history-para-cross-country",
+              "imageUrl": "https://www.paralympic.org/sites/default/files/2026-03/Vilde%20Nilse%2C%20Norway%2C%20cross%20country%20skiing%2C%20Milano%20Cortina%202026.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "IPC"
+            },
+            "points": 300
+          },
+          {
+            "question": "Sander Eitrem vart den første skøyteløparen som gjekk ein 5000 meter på under kor lang tid?",
+            "answer": "6 minutt",
+            "options": [
+              "5 minutt",
+              "8 minutt",
+              "7 minutt",
+              "6 minutt"
+            ],
+            "source": {
+              "title": "Eitrem braut seksminuttsgrensa",
+              "publisher": "ISU",
+              "url": "https://www.isu.org/en/news/isu-cnsg-speed-skating-world-cup-1-who-to-watch-in-beijing",
+              "published": "2026-01-24",
+              "eventDate": "2026-01-24",
+              "story": "eitrem",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor mange mål scora Henny Reistad totalt i handball-EM i desember, då ho sette ny meisterskapsrekord?",
+            "answer": "77",
+            "options": [
+              "57",
+              "77",
+              "67",
+              "87"
+            ],
+            "source": {
+              "title": "Henny Reistad sette EM-rekord",
+              "publisher": "EHF",
+              "url": "https://ehfec.eurohandball.com/news/en/hungary-take-bronze-despite-reistad-s-goal-record-for-norway/",
+              "published": "2026-12-20",
+              "eventDate": "2026-12-20",
+              "story": "reistad",
+              "importance": "major"
+            },
+            "image": "json/annual-media/cbcb5689a65e913ff1e1588a.jpg",
+            "imageAlt": "Spelarar under bronsekampen i handball",
+            "imageCredit": {
+              "title": "Spelarar under bronsekampen i handball",
+              "author": "EHF / kolektiff",
+              "source": "https://ehfec.eurohandball.com/news/en/hungary-take-bronze-despite-reistad-s-goal-record-for-norway/",
+              "imageUrl": "https://ehfec.eurohandball.com/media/vi3j03ij/exc26_norway-vs-hungary-placement-3-4-__er11611_je.jpg?rxy=0.528,0.33499742183471615&format=webp&quality=80&v=1dd9093bb43fc10",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ehfec.eurohandball.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Pia Dahl Andersen og Nora Edland vart verdsmeistrar i segling. På kva norsk merkedag sikra dei gullet?",
+            "answer": "17. mai",
+            "options": [
+              "8. mai",
+              "17. mai",
+              "1. mai",
+              "7. juni"
+            ],
+            "source": {
+              "title": "Historisk norsk VM-gull i segling",
+              "publisher": "Norges Seilforbund",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/18907663/historisk-vm-gull-til-pia-dahl-andersen-og-nora-edland?lang=no&publisherId=17847026",
+              "published": "2026-05-17",
+              "eventDate": "2026-05-17",
+              "story": "seiling",
+              "importance": "major"
+            },
+            "image": "json/annual-media/f087a058a5e993d0ae3016d1.jpg",
+            "imageAlt": "To seglarar feirar med medaljar",
+            "imageCredit": {
+              "title": "To seglarar feirar med medaljar",
+              "author": "Sailing Energy / 49er Class",
+              "source": "https://kommunikasjon.ntb.no/pressemelding/18907663/historisk-vm-gull-til-pia-dahl-andersen-og-nora-edland?lang=no&publisherId=17847026",
+              "imageUrl": "https://kommunikasjon.ntb.no/data/images/public/17847026/18907663/2d7cef1d-96c3-4914-b4e3-6f50548a9c38-w_960.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "NTB"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Rekordar og fart",
+        "questions": [
+          {
+            "question": "Kor mange sekund under to timar sprang Sabastian Sawe i London, då han sette verdsrekord i maraton?",
+            "answer": "30 sekund",
+            "options": [
+              "45 sekund",
+              "30 sekund",
+              "60 sekund",
+              "15 sekund"
+            ],
+            "source": {
+              "title": "Historisk maratontid",
+              "publisher": "World Athletics",
+              "url": "https://www.worldathletics.org/en/news/sawe-two-hour-assefa-world-record-london-marathon",
+              "published": "2026-04-26",
+              "eventDate": "2026-04-26",
+              "story": "sawe",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva lag køyrde Kimi Antonelli for då han vart den yngste verdsmeisteren i Formel 1?",
+            "answer": "Mercedes",
+            "options": [
+              "Red Bull",
+              "Ferrari",
+              "Mercedes",
+              "McLaren"
+            ],
+            "source": {
+              "title": "Yngste Formel 1-verdsmeister",
+              "publisher": "FIA",
+              "url": "https://api.fia.com/news/f1-antonelli-crowned-f1s-youngest-world-champion-verstappen-wins-mexico-city",
+              "published": "2026-11-01",
+              "eventDate": "2026-11-01",
+              "story": "antonelli",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kor mange gonger hadde Tadej Pogačar vunne Tour de France etter sigeren i 2026?",
+            "answer": "5",
+            "options": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "source": {
+              "title": "Femte Tour de France-tittel",
+              "publisher": "Tour de France",
+              "url": "https://www.letour.fr/en/news/2026/van-der-poel-and-pogacar-illuminate-paris/1356643",
+              "published": "2026-07-26",
+              "eventDate": "2026-07-26",
+              "story": "pogacar",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kor høgt hoppa Armand Duplantis då han sette ny verdsrekord i stavsprang i Uppsala i mars?",
+            "answer": "6,31 meter",
+            "options": [
+              "6,31 meter",
+              "6,51 meter",
+              "6,71 meter",
+              "6,11 meter"
+            ],
+            "source": {
+              "title": "Ny verdsrekord i stavsprang",
+              "publisher": "World Athletics",
+              "url": "https://www.worldathletics.org/en/news/duplantis-breaks-world-pole-vault-record-in-uppsala",
+              "published": "2026-03-12",
+              "eventDate": "2026-03-12",
+              "story": "duplantis",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Josh Kerr braut ein 27 år gammal verdsrekord i London. På kva distanse?",
+            "answer": "Éi engelsk mil",
+            "options": [
+              "5000 meter",
+              "800 meter",
+              "Éi engelsk mil",
+              "3000 meter"
+            ],
+            "source": {
+              "title": "Josh Kerr sette verdsrekord",
+              "publisher": "World Athletics",
+              "url": "https://www.worldathletics.org/en/news/london-athletics-meet-2026-josh-kerr-world-mile-record",
+              "published": "2026-07-18",
+              "eventDate": "2026-07-18",
+              "story": "kerr",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mange verdsrekordar vart sette på seks dagar i kortbane-VM i symjing i Beijing i desember?",
+            "answer": "32",
+            "options": [
+              "32",
+              "24",
+              "18",
+              "36"
+            ],
+            "source": {
+              "title": "Rekordmange rekordar i kortbane-VM",
+              "publisher": "World Aquatics",
+              "url": "https://www.worldaquatics.com/news/4619837/record-breaking-night-in-beijing-marks-most-successful-short-course-championship-in-history",
+              "published": "2026-12-06",
+              "eventDate": "2026-12-06",
+              "story": "svomming",
+              "importance": "major"
+            },
+            "image": "json/annual-media/45aa1370289bda345aa736d4.jpg",
+            "imageAlt": "Symjar feirar i bassenget i Beijing",
+            "imageCredit": {
+              "title": "Symjar feirar i bassenget i Beijing",
+              "author": "Istvan Derencsenyi / World Aquatics",
+              "source": "https://www.worldaquatics.com/news/4619837/record-breaking-night-in-beijing-marks-most-successful-short-course-championship-in-history",
+              "imageUrl": "https://resources.fina.org/photo-resources/2026/12/06/0c9119e0-d5a1-4309-8162-af2d2c8f0203/Men_s-50m-Freestyle-_-Finals-_-Day-6-_-World-Aquatics-Swimming-Championships-25m-2026-_-Beijing_Medium-Res-Image_m198934-1-.jpg?width=1200&height=630",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "worldaquatics.com"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Idrettsverda",
+        "questions": [
+          {
+            "question": "Kven slo Carlos Alcaraz i finalen i Australian Open då han fullførte sin karriere-Grand Slam?",
+            "answer": "Novak Djokovic",
+            "options": [
+              "Alexander Zverev",
+              "Novak Djokovic",
+              "Daniil Medvedev",
+              "Jannik Sinner"
+            ],
+            "source": {
+              "title": "Alcaraz fullførte karriere-Grand Slam",
+              "publisher": "Australian Open",
+              "url": "https://ausopen.com/articles/news/major-milestone-alcaraz-completes-slam-set-ao-2026-title",
+              "published": "2026-02-01",
+              "eventDate": "2026-02-01",
+              "story": "alcaraz",
+              "importance": "major"
+            },
+            "image": "json/annual-media/27c5bf9e369e910520dc7048.jpg",
+            "imageAlt": "Tennisspelar med trofé på tennisbana",
+            "imageCredit": {
+              "title": "Tennisspelar med trofé på tennisbana",
+              "author": "Quinn Rooney / Getty Images",
+              "source": "https://ausopen.com/articles/news/major-milestone-alcaraz-completes-slam-set-ao-2026-title",
+              "imageUrl": "https://ausopen.com/sites/default/files/styles/facebook_share/public/202602/1/alcaraz_gi_2259375485_a.jpg?itok=ldEqlD08",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ausopen.com"
+            },
+            "points": 100
+          },
+          {
+            "question": "Etter 53 års venting vann New York Knicks NBA-finaleserien. Kva lag slo dei?",
+            "answer": "San Antonio Spurs",
+            "options": [
+              "Golden State Warriors",
+              "Boston Celtics",
+              "San Antonio Spurs",
+              "Los Angeles Lakers"
+            ],
+            "source": {
+              "title": "New York Knicks vann NBA",
+              "publisher": "NBA",
+              "url": "https://www.nba.com/playoffs/2026/nba-finals",
+              "published": "2026-06-14",
+              "eventDate": "2026-06-14",
+              "story": "knicks",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kven vann den grøne jakka i Masters i golf for andre året på rad?",
+            "answer": "Rory McIlroy",
+            "options": [
+              "Rory McIlroy",
+              "Scottie Scheffler",
+              "Tiger Woods",
+              "Jon Rahm"
+            ],
+            "source": {
+              "title": "McIlroy forsvarte Masters-tittelen",
+              "publisher": "PGA Tour",
+              "url": "https://www.pgatour.com/pt/article/news/daily-wrapup/2026/04/12/rory-mcilroy-wins-90th-masters-augusta-national-leaderboard-results-scores-round-4-scottie-scheffler-cameron-young",
+              "published": "2026-04-12",
+              "eventDate": "2026-04-12",
+              "story": "mcillroy",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Golden State Valkyries vann ligameisterskapen i WNBA. Kor mange sesongar hadde laget eksistert?",
+            "answer": "2",
+            "options": [
+              "10",
+              "2",
+              "3",
+              "5"
+            ],
+            "source": {
+              "title": "Valkyries vann WNBA",
+              "publisher": "WNBA",
+              "url": "https://www.wnba.com/news/live-updates-2026-wnba-finals-game-7",
+              "published": "2026-10-31",
+              "eventDate": "2026-10-31",
+              "story": "wnba",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva land kom både Linda Nosková og Karolína Muchová frå då dei møttest i Wimbledon-finalen?",
+            "answer": "Tsjekkia",
+            "options": [
+              "Ukraina",
+              "Tsjekkia",
+              "Polen",
+              "Slovakia"
+            ],
+            "source": {
+              "title": "Første all-tsjekkiske Grand Slam-finale",
+              "publisher": "WTA",
+              "url": "https://www.wtatennis.com/news/4533700/at-21-linda-noskova-caps-brilliant-fortnight-to-become-youngest-wimbledon-champion-in-15-years-defeats-karolina-muchova",
+              "published": "2026-07-11",
+              "eventDate": "2026-07-11",
+              "story": "noskova",
+              "importance": "major"
+            },
+            "image": "json/annual-media/4704a106afdb450d573ac39a.jpg",
+            "imageAlt": "Tennisspelar med trofeet etter finalen",
+            "imageCredit": {
+              "title": "Tennisspelar med trofeet etter finalen",
+              "author": "Getty Images / WTA",
+              "source": "https://www.wtatennis.com/news/4533700/at-21-linda-noskova-caps-brilliant-fortnight-to-become-youngest-wimbledon-champion-in-15-years-defeats-karolina-muchova",
+              "imageUrl": "https://photoresources.wtatennis.com/wta/photo/2026/07/11/f1ff2980-9c1a-46b8-b6de-ef98c563218a/GettyImages-2285660483.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "wtatennis.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva land representerte badmintonspelaren An Se-young då ho sikra sin andre individuelle VM-tittel?",
+            "answer": "Sør-Korea",
+            "options": [
+              "Japan",
+              "Sør-Korea",
+              "Kina",
+              "Thailand"
+            ],
+            "source": {
+              "title": "An Se-young vann badminton-VM",
+              "publisher": "Olympic Council of Asia",
+              "url": "https://oca.asia/news/7763-koreas-an-wins-second-world-badminton-title.html",
+              "published": "2026-08-23",
+              "eventDate": "2026-08-23",
+              "story": "badminton",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Kva land representerte Praggnanandhaa, som vann Norway Chess i Oslo framfor mellom andre Magnus Carlsen?",
+      "answer": "India",
+      "options": [
+        "Kina",
+        "Nederland",
+        "India",
+        "USA"
+      ],
+      "source": {
+        "title": "Norway Chess",
+        "publisher": "FIDE",
+        "url": "https://www.fide.com/norway-chess-2026-praggnanandhaa-r-and-bibisara-assaubayeva-win-titles/",
+        "published": "2026-06-05",
+        "eventDate": "2026-06-05",
+        "story": "chess",
+        "importance": "major"
+      },
+      "category": "Idrettsåret 2026",
+      "hint": "Landet ligg i Sør-Asia og har fått fleire unge stormeistrar."
+    }
+  },
+  "sources": [
+    "https://api.fia.com/news/f1-antonelli-crowned-f1s-youngest-world-champion-verstappen-wins-mexico-city",
+    "https://ausopen.com/articles/news/major-milestone-alcaraz-completes-slam-set-ao-2026-title",
+    "https://ehfec.eurohandball.com/news/en/hungary-take-bronze-despite-reistad-s-goal-record-for-norway/",
+    "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey",
+    "https://kommunikasjon.ntb.no/pressemelding/18907663/historisk-vm-gull-til-pia-dahl-andersen-og-nora-edland?lang=no&publisherId=17847026",
+    "https://oca.asia/news/7763-koreas-an-wins-second-world-badminton-title.html",
+    "https://results.isu.org/results/season2526/owg2026/CAT002RS.htm",
+    "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
+    "https://www.fide.com/norway-chess-2026-praggnanandhaa-r-and-bibisara-assaubayeva-win-titles/",
+    "https://www.fifa.com/en/articles/haaland-voted-best-goal-round-of-16-hyundai",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/adidas-golden-boot-race-top-scorer",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/final-tournament-standings",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+    "https://www.fis-ski.com/alpine-skiing/news/2025-26/olympic-champion-pinheiro-braathen-makes-games-history-for-brazil",
+    "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+    "https://www.fis-ski.com/nordic-combined/news/2025-26/oftebro-snatches-olympic-hat-trick-in-exciting-nordic-nombined-finale",
+    "https://www.fis-ski.com/ski-jumping/news/2025-26/stroem-strikes-gold-again-in-historic-olympic-large-hill-podium",
+    "https://www.glimt.no/resultater/kamp?id=2701098",
+    "https://www.glimt.no/resultater/kamp?id=8986361",
+    "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+    "https://www.iihf.com/en/events/2026/olympic-m/gamecenter/recap/68705/30-can-vs-usa",
+    "https://www.isu.org/en/news/isu-cnsg-speed-skating-world-cup-1-who-to-watch-in-beijing",
+    "https://www.letour.fr/en/news/2026/van-der-poel-and-pogacar-illuminate-paris/1356643",
+    "https://www.nba.com/playoffs/2026/nba-finals",
+    "https://www.niso.no/aaretsspillertoppserien26",
+    "https://www.paralympic.org/feature/milano-cortina-2026-history-para-cross-country",
+    "https://www.pgatour.com/pt/article/news/daily-wrapup/2026/04/12/rory-mcilroy-wins-90th-masters-augusta-national-leaderboard-results-scores-round-4-scottie-scheffler-cameron-young",
+    "https://www.premierleague.com/en/news/4662306",
+    "https://www.uefa.com/uefachampionsleague/news/02a5-20c02e59f219-15e92acdc717-1000--/",
+    "https://www.uefa.com/womenschampionsleague/news/02a5-20b20887fb85-ff415d20bbb3-1000--barcelona-4-0-ol-lyonnes-ewa-pajor-and-salma-paralluelo-/",
+    "https://www.wnba.com/news/live-updates-2026-wnba-finals-game-7",
+    "https://www.worldaquatics.com/news/4619837/record-breaking-night-in-beijing-marks-most-successful-short-course-championship-in-history",
+    "https://www.worldathletics.org/en/news/duplantis-breaks-world-pole-vault-record-in-uppsala",
+    "https://www.worldathletics.org/en/news/london-athletics-meet-2026-josh-kerr-world-mile-record",
+    "https://www.worldathletics.org/en/news/sawe-two-hour-assefa-world-record-london-marathon",
+    "https://www.wtatennis.com/news/4533700/at-21-linda-noskova-caps-brilliant-fortnight-to-become-youngest-wimbledon-champion-in-15-years-defeats-karolina-muchova"
+  ]
+}

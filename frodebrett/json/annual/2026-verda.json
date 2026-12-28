@@ -1,0 +1,1032 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Verda i 2026",
+    "categories": [
+      {
+        "name": "Val og nye leiarar",
+        "questions": [
+          {
+            "question": "Kven heldt fram som dansk statsminister etter valet og regjeringsforhandlingane i 2026?",
+            "answer": "Mette Frederiksen",
+            "options": [
+              "Lars Løkke Rasmussen",
+              "Helle Thorning-Schmidt",
+              "Pia Olsen Dyhr",
+              "Mette Frederiksen"
+            ],
+            "source": {
+              "title": "Danmark fekk ny regjering",
+              "publisher": "Det britiske parlamentet",
+              "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10847/",
+              "published": "2026-06-01",
+              "eventDate": "2026-06-03",
+              "story": "danmark",
+              "importance": "major",
+              "dateNote": "Offisiell utnemning 3. juni, avklaring omtalt 1. juni."
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva parti var den nye britiske statsministeren Andy Burnham leiar for då han tok over i juli?",
+            "answer": "Labour",
+            "options": [
+              "Reform UK",
+              "Liberal Democrats",
+              "Conservative Party",
+              "Labour"
+            ],
+            "source": {
+              "title": "Ny britisk statsminister",
+              "publisher": "Britiske myndigheiter",
+              "url": "https://www.gov.uk/government/people/andy-burnham",
+              "published": "2026-07-20",
+              "eventDate": "2026-07-20",
+              "story": "uk",
+              "importance": "major"
+            },
+            "image": "json/annual-media/77a266eafd37c8c770676c8e.jpg",
+            "imageAlt": "Portrett av den nye britiske statsministeren Andy Burnham",
+            "imageCredit": {
+              "title": "Portrett av den nye britiske statsministeren Andy Burnham",
+              "author": "Kirsty Wigglesworth / AP",
+              "source": "https://www.news4jax.com/gallery/news/2026/07/20/andy-burnham-will-become-uk-prime-minister-after-a-meeting-with-king-charles-iii/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/ASJBQCLJHNEZNA43RNQ2DXR7NA.jpg?api_key=news4jax_3f10b25586458189",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "News4Jax / AP"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva parti fekk fleirtal i begge kammera i den amerikanske Kongressen ved mellomvalet i november?",
+            "answer": "Demokratane",
+            "options": [
+              "Dei grøne",
+              "Demokratane",
+              "Republikanarane",
+              "Libertarianarane"
+            ],
+            "source": {
+              "title": "Mellomval i USA",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/f126e12e05b579a327b98481c0ae2226",
+              "published": "2026-11-03",
+              "eventDate": "2026-11-03",
+              "story": "usa",
+              "importance": "major"
+            },
+            "image": "json/annual-media/961283d4961c37625c2a146f.jpg",
+            "imageAlt": "Kongressbygningen dagen etter mellomvalet",
+            "imageCredit": {
+              "title": "Kongressbygningen dagen etter mellomvalet",
+              "author": "Mariam Zuhaib / AP",
+              "source": "https://www.ap.org/the-definitive-source/behind-the-news/calling-control-of-congress-in-the-2026-midterm-elections/",
+              "imageUrl": "https://www.ap.org/wp-content/uploads/2026/11/AP26308641806653-scaled.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ap.org"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kven vann presidentvalet i Brasil i oktober?",
+            "answer": "Luiz Inácio Lula da Silva",
+            "options": [
+              "Luiz Inácio Lula da Silva",
+              "Javier Milei",
+              "Flávio Bolsonaro",
+              "Gustavo Petro"
+            ],
+            "source": {
+              "title": "Presidentvalet i Brasil",
+              "publisher": "Tribunal Superior Eleitoral",
+              "url": "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/presidente-do-tse-anuncia-reeleicao-de-lula-e-faz-balanco-do-2o-turno-das-eleicoes-2026",
+              "published": "2026-10-25",
+              "eventDate": "2026-10-25",
+              "story": "brasil",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2b17b4cd5299256f13e80baf.jpg",
+            "imageAlt": "Den brasilianske valdomstolen presenterer resultatet",
+            "imageCredit": {
+              "title": "Den brasilianske valdomstolen presenterer resultatet",
+              "author": "Luiz Roberto / Secom / TSE",
+              "source": "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/presidente-do-tse-anuncia-reeleicao-de-lula-e-faz-balanco-do-2o-turno-das-eleicoes-2026",
+              "imageUrl": "https://www.tse.jus.br/imagens/fotos/foto-luiz-roberto-secom-tse-segunda-coletiva-do-min-kassio-nunes-25-10.2026/@@images/image-0-8ffc5a2be4fc7c76cdced709dc7ebbe2.jpeg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "tse.jus.br"
+            },
+            "points": 400
+          },
+          {
+            "question": "I Japan vann partiet til Sanae Takaichi ein stor valsiger i februar. Kva slags val var dette?",
+            "answer": "Parlamentsval",
+            "options": [
+              "Presidentval",
+              "Folkerøysting om grunnlova",
+              "Lokalval i Tokyo",
+              "Parlamentsval"
+            ],
+            "source": {
+              "title": "Val i Japan",
+              "publisher": "IPU",
+              "url": "https://data.ipu.org/parliament/JP/JP-LC01/election/JP-LC01-E20260208/",
+              "published": "2026-02-08",
+              "eventDate": "2026-02-08",
+              "story": "japan",
+              "importance": "major"
+            },
+            "image": "json/annual-media/e5f9a5fc43b7bf9acbdaae93.jpg",
+            "imageAlt": "Sanae Takaichi ved valresultattavla i LDP sitt hovudkvarter 8. februar 2026",
+            "imageCredit": {
+              "title": "Sanae Takaichi ved valresultattavla i LDP sitt hovudkvarter 8. februar 2026",
+              "author": "Kim Kyung-Hoon / pool via AP",
+              "source": "https://www.news4jax.com/news/world/2026/02/09/japanese-prime-minister-takaichi-looks-to-translate-her-election-gains-into-a-new-conservative-shift/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/MHJDDNXT3BA35LIBT45NHHHG7M.jpg?api_key=news4jax_3f10b25586458189",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "News4Jax / AP"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva parti vann over 70 prosent av plassane i det ungarske parlamentet i april, og slo partiet til Viktor Orbán?",
+            "answer": "Tisza",
+            "options": [
+              "Momentum",
+              "Tisza",
+              "Jobbik",
+              "Fidesz"
+            ],
+            "source": {
+              "title": "Valet i Ungarn",
+              "publisher": "IPU",
+              "url": "https://data.ipu.org/parliament/HU/HU-LC01/election/HU-LC01-E20260412/",
+              "published": "2026-04-12",
+              "eventDate": "2026-04-12",
+              "story": "ungarn",
+              "importance": "major"
+            },
+            "image": "json/annual-media/34263843bd147ba9c4043d30.jpg",
+            "imageAlt": "Péter Magyar applauderer etter valresultatet i Budapest 12. april 2026",
+            "imageCredit": {
+              "title": "Péter Magyar applauderer etter valresultatet i Budapest 12. april 2026",
+              "author": "Darko Bandic / AP",
+              "source": "https://www.ksat.com/gallery/news/2026/04/12/whats-behind-peter-magyars-ascent-to-power-in-hungary-after-prime-minister-orbans-defeat/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/CGSYHGHZABCRBJEDTHMLA4DA6M.jpg?api_key=ksat_9a37fc89631abedf",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "KSAT / AP"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Verda møtest",
+        "questions": [
+          {
+            "question": "Kva europeisk kongerike er Grønland ein sjølvstyrt del av, då øya vart sentrum for internasjonal usemje i januar?",
+            "answer": "Danmark",
+            "options": [
+              "Danmark",
+              "Noreg",
+              "Island",
+              "Storbritannia"
+            ],
+            "source": {
+              "title": "Internasjonal usemje om Grønland",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/world/europe/denmark-discuss-arctic-security-seeks-respect-territorial-integrity-2026-01-22/",
+              "published": "2026-01-22",
+              "eventDate": "2026-01-22",
+              "story": "gronland",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva to høgtider gjaldt den avgrensa våpenkvila som Ukraina støtta og Russland ifølgje USA slutta seg til i desember 2026?",
+            "answer": "Nyttår og ortodoks jul",
+            "options": [
+              "Påske og pinse",
+              "Ramadan og id",
+              "Jonsok og olsok",
+              "Nyttår og ortodoks jul"
+            ],
+            "source": {
+              "title": "Semje om kort våpenkvile",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+              "published": "2026-12-11",
+              "eventDate": "2026-12-11",
+              "story": "ukraina",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/"
+              ]
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva amerikansk by var vertskap for G20-møtet 14.–15. desember?",
+            "answer": "Miami",
+            "options": [
+              "New York",
+              "Miami",
+              "Los Angeles",
+              "Chicago"
+            ],
+            "source": {
+              "title": "G20-møtet i desember",
+              "publisher": "EU-rådet",
+              "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-15",
+              "story": "g20",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva var historisk då Catherine Pollard vart vald til mellombels generalsekretær i FN i desember?",
+            "answer": "Ho vart den første kvinna vald til å leie FN",
+            "options": [
+              "Ho fekk ein tiårsperiode",
+              "Ho vart vald direkte av innbyggjarane i FN-landa",
+              "Ho vart den første kvinna vald til å leie FN",
+              "Ho vart den yngste nokon gong"
+            ],
+            "source": {
+              "title": "Mellombels leiar for FN",
+              "publisher": "FN",
+              "url": "https://www.un.org/en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general",
+              "published": "2026-12-23",
+              "eventDate": "2026-12-23",
+              "story": "fn",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Om lag kor lenge var det sidan ein kinesisk president sist hadde vore på besøk i Det kvite huset, då Xi Jinping kom i september?",
+            "answer": "Over ti år",
+            "options": [
+              "To år",
+              "Seks år",
+              "Fire år",
+              "Over ti år"
+            ],
+            "source": {
+              "title": "Statsbesøk frå Kina",
+              "publisher": "Det kvite huset",
+              "url": "https://www.whitehouse.gov/releases/2026/09/president-trump-first-lady-conclude-historic-china-state-visit/",
+              "published": "2026-09-24",
+              "eventDate": "2026-09-24",
+              "story": "xi",
+              "importance": "major"
+            },
+            "image": "json/annual-media/5c117e8582d5000757628e6a.jpg",
+            "imageAlt": "Frå statsbesøket i Washington",
+            "imageCredit": {
+              "title": "Frå statsbesøket i Washington",
+              "author": "Andrea Hanks / Det kvite huset",
+              "source": "https://www.whitehouse.gov/releases/2026/09/president-trump-first-lady-conclude-historic-china-state-visit/",
+              "imageUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/09/opt-sharing-F20260924AH-4938.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "whitehouse.gov"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva austafrikansk land deltok som invitert partnar på G7-toppmøtet i Évian i juni?",
+            "answer": "Kenya",
+            "options": [
+              "Kenya",
+              "Tanzania",
+              "Uganda",
+              "Etiopia"
+            ],
+            "source": {
+              "title": "G7-toppmøtet",
+              "publisher": "EU-rådet",
+              "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/06/15-17/",
+              "published": "2026-06-17",
+              "eventDate": "2026-06-17",
+              "story": "g7",
+              "importance": "major"
+            },
+            "image": "json/annual-media/9a9625f2f62938923d3da7b7.jpg",
+            "imageAlt": "Frå staden for G7-toppmøtet",
+            "imageCredit": {
+              "title": "Frå staden for G7-toppmøtet",
+              "author": "Élysée (fotograf ikkje oppgitt)",
+              "source": "https://www.elysee.fr/en/emmanuel-macron/2026-g7-summit-in-evian",
+              "imageUrl": "https://www.elysee.fr/cdn-cgi/image/format=auto%2Cquality=100%2Cwidth=800%2Cheight=420%2Ctrim=280%3B0%3B23%3B0%2Cfit=cover/images/default/0001/20/ac09380d150b072ca0d2430c84c02f01479a4737.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "elysee.fr"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Økonomi og samfunn",
+        "questions": [
+          {
+            "question": "Kva valuta tok Bulgaria i bruk ved starten av 2026?",
+            "answer": "Euro",
+            "options": [
+              "Dollar",
+              "Pund",
+              "Euro",
+              "Franc"
+            ],
+            "source": {
+              "title": "Ny valuta i Bulgaria",
+              "publisher": "Den europeiske sentralbanken",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html",
+              "published": "2026-01-01",
+              "eventDate": "2026-01-01",
+              "story": "euro",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva aldersgrense for tilgang til sosiale medium vedtok det franske parlamentet i juli?",
+            "answer": "15 år",
+            "options": [
+              "13 år",
+              "16 år",
+              "15 år",
+              "18 år"
+            ],
+            "source": {
+              "title": "Fransk avgrensing av sosiale medium",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/legal/litigation/french-lawmakers-vote-social-media-ban-children-2026-07-21/",
+              "published": "2026-07-21",
+              "eventDate": "2026-07-21",
+              "story": "frankrike",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva slags artistkarriere var den nye statsministeren i Nepal, Balen Shah, kjend for før han gjekk inn i politikken?",
+            "answer": "Rappar",
+            "options": [
+              "Operasongar",
+              "Rappar",
+              "Klassisk pianist",
+              "DJ"
+            ],
+            "source": {
+              "title": "Nepal: val og ny statsminister",
+              "publisher": "Det britiske parlamentet",
+              "url": "https://commonslibrary.parliament.uk/research-briefings/CBP-10622/",
+              "published": "2026-03-27",
+              "eventDate": "2026-03-27",
+              "story": "nepal",
+              "importance": "major"
+            },
+            "image": "json/annual-media/60bfde8e9e2997616125e71d.jpg",
+            "imageAlt": "Innsetjinga av den nye statsministeren i Katmandu",
+            "imageCredit": {
+              "title": "Innsetjinga av den nye statsministeren i Katmandu",
+              "author": "AP (fotograf ikkje oppgitt)",
+              "source": "https://www.euronews.com/2026/03/27/nepals-youngest-pm-takes-oath-of-office-after-gen-z-protests-toppled-previous-government",
+              "imageUrl": "https://images.euronews.com/articles/stories/09/70/10/51/1200x675_cmsv2_e8c48978-5558-5fc9-a3a6-07d9eccf949c-9701051.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "euronews.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva energikjelde frigav IEA-medlemslanda frå beredskapslager etter store problem med handelen i Midtausten?",
+            "answer": "Olje",
+            "options": [
+              "Kol",
+              "Uran",
+              "Naturgass",
+              "Olje"
+            ],
+            "source": {
+              "title": "Frigjeving av oljereservar",
+              "publisher": "IEA",
+              "url": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict",
+              "published": "2026-03-11",
+              "eventDate": "2026-03-11",
+              "story": "hormuz",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva verdsdel ligg dei fire Mercosur-landa som signerte handelsavtalen med EU i januar i?",
+            "answer": "Sør-Amerika",
+            "options": [
+              "Nord-Amerika",
+              "Asia",
+              "Afrika",
+              "Sør-Amerika"
+            ],
+            "source": {
+              "title": "EU og Mercosur signerte handelsavtale",
+              "publisher": "EU-rådet",
+              "url": "https://www.consilium.europa.eu/en/documents/treaties-agreements/agreement/?docLanguage=en&id=2025033&ut=",
+              "published": "2026-01-17",
+              "eventDate": "2026-01-17",
+              "story": "mercosur",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "I kva afrikansk land vart WTO sitt ministermøte arrangert i mars?",
+            "answer": "Kamerun",
+            "options": [
+              "Ghana",
+              "Kenya",
+              "Marokko",
+              "Kamerun"
+            ],
+            "source": {
+              "title": "Verdshandelsorganisasjonen møttest",
+              "publisher": "WTO",
+              "url": "https://www.wto.org/english/news_e/news26_e/mc14_30mar26_354_e.htm",
+              "published": "2026-03-30",
+              "eventDate": "2026-03-30",
+              "story": "wto",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Natur og klima",
+        "questions": [
+          {
+            "question": "Kva skal havavtalen som tok til å gjelde i januar 2026, først og fremst verne?",
+            "answer": "Biologisk mangfald i område utanfor nasjonal jurisdiksjon",
+            "options": [
+              "Internasjonale fraktruter",
+              "Biologisk mangfald i område utanfor nasjonal jurisdiksjon",
+              "Fiskeri innanfor nasjonale kystfarvatn",
+              "Utvinning av olje på havbotnen"
+            ],
+            "source": {
+              "title": "Havavtalen BBNJ treidde i kraft",
+              "publisher": "FN",
+              "url": "https://www.un.org/bbnjagreement/en",
+              "published": "2026-01-17",
+              "eventDate": "2026-01-17",
+              "story": "havavtale",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.un.org/bbnjagreement/en",
+                "https://www.regjeringen.no/contentassets/4cf5ae2fbedd4683b3a5a7e040cff29b/nn-no/pdfs/stm202520260005000dddpdfs.pdf#page=20"
+              ],
+              "dateNote": "Avtalen tok til å gjelde 17. januar 2026; vedteken i 2023."
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva del av Europa hadde sin varmaste juni nokon gong i 2026, ifølgje Copernicus?",
+            "answer": "Vest-Europa",
+            "options": [
+              "Vest-Europa",
+              "Nord-Europa",
+              "Heile Europa samla",
+              "Aust-Europa"
+            ],
+            "source": {
+              "title": "Varmerekord i Vest-Europa",
+              "publisher": "Copernicus",
+              "url": "https://climate.copernicus.eu/copernicus-record-heatwave-brings-hottest-june-western-europe-during-second-warmest-june-globally",
+              "published": "2026-07-09",
+              "eventDate": "2026-06-30",
+              "story": "varme",
+              "importance": "major",
+              "dateNote": "Juni er måleperioden; rapport publisert 9. juli."
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva stor regnskog fekk sterkare vern då Brasil tok nye steg for å verne landområdet til urfolksleiaren Raoni?",
+            "answer": "Amazonas",
+            "options": [
+              "Sumatra",
+              "Daintree",
+              "Kongoregnet",
+              "Amazonas"
+            ],
+            "source": {
+              "title": "Vern for urfolksterritorium",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/b57fe434e70796eb2213808082261bfe",
+              "published": "2026-11-19",
+              "eventDate": "2026-11-19",
+              "story": "amazon",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva land var vertskap for klimatoppmøtet COP31 i november?",
+            "answer": "Tyrkia",
+            "options": [
+              "Polen",
+              "Brasil",
+              "Egypt",
+              "Tyrkia"
+            ],
+            "source": {
+              "title": "Klimatoppmøte utan semje",
+              "publisher": "FN",
+              "url": "https://www.un.org/en/desa/cop31-ends-without-climate-pact-as-un-chief-warns-there-is-no-ambiguity-in-science",
+              "published": "2026-11-22",
+              "eventDate": "2026-11-22",
+              "story": "cop",
+              "importance": "major"
+            },
+            "image": "json/annual-media/88a1ee8d5ce5c80c6938ed4f.jpg",
+            "imageAlt": "Forhandlingane på klimatoppmøtet",
+            "imageCredit": {
+              "title": "Forhandlingane på klimatoppmøtet",
+              "author": "FN (fotograf ikkje oppgitt)",
+              "source": "https://www.un.org/en/desa/cop31-ends-without-climate-pact-as-un-chief-warns-there-is-no-ambiguity-in-science",
+              "imageUrl": "https://www.un.org/sites/un2.un.org/files/field/image/2026/11/cop31_ends_without169.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "un.org"
+            },
+            "points": 400
+          },
+          {
+            "question": "I desember kom IUCN med ei god nyheit om seikvalen. Om lag kor mange vaksne dyr er det estimert at det no finst?",
+            "answer": "45 000",
+            "options": [
+              "90 000",
+              "5 000",
+              "45 000",
+              "15 000"
+            ],
+            "source": {
+              "title": "Gode nyheiter frå raudlista",
+              "publisher": "IUCN",
+              "url": "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red",
+              "published": "2026-12-03",
+              "eventDate": "2026-12-03",
+              "story": "iucn",
+              "importance": "major"
+            },
+            "image": "json/annual-media/c267bc3be9170ee078f1518b.jpg",
+            "imageAlt": "Seikval (artsfoto)",
+            "imageCredit": {
+              "title": "Seikval (artsfoto)",
+              "author": "IWC / IUCN",
+              "source": "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red",
+              "imageUrl": "https://iucn.org/sites/default/files/2026-12/20120815_010_SMZ_8800.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "iucn.org"
+            },
+            "points": 500
+          },
+          {
+            "question": "Ein rapport publisert i april viste at fornybar kraft passerte kva energikjelde i verdas straumproduksjon i 2025?",
+            "answer": "Kol",
+            "options": [
+              "Kjernekraft",
+              "Kol",
+              "Gass",
+              "Olje"
+            ],
+            "source": {
+              "title": "Historisk skifte i kraftproduksjon",
+              "publisher": "Ember",
+              "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
+              "published": "2026-04-21",
+              "eventDate": "2026-04-21",
+              "story": "energi",
+              "importance": "major",
+              "dateNote": "Rapporten vart publisert i april 2026, statistikken gjeld 2025."
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Vitskap og helse",
+        "questions": [
+          {
+            "question": "Kva heitte romferda som i april førte fire astronautar rundt månen og trygt tilbake til jorda?",
+            "answer": "Artemis II",
+            "options": [
+              "Apollo 11",
+              "Artemis I",
+              "Voyager 2",
+              "Artemis II"
+            ],
+            "source": {
+              "title": "Menneske vende tilbake frå måneferd",
+              "publisher": "NASA",
+              "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+              "published": "2026-04-10",
+              "eventDate": "2026-04-10",
+              "story": "artemis",
+              "importance": "major"
+            },
+            "image": "json/annual-media/42d7b62451868fd44a3c54b6.jpg",
+            "imageAlt": "Romkapselen vender tilbake til jorda",
+            "imageCredit": {
+              "title": "Romkapselen vender tilbake til jorda",
+              "author": "Joel Kowsky / NASA",
+              "source": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+              "imageUrl": "https://www.nasa.gov/wp-content/uploads/2026/04/55199878669-257ddff58b-o-1.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "NASA"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva sjukdom vart det utvikla ein eigen medisin for nyfødde mot, som WHO førehandskvalifiserte i april?",
+            "answer": "Malaria",
+            "options": [
+              "Influensa",
+              "Malaria",
+              "Meslingar",
+              "Vasskoppar"
+            ],
+            "source": {
+              "title": "Ny medisin for små born",
+              "publisher": "WHO",
+              "url": "https://www.who.int/news/item/24-04-2026-who-prequalifies-first-ever-malaria-treatment-for-newborns-and-infants-adds-new-diagnostic-tests",
+              "published": "2026-04-24",
+              "eventDate": "2026-04-24",
+              "story": "malaria",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "I kva sør-amerikansk land vart den nye villkattarten tilcayo identifisert i 2026?",
+            "answer": "Bolivia",
+            "options": [
+              "Bolivia",
+              "Peru",
+              "Ecuador",
+              "Colombia"
+            ],
+            "source": {
+              "title": "Ny katt i Sør-Amerika",
+              "publisher": "Smithsonian Magazine / Current Biology",
+              "url": "https://www.smithsonianmag.com/smart-news/meet-the-adorable-and-tiny-tilcayo-the-first-brand-new-cat-species-identified-in-more-than-a-century-180989528/",
+              "published": "2026-09-17",
+              "eventDate": "2026-09-17",
+              "story": "katt",
+              "importance": "major",
+              "reviewedSources": [
+                "https://news.nationalgeographic.org/photos-new-wild-cat-species/"
+              ]
+            },
+            "image": "json/annual-media/5b8be9dad798f0225b1ab53b.jpg",
+            "imageAlt": "Eit individ av den nyoppdaga katten (artsfoto)",
+            "imageCredit": {
+              "title": "Eit individ av den nyoppdaga katten (artsfoto)",
+              "author": "Fernando Faciole / National Geographic",
+              "source": "https://www.smithsonianmag.com/smart-news/meet-the-adorable-and-tiny-tilcayo-the-first-brand-new-cat-species-identified-in-more-than-a-century-180989528/",
+              "imageUrl": "https://th-thumbnailer.cdn-si-edu.com/kjziGdISkbn6miD3R6cIuQja7lw=/fit-in/1600x0/filters:focal(4128x2752:4129x2753)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/af/22/af229ab4-630e-4e98-bb4b-bf07985f9886/02_ngs2026expl_paola_nogales_cr_fernando_faciole_1382.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "smithsonianmag.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "WHO stadfesta at Namibia hadde fjerna trakom som folkehelseproblem. Kva sans kan sjukdomen føre til at ein mistar?",
+            "answer": "Synet",
+            "options": [
+              "Luktesansen",
+              "Høyrsla",
+              "Synet",
+              "Smakssansen"
+            ],
+            "source": {
+              "title": "Helsesiger for Namibia",
+              "publisher": "WHO",
+              "url": "https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem",
+              "published": "2026-12-02",
+              "eventDate": "2026-12-02",
+              "story": "namibia",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva brukar forskarar CRISPR-teknologi til, som dei fann ein ny og meir kompakt variant av i 2026?",
+            "answer": "Å endre DNA",
+            "options": [
+              "Å reinse sjøvatn",
+              "Å lade batteri",
+              "Å måle jordskjelv",
+              "Å endre DNA"
+            ],
+            "source": {
+              "title": "Framsteg for CRISPR-teknologi",
+              "publisher": "NIH",
+              "url": "https://www.nih.gov/news-events/news-releases/nih-funded-breakthrough-shrinks-crispr-precision-delivery-body",
+              "published": "2026-04-13",
+              "eventDate": "2026-04-13",
+              "story": "crispr",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva ørsmå partiklar handla Francis Halzen sitt Nobelprisvinnande arbeid i fysikk om?",
+            "answer": "Nøytrino",
+            "options": [
+              "Nøytrino",
+              "Proton",
+              "Foton",
+              "Atomkjernar"
+            ],
+            "source": {
+              "title": "Nobelpris for partiklar frå verdsrommet",
+              "publisher": "NSF",
+              "url": "https://www.nsf.gov/mps/updates/2026-nobel-prize-physics-awarded-nsf-icecube-neutrino",
+              "published": "2026-10-06",
+              "eventDate": "2026-10-06",
+              "story": "fysikk",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Kultur og store arrangement",
+        "questions": [
+          {
+            "question": "Kor mange år var det sidan USA erklærte seg uavhengig då landet feira 4. juli i 2026?",
+            "answer": "250",
+            "options": [
+              "150",
+              "250",
+              "200",
+              "300"
+            ],
+            "source": {
+              "title": "USA feira jubileum",
+              "publisher": "Associated Press",
+              "url": "https://www.ap.org/news-highlights/spotlights/2026/despite-stormy-weather-america-marks-250-years-of-independence-in-photos/",
+              "published": "2026-07-04",
+              "eventDate": "2026-07-04",
+              "story": "usa250",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7b9a81332e037ca42687b61c.jpg",
+            "imageAlt": "Fyrverkeri i Washington under jubileumshelga",
+            "imageCredit": {
+              "title": "Fyrverkeri i Washington under jubileumshelga",
+              "author": "Rod Lamkey Jr. / AP",
+              "source": "https://www.ap.org/news-highlights/spotlights/2026/despite-stormy-weather-america-marks-250-years-of-independence-in-photos/",
+              "imageUrl": "https://www.ap.org/wp-content/uploads/2026/07/America_250_Independence_Day_Washington_26186186287653.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ap.org"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva to italienske byar var vertar for vinter-OL i februar?",
+            "answer": "Milano og Cortina d’Ampezzo",
+            "options": [
+              "Milano og Cortina d’Ampezzo",
+              "Venezia og Verona",
+              "Roma og Firenze",
+              "Torino og Napoli"
+            ],
+            "source": {
+              "title": "Vinter-OL i Italia",
+              "publisher": "Scholastic",
+              "url": "https://sn56.scholastic.com/issues/2026-27/122126/2026-year-in-review.html",
+              "published": "2026-02-06",
+              "eventDate": "2026-02-06",
+              "story": "ol",
+              "importance": "major"
+            },
+            "image": "json/annual-media/db83d1b940896dda7a349bd2.jpg",
+            "imageAlt": "Opningsseremonien i vinter-OL",
+            "imageCredit": {
+              "title": "Opningsseremonien i vinter-OL",
+              "author": "David J. Phillip / AP",
+              "source": "https://www.ap.org/news-highlights/spotlights/2026/photos-from-the-milan-cortina-olympics-opening-ceremony/",
+              "imageUrl": "https://www.ap.org/wp-content/uploads/2026/02/AP26037713585260.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ap.org"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva tre land arrangerte fotball-VM for menn i 2026?",
+            "answer": "USA, Canada og Mexico",
+            "options": [
+              "Brasil, Argentina og Chile",
+              "Spania, Portugal og Frankrike",
+              "Tyskland, Italia og Sveits",
+              "USA, Canada og Mexico"
+            ],
+            "source": {
+              "title": "Fotball-VM i tre land",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+              "published": "2026-06-11",
+              "eventDate": "2026-06-11",
+              "story": "vm",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva land vann Eurovision for første gong i mai 2026 med låta Bangaranga?",
+            "answer": "Bulgaria",
+            "options": [
+              "Danmark",
+              "Australia",
+              "Bulgaria",
+              "Italia"
+            ],
+            "source": {
+              "title": "Eurovision Song Contest",
+              "publisher": "Eurovision",
+              "url": "https://www.eurovision.com/eurovision-song-contest/vienna-2026/",
+              "published": "2026-05-16",
+              "eventDate": "2026-05-16",
+              "story": "eurovision",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "I kva spansk by står kyrkja Sagrada Família, som nådde full høgd i februar?",
+            "answer": "Barcelona",
+            "options": [
+              "Barcelona",
+              "Madrid",
+              "Valencia",
+              "Sevilla"
+            ],
+            "source": {
+              "title": "Sagrada Família nådde full høgd",
+              "publisher": "Sagrada Família",
+              "url": "https://www.prnewswire.com/news-releases/sagrada-familia-crowned-with-cross-at-172-5-meters-in-gaudi-centenary-year-302693780.html",
+              "published": "2026-02-20",
+              "eventDate": "2026-02-20",
+              "story": "sagrada",
+              "importance": "major"
+            },
+            "image": "json/annual-media/38756f177526cbc0e204fe19.jpg",
+            "imageAlt": "Arbeid ved krosset på Jesustårnet til Sagrada Família",
+            "imageCredit": {
+              "title": "Arbeid ved krosset på Jesustårnet til Sagrada Família",
+              "author": "Emilio Morenatti / AP",
+              "source": "https://www.click2houston.com/gallery/news/2026/02/20/barcelonas-sagrada-familia-to-reach-its-peak-with-the-completion-of-its-soaring-central-tower/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/N46Y6YLYXVDY7BKYX7BRIB3E5Y.jpg?api_key=click2houston_85fdeb57f8cd3635",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Click2Houston / AP"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mange nye stader vart innskrivne på UNESCO si verdsarvliste i juli 2026?",
+            "answer": "25",
+            "options": [
+              "35",
+              "25",
+              "45",
+              "15"
+            ],
+            "source": {
+              "title": "Nye verdsarvstader",
+              "publisher": "UNESCO",
+              "url": "https://www.unesco.org/en/articles/unesco-world-heritage-25-new-sites-inscribed?hub=84637",
+              "published": "2026-07-28",
+              "eventDate": "2026-07-28",
+              "story": "unesco",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Pave Leo XIV besøkte fire afrikanske land i april. Kva land var det siste på reisa?",
+      "answer": "Ekvatorial-Guinea",
+      "options": [
+        "Egypt",
+        "Ghana",
+        "Ekvatorial-Guinea",
+        "Sør-Afrika"
+      ],
+      "source": {
+        "title": "Pave Leo XIV si Afrikareise",
+        "publisher": "Vatican News",
+        "url": "https://www.vaticannews.va/en/pope/news/2026-04/pope-leo-xiv-concludes-angola-visit-flies-equatorial-guinea.html",
+        "published": "2026-04-21",
+        "eventDate": "2026-04-21",
+        "story": "pave",
+        "importance": "major"
+      },
+      "image": "json/annual-media/de501fe6b9ad384dd1e95eda.jpg",
+      "imageAlt": "Paven reiser vidare frå Angola",
+      "imageCredit": {
+        "title": "Paven reiser vidare frå Angola",
+        "author": "Vatican Media",
+        "source": "https://www.vaticannews.va/en/pope/news/2026-04/pope-leo-xiv-concludes-angola-visit-flies-equatorial-guinea.html",
+        "imageUrl": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/04/21/2026-04-21-viaggio-apostolico-in-angola---cerimonia-di-congedo-d/1776759367456.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.1500.844.jpeg",
+        "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+        "illustration": false,
+        "cleared": true,
+        "publisher": "vaticannews.va"
+      },
+      "category": "Verda i 2026",
+      "hint": "Ein mindre stat ved Guineabukta, der spansk er eitt av dei offisielle språka."
+    }
+  },
+  "sources": [
+    "https://apnews.com/article/b57fe434e70796eb2213808082261bfe",
+    "https://apnews.com/article/f126e12e05b579a327b98481c0ae2226",
+    "https://climate.copernicus.eu/copernicus-record-heatwave-brings-hottest-june-western-europe-during-second-warmest-june-globally",
+    "https://commonslibrary.parliament.uk/research-briefings/CBP-10622/",
+    "https://commonslibrary.parliament.uk/research-briefings/cbp-10847/",
+    "https://data.ipu.org/parliament/HU/HU-LC01/election/HU-LC01-E20260412/",
+    "https://data.ipu.org/parliament/JP/JP-LC01/election/JP-LC01-E20260208/",
+    "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
+    "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red",
+    "https://news.nationalgeographic.org/photos-new-wild-cat-species/",
+    "https://sn56.scholastic.com/issues/2026-27/122126/2026-year-in-review.html",
+    "https://www.ap.org/news-highlights/spotlights/2026/despite-stormy-weather-america-marks-250-years-of-independence-in-photos/",
+    "https://www.consilium.europa.eu/en/documents/treaties-agreements/agreement/?docLanguage=en&id=2025033&ut=",
+    "https://www.consilium.europa.eu/en/meetings/international-summit/2026/06/15-17/",
+    "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+    "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html",
+    "https://www.eurovision.com/eurovision-song-contest/vienna-2026/",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+    "https://www.gov.uk/government/people/andy-burnham",
+    "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict",
+    "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+    "https://www.nih.gov/news-events/news-releases/nih-funded-breakthrough-shrinks-crispr-precision-delivery-body",
+    "https://www.nsf.gov/mps/updates/2026-nobel-prize-physics-awarded-nsf-icecube-neutrino",
+    "https://www.prnewswire.com/news-releases/sagrada-familia-crowned-with-cross-at-172-5-meters-in-gaudi-centenary-year-302693780.html",
+    "https://www.regjeringen.no/contentassets/4cf5ae2fbedd4683b3a5a7e040cff29b/nn-no/pdfs/stm202520260005000dddpdfs.pdf#page=20",
+    "https://www.reuters.com/legal/litigation/french-lawmakers-vote-social-media-ban-children-2026-07-21/",
+    "https://www.reuters.com/world/europe/denmark-discuss-arctic-security-seeks-respect-territorial-integrity-2026-01-22/",
+    "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+    "https://www.smithsonianmag.com/smart-news/meet-the-adorable-and-tiny-tilcayo-the-first-brand-new-cat-species-identified-in-more-than-a-century-180989528/",
+    "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/presidente-do-tse-anuncia-reeleicao-de-lula-e-faz-balanco-do-2o-turno-das-eleicoes-2026",
+    "https://www.un.org/bbnjagreement/en",
+    "https://www.un.org/en/desa/cop31-ends-without-climate-pact-as-un-chief-warns-there-is-no-ambiguity-in-science",
+    "https://www.un.org/en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general",
+    "https://www.unesco.org/en/articles/unesco-world-heritage-25-new-sites-inscribed?hub=84637",
+    "https://www.vaticannews.va/en/pope/news/2026-04/pope-leo-xiv-concludes-angola-visit-flies-equatorial-guinea.html",
+    "https://www.whitehouse.gov/releases/2026/09/president-trump-first-lady-conclude-historic-china-state-visit/",
+    "https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem",
+    "https://www.who.int/news/item/24-04-2026-who-prequalifies-first-ever-malaria-treatment-for-newborns-and-infants-adds-new-diagnostic-tests",
+    "https://www.wto.org/english/news_e/news26_e/mc14_30mar26_354_e.htm"
+  ]
+}

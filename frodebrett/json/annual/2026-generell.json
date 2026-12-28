@@ -1,0 +1,1032 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Årsfrø 2026 – det store året",
+    "categories": [
+      {
+        "name": "I Noreg",
+        "questions": [
+          {
+            "question": "Kva parti valde Ine Eriksen Søreide til ny leiar i februar 2026?",
+            "answer": "Høgre",
+            "options": [
+              "Arbeidarpartiet",
+              "Venstre",
+              "Framstegspartiet",
+              "Høgre"
+            ],
+            "source": {
+              "title": "Ny leiing vald på landsmøtet",
+              "publisher": "Høgre",
+              "url": "https://hoyre.no/2026/02/14/enstemmig-valgt/",
+              "published": "2026-02-14",
+              "eventDate": "2026-02-14",
+              "story": "hoyre",
+              "importance": "major"
+            },
+            "image": "json/annual-media/5ba524b2709820ec57cb25e6.jpg",
+            "imageAlt": "Landsmøtet feirar den nye partileiaren",
+            "imageCredit": {
+              "title": "Landsmøtet feirar den nye partileiaren",
+              "author": "Maiken Brennås / Høgre",
+              "source": "https://hoyre.no/2026/02/14/enstemmig-valgt/",
+              "imageUrl": "https://res.cloudinary.com/hoyre/images/f_auto%2Cq_auto/v1771146394/Nye%20hoyre.no/Hovedside/IMG_0452/IMG_0452.jpg?_i=AA",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "hoyre.no"
+            },
+            "points": 100
+          },
+          {
+            "question": "Regjeringa la i desember fram eit lovforslag om aldersgrense for skadelege sosiale medium. Kor gammal må ein bli det kalenderåret ein får tilgang, dersom forslaget blir vedteke?",
+            "answer": "16 år",
+            "options": [
+              "16 år",
+              "18 år",
+              "15 år",
+              "13 år"
+            ],
+            "source": {
+              "title": "Lovforslag om aldersgrense",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/regjeringa-sender-lov-om-aldersgrense-for-sosiale-medium-til-stortinget/id3197762/",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "sosial",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "På kva øy i Haram møtte mange innbyggjarar opp i desember for å drøfte dei føreslåtte ambulansekutta?",
+            "answer": "Harøya",
+            "options": [
+              "Harøya",
+              "Lepsøya",
+              "Haramsøya",
+              "Flemsøya"
+            ],
+            "source": {
+              "title": "Møte om ambulansetilbodet",
+              "publisher": "Haramsnytt",
+              "url": "https://haramsnytt.no/tida-er-heilt-avgjerande/19.15763",
+              "published": "2026-12-17",
+              "eventDate": "2026-12-17",
+              "story": "haroy",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva internasjonal skuleundersøking viste i 2026 vidare nedgang i norske elevar sine resultat i lesing og matematikk?",
+            "answer": "PISA",
+            "options": [
+              "PISA",
+              "PIRLS",
+              "TIMSS",
+              "ICILS"
+            ],
+            "source": {
+              "title": "PISA-resultat publiserte i 2026",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/fortsatt-kraftig-nedgang-for-norske-elever-i-lesing-og-matematikk/id3172084/",
+              "published": "2026-09-08",
+              "eventDate": "2026-09-08",
+              "story": "pisa",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva gate skal den nye mellombelse vegen i Ålesund som opna 17. desember, avlaste?",
+            "answer": "Sjøgata",
+            "options": [
+              "Kongens gate",
+              "Sjøgata",
+              "Rådstugata",
+              "Borgundvegen"
+            ],
+            "source": {
+              "title": "Midlertidig avlastningsveg opna i Ålesund",
+              "publisher": "Sunnmørsposten",
+              "url": "https://www.smp.no/nyheter/n/j3zLGn/naa-er-vegen-aapna",
+              "published": "2026-12-17",
+              "eventDate": "2026-12-17",
+              "story": "veg",
+              "importance": "major"
+            },
+            "image": "json/annual-media/10ce8a904bd8f82320e447cc.jpg",
+            "imageAlt": "Flyfoto av den nye mellombelse vegen på sjøfyllinga i Ålesund",
+            "imageCredit": {
+              "title": "Flyfoto av den nye mellombelse vegen på sjøfyllinga i Ålesund",
+              "author": "Statens vegvesen",
+              "publisher": "Statens vegvesen",
+              "source": "https://www.vegvesen.no/nn/om-oss/presse/aktuelt/2026/12/nytt-koyremonster-i-alesund-sentrum-fra-kvelden-17.-desember",
+              "imageUrl": "https://www.vegvesen.no/contentassets/2f4a4d48e0404b63bdf462960030ba16/65989e53-3ce2-44b4-a212-8b494cc861c7-v4af2ac.jpg?crop=0%2C160%2C1920%2C1440&height=624&mode=crop&width=936",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true
+            },
+            "points": 500
+          },
+          {
+            "question": "I juni slo Høgsterett fast at løyva for eit gruveprosjekt med deponering av gruveavfall i ein fjord var ugyldige. Kva fjord?",
+            "answer": "Førdefjorden",
+            "options": [
+              "Førdefjorden",
+              "Hardangerfjorden",
+              "Geirangerfjorden",
+              "Sognefjorden"
+            ],
+            "source": {
+              "title": "Høgsterettsdommen 17. juni om Engebø",
+              "publisher": "Miljødirektoratet",
+              "url": "https://www.miljodirektoratet.no/ansvarsomrader/forurensning/industri/industri-og-gruver/nordic-mining/",
+              "published": "2026-06-17",
+              "eventDate": "2026-06-17",
+              "story": "fjord",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Ute i verda",
+        "questions": [
+          {
+            "question": "USA, Danmark og kva sjølvstyrt område inngjekk ei ny avtale 22. september etter eit år med stor internasjonal merksemd?",
+            "answer": "Grønland",
+            "options": [
+              "Svalbard",
+              "Åland",
+              "Færøyane",
+              "Grønland"
+            ],
+            "source": {
+              "title": "USA Danmark Grønland avtale",
+              "publisher": "House of Commons Library",
+              "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-12214/",
+              "published": "2026-09-22",
+              "eventDate": "2026-09-22",
+              "story": "greenland",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "I kva norsk by møttest statsminister Støre, presidentane i Ukraina og Finland og amerikanske utsendingar til fredssamtalar i oktober?",
+            "answer": "Oslo",
+            "options": [
+              "Bergen",
+              "Tromsø",
+              "Trondheim",
+              "Oslo"
+            ],
+            "source": {
+              "title": "Fredssamtalar om Ukraina",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/samtaler-om-veien-mot-fred-i-ukraina/id3179845/",
+              "published": "2026-10-21",
+              "eventDate": "2026-10-20",
+              "story": "oslo",
+              "importance": "major"
+            },
+            "image": "json/annual-media/eec5aa69f4a8d5d51e446e27.jpg",
+            "imageAlt": "Tre statsleiarar møter pressa",
+            "imageCredit": {
+              "title": "Tre statsleiarar møter pressa",
+              "author": "Martin Lerberg Fossum / Statsministerens kontor",
+              "source": "https://www.regjeringen.no/no/aktuelt/samtaler-om-veien-mot-fred-i-ukraina/id3179845/",
+              "imageUrl": "https://www.regjeringen.no/globalassets/departementene/smk/nyheter2026/pk-oslo-ukraina-201026-mlf.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Regjeringa"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva parti vann fleirtalet i begge kammera i Kongressen etter mellomvalet i USA i november?",
+            "answer": "Demokratane",
+            "options": [
+              "Republikanarane",
+              "Demokratane",
+              "Dei grøne",
+              "Libertarianarane"
+            ],
+            "source": {
+              "title": "Mellomvalet i USA",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/f126e12e05b579a327b98481c0ae2226",
+              "published": "2026-11-04",
+              "eventDate": "2026-11-04",
+              "story": "midterm",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva slags avtale vart EU og India samde om i januar 2026, etter mange års forhandlingar?",
+            "answer": "Frihandelsavtale",
+            "options": [
+              "Visumavtale",
+              "Frihandelsavtale",
+              "Klimaavtale",
+              "Forsvarsavtale"
+            ],
+            "source": {
+              "title": "EU og India fullførte forhandlingar",
+              "publisher": "EU-kommisjonen",
+              "url": "https://cyprus.representation.ec.europa.eu/news/eu-and-india-conclude-landmark-free-trade-agreement-2026-01-27_en",
+              "published": "2026-01-27",
+              "eventDate": "2026-01-27",
+              "story": "india",
+              "importance": "major"
+            },
+            "image": "json/annual-media/6f8ccdee9fde074e58eb11f5.jpg",
+            "imageAlt": "Leiarar feirar semja i New Delhi",
+            "imageCredit": {
+              "title": "Leiarar feirar semja i New Delhi",
+              "author": "EU-kommisjonen / Audiovisual Service",
+              "source": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/eu-india-free-trade-agreement-concluded-major-global-trade-milestone-2026-01-29_en",
+              "imageUrl": "https://intellectual-property-helpdesk.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2026-01/622759602_1392068529615717_6064076625374168769_n.jpg?itok=2gI8kL3D",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "intellectual-property-helpdesk.ec.europa.eu"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva sund vart omtalt mykje i nyheitene då uroa rundt Iran i juni påverka transporten av olje og gass?",
+            "answer": "Hormuzsundet",
+            "options": [
+              "Gibraltarsundet",
+              "Hormuzsundet",
+              "Malakkasundet",
+              "Beringstredet"
+            ],
+            "source": {
+              "title": "Skipsfart gjennom Hormuz",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/shipping-slows-after-iran-says-it-has-again-shut-strait-hormuz-2026-06-21/",
+              "published": "2026-06-21",
+              "eventDate": "2026-06-21",
+              "story": "hormuz",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva land kjem fredsprisvinnaren Navi Pillay frå?",
+            "answer": "Sør-Afrika",
+            "options": [
+              "India",
+              "Kenya",
+              "Sør-Afrika",
+              "Namibia"
+            ],
+            "source": {
+              "title": "Nobels fredspris 2026",
+              "publisher": "Nobelkomiteen",
+              "url": "https://www.nobelpeaceprize.org/press/press-releases/nobel-peace-prize-for-2026",
+              "published": "2026-10-09",
+              "eventDate": "2026-10-09",
+              "story": "nobel",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a9d908960207c2fa209969bf.jpg",
+            "imageAlt": "Fredsprisvinnaren på talarstolen under utdelinga",
+            "imageCredit": {
+              "title": "Fredsprisvinnaren på talarstolen under utdelinga",
+              "author": "Jonathan Mazin",
+              "source": "https://commons.wikimedia.org/wiki/File:Navi_Pillay_giving_her_lecture_at_the_2026_Nobel_Peace_Prize_Ceremony.jpg",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Navi_Pillay_giving_her_lecture_at_the_2026_Nobel_Peace_Prize_Ceremony.jpg/960px-Navi_Pillay_giving_her_lecture_at_the_2026_Nobel_Peace_Prize_Ceremony.jpg",
+              "license": "CC BY-SA 4.0",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Wikimedia Commons"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Idrettsåret",
+        "questions": [
+          {
+            "question": "Kva herrelandslag vann Noreg 2–1 over i åttedelsfinalen i fotball-VM 2026?",
+            "answer": "Brasil",
+            "options": [
+              "Spania",
+              "Portugal",
+              "Argentina",
+              "Brasil"
+            ],
+            "source": {
+              "title": "Noreg klart for historisk kvartfinale",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/wrxEOL/norge-eventyret-tar-ikke-slutt-moeter-variable-england-eller-formsterke-mexico-i-miami",
+              "published": "2026-07-06",
+              "eventDate": "2026-07-05",
+              "story": "norgevm",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.vg.no/sport/i/wrxEOL/norge-eventyret-tar-ikke-slutt-moeter-variable-england-eller-formsterke-mexico-i-miami",
+                "https://www.reuters.com/sports/soccer/haaland-double-norway-stun-brazil-reach-world-cup-quarter-finals-2026-07-05/"
+              ]
+            },
+            "points": 100
+          },
+          {
+            "question": "Kor mange gullmedaljar tok Johannes Høsflot Klæbo under vinter-OL i Italia i 2026?",
+            "answer": "6",
+            "options": [
+              "4",
+              "5",
+              "7",
+              "6"
+            ],
+            "source": {
+              "title": "Klæbo vann seks olympiske gull",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+              "published": "2026-02-21",
+              "eventDate": "2026-02-21",
+              "story": "klaebo",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7c419089b89b87ab2914662f.jpg",
+            "imageAlt": "Skiløparen løftar armane i målområdet",
+            "imageCredit": {
+              "title": "Skiløparen løftar armane i målområdet",
+              "author": "Julia Piatkowska / FIS",
+              "source": "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/4974x2938/fc4dc40b02/klaebo-six.JPG",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "fis-ski.com"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva vart sluttresultatet då Spania slo Argentina i finalen i fotball-VM for menn?",
+            "answer": "1–0",
+            "options": [
+              "2–1",
+              "1–0",
+              "3–2",
+              "2–0"
+            ],
+            "source": {
+              "title": "Verdsmeister i fotball",
+              "publisher": "FIFA",
+              "url": "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey",
+              "published": "2026-07-19",
+              "eventDate": "2026-07-19",
+              "story": "vmfinale",
+              "importance": "major"
+            },
+            "image": "json/annual-media/9ed38e38e1482970829ccf7a.jpg",
+            "imageAlt": "Spelarane feirar med VM-pokalen",
+            "imageCredit": {
+              "title": "Spelarane feirar med VM-pokalen",
+              "author": "FIFA (fotograf ikkje oppgitt)",
+              "source": "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey",
+              "imageUrl": "https://digitalhub.fifa.com/transform/c9d0a10c-c917-4a63-8a5c-3fb3014097cd/Spain-v-Argentina-Final-FIFA-World-Cup-2026",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "inside.fifa.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva medalje tok Aalesund sitt kvinnelag i Toppserien 2026, etter opprykk frå 1. divisjon?",
+            "answer": "Sølv",
+            "options": [
+              "Ingen",
+              "Gull",
+              "Bronse",
+              "Sølv"
+            ],
+            "source": {
+              "title": "Aalesund sitt historiske sølv",
+              "publisher": "Sunnmørsposten",
+              "url": "https://www.smp.no/sport/n/dJm13O/skretting-skal-vaere-paa-vei-til-brann",
+              "published": "2026-12-26",
+              "eventDate": "2026-11-07",
+              "story": "aafk",
+              "importance": "major",
+              "dateNote": "Sesongen vart avslutta 7. november, ikkje artikkeldato 26. desember.",
+              "reviewedSources": [
+                "https://www.aafk.no/nyheter/toppserien-sparebanken-med-breddetilbud",
+                "https://www.niso.no/aaretsspillertoppserien26"
+              ]
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva vart sluttresultatet då Noreg slo Canada i bronsekampen i VM i ishockey for menn?",
+            "answer": "3–2",
+            "options": [
+              "4–2",
+              "5–3",
+              "3–2",
+              "2–1"
+            ],
+            "source": {
+              "title": "Historisk norsk VM-medalje i ishockey",
+              "publisher": "IIHF",
+              "url": "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+              "published": "2026-05-31",
+              "eventDate": "2026-05-31",
+              "story": "hockey",
+              "importance": "major"
+            },
+            "image": "json/annual-media/e3aacdf29cb8e9595ddecddd.jpg",
+            "imageAlt": "Spelarar under bronsekampen",
+            "imageCredit": {
+              "title": "Spelarar under bronsekampen",
+              "author": "Matt Zambonin / IIHF",
+              "source": "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+              "imageUrl": "https://images.iihf.com/-/archive/b4350c58affa4a709107c175c863b184/assets/b35fda5d373d050f7a0a024e8e690767.jpg?format=webp&hmac=092b73aeff93395b21527ac5a1ce46a41db2384e7d502ab73b6837adf17abf57&quality=80&rmode=max&width=2000",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "iihf.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor gammal var Kimi Antonelli då han sikra seg tittelen som tidenes yngste verdsmeister i Formel 1 i november?",
+            "answer": "20 år",
+            "options": [
+              "25 år",
+              "22 år",
+              "18 år",
+              "20 år"
+            ],
+            "source": {
+              "title": "Tidenes yngste Formel 1-verdsmeister",
+              "publisher": "FIA",
+              "url": "https://www.fia.com/news/f1-antonelli-crowned-f1s-youngest-world-champion-verstappen-wins-mexico-city",
+              "published": "2026-11-01",
+              "eventDate": "2026-11-01",
+              "story": "f1",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Kultur og spel",
+        "questions": [
+          {
+            "question": "Pokémon feira jubileum på Pokémon Day i februar og annonserte Winds og Waves. Kor mange år var det sidan Pokémon-serien starta?",
+            "answer": "30 år",
+            "options": [
+              "30 år",
+              "25 år",
+              "40 år",
+              "20 år"
+            ],
+            "source": {
+              "title": "Pokémon sitt 30-årsjubileum",
+              "publisher": "The Pokémon Company",
+              "url": "https://press.pokemon.com/en/Pokemon-Continues-30th-Celebrations-with-the-Unveiling-of-Pokemon-Wind",
+              "published": "2026-02-27",
+              "eventDate": "2026-02-27",
+              "story": "pokemon",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "I Toy Story 5, som kom på kino i 2026, får Woody og dei andre konkurranse frå Lilypad. Kva slags leike er Lilypad?",
+            "answer": "Nettbrett",
+            "options": [
+              "Spelekonsoll",
+              "Robotbil",
+              "Nettbrett",
+              "Teddybjørn"
+            ],
+            "source": {
+              "title": "Toy Story 5",
+              "publisher": "Pixar",
+              "url": "https://www.pixar.com/toy-story-5",
+              "published": "2026-06-19",
+              "eventDate": "2026-06-19",
+              "story": "toy",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva norsk film vann Oscar for beste internasjonale film våren 2026?",
+            "answer": "Affeksjonsverdi",
+            "options": [
+              "Affeksjonsverdi",
+              "Armand",
+              "Verdens verste menneske",
+              "Kon-Tiki"
+            ],
+            "source": {
+              "title": "98. Oscar-utdeling",
+              "publisher": "Academy Awards",
+              "url": "https://www.oscars.org/oscars/ceremonies/2026",
+              "published": "2026-03-15",
+              "eventDate": "2026-03-15",
+              "story": "oscar",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva konsoll kom den nye utgåva av The Legend of Zelda: Ocarina of Time til i november 2026?",
+            "answer": "Nintendo Switch 2",
+            "options": [
+              "Nintendo 3DS",
+              "Xbox Series X",
+              "PlayStation 5",
+              "Nintendo Switch 2"
+            ],
+            "source": {
+              "title": "Ocarina of Time lansert på nytt",
+              "publisher": "Nintendo",
+              "url": "https://www.nintendo.com/sg/release/2026/20261113.html",
+              "published": "2026-11-13",
+              "eventDate": "2026-11-05",
+              "story": "zelda",
+              "importance": "major",
+              "dateNote": "Lansering 5. november."
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva land tok sin første siger i Eurovision Song Contest då DARA vann finalen i Wien i 2026?",
+            "answer": "Bulgaria",
+            "options": [
+              "Austerrike",
+              "Danmark",
+              "Romania",
+              "Bulgaria"
+            ],
+            "source": {
+              "title": "Bulgaria vann Eurovision",
+              "publisher": "Eurovision",
+              "url": "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+              "published": "2026-05-17",
+              "eventDate": "2026-05-16",
+              "story": "euro",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+                "https://www.reuters.com/business/media-telecom/bulgarians-cheer-bangaranga-countrys-first-eurovision-win-2026-05-17/"
+              ]
+            },
+            "image": "json/annual-media/386b2c3d62fcfa7ab801c41d.jpg",
+            "imageAlt": "Eurovision-vinnaren løftar trofeet på scena",
+            "imageCredit": {
+              "title": "Eurovision-vinnaren løftar trofeet på scena",
+              "author": "Corinne Cumming / EBU",
+              "source": "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+              "imageUrl": "https://media.eurovision.com/renditions/public/cms/260516_corinne-cumming_ebu04434jpg/260516_Corinne%20Cumming_EBU04434-fill_size=1600x900-focal_point=1433x833-focal_size=228x236.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "EBU"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva nytt objekt i Minecraft-oppdateringa Tiny Takeover i mars kan få dyreungar til å halde seg små?",
+            "answer": "Gyllen løvetann",
+            "options": [
+              "Gulleple",
+              "Gyllen løvetann",
+              "Gyllen gulrot",
+              "Glitrande melon"
+            ],
+            "source": {
+              "title": "Tiny Takeover",
+              "publisher": "Minecraft",
+              "url": "https://www.minecraft.net/en-us/updates/tiny-takeover-drop",
+              "published": "2026-03-24",
+              "eventDate": "2026-03-24",
+              "story": "minecraft",
+              "importance": "major"
+            },
+            "image": "json/annual-media/eb7a65fcc949ad7662fdd8d8.jpg",
+            "imageAlt": "Illustrasjonsbilete frå Tiny Takeover",
+            "imageCredit": {
+              "title": "Illustrasjonsbilete frå Tiny Takeover",
+              "author": "Mojang Studios",
+              "source": "https://www.minecraft.net/en-us/updates/tiny-takeover-drop",
+              "imageUrl": "https://www.minecraft.net/content/dam/minecraftnet/community/share/SPGD-26_Social-Share_570x321.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "minecraft.net"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Forsking og teknologi",
+        "questions": [
+          {
+            "question": "Kva heitte romferda som frakta fire astronautar rundt månen og tilbake til jorda i april 2026?",
+            "answer": "Artemis II",
+            "options": [
+              "Artemis II",
+              "Gemini 7",
+              "Voyager 2",
+              "Apollo 11"
+            ],
+            "source": {
+              "title": "Artemis II tilbake på jorda",
+              "publisher": "NASA",
+              "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+              "published": "2026-04-10",
+              "eventDate": "2026-04-10",
+              "story": "artemis",
+              "importance": "major"
+            },
+            "image": "json/annual-media/ffcbf637a0827e7bbf22603a.jpg",
+            "imageAlt": "Romkapselen landar i havet med fallskjermar",
+            "imageCredit": {
+              "title": "Romkapselen landar i havet med fallskjermar",
+              "author": "NASA / Joel Kowsky",
+              "source": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+              "imageUrl": "https://www.nasa.gov/wp-content/uploads/2026/04/55199878669-257ddff58b-o-1.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "NASA"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva modellgenerasjon kunngjorde OpenAI at dei rulla ut til alle ChatGPT-brukarar i oktober 2026?",
+            "answer": "GPT-6",
+            "options": [
+              "GPT-7",
+              "GPT-5",
+              "GPT-4",
+              "GPT-6"
+            ],
+            "source": {
+              "title": "GPT-6 rulla ut i ChatGPT",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/gpt-6-for-everyone/",
+              "published": "2026-10-07",
+              "eventDate": "2026-10-07",
+              "story": "ai",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "WHO opplyste i mai om gode resultat frå ny vurdering av ein vaksine i fleire afrikanske land. Kva sjukdom verna vaksinen mot?",
+            "answer": "Malaria",
+            "options": [
+              "Kolera",
+              "Influensa",
+              "Meslingar",
+              "Malaria"
+            ],
+            "source": {
+              "title": "Vaksine mot malaria",
+              "publisher": "WHO",
+              "url": "https://www.who.int/news/item/08-05-2026-new-evidence-confirms-malaria-vaccine-saves-child-lives-and-will-have-high-impact-in-wider-rollout",
+              "published": "2026-05-08",
+              "eventDate": "2026-05-08",
+              "story": "malaria",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva land var vertskap for FN sitt klimatoppmøte COP31 i Antalya i november?",
+            "answer": "Tyrkia",
+            "options": [
+              "Egypt",
+              "Tyrkia",
+              "Australia",
+              "Brasil"
+            ],
+            "source": {
+              "title": "Klimatoppmøtet COP31",
+              "publisher": "UNFCCC",
+              "url": "https://unfccc.int/cop31",
+              "published": "2026-11-22",
+              "eventDate": "2026-11-22",
+              "story": "cop31",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "I kva sør-amerikansk land identifiserte forskarar den nye villkattarten tilcayo i september?",
+            "answer": "Bolivia",
+            "options": [
+              "Bolivia",
+              "Chile",
+              "Argentina",
+              "Peru"
+            ],
+            "source": {
+              "title": "Ny art av villkatt",
+              "publisher": "National Geographic",
+              "url": "https://news.nationalgeographic.org/photos-new-wild-cat-species/",
+              "published": "2026-09-18",
+              "eventDate": "2026-09-17",
+              "story": "cat",
+              "importance": "major"
+            },
+            "image": "json/annual-media/07d531754a8e8014fd41b5e0.jpg",
+            "imageAlt": "Nærbilete av den nye villkatten",
+            "imageCredit": {
+              "title": "Nærbilete av den nye villkatten",
+              "author": "Joel Sartore / National Geographic Photo Ark",
+              "source": "https://news.nationalgeographic.org/photos-new-wild-cat-species/",
+              "imageUrl": "https://images.nationalgeographic.org/dtpgi0zck/image/upload/t_news_ui_seo/v1/Press%20Releases/Blogs/ANI100-00213_HR_2?_a=DATAiZiwZAA0",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "news.nationalgeographic.org"
+            },
+            "points": 500
+          },
+          {
+            "question": "I november 2026 steig den globale gjennomsnittstemperaturen for ein månad for første gong over kor mange gradar samanlikna med førindustrielt nivå?",
+            "answer": "2 °C",
+            "options": [
+              "1 °C",
+              "2 °C",
+              "3 °C",
+              "4 °C"
+            ],
+            "source": {
+              "title": "Temperaturrekord i november",
+              "publisher": "Copernicus",
+              "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+              "published": "2026-12-10",
+              "eventDate": "2026-11-30",
+              "story": "climate",
+              "importance": "major",
+              "dateNote": "November er måleperioden; 30. november er slutten på månaden."
+            },
+            "image": "json/annual-media/cbca03529de7a060ab6c8a8a.jpg",
+            "imageAlt": "Kart over globale temperaturavvik i november",
+            "imageCredit": {
+              "title": "Kart over globale temperaturavvik i november",
+              "author": "Copernicus Climate Change Service / ECMWF",
+              "source": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+              "imageUrl": "https://climate.copernicus.eu/sites/default/files/styles/og_image/public/2026-12/C3S_Bulletin_PR_202611_map_surface_air_temperature_anomalies_ref1991-2020_global_with_poles_0.png?itok=_biY8QMA",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "climate.copernicus.eu"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Snodige nyheiter",
+        "questions": [
+          {
+            "question": "Kva korte heiarop frå den norske fotballfesten vart kåra til årets ord av Språkrådet i desember?",
+            "answer": "Ro!",
+            "options": [
+              "Kom igjen!",
+              "Mål!",
+              "Ro!",
+              "Heia!"
+            ],
+            "source": {
+              "title": "Årets ord",
+              "publisher": "Språkrådet",
+              "url": "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-15",
+              "story": "ro",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "I kva land vart apen Punch, som fekk mykje merksemd for å kose med ein tøyorangutang, ein internettfavoritt i februar?",
+            "answer": "Japan",
+            "options": [
+              "Sør-Korea",
+              "Japan",
+              "Kina",
+              "Thailand"
+            ],
+            "source": {
+              "title": "Apen Punch fekk stor merksemd",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/abandoned-baby-monkey-finds-comfort-stuffed-orangutan-charming-zoo-visitors-2026-02-20/",
+              "published": "2026-02-20",
+              "eventDate": "2026-02-20",
+              "story": "punch",
+              "importance": "major"
+            },
+            "image": "json/annual-media/65b3d22d8db5542565461f82.jpg",
+            "imageAlt": "Apen saman med tøyorangutangen",
+            "imageCredit": {
+              "title": "Apen saman med tøyorangutangen",
+              "author": "Kim Kyung-Hoon / Reuters",
+              "source": "https://www.reuters.com/world/asia-pacific/abandoned-baby-monkey-finds-comfort-stuffed-orangutan-charming-zoo-visitors-2026-02-20/",
+              "imageUrl": "https://www.reuters.com/resizer/v2/VQFWT3466VMRVAVRWRCO7PDCJQ.jpg?auth=8f22bde6be025cc9556c9bfd1550702b8c2e00094ebd1fb1be262f4fa9bca991&quality=80&width=1080",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "reuters.com"
+            },
+            "points": 200
+          },
+          {
+            "question": "USA feira eit stort nasjonalt jubileum med konsertar, fyrverkeri og jubileumskake 4. juli 2026. Kor mange år feira landet?",
+            "answer": "250 år",
+            "options": [
+              "250 år",
+              "200 år",
+              "300 år",
+              "150 år"
+            ],
+            "source": {
+              "title": "USA markerte landet sitt jubileum",
+              "publisher": "America250",
+              "url": "https://america250.org/news/america250-unveils-monumental-national-birthday-cake-tribute-at-the-library-of-congress/",
+              "published": "2026-07-04",
+              "eventDate": "2026-07-04",
+              "story": "usa250",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva tidsgrense braut Sabastian Sawe i eit offisielt maratonløp i London i april?",
+            "answer": "2 timar",
+            "options": [
+              "3 timar",
+              "2,5 timar",
+              "2 timar",
+              "1,5 timar"
+            ],
+            "source": {
+              "title": "Historisk maratonrekord",
+              "publisher": "World Athletics",
+              "url": "https://www.worldathletics.org/en/news/sawe-two-hour-assefa-world-record-london-marathon",
+              "published": "2026-04-26",
+              "eventDate": "2026-04-26",
+              "story": "sawe",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor mange delar har LEGO Architecture-modellen av Sagrada Família, som LEGO presenterte i juni 2026?",
+            "answer": "12 060",
+            "options": [
+              "10 001",
+              "8 000",
+              "12 060",
+              "6 000"
+            ],
+            "source": {
+              "title": "Største LEGO-sett etter talet på delar",
+              "publisher": "LEGO",
+              "url": "https://www.lego.com/en-de/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+              "published": "2026-06-04",
+              "eventDate": "2026-06-04",
+              "story": "lego",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.lego.com/en-de/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+                "https://www.lego.com/nb-no/product/sagrada-familia-21065",
+                "https://www.lego.com/en-id/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+                "https://www.guinnessworldrecords.com/world-records/106136-largest-commercially-available-lego-set"
+              ]
+            },
+            "image": "json/annual-media/d8af8123dba731717ef562c2.jpg",
+            "imageAlt": "Sagrada Família, kyrkja som inspirerte LEGO-settet, i eit motiv frå LEGO si pressemelding",
+            "imageCredit": {
+              "title": "Sagrada Família, kyrkja som inspirerte LEGO-settet, i eit motiv frå LEGO si pressemelding",
+              "author": "LEGO Group",
+              "source": "https://www.lego.com/en-de/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+              "imageUrl": "https://www.lego.com/cdn/cs/aboutus/assets/blt7ea9053d64b68559/21065_Hero_Image.png?width=1200",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "LEGO Group"
+            },
+            "points": 500
+          },
+          {
+            "question": "I 2026 presenterte forskarar ein ny type ultranøyaktig klokke. Kva del av atomet brukar dei til å måle tid?",
+            "answer": "Atomkjernen",
+            "options": [
+              "Heile molekylet",
+              "Atomkjernen",
+              "Elektronskalet",
+              "Kjemiske bindingar"
+            ],
+            "source": {
+              "title": "Fungerande kjerneklokke",
+              "publisher": "Nature",
+              "url": "https://www.nature.com/articles/s41586-026-11084-4",
+              "published": "2026-10-07",
+              "eventDate": "2026-10-07",
+              "story": "clock",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Kva kongenamn tok Noreg sin nye konge då han overtok trona 28. august 2026?",
+      "answer": "Haakon VIII",
+      "options": [
+        "Harald VI",
+        "Haakon VII",
+        "Olav VI",
+        "Haakon VIII"
+      ],
+      "source": {
+        "title": "Tronskiftet 28. august 2026",
+        "publisher": "Kongehuset",
+        "url": "https://www.kongehuset.no/kongehuset/hans-majestet-kongen/norges-konge",
+        "published": "2026-08-28",
+        "eventDate": "2026-08-28",
+        "story": "king",
+        "importance": "major"
+      },
+      "category": "Året 2026",
+      "hint": "Den førre kongen med dette namnet tok over i 1905."
+    }
+  },
+  "sources": [
+    "https://america250.org/news/america250-unveils-monumental-national-birthday-cake-tribute-at-the-library-of-congress/",
+    "https://apnews.com/article/f126e12e05b579a327b98481c0ae2226",
+    "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+    "https://commonslibrary.parliament.uk/research-briefings/cbp-12214/",
+    "https://cyprus.representation.ec.europa.eu/news/eu-and-india-conclude-landmark-free-trade-agreement-2026-01-27_en",
+    "https://haramsnytt.no/tida-er-heilt-avgjerande/19.15763",
+    "https://hoyre.no/2026/02/14/enstemmig-valgt/",
+    "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey",
+    "https://news.nationalgeographic.org/photos-new-wild-cat-species/",
+    "https://openai.com/index/gpt-6-for-everyone/",
+    "https://press.pokemon.com/en/Pokemon-Continues-30th-Celebrations-with-the-Unveiling-of-Pokemon-Wind",
+    "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+    "https://unfccc.int/cop31",
+    "https://www.aafk.no/nyheter/toppserien-sparebanken-med-breddetilbud",
+    "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+    "https://www.fia.com/news/f1-antonelli-crowned-f1s-youngest-world-champion-verstappen-wins-mexico-city",
+    "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+    "https://www.guinnessworldrecords.com/world-records/106136-largest-commercially-available-lego-set",
+    "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+    "https://www.kongehuset.no/kongehuset/hans-majestet-kongen/norges-konge",
+    "https://www.lego.com/en-de/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+    "https://www.lego.com/en-id/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+    "https://www.lego.com/nb-no/product/sagrada-familia-21065",
+    "https://www.miljodirektoratet.no/ansvarsomrader/forurensning/industri/industri-og-gruver/nordic-mining/",
+    "https://www.minecraft.net/en-us/updates/tiny-takeover-drop",
+    "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+    "https://www.nature.com/articles/s41586-026-11084-4",
+    "https://www.nintendo.com/sg/release/2026/20261113.html",
+    "https://www.niso.no/aaretsspillertoppserien26",
+    "https://www.nobelpeaceprize.org/press/press-releases/nobel-peace-prize-for-2026",
+    "https://www.oscars.org/oscars/ceremonies/2026",
+    "https://www.pixar.com/toy-story-5",
+    "https://www.regjeringen.no/no/aktuelt/fortsatt-kraftig-nedgang-for-norske-elever-i-lesing-og-matematikk/id3172084/",
+    "https://www.regjeringen.no/no/aktuelt/regjeringa-sender-lov-om-aldersgrense-for-sosiale-medium-til-stortinget/id3197762/",
+    "https://www.regjeringen.no/no/aktuelt/samtaler-om-veien-mot-fred-i-ukraina/id3179845/",
+    "https://www.reuters.com/business/media-telecom/bulgarians-cheer-bangaranga-countrys-first-eurovision-win-2026-05-17/",
+    "https://www.reuters.com/sports/soccer/haaland-double-norway-stun-brazil-reach-world-cup-quarter-finals-2026-07-05/",
+    "https://www.reuters.com/world/asia-pacific/abandoned-baby-monkey-finds-comfort-stuffed-orangutan-charming-zoo-visitors-2026-02-20/",
+    "https://www.reuters.com/world/middle-east/shipping-slows-after-iran-says-it-has-again-shut-strait-hormuz-2026-06-21/",
+    "https://www.smp.no/nyheter/n/j3zLGn/naa-er-vegen-aapna",
+    "https://www.smp.no/sport/n/dJm13O/skretting-skal-vaere-paa-vei-til-brann",
+    "https://www.vg.no/sport/i/wrxEOL/norge-eventyret-tar-ikke-slutt-moeter-variable-england-eller-formsterke-mexico-i-miami",
+    "https://www.who.int/news/item/08-05-2026-new-evidence-confirms-malaria-vaccine-saves-child-lives-and-will-have-high-impact-in-wider-rollout",
+    "https://www.worldathletics.org/en/news/sawe-two-hour-assefa-world-record-london-marathon"
+  ]
+}
