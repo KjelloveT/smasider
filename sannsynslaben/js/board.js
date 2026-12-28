@@ -67,7 +67,7 @@
       for(const s of active()){
         const status=s.root.querySelector('.observed');
         status.closest('.board-metrics').setAttribute('aria-live','off');
-        status.textContent=s.data.hits+' / '+L.fmt(s.data.n)+' · '+L.percent(s.data.hits/s.data.n);
+        status.textContent=L.fmt(s.data.hits)+' / '+L.fmt(s.data.n)+' · '+L.percent(s.data.hits/s.data.n);
         s.root.querySelector('.bar-track i').style.width=(100*s.data.hits/s.data.n)+'%';
       }
       host.querySelector('.pending').textContent=L.fmt(remaining)+' att';
@@ -94,7 +94,7 @@
         const outcomes={die:6,dice:a+5,wheel:3,numbers:b+1,shuffle:a+1}[s.id];
         for(const i of range(outcomes)){
           const key=s.id==='die'?i+1:s.id==='dice'?i+2:i;
-          add(s.id==='wheel'?['Raud','Blå','Gul'][i]:s.id==='shuffle'?i+' på same plass':s.id==='numbers'?i+' rette':key,bins[key]||0);
+          add(s.id==='wheel'?['Raud','Blå','Gul'][i]:s.id==='shuffle'?i+' på same plass':s.id==='numbers'?i+(i===1?' rett':' rette'):key,bins[key]||0);
         }
       }
       const content=box('lab-panel',n>1?L.graph(s):p('Grafen kjem etter to forsøk.'),t);
@@ -124,7 +124,7 @@
       const track=box('bar-track',fill,show?mark:null);
       const metric=box('board-metrics',
         box('theory',bold('Teori'),p(show?L.fraction(s.model)+' · '+L.percent(s.model.p):'Skjult')),
-        box('actual',bold('Observert'),el('p','observed',n?hits+' / '+L.fmt(n)+' · '+L.percent(hits/n):'Ikkje køyrt')));
+        box('actual',bold('Observert'),el('p','observed',n?L.fmt(hits)+' / '+L.fmt(n)+' · '+L.percent(hits/n):'Ikkje køyrt')));
       const reveal=button(show?'Skjul teori':id==='bag'?'Opne posen':'Vis teori',()=>{s.show=!show;render();},'compact');
       // Keep the matrix in the expandable analysis area on a two-column board.
       const scene=L.scene(s);

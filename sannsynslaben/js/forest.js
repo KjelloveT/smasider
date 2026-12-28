@@ -2,11 +2,12 @@
   'use strict';
   const {el,box,button,bold,h,p,navButton:nav,forestView:V}=L;
 
-  function forest(index,host,finish,mark){
+  function forest(index,host,finish,mark,buildLessons){
     const mission=L.missions[index],path=[];
+    const forestWorld=mission.world===0;
     const [red,blue]=mission.v;
-    let state={balls:index===4?[]:Vy.shuffle(V.total(red,red+blue)),out:null,
-      counted:[],draws:[],series:[],estimate:5,secret:index===4?1+L.randomInt(9):null};
+    let state=forestWorld?{balls:index===4?[]:Vy.shuffle(V.total(red,red+blue)),out:null,
+      counted:[],draws:[],series:[],estimate:5,secret:index===4?1+L.randomInt(9):null}:{hintLevel:0};
     const live=el('div','forest-status');
     live.setAttribute('role','status');
     host.replaceChildren(live);
@@ -28,7 +29,7 @@
         }
       }
       path.push(state);
-      state={...state,reply,...patch};
+      state={...state,hintLevel:0,reply,...patch};
       message='';
       if(path.length===lessons.length-1){
         solved=true;
@@ -55,9 +56,11 @@
       group.setAttribute('aria-labelledby','forest-question');
       return group;
     }
-    const build=index<5?L.forestLessons:L.forestMath;
+    const build=buildLessons??(index<5?L.forestLessons:L.forestMath);
     const lessons=build(index,{
-      advance,update,tip:text=>update({},text),
+      advance,update,
+      hint:(s,text)=>update({hintLevel:(s.hintLevel??0)+1},text),
+      tip:text=>update({},text),
       play:(batch,before,finishRound)=>L.forestMedia.play(host,batch,before,finishRound),
       next:(label,patch,move)=>button(label,()=>advance(patch,move),'primary'),
       action:(label,fn)=>button(label,fn,'primary'),
@@ -67,13 +70,13 @@
 
     function render(newStep){
       const pos=path.length;
-      const {tag,title,help,visual,actions,hint}=lessons[pos](state);
+      const {tag,title,help,visual,actions,hint,stepKey}=lessons[pos](state);
       const prev=document.activeElement;
       const key=node=>node.dataset.ball??node.dataset.control??node.getAttribute('aria-label')??node.textContent;
       const keep=!newStep&&host.contains(prev)?key(prev):null;
       const header=box('forest-head',
-        nav('Til stien','verd-1-'+mission.number,'arrowLeft'),
-        box('forest-heading',el('span','','Trekkjeskogen · Oppdrag '+mission.number+' av '+L.worldSteps[0].length),h(mission.name)),
+        nav('Til stien','verd-'+(mission.world+1)+'-'+mission.number,'arrowLeft'),
+        box('forest-heading',el('span','',L.worlds[mission.world][0]+' · Oppdrag '+mission.number+' av '+L.worldSteps[mission.world].length),h(mission.name)),
         button('Del oppdraget',()=>L.copyRoute('steg-'+(index+1)),'quiet'));
       const practice=index===31;
       const total=lessons.length-(practice?1:0);
@@ -89,9 +92,9 @@
       instructions.id='forest-instructions';
       let reply;
       if(state.reply){
-        const {question:asked,label,correct,expected}=state.reply;
-        const verdict=correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
-        reply=box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict));
+        const {question:asked,label,correct,expected,prediction}=state.reply;
+        const verdict=prediction?'Du valde «'+label+'».':correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
+        reply=box('forest-reply'+(prediction?' prediction':correct?'':' revise'),bold(asked),el('span','',verdict));
         reply.id='forest-reply';
       }
       const prompt=title.endsWith('?')||(index===4&&pos===0);
@@ -107,8 +110,8 @@
       const tools=box('forest-tools',prompt?question:null,...actions,feedback);
       const navigation=box('forest-navigation');
       if(solved){
-        navigation.append(button(index===31?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
-          button(practice?'Ny øvingsrunde':'Start oppdraget på nytt',()=>forest(index,host,finish,mark),'quiet'));
+        navigation.append(button(index===29?'Fullfør stien':mission.number===L.worldSteps[mission.world].length?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
+          button(practice?'Ny øvingsrunde':'Start oppdraget på nytt',()=>forest(index,host,finish,mark,buildLessons),'quiet'));
       }else if(pos)navigation.append(button('Førre steg',back,'quiet'));
       const scene=box('forest-visual',...visual);
       const body=box('forest-work',lead,reply,intro,scene,tools,navigation);
@@ -117,6 +120,7 @@
       VyrdepilDesign.initSelections(card);
       card.dataset.lesson=mission.number;
       card.dataset.step=pos+1;
+      if(stepKey)card.dataset.textId='steg-'+(index+1)+'-'+stepKey;
       const old=host.firstElementChild;
       if(old===live)host.prepend(card);
       else old.replaceWith(card);

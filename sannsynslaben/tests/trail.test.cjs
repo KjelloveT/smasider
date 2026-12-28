@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;
 require('../../js/vyrdepil-util.js');
-for(const name of ['model','missions','experiment','board'])require('../js/'+name+'.js');
+for(const name of ['model','missions','experiment','board','world-lessons','mountain','wheel-lessons','bridge','doors-lessons','stars'])require('../js/'+name+'.js');
 const {matchesTarget,missions,worlds,worldSteps,nextMission,afterMission,valid,defaults,decodeBoard,experiment,theory}=Lab;
 
 test('Oppdrag 2.2 vurderer skåla, uavhengig av trekkreglane',()=>{
@@ -21,6 +21,14 @@ test('Seks verder med 32 ulike oppdrag og gyldige startoppsett',()=>{
     assert.ok(m.choices.length>=2&&m.answers.length>=2&&m.why&&m.question&&m.action);
     assert.equal(new Set(m.answers).size,m.answers.length);
   }
+});
+test('Alle oppdrag utanfor Trekkjeskogen har ei eiga stegvis løysing',()=>{
+  const ids=worldSteps.slice(1).flat();
+  assert.deepEqual(Object.keys(Lab.worldLessons).map(Number),ids);
+  const routed=[];
+  Lab.forest=(id,host,finish,mark,build)=>routed.push([id,typeof build]);
+  for(const id of ids)Lab.worldLessons[id](id);
+  assert.deepEqual(routed,ids.map(id=>[id,'function']));
 });
 test('Trekkjeskogen får to nye oppdrag utan å endre gamle delingslenkjer eller lagra framgang',()=>{
   assert.deepEqual(worldSteps[0],[0,1,2,3,4,30,31]);

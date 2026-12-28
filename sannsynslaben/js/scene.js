@@ -165,8 +165,14 @@
       if(t){
         const angle=-360*(t.x+.5)/(a+b+c);
         disc.style.transform='rotate('+angle+'deg)';
-        if(s.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
-          disc.animate([{transform:'rotate(-720deg)'},{transform:'rotate('+angle+'deg)'}],{duration:900,easing:'ease-out'});
+        const motion=s.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const timing={duration:900,easing:'ease-out'};
+        if(motion)disc.animate([{transform:'rotate(-720deg)'},{transform:disc.style.transform}],timing);
+        for(const label of disc.querySelectorAll('.sector')){
+          const upright=degrees=>'translate(-50%,-50%) rotate('+degrees+'deg)';
+          label.style.transform=upright(-angle);
+          if(motion)label.animate([{transform:upright(720)},{transform:label.style.transform}],timing);
+        }
       }
       stage.append(box('pointer'),disc,bold(t?['Raud','Blå','Gul'][t.bin]:'Snurr hjulet'));
       stage.append(p('Raud '+a+' · Blå '+b+' · Gul '+c));
@@ -195,7 +201,7 @@
     }
     if(id==='numbers'){
       stage.append(art(id),bold('Valde tal'),row(...range(b).map(i=>el('b','token',i+1))));
-      if(t)stage.append(bold(t.bin+' rette'),row(...t.cards.map(i=>el('b','token'+(i<b?' picked':''),i+1))));
+      if(t)stage.append(bold(t.bin+(t.bin===1?' rett':' rette')),row(...t.cards.map(i=>el('b','token'+(i<b?' picked':''),i+1))));
     }
     if(t&&['bowl','bag'].includes(id)){
       const red=id==='bag'?s.secret:a;
