@@ -8,6 +8,7 @@ eigentleg var rett — og då rettar vi feil svar til grønt, som er verre enn �
 ikkje rette i det heile.
 """
 
+import ast
 import builtins
 import contextlib
 import io
@@ -276,13 +277,38 @@ def _turtle_test(program, test):
     return {"ok": False, "melding": "Sjekk startpunkt og sluttpunkt på streken, og kva tid pennen er nede."}
 
 
+def _change_initial_values(src, values):
+    tree = ast.parse(src, filename=PROGRAM_FILE)
+    pending = dict(values)
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            target = node.target
+        else:
+            continue
+        if isinstance(target, ast.Name) and target.id in pending:
+            node.value = ast.copy_location(ast.Constant(pending.pop(target.id)), node.value)
+    if pending:
+        return None
+    return compile(ast.fix_missing_locations(tree), PROGRAM_FILE, "exec")
+
+
 def _ein_test(src, program, test):
     typ = test.get("type")
     if typ == "figur":
         return _figure_test(program, test)
     if typ == "turtle":
         return _turtle_test(program, test)
+    if test.get("endre_startverdi"):
+        program = _change_initial_values(src, test["endre_startverdi"])
+        if program is None:
+            return {"ok": False, "metode": True, "melding": "Gje variablane startverdiar på kvar si linje."}
     modul, utskrift, answer_count = _ferskt_program(program, test)
+    for name, expected in test.get("variablar", {}).items():
+        if not _same_answer(modul.__dict__.get(name), expected):
+            return {"ok": False, "metode": True,
+                    "melding": f"Variabelen {name} skal ha verdien {expected}."}
     if typ == "metode":
         return _method_test(modul, test)
 
@@ -364,7 +390,7 @@ def koyr_testar(src, testar_json):
         return json.dumps([{
             "ok": False, "type": type(exc).__name__,
             "melding": f"Koden har ein syntaksfeil på linje {exc.lineno}: {exc.msg}",
-            "linje": exc.lineno, "stopp": True,
+            "linje": exc.lineno, "stopp": True, "traceback": exc.text or "",
         }])
 
     for test in testar:

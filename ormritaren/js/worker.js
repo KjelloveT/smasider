@@ -67,7 +67,8 @@ function lesLinje(ledetekst) {
 function ventPaaSteg(linje, variablarJson) {
     if (!kontroll) return;   // utan delt minne kan vi ikkje stoppe
     Atomics.store(kontroll, 0, 0);
-    meld('steg', { linje, variablar: JSON.parse(variablarJson) });
+    const trace = JSON.parse(variablarJson);
+    meld('steg', { linje, trace });
     Atomics.wait(kontroll, 0, 0);
 }
 
@@ -159,7 +160,7 @@ async function start() {
         teikn: (kommandoar) => meld('teikn', { kommandoar: kommandoar.toJs
             ? kommandoar.toJs({ dict_converter: Object.fromEntries })
             : kommandoar }),
-        vis_bilete: (base64) => meld('bilete', { base64 }),
+        vis_bilete: (base64, data) => meld('bilete', { base64, axes: JSON.parse(data) }),
         steg: (linje, variablarJson) => ventPaaSteg(linje, variablarJson)
     });
 

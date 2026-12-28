@@ -60,11 +60,13 @@ const OrmUI = (function () {
     /* ---- variablar ----------------------------------------------------- */
 
     /** Viser kva eleven sat att med. Panelet står skjult når det er tomt. */
-    function visVariablar(liste) {
+    function visVariablar(liste, scope) {
         const panel = document.getElementById('panelVariablar');
         const kropp = document.getElementById('varliste');
         if (!panel || !kropp) return;
 
+        document.getElementById('varTittel').textContent = scope && scope !== '<module>'
+            ? 'Lokale variablar i ' + scope : 'Variablar';
         kropp.textContent = '';
         if (!liste || !liste.length) { panel.hidden = true; return; }
 
@@ -86,6 +88,13 @@ const OrmUI = (function () {
             type.className = 'orm-vartype';
             type.textContent = v.type;
             verdi.appendChild(type);
+            if (v.items?.length) {
+                const indices = document.createElement('small');
+                indices.className = 'orm-indeksar';
+                indices.textContent = v.items.map((value, index) => index + ': ' + value).join(' · ')
+                    + (v.length > v.items.length ? ' · …' : '');
+                verdi.appendChild(indices);
+            }
             rad.appendChild(verdi);
 
             kropp.appendChild(rad);

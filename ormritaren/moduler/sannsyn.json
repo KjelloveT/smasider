@@ -70,7 +70,10 @@
           "tekst": "Lag ein funksjon `kast` som kastar éin terning og returnerer talet. Han skal aldri gje under 1 eller over 6. Bruk eit tilfeldig val med seks like sannsynlege heiltal, til dømes randint, randrange eller choice frå random.",
           "startkode": "import random\n\ndef kast():\n    # skriv koden her\n",
           "hint": [
-            "`return random.randint(1, 6)`"
+            "Finn lågaste og høgaste moglege kast.",
+            "randrange(1, 5) kan gje 1, 2, 3 og 4. Stopptalet kjem utanfor.",
+            "Marker delen av koden som lagar verdien oppgåva spør etter. Prøv eitt lite kall eller reknestykke før du endrar resten.",
+            "Køyr fleire gonger. Sjekk både heiltal og dei to endane på området."
           ],
           "testar": [
             {
@@ -146,7 +149,37 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef kast():\n    return random.randint(1, 6)"
+          "loeysing": "import random\n\ndef kast():\n    return random.randint(1, 6)",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "kast",
+              "args": [],
+              "vent": 8,
+              "trekk": [
+                [
+                  8,
+                  7
+                ]
+              ],
+              "oppdrag": "Modeller ein åttesida terning med utfall 1 til og med 8.",
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 8)"
+            },
+            {
+              "type": "kall",
+              "fn": "kast",
+              "args": [],
+              "vent": 4,
+              "trekk": [
+                [
+                  4,
+                  3
+                ]
+              ],
+              "oppdrag": "Modeller ein firesida terning med utfall 1 til og med 4.",
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 4)"
+            }
+          ]
         },
         {
           "id": "tilf-2",
@@ -160,7 +193,23 @@
             "Det varierer"
           ],
           "rett": 0,
-          "forklaring": "Uansett kva `randint(1, 6)` gjev, ligg talet mellom 1 og 6. Difor er samanlikninga alltid sann, og programmet skriv **True** kvar einaste gong."
+          "forklaring": "Uansett kva `randint(1, 6)` gjev, ligg talet mellom 1 og 6. Difor er samanlikninga alltid sann, og programmet skriv **True** kvar einaste gong.",
+          "hint": [
+            "Finn minste og største moglege kast.",
+            "Sjekk dei to delane av and kvar for seg.",
+            "Med kast 1 er 1 >= 1 sant, og 1 <= 6 er òg sant.",
+            "Prøv same kontroll for 6. Avgjer om nokon verdi mellom dei kan gje False."
+          ],
+          "oving": [
+            {
+              "kode": "import random\ntal = 0\nprint(tal >= 1 and tal <= 6)",
+              "vent": "False"
+            },
+            {
+              "kode": "import random\ntal = 2\nprint(tal >= 1 and tal <= 6)",
+              "vent": "True"
+            }
+          ]
         },
         {
           "id": "tilf-3",
@@ -168,8 +217,10 @@
           "tekst": "Programmet skal kaste ein vanleg terning, men det kan aldri gje 6. Rett feilen. Bruk eit tilfeldig val med seks like sannsynlege heiltal, til dømes randint, randrange eller choice frå random.",
           "startkode": "import random\n\ndef kast():\n    return random.randrange(1, 6)",
           "hint": [
+            "Finn lågaste og høgaste moglege kast.",
+            "randrange(1, 5) kan gje 1, 2, 3 og 4. Stopptalet kjem utanfor.",
             "`randrange` sluttar **før** det siste talet, akkurat som `range`.",
-            "Kva funksjon tek med begge endane?"
+            "Køyr fleire gonger. Sjekk både heiltal og dei to endane på området."
           ],
           "testar": [
             {
@@ -245,7 +296,37 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef kast():\n    return random.randint(1, 6)"
+          "loeysing": "import random\n\ndef kast():\n    return random.randint(1, 6)",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "kast",
+              "args": [],
+              "vent": 8,
+              "trekk": [
+                [
+                  8,
+                  7
+                ]
+              ],
+              "oppdrag": "Modeller ein åttesida terning med utfall 1 til og med 8.",
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 8)"
+            },
+            {
+              "type": "kall",
+              "fn": "kast",
+              "args": [],
+              "vent": 4,
+              "trekk": [
+                [
+                  4,
+                  3
+                ]
+              ],
+              "oppdrag": "Modeller ein firesida terning med utfall 1 til og med 4.",
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 4)"
+            }
+          ]
         }
       ],
       "oppsummering": "`random.randint(a, b)` gjev eit tilfeldig heiltal og tek med **begge** endane. Kvart kall er eit nytt, uavhengig forsøk."
@@ -312,8 +393,10 @@
           "tekst": "Lag ein funksjon `tel_seksarar` som tek imot eit tal `n`, kastar terningen `n` gonger og returnerer kor mange seksarar det vart.",
           "startkode": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    # skriv lykkja her\n    return treff\n",
           "hint": [
+            "Sjå kvar nullstillinga av teljaren står.",
+            "I prøverekka 6, 2, 6 går teljaren 0 → 1 → 1 → 2.",
             "`for i in range(n):` og så ein `if` inni",
-            "`if random.randint(1, 6) == 6:` og då `treff = treff + 1`"
+            "Kontroller at kvart kast får éin sjanse og teljaren blir nullstilt berre før serien."
           ],
           "testar": [
             {
@@ -400,7 +483,61 @@
               "trekk": []
             }
           ],
-          "loeysing": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff"
+          "loeysing": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "tel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 1,
+              "trekk": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ]
+            },
+            {
+              "type": "kall",
+              "fn": "tel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 2,
+              "trekk": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "hundre-2",
@@ -414,7 +551,23 @@
             "[5, 5, 5]"
           ],
           "rett": 1,
-          "forklaring": "Plassane i ei liste tel frå **0**. `tal[1]` er difor den **andre** plassen, ikkje den fyrste. Dette er same tellemåten som `range` bruker."
+          "forklaring": "Plassane i ei liste tel frå **0**. `tal[1]` er difor den **andre** plassen, ikkje den fyrste. Dette er same tellemåten som `range` bruker.",
+          "hint": [
+            "Finn kva indeks som blir endra.",
+            "Skriv 0, 1 og 2 under dei tre boksane.",
+            "I [8, 3, 5] er plassen med indeks 1 lik 3.",
+            "Legg til 5 på den same plassen og lat dei andre stå."
+          ],
+          "oving": [
+            {
+              "kode": "tal = [0, 0, 0]\ntal[1] = tal[1] + 2\nprint(tal)",
+              "vent": "[0, 2, 0]"
+            },
+            {
+              "kode": "tal = [0, 0, 0]\ntal[1] = tal[1] + 9\nprint(tal)",
+              "vent": "[0, 9, 0]"
+            }
+          ]
         },
         {
           "id": "hundre-3",
@@ -422,8 +575,10 @@
           "tekst": "Programmet skal telje seksarar, men svaret blir alltid 0 eller 1. Finn feilen.",
           "startkode": "import random\n\ndef tel_seksarar(n):\n    for i in range(n):\n        treff = 0\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff",
           "hint": [
+            "Sjå kvar nullstillinga av teljaren står.",
+            "I prøverekka 6, 2, 6 går teljaren 0 → 1 → 1 → 2.",
             "Sjå kvar `treff = 0` står. Kor mange gonger blir den linja køyrd?",
-            "Teljaren må settast til 0 **før** lykkja, ikkje inni."
+            "Kontroller at kvart kast får éin sjanse og teljaren blir nullstilt berre før serien."
           ],
           "testar": [
             {
@@ -510,7 +665,61 @@
               "trekk": []
             }
           ],
-          "loeysing": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff"
+          "loeysing": "import random\n\ndef tel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "tel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 1,
+              "trekk": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ]
+            },
+            {
+              "type": "kall",
+              "fn": "tel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 2,
+              "trekk": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ]
+            }
+          ]
         }
       ],
       "oppsummering": "Med ei lykkje kan du gjenta eit tilfeldig forsøk så mange gonger du vil, og telje opp utfalla. Teljaren må settast til 0 **før** lykkja."
@@ -541,7 +750,7 @@
         },
         {
           "type": "merk",
-          "tekst": "Legg merke til kva som **ikkje** skjer: talet på seksarar kjem ikkje nærare det venta talet — det avviket blir større. Det er **delen** som blir stabil, ikkje differansen."
+          "tekst": "For uavhengige kast kan talet på seksarar somme gonger liggje nærare det venta enn i ei kortare serie. Den typiske storleiken på skilnaden i tal veks omtrent som kvadratrota av talet på kast, medan avviket i delen vanlegvis minkar."
         }
       ],
       "doeme": {
@@ -578,8 +787,10 @@
           "tekst": "Lag ein funksjon `andel_seksarar` som tek imot `n`, kastar terningen `n` gonger, og returnerer **delen** som vart seksarar — altså eit tal mellom 0 og 1. Bruk n > 0.",
           "startkode": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
+            "Skil teljaren frå talet på forsøk.",
+            "Med to treff på fire kast blir delen 2/4 = 0,5.",
             "Same lykkja som før — det er berre siste linja som er annleis.",
-            "`return treff / n` gjev delen i staden for talet."
+            "Tel fyrst, og del på talet på kast etter lykkja."
           ],
           "testar": [
             {
@@ -657,7 +868,63 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "andel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 0.25,
+              "trekk": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "andel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "store-2",
@@ -671,7 +938,23 @@
             "170"
           ],
           "rett": 0,
-          "forklaring": "170 delt på 1000 er 0,17. `round(..., 2)` rundar av til to desimalar. Dette ligg svært nær det teoretiske sannsynet på 0,1667 for ein seksar."
+          "forklaring": "170 delt på 1000 er 0,17. `round(..., 2)` rundar av til to desimalar. Dette ligg svært nær det teoretiske sannsynet på 0,1667 for ein seksar.",
+          "hint": [
+            "Sjå om vi spør om tal eller del.",
+            "Del fyrst, og rund av etterpå.",
+            "81 av 200 er 0.405 før avrunding.",
+            "Bruk to desimalar i svaret frå round."
+          ],
+          "oving": [
+            {
+              "kode": "treff = 250\nkast = 1000\nprint(round(treff / kast, 2))",
+              "vent": "0.25"
+            },
+            {
+              "kode": "treff = 50\nkast = 1000\nprint(round(treff / kast, 2))",
+              "vent": "0.05"
+            }
+          ]
         },
         {
           "id": "store-3",
@@ -679,7 +962,10 @@
           "tekst": "Funksjonen skal gje **delen** seksarar, men han gjev talet på seksarar. Rett det. Bruk n > 0.",
           "startkode": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff",
           "hint": [
-            "Kva må du dele på for å få ein del mellom 0 og 1?"
+            "Skil teljaren frå talet på forsøk.",
+            "Med to treff på fire kast blir delen 2/4 = 0,5.",
+            "Kva må du dele på for å få ein del mellom 0 og 1?",
+            "Tel fyrst, og del på talet på kast etter lykkja."
           ],
           "testar": [
             {
@@ -757,7 +1043,63 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef andel_seksarar(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) == 6:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "andel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 0.25,
+              "trekk": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "andel_seksarar",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Den relative frekvensen er treff delt på forsøk. Di fleire forsøk, di nærare kjem han det teoretiske sannsynet. **Delen** blir stabil — ikkje differansen."
@@ -818,8 +1160,10 @@
           "tekst": "Lag ein funksjon `andel_sju` som kastar to terningar `n` gonger og returnerer delen som gav summen 7.",
           "startkode": "import random\n\ndef andel_sju(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
+            "Finn kva som skjer når begge terningane viser seks.",
+            "Siste plass i ei liste med tre plassar har indeks 2.",
             "Du treng to kall til `randint` inni lykkja.",
-            "`if random.randint(1, 6) + random.randint(1, 6) == 7:`"
+            "Prøv para (1, 1), (1, 6) og (6, 6), og sjekk at kvar sum tel opp rett plass."
           ],
           "testar": [
             {
@@ -899,7 +1243,79 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef andel_sju(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) + random.randint(1, 6) == 7:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef andel_sju(n):\n    treff = 0\n    for i in range(n):\n        if random.randint(1, 6) + random.randint(1, 6) == 7:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "andel_sju",
+              "args": [
+                3
+              ],
+              "vent": 0.6666666666666666,
+              "trekk": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "andel_sju",
+              "args": [
+                3
+              ],
+              "vent": 0.3333333333333333,
+              "trekk": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "to-2",
@@ -913,7 +1329,23 @@
             "1"
           ],
           "rett": 1,
-          "forklaring": "`[0] * 5` lagar ei liste med fem nullar, og `len` gjev **lengda** på lista — altså 5, ikkje innhaldet."
+          "forklaring": "`[0] * 5` lagar ei liste med fem nullar, og `len` gjev **lengda** på lista — altså 5, ikkje innhaldet.",
+          "hint": [
+            "Finn ut kva 5 gjer med lista.",
+            "Lag éin boks per kopi av 0.",
+            "[0] * 3 har tre boksar, sjølv om alle inneheld null.",
+            "Tel boksane og bruk talet som len returnerer."
+          ],
+          "oving": [
+            {
+              "kode": "tal = [0] * 3\nprint(len(tal))",
+              "vent": "3"
+            },
+            {
+              "kode": "tal = [0] * 7\nprint(len(tal))",
+              "vent": "7"
+            }
+          ]
         },
         {
           "id": "to-3",
@@ -921,8 +1353,10 @@
           "tekst": "Funksjonen skal kaste to terningar n gonger og returnere ei liste med tretten teljarar. Plass 0 og 1 er alltid tomme. På plass s står talet på kast med summen s. Rett feilen som gjev IndexError.",
           "startkode": "import random\n\ndef tel_summar(n):\n    tal = [0] * 12\n    for i in range(n):\n        sum_kast = random.randint(1, 6) + random.randint(1, 6)\n        tal[sum_kast] += 1\n    return tal",
           "hint": [
+            "Finn kva som skjer når begge terningane viser seks.",
+            "Siste plass i ei liste med tre plassar har indeks 2.",
             "Kva er den største summen du kan få med to terningar?",
-            "Lista må ha ein plass med det nummeret. Plass nummer 12 finst berre om lista har minst 13 plassar."
+            "Prøv para (1, 1), (1, 6) og (6, 6), og sjekk at kvar sum tel opp rett plass."
           ],
           "testar": [
             {
@@ -1053,7 +1487,105 @@
               "trekk": []
             }
           ],
-          "loeysing": "import random\n\ndef tel_summar(n):\n    tal = [0] * 13\n    for i in range(n):\n        sum_kast = random.randint(1, 6) + random.randint(1, 6)\n        tal[sum_kast] += 1\n    return tal"
+          "loeysing": "import random\n\ndef tel_summar(n):\n    tal = [0] * 13\n    for i in range(n):\n        sum_kast = random.randint(1, 6) + random.randint(1, 6)\n        tal[sum_kast] += 1\n    return tal",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "tel_summar",
+              "args": [
+                3
+              ],
+              "vent": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "trekk": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ]
+            },
+            {
+              "type": "kall",
+              "fn": "tel_summar",
+              "args": [
+                3
+              ],
+              "vent": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "trekk": [
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ]
+            }
+          ]
         }
       ],
       "oppsummering": "Summen av to terningar er ikkje jamt fordelt. 7 kjem oftast fordi han har flest kombinasjonar — 6 av 36. Simuleringa viser den same forma som utrekninga gjev."
@@ -1121,8 +1653,10 @@
           "tekst": "Ei eske har fire raude og éi blå kule. Lag ein funksjon `andel_blaa` som trekkjer `n` gonger **med** tilbakelegging og returnerer delen blå.",
           "startkode": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"raud\", \"blaa\"]\n\ndef andel_blaa(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
+            "Sjekk kor mange kuler det er av kvar farge.",
+            "Når ei blå kule blir lagd tilbake, er samansetjinga den same før neste trekk.",
             "`random.choice(eske)` trekkjer éi kule.",
-            "Éi av fem kuler er blå, så svaret skal liggje kring 0,2."
+            "Tel treff gjennom ein heil serie og del på talet på trekk."
           ],
           "testar": [
             {
@@ -1170,7 +1704,63 @@
               ]
             }
           ],
-          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"raud\", \"blaa\"]\n\ndef andel_blaa(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"blaa\":\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"raud\", \"blaa\"]\n\ndef andel_blaa(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"blaa\":\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "andel_blaa",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  4
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "andel_blaa",
+              "args": [
+                4
+              ],
+              "vent": 1.0,
+              "trekk": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  4
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "med-2",
@@ -1184,7 +1774,23 @@
             "9"
           ],
           "rett": 2,
-          "forklaring": "Lista startar med tre element. `append` legg til eitt for kvar runde i lykkja, og lykkja går tre gonger. Til slutt er det 3 pluss 3, altså **6**."
+          "forklaring": "Lista startar med tre element. `append` legg til eitt for kvar runde i lykkja, og lykkja går tre gonger. Til slutt er det 3 pluss 3, altså **6**.",
+          "hint": [
+            "Tel elementa før lykkja.",
+            "Sjå kor mange gonger append køyrer.",
+            "To element pluss éi append-runde gjev tre element.",
+            "Legg rundane til startlengda og les det len skriv ut."
+          ],
+          "oving": [
+            {
+              "kode": "eske = [\"a\", \"b\", \"c\"]\nfor i in range(0):\n    eske.append(\"d\")\nprint(len(eske))",
+              "vent": "3"
+            },
+            {
+              "kode": "eske = [\"a\", \"b\", \"c\"]\nfor i in range(5):\n    eske.append(\"d\")\nprint(len(eske))",
+              "vent": "8"
+            }
+          ]
         },
         {
           "id": "med-3",
@@ -1192,8 +1798,10 @@
           "tekst": "Esken skal ha tre raude og to blå, og funksjonen skal gje kring 0,6 for raud. Han gjev noko heilt anna. Finn feilen i esken.",
           "startkode": "import random\n\neske = [\"raud\", \"blaa\"]\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
           "hint": [
+            "Sjekk kor mange kuler det er av kvar farge.",
+            "Når ei blå kule blir lagd tilbake, er samansetjinga den same før neste trekk.",
             "Tel kulene i esken. Kor mange raude og kor mange blå er det?",
-            "Esken må innehalde like mange kuler av kvar farge som oppgåva seier."
+            "Tel treff gjennom ein heil serie og del på talet på trekk."
           ],
           "testar": [
             {
@@ -1241,7 +1849,63 @@
               ]
             }
           ],
-          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "andel_raud",
+              "args": [
+                4
+              ],
+              "vent": 1.0,
+              "trekk": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "andel_raud",
+              "args": [
+                4
+              ],
+              "vent": 0.75,
+              "trekk": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Ei liste kan vere ei eske, og `random.choice` trekkjer éi kule **med** tilbakelegging. Då er sannsynet det same for kvart trekk."
@@ -1305,8 +1969,10 @@
           "tekst": "Esken har tre raude og to blå. Lag ein funksjon `to_blaa` som trekkjer to kuler **utan** tilbakelegging `n` gonger, og returnerer delen der begge vart blå. Bruk fem plassar med tre raude fyrst, så to blå. Vel to av dei fem plassane utan tilbakelegging i kvar runde. Bruk n > 0.",
           "startkode": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_blaa(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
+            "Sjå kva som endrar seg rett etter fyrste trekk.",
+            "Tre raude av fem blir til to raude av fire etter at ei raud er teken ut.",
             "`trekk = random.sample(eske, 2)` gjev ei liste med to kuler.",
-            "Sjekk `trekk[0]` og `trekk[1]`. Teoretisk er svaret 2/5 gonger 1/4, altså 0,1."
+            "Kontroller at kvar runde startar med full eske, og at det andre trekket bruker éin plass mindre."
           ],
           "testar": [
             {
@@ -1378,7 +2044,95 @@
               ]
             }
           ],
-          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_blaa(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"blaa\" and trekk[1] == \"blaa\":\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_blaa(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"blaa\" and trekk[1] == \"blaa\":\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "to_blaa",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "to_blaa",
+              "args": [
+                4
+              ],
+              "vent": 0.75,
+              "trekk": [
+                [
+                  5,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "utan-2",
@@ -1392,7 +2146,23 @@
             "4 1"
           ],
           "rett": 1,
-          "forklaring": "`sample` lagar ei **ny** liste med dei trekte elementa, og rører ikkje den opphavlege. Difor har begge listene framleis fire element."
+          "forklaring": "`sample` lagar ei **ny** liste med dei trekte elementa, og rører ikkje den opphavlege. Difor har begge listene framleis fire element.",
+          "hint": [
+            "Sjå på talet på plassar i utvalet.",
+            "Samanlikn kva som skjer med utvalet og den opphavlege lista.",
+            "sample frå fire plassar med k = 2 gjev to ulike plassar.",
+            "Sjekk kva for ei av listene koden spør etter lengda på."
+          ],
+          "oving": [
+            {
+              "kode": "import random\nkort = [1, 2, 3, 4]\ntrekk = random.sample(kort, 1)\nprint(len(trekk), len(kort))",
+              "vent": "1 4"
+            },
+            {
+              "kode": "import random\nkort = [1, 2, 3, 4]\ntrekk = random.sample(kort, 2)\nprint(len(trekk), len(kort))",
+              "vent": "2 4"
+            }
+          ]
         },
         {
           "id": "utan-3",
@@ -1400,8 +2170,10 @@
           "tekst": "Funksjonen skal trekkje **utan** tilbakelegging, men han trekkjer med. Difor blir svaret for høgt. Rett det. Bruk fem plassar med tre raude fyrst, så to blå. Vel to av dei fem plassane utan tilbakelegging i kvar runde. Bruk n > 0.",
           "startkode": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\" and random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
           "hint": [
+            "Sjå kva som endrar seg rett etter fyrste trekk.",
+            "Tre raude av fem blir til to raude av fire etter at ei raud er teken ut.",
             "`random.choice` trekkjer éi kule og legg henne tilbake.",
-            "Bruk `random.sample(eske, 2)` og sjekk dei to elementa."
+            "Kontroller at kvar runde startar med full eske, og at det andre trekket bruker éin plass mindre."
           ],
           "testar": [
             {
@@ -1473,7 +2245,95 @@
               ]
             }
           ],
-          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"raud\" and trekk[1] == \"raud\":\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"raud\" and trekk[1] == \"raud\":\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "to_raude",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "to_raude",
+              "args": [
+                4
+              ],
+              "vent": 0.75,
+              "trekk": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Utan tilbakelegging endrar esken seg for kvart trekk, og sannsynet blir lågare enn med. `random.sample` gjer jobben, og lèt den opphavlege lista vere i fred."
@@ -1546,8 +2406,10 @@
           "tekst": "Lag ein funksjon `vinn_ved_byte` som simulerer `n` rundar av Monty Hall og returnerer delen som blir vunnen dersom deltakaren **alltid byter**. Trekk både bilplassering og fyrsteval i kvar runde. Bruk n > 0.",
           "startkode": "import random\n\ndef vinn_ved_byte(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
+            "Sjå kva som skjer når fyrstevalet er ei geit.",
+            "Med bilen bak dør 1 og fyrsteval dør 3 må programleiaren opne dør 2.",
             "Plasser bilen og gjer fyrstevalet med kvar sin `random.randint(1, 3)`.",
-            "Byter du, vinn du når `valt != bil`."
+            "Prøv eitt fyrsteval som treff bilen og eitt som bommar."
           ],
           "testar": [
             {
@@ -1619,7 +2481,95 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef vinn_ved_byte(n):\n    treff = 0\n    for i in range(n):\n        bil = random.randint(1, 3)\n        valt = random.randint(1, 3)\n        if valt != bil:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef vinn_ved_byte(n):\n    treff = 0\n    for i in range(n):\n        bil = random.randint(1, 3)\n        valt = random.randint(1, 3)\n        if valt != bil:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "vinn_ved_byte",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "vinn_ved_byte",
+              "args": [
+                4
+              ],
+              "vent": 1.0,
+              "trekk": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "monty-2",
@@ -1633,7 +2583,23 @@
             "ingenting"
           ],
           "rett": 1,
-          "forklaring": "Her valde deltakaren rett dør med ein gong. Då **taper** han på å byte, og programmet skriv «halde vinn». Dette skjer i ein tredel av rundane."
+          "forklaring": "Her valde deltakaren rett dør med ein gong. Då **taper** han på å byte, og programmet skriv «halde vinn». Dette skjer i ein tredel av rundane.",
+          "hint": [
+            "Finn kor bilen står og kva som vart valt.",
+            "Bruk regelen om at byte vinn når fyrstevalet var ei geit.",
+            "Ved bil på 1 og fyrsteval 2 vinn byte.",
+            "Evaluer samanlikninga med dei to oppgjevne tala."
+          ],
+          "oving": [
+            {
+              "kode": "bil = 2\nvalt = 1\nif valt != bil:\n    print(\"byte vinn\")\nelse:\n    print(\"halde vinn\")",
+              "vent": "byte vinn"
+            },
+            {
+              "kode": "bil = 2\nvalt = 3\nif valt != bil:\n    print(\"byte vinn\")\nelse:\n    print(\"halde vinn\")",
+              "vent": "byte vinn"
+            }
+          ]
         },
         {
           "id": "monty-3",
@@ -1641,8 +2607,10 @@
           "tekst": "Simuleringa skal gje delen som vinn **ved byte**, men ho gjev delen som vinn ved å halde. Rett samanlikninga. Trekk både bilplassering og fyrsteval i kvar runde. Bruk n > 0.",
           "startkode": "import random\n\ndef vinn_ved_byte(n):\n    treff = 0\n    for i in range(n):\n        bil = random.randint(1, 3)\n        valt = random.randint(1, 3)\n        if valt == bil:\n            treff = treff + 1\n    return treff / n",
           "hint": [
+            "Sjå kva som skjer når fyrstevalet er ei geit.",
+            "Med bilen bak dør 1 og fyrsteval dør 3 må programleiaren opne dør 2.",
             "Når vinn du på å byte — når fyrstevalet var rett, eller feil?",
-            "`==` betyr lik. Kva teikn betyr **ikkje** lik?"
+            "Prøv eitt fyrsteval som treff bilen og eitt som bommar."
           ],
           "testar": [
             {
@@ -1714,7 +2682,95 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef vinn_ved_byte(n):\n    treff = 0\n    for i in range(n):\n        bil = random.randint(1, 3)\n        valt = random.randint(1, 3)\n        if valt != bil:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef vinn_ved_byte(n):\n    treff = 0\n    for i in range(n):\n        bil = random.randint(1, 3)\n        valt = random.randint(1, 3)\n        if valt != bil:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "vinn_ved_byte",
+              "args": [
+                4
+              ],
+              "vent": 0.5,
+              "trekk": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "vinn_ved_byte",
+              "args": [
+                4
+              ],
+              "vent": 1.0,
+              "trekk": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Du vinn to av tre gonger om du byter dør. Simuleringa avgjer spørsmålet utan at du treng overtyde nokon — tala står der."
@@ -1783,8 +2839,10 @@
           "tekst": "Lag ein funksjon `minst_ein_seksar` som kastar **to** terningar `n` gonger og returnerer delen der minst éin av dei vart seksar. Teoretisk er svaret `1 - (5/6)**2`, altså kring 0,306. Trekk begge terningverdiane før du sjekkar vilkåret. Bruk n > 0.",
           "startkode": "import random\n\ndef minst_ein_seksar(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
+            "Skil minst éin frå begge.",
+            "Paret (6, 2) tel for minst éin seksar. Det tel ikkje for to seksarar.",
             "Kast to terningar og bruk `or` mellom dei to samanlikningane.",
-            "`if random.randint(1,6) == 6 or random.randint(1,6) == 6:`"
+            "Trekk begge terningane i kvar runde før du vel om runden tel."
           ],
           "testar": [
             {
@@ -1864,7 +2922,95 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef minst_ein_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 or andre == 6:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef minst_ein_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 or andre == 6:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "minst_ein_seksar",
+              "args": [
+                4
+              ],
+              "vent": 0.75,
+              "trekk": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "minst_ein_seksar",
+              "args": [
+                4
+              ],
+              "vent": 1.0,
+              "trekk": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "teo-2",
@@ -1878,7 +3024,23 @@
             "0.0278"
           ],
           "rett": 0,
-          "forklaring": "`(5/6) ** 2` er sannsynet for **ingen** seksar i to kast, altså kring 0,6944. Trekkjer du det frå 1, får du sannsynet for **minst éin** seksar: 0,3056."
+          "forklaring": "`(5/6) ** 2` er sannsynet for **ingen** seksar i to kast, altså kring 0,6944. Trekkjer du det frå 1, får du sannsynet for **minst éin** seksar: 0,3056.",
+          "hint": [
+            "Finn kva 5/6 står for.",
+            "Kvadrer for å få sannsynet for to kast utan seksar.",
+            "Om éin prøve ikkje treff med sannsyn 1/2, er to bommar 1/4.",
+            "Trekk sannsynet for to bommar frå 1. Rund av etterpå."
+          ],
+          "oving": [
+            {
+              "kode": "print(round(1 - (1/2) ** 2, 4))",
+              "vent": "0.75"
+            },
+            {
+              "kode": "print(round(1 - (2/3) ** 2, 4))",
+              "vent": "0.5556"
+            }
+          ]
         },
         {
           "id": "teo-3",
@@ -1886,8 +3048,10 @@
           "tekst": "Programmet skal telje rundar der **begge** terningane vart seksar, men det tel rundar der minst éin vart det. Rett feilen. Trekk begge terningverdiane før du sjekkar vilkåret. Bruk n > 0.",
           "startkode": "import random\n\ndef begge_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 or andre == 6:\n            treff = treff + 1\n    return treff / n",
           "hint": [
+            "Skil minst éin frå begge.",
+            "Paret (6, 2) tel for minst éin seksar. Det tel ikkje for to seksarar.",
             "`or` er sann når **minst éin** side er sann.",
-            "Kva ord bruker du når **begge** må vere sanne? Teoretisk svar er 1/36, altså kring 0,028."
+            "Trekk begge terningane i kvar runde før du vel om runden tel."
           ],
           "testar": [
             {
@@ -1967,7 +3131,95 @@
               ]
             }
           ],
-          "loeysing": "import random\n\ndef begge_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 and andre == 6:\n            treff = treff + 1\n    return treff / n"
+          "loeysing": "import random\n\ndef begge_seksar(n):\n    treff = 0\n    for i in range(n):\n        fyrste = random.randint(1, 6)\n        andre = random.randint(1, 6)\n        if fyrste == 6 and andre == 6:\n            treff = treff + 1\n    return treff / n",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "begge_seksar",
+              "args": [
+                4
+              ],
+              "vent": 0.25,
+              "trekk": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "begge_seksar",
+              "args": [
+                4
+              ],
+              "vent": 0.25,
+              "trekk": [
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "slingring": 1e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Utrekning gjev eksakte svar, simulering gjev omtrentlege. Brukar du begge og får same svar, kan du stole på det — og er dei ulike, har du funne ein feil verdt å finne."

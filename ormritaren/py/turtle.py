@@ -57,7 +57,7 @@ class Turtle:
 
     def _vis(self):
         _send({"k": "skilpadde", "x": self._x, "y": self._y,
-               "v": self._vinkel, "synleg": self._synleg, "fart": self._fart})
+               "v": self._vinkel, "synleg": self._synleg, "fart": self._fart, "pennNede": self._nede})
 
     def _til(self, x, y):
         if self._nede:
@@ -134,9 +134,11 @@ class Turtle:
 
     def penup(self):
         self._nede = False
+        self._vis()
 
     def pendown(self):
         self._nede = True
+        self._vis()
 
     def pensize(self, tjukn=None):
         if tjukn is None:

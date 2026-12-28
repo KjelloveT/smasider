@@ -98,13 +98,13 @@ const OrmRunner = (function () {
                 cb.onInput?.(m.ledetekst, svarPaaInput);
                 break;
             case 'steg':
-                cb.onSteg?.(m.linje, m.variablar);
+                cb.onSteg?.(m.linje, m.trace);
                 break;
             case 'teikn':
                 cb.onTeikn?.(m.kommandoar);
                 break;
             case 'bilete':
-                cb.onBilete?.(m.base64);
+                cb.onBilete?.(m.base64, m.axes);
                 break;
             case 'pakkeliste':
                 cb.onPakkeliste?.(m.pakkar);

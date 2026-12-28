@@ -16,6 +16,8 @@ const OrmLeksjon = (function () {
     let indeks = 0;
     let vert = {};            // callbacks inn i app.js
     let loypesteg = 0;
+    let bridges = null;
+    let availableModules = [];
 
     const VYRDE_POSAR = {
         glad: {
@@ -43,8 +45,14 @@ const OrmLeksjon = (function () {
     /* ---- lasting -------------------------------------------------------- */
 
     async function last(modulId, leksjonId) {
-        const katalog = await (await fetch('moduler/index.json')).json();
-        await OrmFramgang.setCatalogue(katalog.modular || []);
+        const [katalog, support] = await Promise.all([
+            fetch('moduler/index.json').then(response => response.json()),
+            fetch('moduler/bruer.json').then(response => response.ok ? response.json() : null)
+                .catch(() => null)
+        ]);
+        bridges = support;
+        availableModules = (katalog.modular || []).filter(item => item.klar !== false);
+        await OrmFramgang.setCatalogue(availableModules);
         const oppf = (katalog.modular || []).find(m => m.id === modulId);
         if (!oppf) throw new Error(`Fann ingen modul som heiter ${modulId}`);
         if (oppf.klar === false) throw new Error(`${oppf.tittel} er ikkje skriven enno.`);
@@ -72,6 +80,10 @@ const OrmLeksjon = (function () {
         const merk = (node, namn) => { node.dataset.bolk = namn; return node; };
 
         panel.appendChild(merk(topptekst(), 'om'));
+        const pilot = OrmPilot.panel(modul.id, leksjon.id, kode => vert.opneKode(kode));
+        if (pilot) panel.appendChild(merk(pilot, 'pilot'));
+        const support = bridgePanel();
+        if (support) panel.appendChild(merk(support, 'stotte'));
         if (leksjon.tekst?.length) {
             panel.appendChild(merk(trekkspel('Kom og lær med meg', 'tekst', blokker(leksjon.tekst), VYRDE_POSAR.glad), 'tekst'));
         }
@@ -82,7 +94,47 @@ const OrmLeksjon = (function () {
             panel.appendChild(merk(oppgaver(leksjon.oppgaver), 'oppgaver'));
         }
         if (leksjon.oppsummering) panel.appendChild(avslutning());
+        if (leksjon.doeme?.oppmoding) {
+            const explore = document.createElement('p');
+            OrmTekst.set(explore, leksjon.doeme.oppmoding);
+            panel.appendChild(merk(trekkspel('Utforsk', 'utforsk', explore), 'utforsk'));
+        }
+        updateSolved(panel);
+        for (const card of panel.querySelectorAll('[data-task-id]')) {
+            card.appendChild(shareButton(card.dataset.taskId));
+        }
         if (window.hydrateIcons) hydrateIcons(panel);
+    }
+
+    function bridgePanel() {
+        const ids = bridges?.routes[modul.id]?.[leksjon.id] || [];
+        if (!ids.length) return null;
+        const content = document.createElement('div');
+        for (const id of ids) {
+            const [title, explanation, code, activity] = bridges.cards[id];
+            const card = document.createElement('details');
+            card.className = 'vp-accordion';
+            const summary = document.createElement('summary');
+            summary.textContent = title;
+            const body = document.createElement('div');
+            body.className = 'vp-accordion-body';
+            const text = document.createElement('p');
+            text.textContent = explanation;
+            const sample = document.createElement('pre');
+            sample.className = 'orm-leskode';
+            sample.textContent = code;
+            const instruction = document.createElement('p');
+            instruction.textContent = activity;
+            const loadButton = document.createElement('button');
+            loadButton.type = 'button';
+            loadButton.className = 'vp-button vp-button--tool';
+            loadButton.textContent = 'Prøv dømet i editoren';
+            loadButton.addEventListener('click', () => vert.opneKode(code));
+            body.append(text, sample, instruction, loadButton);
+            card.append(summary, body);
+            content.appendChild(card);
+        }
+        return trekkspel('Førebuing og små øvingar', 'stotte', content);
     }
 
     function topptekst() {
@@ -104,6 +156,12 @@ const OrmLeksjon = (function () {
         h1.className = 'heading2 no-mt';
         h1.textContent = leksjon.tittel;
         topp.appendChild(h1);
+
+        const solved = document.createElement('p');
+        solved.className = 'orm-loeyste';
+        solved.setAttribute('aria-live', 'polite');
+        topp.append(solved, shareButton());
+        updateSolved(topp);
 
         if (leksjon.kompetansemaal?.length) {
             const maal = document.createElement('details');
@@ -347,17 +405,32 @@ const OrmLeksjon = (function () {
         ferdig.type = 'button';
         ferdig.className = 'vp-button btn orm-btn-ferdig';
         const alt = OrmFramgang.erFerdig(modul.id, leksjon.id);
-        ferdig.textContent = alt ? 'Merkt som ferdig ✓' : 'Merk som ferdig';
+        ferdig.textContent = alt ? 'Gjennomgått ✓' : 'Merk som gjennomgått';
         ferdig.disabled = alt;
         ferdig.addEventListener('click', () => {
             OrmFramgang.merk(modul.id, leksjon.id, { status: 'ferdig' });
-            ferdig.textContent = 'Merkt som ferdig ✓';
+            ferdig.textContent = 'Gjennomgått ✓';
             ferdig.disabled = true;
         });
         nav.appendChild(ferdig);
 
         if (indeks < modul.leksjonar.length - 1) {
             nav.appendChild(navlenkje(modul.leksjonar[indeks + 1], 'Neste →'));
+        }
+        if (modul.id === 'grunnkurs' && indeks === modul.leksjonar.length - 1 && availableModules.length) {
+            const topics = document.createElement('div');
+            topics.className = 'orm-temaoeyer';
+            const title = document.createElement('h3');
+            title.textContent = 'Vel eit tema å arbeide vidare med';
+            topics.appendChild(title);
+            for (const next of availableModules.filter(item => item.id !== modul.id)) {
+                const link = document.createElement('a');
+                link.className = 'vp-button vp-button--tool';
+                link.href = 'kode.html?' + new URLSearchParams({ modul: next.id });
+                link.textContent = next.tittel;
+                topics.appendChild(link);
+            }
+            nav.appendChild(topics);
         }
         return nav;
     }
@@ -389,10 +462,49 @@ const OrmLeksjon = (function () {
 
     const finnOppgave = (id) => (leksjon?.oppgaver || []).find(o => o.id === id) || null;
 
-    /** Alle oppgåvene løyste? Då er leksjonen reelt gjennomført. */
-    function alleLoeyste(loeyste) {
-        const ider = (leksjon?.oppgaver || []).map(o => o.id);
-        return ider.length > 0 && ider.every(id => loeyste.has(id));
+    function updateSolved(container) {
+        const label = container.querySelector('.orm-loeyste');
+        const tasks = leksjon?.oppgaver || [];
+        if (!label || !tasks.length) return;
+        const solved = new Set(OrmFramgang.hent(modul.id, leksjon.id)?.solved || []);
+        label.textContent = tasks.filter(task => solved.has(task.id)).length + ' av ' + tasks.length + ' oppgåver løyste';
+        for (const card of container.querySelectorAll('[data-task-id]')) {
+            if (solved.has(card.dataset.taskId)) card.classList.add('orm-oppgave-rett');
+        }
+    }
+
+    function focusTask(panel, id) {
+        const card = [...panel.querySelectorAll('[data-task-id]')].find(node => node.dataset.taskId === id);
+        if (!card) return;
+        for (let el = card.parentElement; el && el !== panel; el = el.parentElement) {
+            if (el.tagName === 'DETAILS') el.open = true;
+        }
+        card.tabIndex = -1;
+        card.focus();
+    }
+
+    function shareButton(taskId) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'vp-button vp-button--tool';
+        button.textContent = taskId ? 'Del oppgåva' : 'Del leksjonen';
+        button.addEventListener('click', async () => {
+            const route = new URLSearchParams({ modul: modul.id, leksjon: leksjon.id });
+            if (taskId) route.set('oppgave', taskId);
+            const url = new URL('kode.html', location.href);
+            url.hash = route.toString();
+            try {
+                await navigator.clipboard.writeText(url.href);
+                button.textContent = 'Lenkja er kopiert';
+            } catch {
+                const link = document.createElement('a');
+                link.href = url.href;
+                link.textContent = 'Opne delingslenkja';
+                button.replaceWith(link);
+                link.focus();
+            }
+        });
+        return button;
     }
 
     /** Set leksjonen direkte i staden for å hente henne frå tenaren.
@@ -404,6 +516,8 @@ const OrmLeksjon = (function () {
      */
     function settLeksjon(nyModul, nyIndeks) {
         modul = nyModul;
+        bridges = null;
+        availableModules = [];
         indeks = Math.max(0, Math.min(nyIndeks | 0, nyModul.leksjonar.length - 1));
         leksjon = modul.leksjonar[indeks];
         loypesteg = 0;
@@ -411,7 +525,7 @@ const OrmLeksjon = (function () {
     }
 
     return {
-        init, last, teikn, settLeksjon, finnOppgave, alleLoeyste,
+        init, last, teikn, settLeksjon, finnOppgave, updateSolved, focusTask,
         modul: () => modul,
         leksjon: () => leksjon
     };

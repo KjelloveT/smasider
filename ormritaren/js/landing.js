@@ -228,7 +228,7 @@
         const tal = document.createElement('span');
         tal.className = 'orm-framgang-tal';
         tal.textContent = ferdige
-            ? `${ferdige} av ${total} ferdige`
+            ? `${ferdige} av ${total} gjennomgåtte`
             : `${total} leksjonar`;
         boks.appendChild(tal);
 

@@ -79,8 +79,10 @@
           "tekst": "Eit rektangel har lengd `l` og breidde `b`. Omkrinsen er **to lengder pluss to breidder**. Skriv funksjonen `omkrins` som tek imot `l` og `b` og returnerer omkrinsen.",
           "startkode": "def omkrins(l, b):\n    # skriv koden her\n",
           "hint": [
+            "Skriv ned variablane og reknestykket for hand fyrst.",
+            "Matematikkboka skriv 3x. Python treng 3 * x.",
             "Omkrinsen er `l + b + l + b`.",
-            "Det same kan skrivast kortare: `2 * l + 2 * b`, eller `2 * (l + b)`."
+            "Kontroller eit positivt argument og argumentet 0."
           ],
           "testar": [
             {
@@ -111,7 +113,27 @@
               "vent": 14
             }
           ],
-          "loeysing": "def omkrins(l, b):\n    return 2 * (l + b)"
+          "loeysing": "def omkrins(l, b):\n    return 2 * (l + b)",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "omkrins",
+              "args": [
+                4,
+                4
+              ],
+              "vent": 16
+            },
+            {
+              "type": "kall",
+              "fn": "omkrins",
+              "args": [
+                2,
+                4
+              ],
+              "vent": 12
+            }
+          ]
         },
         {
           "id": "utt-2",
@@ -125,7 +147,23 @@
             "5 1 -3"
           ],
           "rett": 0,
-          "forklaring": "`f(3)` er 2·3 + 1 = **7**. `f(0)` er 0 + 1 = **1** — konstantleddet står att åleine. `f(-2)` er −4 + 1 = **−3**. Legg merke til at `print` med komma set eit mellomrom mellom tala."
+          "forklaring": "`f(3)` er 2·3 + 1 = **7**. `f(0)` er 0 + 1 = **1** — konstantleddet står att åleine. `f(-2)` er −4 + 1 = **−3**. Legg merke til at `print` med komma set eit mellomrom mellom tala.",
+          "hint": [
+            "Start med det fyrste kallet i print.",
+            "Set inn kvart argument på plassen til x.",
+            "Med g(x) = 3x + 2 gjev g(0) akkurat konstantleddet 2.",
+            "Rekn ut dei tre svara kvar for seg og plasser dei i same rekkjefølgje."
+          ],
+          "oving": [
+            {
+              "kode": "def f(x):\n    return 2 * x + 1\n\nprint(f(5), f(0), f(-2))",
+              "vent": "11 1 -3"
+            },
+            {
+              "kode": "def f(x):\n    return 2 * x + 1\n\nprint(f(1), f(0), f(-2))",
+              "vent": "3 1 -3"
+            }
+          ]
         },
         {
           "id": "utt-3",
@@ -133,8 +171,10 @@
           "tekst": "Funksjonen skal rekne ut uttrykket `4x - 6`, men han er skriven slik ein ville skrive det i matematikkboka. Python godtek det ikkje. Rett opp.",
           "startkode": "def uttrykk(x):\n    return 4x - 6",
           "hint": [
+            "Skriv ned variablane og reknestykket for hand fyrst.",
+            "Matematikkboka skriv 3x. Python treng 3 * x.",
             "Kva manglar mellom `4` og `x`?",
-            "I Python må gongeteiknet alltid skrivast: `4 * x`."
+            "Kontroller eit positivt argument og argumentet 0."
           ],
           "testar": [
             {
@@ -162,7 +202,25 @@
               "vent": 34
             }
           ],
-          "loeysing": "def uttrykk(x):\n    return 4 * x - 6"
+          "loeysing": "def uttrykk(x):\n    return 4 * x - 6",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "uttrykk",
+              "args": [
+                1
+              ],
+              "vent": -2
+            },
+            {
+              "type": "kall",
+              "fn": "uttrykk",
+              "args": [
+                2
+              ],
+              "vent": 2
+            }
+          ]
         }
       ],
       "oppsummering": "Eit algebraisk uttrykk er ei oppskrift som ventar på eit tal. Skriv du oppskrifta som ein funksjon, kan du prøve henne med hundre tal like fort som med eitt. Neste gong bruker vi det til å sjekke om to uttrykk eigentleg er det same."
@@ -230,9 +288,10 @@
           "tekst": "Nokon påstår at `(x + 3)²` er det same som `x² + 9`. Skriv funksjonen `avvik` som tek imot `x` og returnerer **kor mykje dei to uttrykka skil seg** — altså det venstre minus det høgre.",
           "startkode": "def avvik(x):\n    # (x + 3) ** 2  minus  x ** 2 + 9\n",
           "hint": [
+            "Bruk eitt x-tal og rekn ut kvar side for seg.",
+            "10 − (2 − 4) blir 12. Minuset framfor parentesen påverkar begge ledda inni.",
             "`(x + 3) ** 2` skriv du akkurat slik, med parentesen.",
-            "Hugs parentes rundt heile det høgre uttrykket når du trekkjer det frå.",
-            "`return (x + 3) ** 2 - (x ** 2 + 9)`"
+            "Byt x og sjekk at utrekninga held også for negativ x."
           ],
           "testar": [
             {
@@ -268,7 +327,25 @@
               "vent": -12
             }
           ],
-          "loeysing": "def avvik(x):\n    return (x + 3) ** 2 - (x ** 2 + 9)"
+          "loeysing": "def avvik(x):\n    return (x + 3) ** 2 - (x ** 2 + 9)",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "avvik",
+              "args": [
+                2
+              ],
+              "vent": 12
+            },
+            {
+              "type": "kall",
+              "fn": "avvik",
+              "args": [
+                3
+              ],
+              "vent": 18
+            }
+          ]
         },
         {
           "id": "lik-2",
@@ -282,7 +359,23 @@
             "True True"
           ],
           "rett": 0,
-          "forklaring": "For `x = 1`: `a` gjev 5·0 = **0**, `b` gjev 5 − 1 = **4**. Ulike. For `x = 0`: `a` gjev 5·(−1) = **−5**, `b` gjev −1. Òg ulike. Feilen er at femtalet må gongast med **heile** parentesen: `5(x − 1)` er `5x − 5`, ikkje `5x − 1`."
+          "forklaring": "For `x = 1`: `a` gjev 5·0 = **0**, `b` gjev 5 − 1 = **4**. Ulike. For `x = 0`: `a` gjev 5·(−1) = **−5**, `b` gjev −1. Òg ulike. Feilen er at femtalet må gongast med **heile** parentesen: `5(x − 1)` er `5x − 5`, ikkje `5x − 1`.",
+          "hint": [
+            "Les parentesen i a før du gongar.",
+            "Finn to verdiar for kvart argument før du samanliknar.",
+            "Ved x = 2 er 3(x − 1) = 3, medan 3x − 1 = 5.",
+            "Skriv True berre når dei to verdiane i same kolonne er like."
+          ],
+          "oving": [
+            {
+              "kode": "def a(x):\n    return 5 * (x - 1)\n\ndef b(x):\n    return 5 * x - 1\n\nprint(a(-1) == b(-1), a(0) == b(0))",
+              "vent": "False False"
+            },
+            {
+              "kode": "def a(x):\n    return 5 * (x - 1)\n\ndef b(x):\n    return 5 * x - 1\n\nprint(a(2) == b(2), a(0) == b(0))",
+              "vent": "False False"
+            }
+          ]
         },
         {
           "id": "lik-3",
@@ -290,9 +383,10 @@
           "tekst": "Funksjonen skal rekne ut `10 - (x - 4)`, men parentesen er berre fjerna utan at forteikna vart endra. Rett opp — utan å bruke parentes i svaret.",
           "startkode": "def h(x):\n    return 10 - x - 4",
           "hint": [
+            "Bruk eitt x-tal og rekn ut kvar side for seg.",
+            "10 − (2 − 4) blir 12. Minuset framfor parentesen påverkar begge ledda inni.",
             "Prøv med `x = 0`. Kva skal svaret vere, og kva får du?",
-            "Når eit minus står framfor ein parentes, skiftar **begge** ledda inni forteikn.",
-            "`10 - x + 4`"
+            "Byt x og sjekk at utrekninga held også for negativ x."
           ],
           "testar": [
             {
@@ -320,7 +414,25 @@
               "vent": 17
             }
           ],
-          "loeysing": "def h(x):\n    return 10 - x + 4"
+          "loeysing": "def h(x):\n    return 10 - x + 4",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "h",
+              "args": [
+                1
+              ],
+              "vent": 13
+            },
+            {
+              "type": "kall",
+              "fn": "h",
+              "args": [
+                2
+              ],
+              "vent": 12
+            }
+          ]
         }
       ],
       "oppsummering": "To uttrykk er like når dei gjev same svar for **alle** tal. Eit program kan avkrefte ein påstand med eitt einaste moteksempel, men det er algebraen som viser at ein regel held. Bruk begge delar."
@@ -396,9 +508,10 @@
           "tekst": "Ein butikk gjev **20 % avslag** på alt. Skriv funksjonen `pris` som tek imot ordinær pris og tal varer, og returnerer kva du må betale. Du kan bruke at 20 % avslag er det same som å betale 80 % — det er den distributive regelen i praksis.",
           "startkode": "def pris(ordinaer, tal):\n    # skriv koden her\n",
           "hint": [
+            "Sjekk kva gonging og parentesar verkar på.",
+            "2 * (3 + 4) er 14, medan 2 * 3 + 4 er 10.",
             "Full pris for alle varene er `ordinaer * tal`.",
-            "Å trekkje frå 20 % er det same som å gonge med `0.8`.",
-            "`return 0.8 * ordinaer * tal`"
+            "Prøv med nye tal for å sjå om gruppering eller faktor framleis stemmer."
           ],
           "testar": [
             {
@@ -432,7 +545,29 @@
               "slingring": 0.01
             }
           ],
-          "loeysing": "def pris(ordinaer, tal):\n    return 0.8 * ordinaer * tal"
+          "loeysing": "def pris(ordinaer, tal):\n    return 0.8 * ordinaer * tal",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "pris",
+              "args": [
+                101,
+                3
+              ],
+              "vent": 242.40000000000003,
+              "slingring": 2.4240000000000002e-05
+            },
+            {
+              "type": "naer",
+              "fn": "pris",
+              "args": [
+                99,
+                3
+              ],
+              "vent": 237.60000000000002,
+              "slingring": 2.376e-05
+            }
+          ]
         },
         {
           "id": "reg-2",
@@ -446,7 +581,23 @@
             "10\n13"
           ],
           "rett": 0,
-          "forklaring": "Fyrst reknar Python ut parentesen: 5 + 3 = 8, og 2 · 8 = **16**. På den neste linja gjeld gonge føre pluss, så det blir 10 + 3 = **13**. Parentesen er ikkje pynt — han avgjer svaret."
+          "forklaring": "Fyrst reknar Python ut parentesen: 5 + 3 = 8, og 2 · 8 = **16**. På den neste linja gjeld gonge føre pluss, så det blir 10 + 3 = **13**. Parentesen er ikkje pynt — han avgjer svaret.",
+          "hint": [
+            "Finn parentesen på den fyrste linja.",
+            "På den andre linja reknar du produktet før du legg til.",
+            "3 × (2 + 1) er 9, medan 3 × 2 + 1 er 7.",
+            "Rekn ut uttrykka kvar for seg i rekkjefølgja dei blir skrivne ut."
+          ],
+          "oving": [
+            {
+              "kode": "print(2 * (5 + 4))\nprint(2 * 5 + 4)",
+              "vent": "18\n14"
+            },
+            {
+              "kode": "print(2 * (5 + 7))\nprint(2 * 5 + 7)",
+              "vent": "24\n17"
+            }
+          ]
         },
         {
           "id": "reg-3",
@@ -454,9 +605,10 @@
           "tekst": "Funksjonen skal rekne ut gjennomsnittet av to tal, men parentesen manglar. Rett opp.",
           "startkode": "def snitt(a, b):\n    return a + b / 2",
           "hint": [
+            "Sjekk kva gonging og parentesar verkar på.",
+            "2 * (3 + 4) er 14, medan 2 * 3 + 4 er 10.",
             "Prøv med `a = 4` og `b = 6`. Svaret skal vere 5 — kva får du?",
-            "Deling går føre pluss, så `b / 2` blir rekna ut fyrst.",
-            "Set parentes rundt `a + b`."
+            "Prøv med nye tal for å sjå om gruppering eller faktor framleis stemmer."
           ],
           "testar": [
             {
@@ -487,7 +639,29 @@
               "vent": 7
             }
           ],
-          "loeysing": "def snitt(a, b):\n    return (a + b) / 2"
+          "loeysing": "def snitt(a, b):\n    return (a + b) / 2",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "snitt",
+              "args": [
+                5,
+                6
+              ],
+              "vent": 5.5,
+              "slingring": 5.5e-07
+            },
+            {
+              "type": "naer",
+              "fn": "snitt",
+              "args": [
+                3,
+                6
+              ],
+              "vent": 4.5,
+              "slingring": 4.5e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Kommutativ, assosiativ og distributiv er dei tre reglane som lèt deg skrive om eit uttrykk utan å endre verdien. Den distributive er den du bruker mest — både når du løyser opp parentesar og når du reknar i hovudet."
@@ -563,9 +737,10 @@
           "tekst": "Skriv funksjonen `midtleddet` som tek imot `a` og `b` og returnerer arealet av **dei to** rektangla til saman — altså leddet i midten av fyrste kvadratsetning.",
           "startkode": "def midtleddet(a, b):\n    # skriv koden her\n",
           "hint": [
+            "Sjå for deg kva areal kvar del av kvadratet har.",
+            "Med a = 3 og b = 1 er kvart av dei to rektangla 3 ruter.",
             "Kvart rektangel har areal `a * b`.",
-            "Det er to av dei.",
-            "`return 2 * a * b`"
+            "Kontroller med to ulike sidelengder og med den eine sidelenga lik null."
           ],
           "testar": [
             {
@@ -596,7 +771,27 @@
               "vent": 0
             }
           ],
-          "loeysing": "def midtleddet(a, b):\n    return 2 * a * b"
+          "loeysing": "def midtleddet(a, b):\n    return 2 * a * b",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "midtleddet",
+              "args": [
+                4,
+                4
+              ],
+              "vent": 32
+            },
+            {
+              "type": "kall",
+              "fn": "midtleddet",
+              "args": [
+                2,
+                4
+              ],
+              "vent": 16
+            }
+          ]
         },
         {
           "id": "kvg-2",
@@ -610,7 +805,23 @@
             "14\n29"
           ],
           "rett": 0,
-          "forklaring": "`(5 + 2)²` er `7²` = **49**. Men `5² + 2²` er 25 + 4 = **29**. Skilnaden er 20, som er nøyaktig `2ab` = 2·5·2. Det er derfor midtleddet må vere med."
+          "forklaring": "`(5 + 2)²` er `7²` = **49**. Men `5² + 2²` er 25 + 4 = **29**. Skilnaden er 20, som er nøyaktig `2ab` = 2·5·2. Det er derfor midtleddet må vere med.",
+          "hint": [
+            "Sjekk om plussteiknet er inni eller utanfor kvadratet.",
+            "Teikn to små kvadrat og to like rektangel for det store kvadratet.",
+            "(2 + 1)² er 9. 2² + 1² er 5. Dei to rektangla forklarer skilnaden 4.",
+            "Legg sidene saman før du kvadrerer i den fyrste linja."
+          ],
+          "oving": [
+            {
+              "kode": "a = 5\nb = 1\nprint((a + b) ** 2)\nprint(a ** 2 + b ** 2)",
+              "vent": "36\n26"
+            },
+            {
+              "kode": "a = 5\nb = 3\nprint((a + b) ** 2)\nprint(a ** 2 + b ** 2)",
+              "vent": "64\n34"
+            }
+          ]
         },
         {
           "id": "kvg-3",
@@ -618,9 +829,10 @@
           "tekst": "Funksjonen skal rekne ut `(a + b)²` ved hjelp av fyrste kvadratsetning, men midtleddet er gløymt. Legg det inn.",
           "startkode": "def kvadrat(a, b):\n    return a ** 2 + b ** 2",
           "hint": [
+            "Sjå for deg kva areal kvar del av kvadratet har.",
+            "Med a = 3 og b = 1 er kvart av dei to rektangla 3 ruter.",
             "Prøv med `a = 1` og `b = 1`. Svaret skal vere 4 — kva får du?",
-            "Det manglar to rektangel med areal `a * b`.",
-            "`a ** 2 + 2 * a * b + b ** 2`"
+            "Kontroller med to ulike sidelengder og med den eine sidelenga lik null."
           ],
           "testar": [
             {
@@ -651,7 +863,27 @@
               "vent": 100
             }
           ],
-          "loeysing": "def kvadrat(a, b):\n    return a ** 2 + 2 * a * b + b ** 2"
+          "loeysing": "def kvadrat(a, b):\n    return a ** 2 + 2 * a * b + b ** 2",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "kvadrat",
+              "args": [
+                2,
+                1
+              ],
+              "vent": 9
+            },
+            {
+              "type": "kall",
+              "fn": "kvadrat",
+              "args": [
+                0,
+                1
+              ],
+              "vent": 1
+            }
+          ]
         }
       ],
       "oppsummering": "`(a + b)²` er arealet av eit kvadrat med side `a + b`. Deler du det opp, ser du `a²`, `b²` og to `ab`-rektangel. Midtleddet `2ab` er ikkje noko å pugge — det er dei to rektangla."
@@ -727,8 +959,10 @@
           "tekst": "Skriv funksjonen `konjugat` som tek imot `a` og `b` og reknar ut `(a + b)(a - b)` ved hjelp av konjugatsetninga — altså **utan** å skrive parentesane.",
           "startkode": "def konjugat(a, b):\n    # skriv koden her\n",
           "hint": [
+            "Tenk på kva som skjer med midtleddet.",
+            "(10 − 1)² er 100 − 20 + 1. (10 + 1)(10 − 1) er 100 − 1.",
             "Konjugatsetninga seier at svaret er `a²` minus `b²`.",
-            "I Python skriv du `a ** 2 - b ** 2`."
+            "Prøv små tal og samanlikn med vanleg gonging."
           ],
           "testar": [
             {
@@ -759,7 +993,27 @@
               "vent": 0
             }
           ],
-          "loeysing": "def konjugat(a, b):\n    return a ** 2 - b ** 2"
+          "loeysing": "def konjugat(a, b):\n    return a ** 2 - b ** 2",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "konjugat",
+              "args": [
+                101,
+                2
+              ],
+              "vent": 10197
+            },
+            {
+              "type": "kall",
+              "fn": "konjugat",
+              "args": [
+                99,
+                2
+              ],
+              "vent": 9797
+            }
+          ]
         },
         {
           "id": "kvs-2",
@@ -773,7 +1027,23 @@
             "2500\n2401"
           ],
           "rett": 0,
-          "forklaring": "`49²` er **2401**. Andre kvadratsetning gjev 2500 − 100 + 1 = **2401**. Same svar — det er nettopp poenget med setninga. Og 2500 − 100 + 1 er noko du klarer i hovudet."
+          "forklaring": "`49²` er **2401**. Andre kvadratsetning gjev 2500 − 100 + 1 = **2401**. Same svar — det er nettopp poenget med setninga. Og 2500 − 100 + 1 er noko du klarer i hovudet.",
+          "hint": [
+            "Skriv 49 som 50 − 1.",
+            "Følg tre ledd når den andre linja blir rekna ut.",
+            "(10 − 1)² = 100 − 20 + 1 = 81.",
+            "Samanlikn resultata etter at du har trekt frå det doble produktet."
+          ],
+          "oving": [
+            {
+              "kode": "a = 20\nb = 1\nprint((a - b) ** 2)\nprint(a ** 2 - 2 * a * b + b ** 2)",
+              "vent": "361\n361"
+            },
+            {
+              "kode": "a = 30\nb = 1\nprint((a - b) ** 2)\nprint(a ** 2 - 2 * a * b + b ** 2)",
+              "vent": "841\n841"
+            }
+          ]
         },
         {
           "id": "kvs-3",
@@ -781,9 +1051,10 @@
           "tekst": "Funksjonen skal rekne ut `(a - b)²` med andre kvadratsetning, men eitt forteikn er feil. Finn det.",
           "startkode": "def kvadrat(a, b):\n    return a ** 2 + 2 * a * b + b ** 2",
           "hint": [
+            "Tenk på kva som skjer med midtleddet.",
+            "(10 − 1)² er 100 − 20 + 1. (10 + 1)(10 − 1) er 100 − 1.",
             "Prøv med `a = 10` og `b = 1`. Svaret skal vere 81 — kva får du?",
-            "Det er midtleddet som har feil forteikn.",
-            "Andre kvadratsetning har **minus** framfor `2ab`."
+            "Prøv små tal og samanlikn med vanleg gonging."
           ],
           "testar": [
             {
@@ -814,7 +1085,27 @@
               "vent": 0
             }
           ],
-          "loeysing": "def kvadrat(a, b):\n    return a ** 2 - 2 * a * b + b ** 2"
+          "loeysing": "def kvadrat(a, b):\n    return a ** 2 - 2 * a * b + b ** 2",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "kvadrat",
+              "args": [
+                11,
+                1
+              ],
+              "vent": 100
+            },
+            {
+              "type": "kall",
+              "fn": "kvadrat",
+              "args": [
+                9,
+                1
+              ],
+              "vent": 64
+            }
+          ]
         }
       ],
       "oppsummering": "Kvadratsetningane er snarvegar. `102²` blir `10000 + 400 + 4`, og `102 · 98` blir `10000 - 4`. Skil du dei to fyrste, held du styr på eitt einaste forteikn — og eit program finn feilen om du bommar."
@@ -886,9 +1177,10 @@
           "tekst": "Skriv funksjonen `loys` som finn det heile talet `x` mellom −100 og 100 som gjer at `5x - 3` blir lik `maal`. Returner `None` om du ikkje finn noko.",
           "startkode": "def loys(maal):\n    for x in range(-100, 101):\n        # sjekk om 5 * x - 3 er lik maal\n        pass\n    return None\n",
           "hint": [
+            "Sjå kva søkjeområdet omfattar.",
+            "I 2x + 1 = 9 er løysinga 4. Eit søk frå −3 til 3 finn henne ikkje.",
             "Inne i lykkja: `if 5 * x - 3 == maal:`",
-            "Når du finn talet, skal du `return x` med ein gong.",
-            "Hugs to likskapsteikn: `==` spør, `=` lagrar."
+            "Kontroller båe endar på intervallet, og kva funksjonen gjev når ingen fell på målet."
           ],
           "testar": [
             {
@@ -956,7 +1248,25 @@
               "vent": null
             }
           ],
-          "loeysing": "def loys(maal):\n    for x in range(-100, 101):\n        if 5 * x - 3 == maal:\n            return x\n    return None"
+          "loeysing": "def loys(maal):\n    for x in range(-100, 101):\n        if 5 * x - 3 == maal:\n            return x\n    return None",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [
+                23
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [
+                21
+              ],
+              "vent": null
+            }
+          ]
         },
         {
           "id": "lik6-2",
@@ -970,7 +1280,23 @@
             "treff: 3"
           ],
           "rett": 0,
-          "forklaring": "Likninga `2x = x + 3` har løysinga `x = 3`, og 3 ligg i `range(0, 6)`. Så programmet skriv **treff: 3**. `print(\"ferdig\")` står utanfor lykkja og køyrer uansett."
+          "forklaring": "Likninga `2x = x + 3` har løysinga `x = 3`, og 3 ligg i `range(0, 6)`. Så programmet skriv **treff: 3**. `print(\"ferdig\")` står utanfor lykkja og køyrer uansett.",
+          "hint": [
+            "Finn start og stopp i range.",
+            "Lag éi rad per x og samanlikn med målet.",
+            "range(0, 3) prøver 0, 1 og 2.",
+            "Følg if for kvar verdi og skriv berre når likninga stemmer."
+          ],
+          "oving": [
+            {
+              "kode": "for x in range(0, 6):\n    if 2 * x == x + 2:\n        print(\"treff:\", x)\nprint(\"ferdig\")",
+              "vent": "treff: 2\nferdig"
+            },
+            {
+              "kode": "for x in range(0, 6):\n    if 2 * x == x + 7:\n        print(\"treff:\", x)\nprint(\"ferdig\")",
+              "vent": "ferdig"
+            }
+          ]
         },
         {
           "id": "lik6-3",
@@ -978,8 +1304,10 @@
           "tekst": "Programmet skal finne løysinga på `4x = 20`, men det brukar feil likskapsteikn og finn ingenting. Rett opp.",
           "startkode": "def loys():\n    for x in range(0, 21):\n        if 4 * x = 20:\n            return x\n    return None",
           "hint": [
+            "Sjå kva søkjeområdet omfattar.",
+            "I 2x + 1 = 9 er løysinga 4. Eit søk frå −3 til 3 finn henne ikkje.",
             "Eitt likskapsteikn lagrar ein verdi. To likskapsteikn spør om noko er likt.",
-            "Inne i ein `if` skal det alltid vere `==`."
+            "Kontroller båe endar på intervallet, og kva funksjonen gjev når ingen fell på målet."
           ],
           "testar": [
             {
@@ -989,7 +1317,25 @@
               "vent": 5
             }
           ],
-          "loeysing": "def loys():\n    for x in range(0, 21):\n        if 4 * x == 20:\n            return x\n    return None"
+          "loeysing": "def loys():\n    for x in range(0, 21):\n        if 4 * x == 20:\n            return x\n    return None",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [],
+              "vent": 6,
+              "oppdrag": "Leit etter ei løysing på 4x = 24 i same intervall.",
+              "referanse": "def loys():\n    for x in range(0, 21):\n        if 4 * x == 24:\n            return x\n    return None"
+            },
+            {
+              "type": "kall",
+              "fn": "loys",
+              "args": [],
+              "vent": null,
+              "oppdrag": "Leit etter ei heiltalsløysing på 4x = 23 i same intervall.",
+              "referanse": "def loys():\n    for x in range(0, 21):\n        if 4 * x == 23:\n            return x\n    return None"
+            }
+          ]
         }
       ],
       "oppsummering": "Å løyse ei likning med programmering er å prøve kandidatar systematisk. Det er raskt, og det viser tydeleg kva ei likning spør om — men det finn berre svar som ligg i området du leitar i, og berre heile tal. Bruk det til å sjekke, ikkje til å sleppe å rekne."
@@ -1068,9 +1414,10 @@
           "tekst": "På ein gard er det høner og sauer — til saman `dyr` hovud og `bein` bein. Ei høne har 2 bein, ein sau har 4. Skriv funksjonen `finn_hoener` som returnerer kor mange høner det er, eller `None` om det ikkje går opp.",
           "startkode": "def finn_hoener(dyr, bein):\n    for hoener in range(0, dyr + 1):\n        sauer = dyr - hoener\n        # sjekk om beina stemmer\n    return None\n",
           "hint": [
+            "Finn kva dei to kategoriane må bli til saman.",
+            "Med fem dyr og to høner er det tre dyr av den andre sorten.",
             "Talet bein er `2 * hoener + 4 * sauer`.",
-            "`if 2 * hoener + 4 * sauer == bein:` og så `return hoener`.",
-            "Hugs at `return None` skal stå heilt til slutt, utanfor lykkja."
+            "Prøv éi mogleg løysing og ei umogleg samansetjing."
           ],
           "testar": [
             {
@@ -1110,7 +1457,27 @@
               "vent": null
             }
           ],
-          "loeysing": "def finn_hoener(dyr, bein):\n    for hoener in range(0, dyr + 1):\n        sauer = dyr - hoener\n        if 2 * hoener + 4 * sauer == bein:\n            return hoener\n    return None"
+          "loeysing": "def finn_hoener(dyr, bein):\n    for hoener in range(0, dyr + 1):\n        sauer = dyr - hoener\n        if 2 * hoener + 4 * sauer == bein:\n            return hoener\n    return None",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "finn_hoener",
+              "args": [
+                11,
+                28
+              ],
+              "vent": 8
+            },
+            {
+              "type": "kall",
+              "fn": "finn_hoener",
+              "args": [
+                9,
+                28
+              ],
+              "vent": 4
+            }
+          ]
         },
         {
           "id": "sett-2",
@@ -1124,7 +1491,23 @@
             "ingenting"
           ],
           "rett": 0,
-          "forklaring": "Vi treng `a + b = 4` og `2a + 3b = 10`. For `a = 2` blir `b = 2`, og 2·2 + 3·2 = 4 + 6 = **10**. Treff. Sjekk sjølv at `a = 1` gjev 2 + 9 = 11, som er for mykje."
+          "forklaring": "Vi treng `a + b = 4` og `2a + 3b = 10`. For `a = 2` blir `b = 2`, og 2·2 + 3·2 = 4 + 6 = **10**. Treff. Sjekk sjølv at `a = 1` gjev 2 + 9 = 11, som er for mykje.",
+          "hint": [
+            "Finn korleis b endrar seg når a aukar.",
+            "Skriv a og b ved sida av kvarandre før du reknar totalsummen.",
+            "Med fire dyr og a = 1 får du b = 3.",
+            "Prøv para i rekkjefølgja til venstresida blir lik 10."
+          ],
+          "oving": [
+            {
+              "kode": "for a in range(0, 5):\n    b = 4 - a\n    if 2 * a + 3 * b == 11:\n        print(a, b)",
+              "vent": "1 3"
+            },
+            {
+              "kode": "for a in range(0, 5):\n    b = 4 - a\n    if 2 * a + 3 * b == 8:\n        print(a, b)",
+              "vent": "4 0"
+            }
+          ]
         },
         {
           "id": "sett-3",
@@ -1132,8 +1515,10 @@
           "tekst": "Programmet skal finne kor mange 10-kroningar og 20-kroningar som til saman er `mynter` stykk og `sum_kr` kroner. Men den andre ukjende blir rekna ut feil. Rett opp.",
           "startkode": "def finn(mynter, sum_kr):\n    for ti in range(0, mynter + 1):\n        tjue = mynter\n        if 10 * ti + 20 * tjue == sum_kr:\n            return ti\n    return None",
           "hint": [
+            "Finn kva dei to kategoriane må bli til saman.",
+            "Med fem dyr og to høner er det tre dyr av den andre sorten.",
             "Om du har `mynter` mynter til saman og `ti` av dei er tikroningar, kor mange er då tjuekroningar?",
-            "`tjue = mynter - ti`"
+            "Prøv éi mogleg løysing og ei umogleg samansetjing."
           ],
           "testar": [
             {
@@ -1164,7 +1549,27 @@
               "vent": 0
             }
           ],
-          "loeysing": "def finn(mynter, sum_kr):\n    for ti in range(0, mynter + 1):\n        tjue = mynter - ti\n        if 10 * ti + 20 * tjue == sum_kr:\n            return ti\n    return None"
+          "loeysing": "def finn(mynter, sum_kr):\n    for ti in range(0, mynter + 1):\n        tjue = mynter - ti\n        if 10 * ti + 20 * tjue == sum_kr:\n            return ti\n    return None",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "finn",
+              "args": [
+                7,
+                80
+              ],
+              "vent": 6
+            },
+            {
+              "type": "kall",
+              "fn": "finn",
+              "args": [
+                8,
+                80
+              ],
+              "vent": 8
+            }
+          ]
         }
       ],
       "oppsummering": "Eit likningssett har fleire ukjende og like mange opplysningar. I programmet går du gjennom éin ukjend og reknar ut resten — same tanken som innsetjingsmetoden. Finn programmet ingen løysing, er det òg eit svar."
@@ -1228,7 +1633,7 @@
           },
           {
             "tekst": "No lèt vi programmet finne dagen då dammen er full.",
-            "kode": "def liljer(dag):\n    return 2 ** dag\n\nPLASS = 10000\n\nfor dag in range(0, 20):\n    tal = liljer(dag)\n    if tal > PLASS:\n        print(\"Dag\", dag, \"— dammen er full. Modellen gjeld ikkje lenger.\")\n        break\n    print(dag, tal)"
+            "kode": "def liljer(dag):\n    return 2 ** dag\n\nPLASS = 10000\n\nfor dag in range(0, 20):\n    tal = liljer(dag)\n    if tal >= PLASS:\n        print(\"Dag\", dag, \"— dammen er full. Modellen gjeld ikkje lenger.\")\n        break\n    print(dag, tal)"
           },
           {
             "tekst": "Og til slutt viser vi kva modellen ville påstått om vi lét han halde fram.",
@@ -1244,9 +1649,10 @@
           "tekst": "Eit mønster av trekantar bruker **2 fyrstikker per figur pluss ei ekstra til slutt**: figur 1 har 3, figur 2 har 5, figur 3 har 7. Skriv funksjonen `fyrstikker` som tek imot figurnummeret og returnerer talet fyrstikker.",
           "startkode": "def fyrstikker(n):\n    # skriv koden her\n",
           "hint": [
+            "Sjå kva som er fast frå eitt steg til det neste.",
+            "Ved dobling frå 3 går mengda 3, 6, 12. Fast auke på 3 gjev 3, 6, 9.",
             "Kor mange kjem til for kvar ny figur? Sjå på 3, 5, 7.",
-            "Talet aukar med 2, så uttrykket startar med `2 * n`.",
-            "`2 * 1` er 2, men figur 1 har 3. Kva må leggjast til?"
+            "Sjekk startsteget og kva formelen gjev to steg seinare."
           ],
           "testar": [
             {
@@ -1282,7 +1688,25 @@
               "vent": 201
             }
           ],
-          "loeysing": "def fyrstikker(n):\n    return 2 * n + 1"
+          "loeysing": "def fyrstikker(n):\n    return 2 * n + 1",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "fyrstikker",
+              "args": [
+                0
+              ],
+              "vent": 1
+            },
+            {
+              "type": "kall",
+              "fn": "fyrstikker",
+              "args": [
+                3
+              ],
+              "vent": 7
+            }
+          ]
         },
         {
           "id": "mod-2",
@@ -1296,7 +1720,23 @@
             "200 400 800"
           ],
           "rett": 0,
-          "forklaring": "`2 ** 0` er **1**, så `modell(0)` er 100. `2 ** 1` er 2, så det blir 200. `2 ** 3` er 8, så det blir 800. Legg merke til at potensen blir rekna ut før gongen — `100 * 2 ** 3` er `100 * 8`, ikkje `200 ** 3`."
+          "forklaring": "`2 ** 0` er **1**, så `modell(0)` er 100. `2 ** 1` er 2, så det blir 200. `2 ** 3` er 8, så det blir 800. Legg merke til at potensen blir rekna ut før gongen — `100 * 2 ** 3` er `100 * 8`, ikkje `200 ** 3`.",
+          "hint": [
+            "Sjå på eksponenten i kvart kall.",
+            "Rekn ut 2 opphøgd i dag før du gongar med startverdien.",
+            "Med start 15 gjev dag 0 verdien 15 · 1.",
+            "Skriv resultatet for dag 0, dag 1 og dag 3 i den rekkjefølgja."
+          ],
+          "oving": [
+            {
+              "kode": "def modell(dag):\n    return 100 * 2 ** dag\n\nprint(modell(0), modell(1), modell(2))",
+              "vent": "100 200 400"
+            },
+            {
+              "kode": "def modell(dag):\n    return 100 * 2 ** dag\n\nprint(modell(0), modell(1), modell(4))",
+              "vent": "100 200 1600"
+            }
+          ]
         },
         {
           "id": "mod-3",
@@ -1304,9 +1744,10 @@
           "tekst": "Funksjonen skal modellere ei mengd som **doblar** seg for kvart steg og startar på 50. Men han gongar med feil tal. Rett opp.",
           "startkode": "def mengd(steg):\n    return 50 * steg ** 2",
           "hint": [
+            "Sjå kva som er fast frå eitt steg til det neste.",
+            "Ved dobling frå 3 går mengda 3, 6, 12. Fast auke på 3 gjev 3, 6, 9.",
             "Prøv med `steg = 3`. Svaret skal vere 400 — kva får du?",
-            "Å doble seg for kvart steg er `2` opphøgd i steget, ikkje steget opphøgd i andre.",
-            "`50 * 2 ** steg`"
+            "Sjekk startsteget og kva formelen gjev to steg seinare."
           ],
           "testar": [
             {
@@ -1342,7 +1783,25 @@
               "vent": 51200
             }
           ],
-          "loeysing": "def mengd(steg):\n    return 50 * 2 ** steg"
+          "loeysing": "def mengd(steg):\n    return 50 * 2 ** steg",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "mengd",
+              "args": [
+                2
+              ],
+              "vent": 200
+            },
+            {
+              "type": "kall",
+              "fn": "mengd",
+              "args": [
+                4
+              ],
+              "vent": 800
+            }
+          ]
         }
       ],
       "oppsummering": "Ein formel som `3n + 1` generaliserer eit mønster — eitt uttrykk for alle tilfelle. Ein modell av verkelegheita gjer det same, men berre eit stykke på veg. Å vite **kvar** modellen sluttar å gjelde er like mykje matematikk som å lage han."

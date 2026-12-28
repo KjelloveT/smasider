@@ -75,8 +75,10 @@
           "tekst": "Lag ein funksjon `variasjonsbreidd` som tek imot ei liste med tal og returnerer skilnaden mellom det største og det minste.",
           "startkode": "def variasjonsbreidd(tal):\n    # skriv koden her\n",
           "hint": [
+            "Skil plassen i lista frå verdien på plassen.",
+            "[6, 2, 9][1] gjev 2. Lengda på lista er 3.",
             "`max(tal)` gjev det største, `min(tal)` det minste.",
-            "`return max(tal) - min(tal)`"
+            "Prøv den fyrste og den siste plassen, og sjekk kva operasjon som blir brukt på lista."
           ],
           "testar": [
             {
@@ -117,7 +119,37 @@
               "vent": 99
             }
           ],
-          "loeysing": "def variasjonsbreidd(tal):\n    return max(tal) - min(tal)"
+          "loeysing": "def variasjonsbreidd(tal):\n    return max(tal) - min(tal)",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "variasjonsbreidd",
+              "args": [
+                [
+                  162,
+                  159,
+                  171,
+                  165,
+                  159
+                ]
+              ],
+              "vent": 12
+            },
+            {
+              "type": "kall",
+              "fn": "variasjonsbreidd",
+              "args": [
+                [
+                  162,
+                  157,
+                  171,
+                  165,
+                  159
+                ]
+              ],
+              "vent": 14
+            }
+          ]
         },
         {
           "id": "data-2",
@@ -131,7 +163,23 @@
             "[1, 3, 4] [4, 1, 3]"
           ],
           "rett": 1,
-          "forklaring": "`sorted` lagar ei **ny** sortert liste og lèt den opphavlege vere som ho var. Difor er `tal` framleis usortert, medan `sortert` er sortert."
+          "forklaring": "`sorted` lagar ei **ny** sortert liste og lèt den opphavlege vere som ho var. Difor er `tal` framleis usortert, medan `sortert` er sortert.",
+          "hint": [
+            "Finn talet på plassar og deira indeksar.",
+            "Sjå om lista blir sortert før print.",
+            "sorted([7, 1, 4]) gjev [1, 4, 7].",
+            "Les verdiane frå lista slik ho er ved print."
+          ],
+          "oving": [
+            {
+              "kode": "tal = [5, 3, 1]\nsortert = sorted(tal)\nprint(tal, sortert)",
+              "vent": "[5, 3, 1] [1, 3, 5]"
+            },
+            {
+              "kode": "tal = [3, 0, 3]\nsortert = sorted(tal)\nprint(tal, sortert)",
+              "vent": "[3, 0, 3] [0, 3, 3]"
+            }
+          ]
         },
         {
           "id": "data-3",
@@ -139,8 +187,10 @@
           "tekst": "Programmet skal skrive ut det **siste** talet i lista, men det ryk med ein `IndexError`. Rett feilen.",
           "startkode": "tal = [3, 7, 9, 12]\nprint(tal[4])",
           "hint": [
+            "Skil plassen i lista frå verdien på plassen.",
+            "[6, 2, 9][1] gjev 2. Lengda på lista er 3.",
             "Plassane tel frå 0. Kva nummer har det siste av fire tal?",
-            "Du kan òg bruke `-1` for å nå det siste."
+            "Prøv den fyrste og den siste plassen, og sjekk kva operasjon som blir brukt på lista."
           ],
           "testar": [
             {
@@ -148,7 +198,21 @@
               "vent": "12"
             }
           ],
-          "loeysing": "tal = [3, 7, 9, 12]\nprint(tal[-1])"
+          "loeysing": "tal = [3, 7, 9, 12]\nprint(tal[-1])",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "20",
+              "oppdrag": "Legg til 20 i lista. Skriv ut den siste verdien.",
+              "referanse": "tal = [3, 7, 9, 12, 20]\nprint(tal[-1])"
+            },
+            {
+              "type": "utskrift",
+              "vent": "2",
+              "oppdrag": "Bruk lista [6, 2] og skriv ut den siste verdien.",
+              "referanse": "tal = [6, 2]\nprint(tal[-1])"
+            }
+          ]
         }
       ],
       "oppsummering": "Ei liste held mange tal. `len`, `sum`, `min`, `max` og `sorted` gjer det meste av grovarbeidet. Plassane tel frå **0**, og `-1` er den siste."
@@ -219,7 +283,10 @@
           "tekst": "Lag ein funksjon `snitt` som tek imot ei liste med tal og returnerer gjennomsnittet. Bruk `sum` og `len` — ikkje `statistics`. Lista har minst eitt tal. Utrekninga og metoden blir vurderte kvar for seg.",
           "startkode": "def snitt(tal):\n    # skriv koden her\n",
           "hint": [
-            "`return sum(tal) / len(tal)`"
+            "Sjekk om oppgåva spør etter midtverdien eller deling av summen.",
+            "For [1, 2, 9] er medianen 2, medan gjennomsnittet er 4.",
+            "Marker delen av koden som lagar verdien oppgåva spør etter. Prøv eitt lite kall eller reknestykke før du endrar resten.",
+            "Prøv éi kort liste med partal og éi med oddetal element."
           ],
           "testar": [
             {
@@ -268,7 +335,35 @@
               ]
             }
           ],
-          "loeysing": "def snitt(tal):\n    return sum(tal) / len(tal)"
+          "loeysing": "def snitt(tal):\n    return sum(tal) / len(tal)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "snitt",
+              "args": [
+                [
+                  5,
+                  6,
+                  8
+                ]
+              ],
+              "vent": 6.333333333333333,
+              "slingring": 6.333333333333332e-07
+            },
+            {
+              "type": "naer",
+              "fn": "snitt",
+              "args": [
+                [
+                  3,
+                  6,
+                  8
+                ]
+              ],
+              "vent": 5.666666666666667,
+              "slingring": 5.666666666666667e-07
+            }
+          ]
         },
         {
           "id": "snitt-2",
@@ -282,7 +377,23 @@
             "2"
           ],
           "rett": 0,
-          "forklaring": "Med fire tal finst det ikkje eitt einaste midtpunkt, så medianen er gjennomsnittet av dei to midterste: (2 + 3) delt på 2 er **2.5**. Legg merke til at 100 ikkje påverkar medianen i det heile."
+          "forklaring": "Med fire tal finst det ikkje eitt einaste midtpunkt, så medianen er gjennomsnittet av dei to midterste: (2 + 3) delt på 2 er **2.5**. Legg merke til at 100 ikkje påverkar medianen i det heile.",
+          "hint": [
+            "Sorter tala fyrst.",
+            "Finn kor mange tal det er i den sorterte lista.",
+            "Medianen i [1, 4, 9] er 4.",
+            "Ved partal må du sjekke begge plassane i midten."
+          ],
+          "oving": [
+            {
+              "kode": "import statistics\ntal = [2, 8, 10, 20]\nprint(statistics.median(tal))",
+              "vent": "9.0"
+            },
+            {
+              "kode": "import statistics\ntal = [4, 12, 0]\nprint(statistics.median(tal))",
+              "vent": "4"
+            }
+          ]
         },
         {
           "id": "snitt-3",
@@ -290,8 +401,10 @@
           "tekst": "Funksjonen skal rekne ut gjennomsnittet, men han deler på feil tal. Rett det.",
           "startkode": "def snitt(tal):\n    return sum(tal) / 3",
           "hint": [
+            "Sjekk om oppgåva spør etter midtverdien eller deling av summen.",
+            "For [1, 2, 9] er medianen 2, medan gjennomsnittet er 4.",
             "Kva om lista har fire tal, eller ti?",
-            "Du må dele på kor mange tal lista faktisk har."
+            "Prøv éi kort liste med partal og éi med oddetal element."
           ],
           "testar": [
             {
@@ -318,7 +431,35 @@
               "vent": 15
             }
           ],
-          "loeysing": "def snitt(tal):\n    return sum(tal) / len(tal)"
+          "loeysing": "def snitt(tal):\n    return sum(tal) / len(tal)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "snitt",
+              "args": [
+                [
+                  5,
+                  6,
+                  8
+                ]
+              ],
+              "vent": 6.333333333333333,
+              "slingring": 6.333333333333332e-07
+            },
+            {
+              "type": "naer",
+              "fn": "snitt",
+              "args": [
+                [
+                  3,
+                  6,
+                  8
+                ]
+              ],
+              "vent": 5.666666666666667,
+              "slingring": 5.666666666666667e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Gjennomsnitt er sum delt på tal. Median er verdien i midten. Eitt ekstremt tal dreg gjennomsnittet langt, men rører nesten ikkje medianen."
@@ -346,7 +487,7 @@
           "type": "punkt",
           "punkt": [
             "**Variasjonsbreidd** — største minus minste. Enkel, men lèt seg lure av éin uteliggjar.",
-            "**Standardavvik** — kor langt frå gjennomsnittet tala ligg i snitt. `statistics.stdev(tal)`"
+            "**Standardavvik** — eit mål på spreiing bygd på dei kvadrerte skilnadene frå gjennomsnittet. stdev deler summen av kvadrata på n − 1 og tek kvadratrota. Det treng minst to tal. Bruk pstdev når dataa er heile gruppa du vil skildre. `statistics.stdev(tal)`"
           ]
         },
         {
@@ -392,8 +533,10 @@
           "tekst": "Lag ein funksjon `finn_typetal` som tek imot ei liste og returnerer verdien som går att **flest gonger**. Bruk ei ordbok til å telje opp fyrst. Lista er ikkje tom. Ved lik frekvens, returner den verdien som står fyrst av dei som deler fyrsteplassen.",
           "startkode": "def finn_typetal(liste):\n    tel = {}\n    # tel opp kvar verdi her\n\n    # finn så verdien med høgast tal\n",
           "hint": [
+            "Lag ein teljarkolonne for kvar ulik verdi.",
+            "I [4, 3, 4] får 4 to strekar og 3 éin strek.",
             "Fyrst same oppteljinga som i løypa: `tel[x] = tel.get(x, 0) + 1`",
-            "Så går du gjennom `tel` og hugsar den verdien som har høgast tal."
+            "Sjekk kva som skjer når to verdiar går att like mange gonger."
           ],
           "testar": [
             {
@@ -463,7 +606,35 @@
               ]
             }
           ],
-          "loeysing": "def finn_typetal(liste):\n    tel = {}\n    for x in liste:\n        tel[x] = tel.get(x, 0) + 1\n\n    beste = liste[0]\n    for verdi in tel:\n        if tel[verdi] > tel[beste]:\n            beste = verdi\n    return beste"
+          "loeysing": "def finn_typetal(liste):\n    tel = {}\n    for x in liste:\n        tel[x] = tel.get(x, 0) + 1\n\n    beste = liste[0]\n    for verdi in tel:\n        if tel[verdi] > tel[beste]:\n            beste = verdi\n    return beste",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "finn_typetal",
+              "args": [
+                [
+                  3,
+                  2,
+                  2,
+                  3
+                ]
+              ],
+              "vent": 3
+            },
+            {
+              "type": "kall",
+              "fn": "finn_typetal",
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "vent": 1
+            }
+          ]
         },
         {
           "id": "type-2",
@@ -477,7 +648,23 @@
             "5.67"
           ],
           "rett": 1,
-          "forklaring": "Typetalet er den verdien som går att flest gonger. 7 kjem tre gonger, 2 kjem to og 9 éin — så svaret er **7**."
+          "forklaring": "Typetalet er den verdien som går att flest gonger. 7 kjem tre gonger, 2 kjem to og 9 éin — så svaret er **7**.",
+          "hint": [
+            "Sjå kva statistikkmål koden spør etter.",
+            "Skriv kvar ulik verdi berre éin gong og tel kor ofte han finst.",
+            "I [1, 1, 2] går 1 att flest gonger.",
+            "Samanlikn frekvensane før du les svaralternativa."
+          ],
+          "oving": [
+            {
+              "kode": "import statistics\nprint(statistics.mode([5, 2, 9, 2, 2]))",
+              "vent": "2"
+            },
+            {
+              "kode": "import statistics\nprint(statistics.mode([9, 6, 9, 9, 6]))",
+              "vent": "9"
+            }
+          ]
         },
         {
           "id": "type-3",
@@ -485,8 +672,10 @@
           "tekst": "Programmet skal telje opp verdiane, men det ryk med ein `KeyError`. Rett det.",
           "startkode": "tal = [1, 2, 2, 3]\ntel = {}\nfor x in tal:\n    tel[x] = tel[x] + 1\nprint(tel)",
           "hint": [
+            "Lag ein teljarkolonne for kvar ulik verdi.",
+            "I [4, 3, 4] får 4 to strekar og 3 éin strek.",
             "Fyrste gongen ein verdi dukkar opp, finst han ikkje i ordboka enno.",
-            "`tel.get(x, 0)` gjev 0 i staden for å ryke når nøkkelen manglar."
+            "Sjekk kva som skjer når to verdiar går att like mange gonger."
           ],
           "testar": [
             {
@@ -494,7 +683,21 @@
               "vent": "{1: 1, 2: 2, 3: 1}"
             }
           ],
-          "loeysing": "tal = [1, 2, 2, 3]\ntel = {}\nfor x in tal:\n    tel[x] = tel.get(x, 0) + 1\nprint(tel)"
+          "loeysing": "tal = [1, 2, 2, 3]\ntel = {}\nfor x in tal:\n    tel[x] = tel.get(x, 0) + 1\nprint(tel)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "{2: 2, 4: 3}",
+              "oppdrag": "Tel opp verdiane i [2, 2, 4, 4, 4].",
+              "referanse": "tal = [2, 2, 4, 4, 4]\ntel = {}\nfor x in tal:\n    tel[x] = tel.get(x, 0) + 1\nprint(tel)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "{1: 3, 3: 1}",
+              "oppdrag": "Tel opp verdiane i [1, 1, 1, 3].",
+              "referanse": "tal = [1, 1, 1, 3]\ntel = {}\nfor x in tal:\n    tel[x] = tel.get(x, 0) + 1\nprint(tel)"
+            }
+          ]
         }
       ],
       "oppsummering": "Typetalet er verdien som går att oftast. Standardavviket fortel kor spreidde tala er — og to datasett med same gjennomsnitt kan ha heilt ulik spreiing."
@@ -508,7 +711,7 @@
       "tekst": [
         {
           "type": "avsnitt",
-          "tekst": "Tala blir langt meir interessante når dei handlar om dykk sjølve. Samle inn noko i klassen — høgde, skostorleik, tal på søsken, minutt brukt på skulevegen — og legg det inn."
+          "tekst": "Bruk fiktive målingar fyrst. Samle til dømes lengdene på ti teikna blyantar. Om de brukar eigne målingar, vel noko som ikkje peikar ut nokon i gruppa, og bruk data utan namn."
         },
         {
           "type": "avsnitt",
@@ -565,8 +768,10 @@
           "tekst": "Lag ein funksjon `oversikt` som tek imot ei liste og returnerer ei **ordbok** med nøklane `tal`, `snitt`, `minste` og `storste`. `snitt` skal vere avrunda til éin desimal.",
           "startkode": "def oversikt(liste):\n    # skriv koden her\n",
           "hint": [
+            "Finn kva felt eller element som skal leggjast til.",
+            "Etter [2, 4].append(6) har lista tre element.",
             "Ei ordbok skriv du slik: `{\"tal\": len(liste), ...}`",
-            "`round(sum(liste) / len(liste), 1)` gjev snittet med éin desimal."
+            "Følg verdiane kvar for seg frå inndata til oppsummeringa."
           ],
           "testar": [
             {
@@ -602,7 +807,43 @@
               }
             }
           ],
-          "loeysing": "def oversikt(liste):\n    return {\n        \"tal\": len(liste),\n        \"snitt\": round(sum(liste) / len(liste), 1),\n        \"minste\": min(liste),\n        \"storste\": max(liste)\n    }"
+          "loeysing": "def oversikt(liste):\n    return {\n        \"tal\": len(liste),\n        \"snitt\": round(sum(liste) / len(liste), 1),\n        \"minste\": min(liste),\n        \"storste\": max(liste)\n    }",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "oversikt",
+              "args": [
+                [
+                  3,
+                  4,
+                  6
+                ]
+              ],
+              "vent": {
+                "tal": 3,
+                "snitt": 4.3,
+                "minste": 3,
+                "storste": 6
+              }
+            },
+            {
+              "type": "kall",
+              "fn": "oversikt",
+              "args": [
+                [
+                  1,
+                  4,
+                  6
+                ]
+              ],
+              "vent": {
+                "tal": 3,
+                "snitt": 3.7,
+                "minste": 1,
+                "storste": 6
+              }
+            }
+          ]
         },
         {
           "id": "eige-2",
@@ -616,7 +857,23 @@
             "Det blir feilmelding"
           ],
           "rett": 1,
-          "forklaring": "`append` legg til **eitt** element. Her er det elementet sjølv ei liste, så `tal` blir `[1, 2, [3, 4]]` — tre element. Skulle du slått saman to lister, måtte du brukt `extend` eller `+`."
+          "forklaring": "`append` legg til **eitt** element. Her er det elementet sjølv ei liste, så `tal` blir `[1, 2, [3, 4]]` — tre element. Skulle du slått saman to lister, måtte du brukt `extend` eller `+`.",
+          "hint": [
+            "Finn storleiken på lista fyrst.",
+            "Sjekk kva for verdi som ligg på kvar side av endringa.",
+            "Etter append(7) på [4, 6] er siste verdi 7.",
+            "Følg den konkrete lista linje for linje før du les svaret."
+          ],
+          "oving": [
+            {
+              "kode": "tal = [1, 2]\ntal.extend([3, 4])\nprint(len(tal))",
+              "vent": "4"
+            },
+            {
+              "kode": "tal = [1, 2]\ntal.append(3)\ntal.append(4)\nprint(len(tal))",
+              "vent": "4"
+            }
+          ]
         },
         {
           "id": "eige-3",
@@ -624,8 +881,10 @@
           "tekst": "Programmet skal leggje tre tal i lista, men lista er tom til slutt. Rett feilen.",
           "startkode": "tal = []\nfor x in [38, 41, 39]:\n    tal = []\n    tal.append(x)\nprint(tal)",
           "hint": [
+            "Finn kva felt eller element som skal leggjast til.",
+            "Etter [2, 4].append(6) har lista tre element.",
             "Sjå kva som skjer inni lykkja for kvar runde.",
-            "Lista skal lagast **éin** gong, før lykkja."
+            "Følg verdiane kvar for seg frå inndata til oppsummeringa."
           ],
           "testar": [
             {
@@ -633,7 +892,21 @@
               "vent": "[38, 41, 39]"
             }
           ],
-          "loeysing": "tal = []\nfor x in [38, 41, 39]:\n    tal.append(x)\nprint(tal)"
+          "loeysing": "tal = []\nfor x in [38, 41, 39]:\n    tal.append(x)\nprint(tal)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "[37, 40, 42]",
+              "oppdrag": "Legg skostorleikane 37, 40 og 42 inn i lista i den rekkjefølgja.",
+              "referanse": "tal = []\nfor x in [37, 40, 42]:\n    tal.append(x)\nprint(tal)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "[36, 38]",
+              "oppdrag": "Legg berre skostorleikane 36 og 38 inn i lista.",
+              "referanse": "tal = []\nfor x in [36, 38]:\n    tal.append(x)\nprint(tal)"
+            }
+          ]
         }
       ],
       "oppsummering": "Eit datasett frå din eigen klasse gjer statistikken konkret. `append` byggjer opp ei liste bit for bit — men lista må lagast før lykkja, ikkje inni."
@@ -706,8 +979,10 @@
           "tekst": "Lag ein funksjon `tel_side` som tek imot ei liste med terningkast og eit sidetal, og returnerer kor mange gonger den sida kom. Bruk `count`.",
           "startkode": "def tel_side(kast, side):\n    # skriv koden her\n",
           "hint": [
+            "Finn kva data høyrer til kvar søyle eller kategori.",
+            "For x = [1, 2] og høgder [3, 5] høyrer 5 til x = 2.",
             "`liste.count(x)` tel kor mange gonger `x` finst i lista.",
-            "`return kast.count(side)`"
+            "Kontroller både talet på søyler og kva som faktisk blir vist."
           ],
           "testar": [
             {
@@ -739,7 +1014,39 @@
               "vent": 0
             }
           ],
-          "loeysing": "def tel_side(kast, side):\n    return kast.count(side)"
+          "loeysing": "def tel_side(kast, side):\n    return kast.count(side)",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "tel_side",
+              "args": [
+                [
+                  1,
+                  7,
+                  3,
+                  6,
+                  6
+                ],
+                6
+              ],
+              "vent": 2
+            },
+            {
+              "type": "kall",
+              "fn": "tel_side",
+              "args": [
+                [
+                  2,
+                  6,
+                  3,
+                  6,
+                  6
+                ],
+                6
+              ],
+              "vent": 3
+            }
+          ]
         },
         {
           "id": "diag-2",
@@ -753,7 +1060,23 @@
             "3 3"
           ],
           "rett": 0,
-          "forklaring": "`count(2)` tel kor mange **toarar** det er — tre stykke. `len` tel kor mange element lista har i alt — fem. Dei to svarar på ulike spørsmål."
+          "forklaring": "`count(2)` tel kor mange **toarar** det er — tre stykke. `len` tel kor mange element lista har i alt — fem. Dei to svarar på ulike spørsmål.",
+          "hint": [
+            "Finn kva for eit tal count leitar etter.",
+            "Stryk under berre dei elementa som er like 2.",
+            "[2, 2, 9].count(2) er 2, medan len er 3.",
+            "Skriv talet på treff fyrst, og deretter lengda på lista."
+          ],
+          "oving": [
+            {
+              "kode": "tal = [2, 5, 2, 8, 2]\nprint(tal.count(5), len(tal))",
+              "vent": "1 5"
+            },
+            {
+              "kode": "tal = [2, 5, 2, 8, 2]\nprint(tal.count(0), len(tal))",
+              "vent": "0 5"
+            }
+          ]
         },
         {
           "id": "diag-3",
@@ -761,8 +1084,10 @@
           "tekst": "Programmet lagar eit diagram, men det dukkar aldri opp i grafikkruta. Rett det.",
           "startkode": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [4, 7, 2])\nplt.title(\"Eit diagram\")",
           "hint": [
+            "Finn kva data høyrer til kvar søyle eller kategori.",
+            "For x = [1, 2] og høgder [3, 5] høyrer 5 til x = 2.",
             "Figuren blir laga, men aldri vist.",
-            "Kva linje manglar heilt til slutt?"
+            "Kontroller både talet på søyler og kva som faktisk blir vist."
           ],
           "testar": [
             {
@@ -784,7 +1109,49 @@
               ]
             }
           ],
-          "loeysing": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [4, 7, 2])\nplt.title(\"Eit diagram\")\nplt.show()"
+          "loeysing": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [4, 7, 2])\nplt.title(\"Eit diagram\")\nplt.show()",
+          "kodeoving": [
+            {
+              "type": "figur",
+              "form": "soyler",
+              "vent": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "oppdrag": "Vis eit diagram med høgdene 6, 5 og 3.",
+              "referanse": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [6, 5, 3])\nplt.title(\"Eit diagram\")\nplt.show()"
+            },
+            {
+              "type": "figur",
+              "form": "soyler",
+              "vent": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  9
+                ]
+              ],
+              "oppdrag": "Vis eit diagram med høgdene 3, 3 og 9.",
+              "referanse": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [3, 3, 9])\nplt.title(\"Eit diagram\")\nplt.show()"
+            }
+          ]
         }
       ],
       "oppsummering": "`matplotlib` teiknar tala dine. `bar` for søyler, `hist` for histogram, `plot` for linje. Hugs `plt.show()`, elles blir figuren laga men aldri vist."
@@ -860,7 +1227,23 @@
             "103.8"
           ],
           "rett": 1,
-          "forklaring": "Auken er 3 av 80, som er 3,75 prosent — avrunda **3.8**. Ein figur med kutta akse kan få desse 3,8 prosentane til å sjå ut som ei dobling."
+          "forklaring": "Auken er 3 av 80, som er 3,75 prosent — avrunda **3.8**. Ein figur med kutta akse kan få desse 3,8 prosentane til å sjå ut som ei dobling.",
+          "hint": [
+            "Finn den absolutte auken fyrst.",
+            "Del skilnaden på den gamle verdien.",
+            "Frå 50 til 55 er auken 5/50 · 100 = 10 prosent.",
+            "Rund av til éin desimal etter at du har gonga med 100."
+          ],
+          "oving": [
+            {
+              "kode": "gamal = 80\nny = 88\nauke = (ny - gamal) / gamal * 100\nprint(round(auke, 1))",
+              "vent": "10.0"
+            },
+            {
+              "kode": "gamal = 80\nny = 72\nauke = (ny - gamal) / gamal * 100\nprint(round(auke, 1))",
+              "vent": "-10.0"
+            }
+          ]
         },
         {
           "id": "bilete-2",
@@ -868,8 +1251,10 @@
           "tekst": "Lag ein funksjon `prosentvis_endring` som tek imot eit gammalt og eit nytt tal og returnerer endringa i prosent, avrunda til éin desimal.",
           "startkode": "def prosentvis_endring(gamal, ny):\n    # skriv koden her\n",
           "hint": [
+            "Finn grunnlaget for prosenten eller den nedre y-grensa.",
+            "Frå 50 til 55 er endringa 10 %. Med nedre aksegrense 49 blir søyleskilnaden stor på skjermen.",
             "Endringa er `(ny - gamal) / gamal`",
-            "Gong med 100 og bruk `round(..., 1)`"
+            "Sjekk talet direkte mot grunnlaget i oppgåva, og les aksen om du teiknar."
           ],
           "testar": [
             {
@@ -900,7 +1285,29 @@
               "vent": -50
             }
           ],
-          "loeysing": "def prosentvis_endring(gamal, ny):\n    return round((ny - gamal) / gamal * 100, 1)"
+          "loeysing": "def prosentvis_endring(gamal, ny):\n    return round((ny - gamal) / gamal * 100, 1)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "prosentvis_endring",
+              "args": [
+                81,
+                83
+              ],
+              "vent": 2.5,
+              "slingring": 2.5e-07
+            },
+            {
+              "type": "naer",
+              "fn": "prosentvis_endring",
+              "args": [
+                79,
+                83
+              ],
+              "vent": 5.1,
+              "slingring": 5.1e-07
+            }
+          ]
         },
         {
           "id": "bilete-3",
@@ -908,8 +1315,10 @@
           "tekst": "Figuren skal vise tala ærleg, med y-aksen frå null. No er han kutta slik at små skilnader ser store ut. Rett det. Vis y-aksen frå 0 til 100.",
           "startkode": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [80, 81, 83])\nplt.ylim(79, 84)\nplt.show()",
           "hint": [
+            "Finn grunnlaget for prosenten eller den nedre y-grensa.",
+            "Frå 50 til 55 er endringa 10 %. Med nedre aksegrense 49 blir søyleskilnaden stor på skjermen.",
             "Kvar startar y-aksen no?",
-            "`plt.ylim(0, ...)` let aksen starte på null."
+            "Sjekk talet direkte mot grunnlaget i oppgåva, og les aksen om du teiknar."
           ],
           "testar": [
             {
@@ -935,7 +1344,57 @@
               ]
             }
           ],
-          "loeysing": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [80, 81, 83])\nplt.ylim(0, 100)\nplt.show()"
+          "loeysing": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [80, 81, 83])\nplt.ylim(0, 100)\nplt.show()",
+          "kodeoving": [
+            {
+              "type": "figur",
+              "form": "soyler",
+              "vent": [
+                [
+                  1,
+                  70
+                ],
+                [
+                  2,
+                  85
+                ],
+                [
+                  3,
+                  88
+                ]
+              ],
+              "ylim": [
+                0,
+                100
+              ],
+              "oppdrag": "Vis høgdene 70, 85 og 88 med y-akse frå 0 til 100.",
+              "referanse": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [70, 85, 88])\nplt.ylim(0, 100)\nplt.show()"
+            },
+            {
+              "type": "figur",
+              "form": "soyler",
+              "vent": [
+                [
+                  1,
+                  40
+                ],
+                [
+                  2,
+                  60
+                ],
+                [
+                  3,
+                  62
+                ]
+              ],
+              "ylim": [
+                0,
+                100
+              ],
+              "oppdrag": "Vis høgdene 40, 60 og 62 med y-akse frå 0 til 100.",
+              "referanse": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [40, 60, 62])\nplt.ylim(0, 100)\nplt.show()"
+            }
+          ]
         }
       ],
       "oppsummering": "Same tala kan teiknast så dei fortel to ulike historier. Det vanlegaste grepet er å kutte y-aksen. Sjå alltid etter kvar aksen startar — i avisa òg."
@@ -1006,8 +1465,10 @@
           "tekst": "Lag ein funksjon `del_over` som tek imot ei liste med tal og ei grense, og returnerer kor stor **prosentdel** av tala som er større enn grensa. Rund av til éin desimal.",
           "startkode": "def del_over(tal, grense):\n    over = 0\n    # skriv lykkja her\n    return round(over / len(tal) * 100, 1)\n",
           "hint": [
+            "Sjekk om tal lik grensa skal telje med.",
+            "To treff blant åtte svar er 25 prosent.",
             "`for x in tal:` og `if x > grense:`",
-            "Hugs at det er **strengt større enn**, ikkje større eller lik."
+            "Prøv nye data med eitt tal akkurat på grensa og samanlikn delane."
           ],
           "testar": [
             {
@@ -1052,7 +1513,39 @@
               "vent": 100
             }
           ],
-          "loeysing": "def del_over(tal, grense):\n    over = 0\n    for x in tal:\n        if x > grense:\n            over = over + 1\n    return round(over / len(tal) * 100, 1)"
+          "loeysing": "def del_over(tal, grense):\n    over = 0\n    for x in tal:\n        if x > grense:\n            over = over + 1\n    return round(over / len(tal) * 100, 1)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "del_over",
+              "args": [
+                [
+                  16,
+                  20,
+                  62,
+                  70
+                ],
+                60
+              ],
+              "vent": 50.0,
+              "slingring": 4.9999999999999996e-06
+            },
+            {
+              "type": "naer",
+              "fn": "del_over",
+              "args": [
+                [
+                  14,
+                  20,
+                  62,
+                  70
+                ],
+                60
+              ],
+              "vent": 50.0,
+              "slingring": 4.9999999999999996e-06
+            }
+          ]
         },
         {
           "id": "kritisk-2",
@@ -1066,7 +1559,23 @@
             "2.5"
           ],
           "rett": 0,
-          "forklaring": "Snittet er **3.0** — men ikkje éin einaste elev gav 3. Dette er eit godt døme på at gjennomsnittet åleine kan skjule at gruppa er delt i to."
+          "forklaring": "Snittet er **3.0** — men ikkje éin einaste elev gav 3. Dette er eit godt døme på at gjennomsnittet åleine kan skjule at gruppa er delt i to.",
+          "hint": [
+            "Finn summen av dei fire svara.",
+            "Bruk lengda på lista som nemnar.",
+            "For [1, 1, 4] blir gjennomsnittet 6/3 = 2.",
+            "Del og sjekk om gjennomsnittet må vere lik eitt av svara i lista."
+          ],
+          "oving": [
+            {
+              "kode": "svar = [2, 2, 2, 6]\nsnitt = sum(svar) / len(svar)\nprint(snitt)",
+              "vent": "3.0"
+            },
+            {
+              "kode": "svar = [0, 0, 0, 0]\nsnitt = sum(svar) / len(svar)\nprint(snitt)",
+              "vent": "0.0"
+            }
+          ]
         },
         {
           "id": "kritisk-3",
@@ -1074,8 +1583,10 @@
           "tekst": "Programmet skal rekne ut kor stor prosentdel som er over grensa, men det gjev talet i staden for prosenten. Rett det.",
           "startkode": "def del_over(tal, grense):\n    over = 0\n    for x in tal:\n        if x > grense:\n            over = over + 1\n    return over",
           "hint": [
+            "Sjekk om tal lik grensa skal telje med.",
+            "To treff blant åtte svar er 25 prosent.",
             "Del på kor mange tal det er, og gong med 100.",
-            "`return round(over / len(tal) * 100, 1)`"
+            "Prøv nye data med eitt tal akkurat på grensa og samanlikn delane."
           ],
           "testar": [
             {
@@ -1106,7 +1617,39 @@
               "vent": 0
             }
           ],
-          "loeysing": "def del_over(tal, grense):\n    over = 0\n    for x in tal:\n        if x > grense:\n            over = over + 1\n    return round(over / len(tal) * 100, 1)"
+          "loeysing": "def del_over(tal, grense):\n    over = 0\n    for x in tal:\n        if x > grense:\n            over = over + 1\n    return round(over / len(tal) * 100, 1)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "del_over",
+              "args": [
+                [
+                  16,
+                  20,
+                  62,
+                  70
+                ],
+                60
+              ],
+              "vent": 50.0,
+              "slingring": 4.9999999999999996e-06
+            },
+            {
+              "type": "naer",
+              "fn": "del_over",
+              "args": [
+                [
+                  14,
+                  20,
+                  62,
+                  70
+                ],
+                60
+              ],
+              "vent": 50.0,
+              "slingring": 4.9999999999999996e-06
+            }
+          ]
         }
       ],
       "oppsummering": "Sjå etter kvar y-aksen startar, kva tidsrom som er valt, og kor mange som er med. Eit gjennomsnitt utan spreiing og utvalsstorleik seier lite — og du kan alltid rekne etter sjølv."

@@ -67,8 +67,10 @@
           "tekst": "Skriv eit program som skriv ut nøyaktig desse to linjene:\n\nGod morgon\nI dag skal vi programmere",
           "startkode": "# Skriv koden din her\n",
           "hint": [
+            "Sjekk talet på utskriftslinjer og kvar teksten står.",
+            "print(\"A\") skriv A på ei linje. Orda mellom hermeteikna blir skrivne slik dei står.",
             "Du treng to `print`-linjer.",
-            "Hugs hermeteikn rundt teksten: `print(\"God morgon\")`"
+            "Køyr og sjekk rekkjefølgje, mellomrom og linjeskift."
           ],
           "testar": [
             {
@@ -76,7 +78,21 @@
               "vent": "God morgon\nI dag skal vi programmere"
             }
           ],
-          "loeysing": "print(\"God morgon\")\nprint(\"I dag skal vi programmere\")"
+          "loeysing": "print(\"God morgon\")\nprint(\"I dag skal vi programmere\")",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "God kveld\nI dag skal vi programmere",
+              "oppdrag": "Byt helsinga til «God kveld». Behald den andre linja.",
+              "referanse": "print(\"God kveld\")\nprint(\"I dag skal vi programmere\")"
+            },
+            {
+              "type": "utskrift",
+              "vent": "God morgon\nI dag skal vi teikne",
+              "oppdrag": "La den andre linja seie «I dag skal vi teikne». Behald den fyrste.",
+              "referanse": "print(\"God morgon\")\nprint(\"I dag skal vi teikne\")"
+            }
+          ]
         },
         {
           "id": "print-2",
@@ -89,7 +105,23 @@
             "tre\nto\nein"
           ],
           "rett": 1,
-          "forklaring": "Kvar `print` lagar si eiga linje, og Python køyrer linjene ovanfrå og ned. Difor kjem orda under kvarandre, i same rekkjefølgje som i koden."
+          "forklaring": "Kvar `print` lagar si eiga linje, og Python køyrer linjene ovanfrå og ned. Difor kjem orda under kvarandre, i same rekkjefølgje som i koden.",
+          "hint": [
+            "Finn den fyrste print-linja.",
+            "Teikn éi tom linje per print.",
+            "print(\"A\") og deretter print(\"B\") gjev A på éi linje og B på neste.",
+            "Fyll inn den siste linja etter at du har skrive dei to fyrste."
+          ],
+          "oving": [
+            {
+              "kode": "print(\"fyrst\")\nprint(\"to\")\nprint(\"tre\")",
+              "vent": "fyrst\nto\ntre"
+            },
+            {
+              "kode": "print(\"sist\")\nprint(\"to\")\nprint(\"tre\")",
+              "vent": "sist\nto\ntre"
+            }
+          ]
         },
         {
           "id": "print-3",
@@ -97,8 +129,10 @@
           "tekst": "Dette programmet skal skrive ut «Hei på deg», men det verkar ikkje. Finn feilen og rett han.",
           "startkode": "print(Hei på deg)",
           "hint": [
+            "Sjekk talet på utskriftslinjer og kvar teksten står.",
+            "print(\"A\") skriv A på ei linje. Orda mellom hermeteikna blir skrivne slik dei står.",
             "Python trur `Hei` er namnet på ein **variabel**. Korleis seier du at det er tekst?",
-            "Tekst må stå mellom hermeteikn."
+            "Køyr og sjekk rekkjefølgje, mellomrom og linjeskift."
           ],
           "testar": [
             {
@@ -106,7 +140,21 @@
               "vent": "Hei på deg"
             }
           ],
-          "loeysing": "print(\"Hei på deg\")"
+          "loeysing": "print(\"Hei på deg\")",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "God dag til deg",
+              "oppdrag": "Skriv «God dag til deg».",
+              "referanse": "print(\"God dag til deg\")"
+            },
+            {
+              "type": "utskrift",
+              "vent": "Takk for i dag",
+              "oppdrag": "Skriv «Takk for i dag».",
+              "referanse": "print(\"Takk for i dag\")"
+            }
+          ]
         }
       ],
       "oppsummering": "`print` skriv ut på skjermen. **Tekst må stå mellom hermeteikn**, og Python køyrer linjene ovanfrå og ned. Alt bak `#` er ein kommentar som Python hoppar over."
@@ -182,19 +230,46 @@
         {
           "id": "var-1",
           "type": "skriv",
-          "tekst": "Lag ein variabel som heiter `sider` og set han til **12**. Lag så ein variabel som heiter `bokstavar` og set han til **300**. Skriv til slutt ut kor mange bokstavar det er til saman i boka (`sider` gonger `bokstavar`).",
+          "tekst": "Lag ein variabel som heiter `sider` og set han til **12**. Lag så ein variabel som heiter `bokstavar` og set han til **300**. Skriv til slutt ut kor mange bokstavar det er til saman i boka (`sider` gonger `bokstavar`). Gje kvar variabel startverdi på ei eiga linje, slik at prøva kan byte sidetal og kontrollere den nye utskrifta.",
           "startkode": "sider = \nbokstavar = \n",
           "hint": [
+            "Finn kva får ein verdi før utrekninga.",
+            "Med pris = 5 og tal = 2 gjev pris * tal svaret 10.",
             "Gonging skriv du med `*`",
-            "`print(sider * bokstavar)`"
+            "Endre éin av verdiane før du køyrer igjen. Sjå om svaret følgjer endringa."
           ],
           "testar": [
             {
               "type": "utskrift",
-              "vent": "3600"
+              "vent": "3600",
+              "variablar": {
+                "sider": 12,
+                "bokstavar": 300
+              }
+            },
+            {
+              "type": "utskrift",
+              "endre_startverdi": {
+                "sider": 7
+              },
+              "vent": "2100"
             }
           ],
-          "loeysing": "sider = 12\nbokstavar = 300\nprint(sider * bokstavar)"
+          "loeysing": "sider = 12\nbokstavar = 300\nprint(sider * bokstavar)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "4500",
+              "oppdrag": "Rekn ut kor mange bokstavar det er på 15 sider med 300 på kvar side.",
+              "referanse": "sider = 15\nbokstavar = 300\nprint(sider * bokstavar)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "3000",
+              "oppdrag": "Rekn ut kor mange bokstavar det er på 12 sider med 250 på kvar side.",
+              "referanse": "sider = 12\nbokstavar = 250\nprint(sider * bokstavar)"
+            }
+          ]
         },
         {
           "id": "var-2",
@@ -208,7 +283,23 @@
             "5"
           ],
           "rett": 0,
-          "forklaring": "Linjene blir køyrde ovanfrå og ned. Fyrst er `tal` **5**, så blir det 5 + 3 = **8**, og til slutt 8 * 2 = **16**. Kvar linje bruker verdien slik han var akkurat då."
+          "forklaring": "Linjene blir køyrde ovanfrå og ned. Fyrst er `tal` **5**, så blir det 5 + 3 = **8**, og til slutt 8 * 2 = **16**. Kvar linje bruker verdien slik han var akkurat då.",
+          "hint": [
+            "Finn kvar tal får verdien sin fyrst.",
+            "Bruk ein boks for tal og skriv over den gamle verdien.",
+            "Med start 2, pluss 1 og deretter gonger 4 får vi 2 → 3 → 12.",
+            "Les høgresida med den gjeldande verdien før du fyller venstresida."
+          ],
+          "oving": [
+            {
+              "kode": "tal = 3\ntal = tal + 3\ntal = tal * 2\nprint(tal)",
+              "vent": "12"
+            },
+            {
+              "kode": "tal = 8\ntal = tal + 3\ntal = tal * 2\nprint(tal)",
+              "vent": "22"
+            }
+          ]
         },
         {
           "id": "var-3",
@@ -216,8 +307,10 @@
           "tekst": "Programmet skal skrive ut kor mykje tre eple kostar til saman, men det skriv ut **noko rart**. Finn feilen.",
           "startkode": "pris = 8\ntal = 3\nprint(\"pris * tal\")",
           "hint": [
+            "Finn kva får ein verdi før utrekninga.",
+            "Med pris = 5 og tal = 2 gjev pris * tal svaret 10.",
             "Sjå nøye på **siste linja**. Kva er skilnaden på `pris * tal` og `\"pris * tal\"`?",
-            "Alt som står mellom hermeteikn blir skrive ut som **tekst**, ikkje rekna ut."
+            "Endre éin av verdiane før du køyrer igjen. Sjå om svaret følgjer endringa."
           ],
           "testar": [
             {
@@ -225,7 +318,21 @@
               "vent": "24"
             }
           ],
-          "loeysing": "pris = 8\ntal = 3\nprint(pris * tal)"
+          "loeysing": "pris = 8\ntal = 3\nprint(pris * tal)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "30",
+              "oppdrag": "Rekn ut prisen på tre eple til 10 kr per eple.",
+              "referanse": "pris = 10\ntal = 3\nprint(pris * tal)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "40",
+              "oppdrag": "Rekn ut prisen på fem eple til 8 kr per eple.",
+              "referanse": "pris = 8\ntal = 5\nprint(pris * tal)"
+            }
+          ]
         }
       ],
       "oppsummering": "Ein variabel er eit namn som held på ein verdi. Du lagar han med `=`, og du kan rekne med han. **Hermeteikn gjer noko til tekst** — utan dei reknar Python det ut."
@@ -296,8 +403,10 @@
           "tekst": "Programmet spør allereie om eit tal. Gjer om svaret til eit heiltal med `int()`, og skriv ut kor mange femtiøringar det blir — `kroner` gonger **2**.",
           "startkode": "kroner = input(\"Kor mange kroner? \")\n",
           "hint": [
+            "Sjekk typen på det som kjem frå tastaturet.",
+            "int(\"4\") gjev heiltalet 4. Tekstpluss set saman teikna.",
             "Du må gjere svaret om til eit tal: `int(input(\"Kor mange kroner? \"))`",
-            "`print(kroner * 2)`"
+            "Gjer om inndata på ei eiga linje og prøv med null og eit anna heiltal."
           ],
           "testar": [
             {
@@ -325,7 +434,29 @@
               "vent": "0"
             }
           ],
-          "loeysing": "kroner = int(input(\"Kor mange kroner? \"))\nprint(kroner * 2)"
+          "loeysing": "kroner = int(input(\"Kor mange kroner? \"))\nprint(kroner * 2)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "stdin": [
+                "7"
+              ],
+              "berre_utskrift": true,
+              "vent": "14",
+              "oppdrag": "Sjekk dobling med 7 kroner.",
+              "referanse": "kroner = int(input(\"Kor mange kroner? \"))\nprint(kroner * 2)"
+            },
+            {
+              "type": "utskrift",
+              "stdin": [
+                "15"
+              ],
+              "berre_utskrift": true,
+              "vent": "30",
+              "oppdrag": "Sjekk dobling med 15 kroner.",
+              "referanse": "kroner = int(input(\"Kor mange kroner? \"))\nprint(kroner * 2)"
+            }
+          ]
         },
         {
           "id": "input-2",
@@ -342,6 +473,28 @@
           "forklaring": "`input` gjev tekst, ikkje tal. For tekst tyder `+` å **setje saman**, ikkje å leggje saman — så `\"3\" + \"3\"` blir `\"33\"`. Hadde det stått `int(input(...))`, ville svaret vore 6.",
           "stdin": [
             "3"
+          ],
+          "hint": [
+            "Sjå på kva input gjev til tal.",
+            "Skriv inndata med hermeteikn rundt.",
+            "I Python blir \"4\" + \"4\" til \"44\".",
+            "Følg fyrst leieteksten og inntastinga, og skriv deretter resultatet frå print på ei eiga linje."
+          ],
+          "oving": [
+            {
+              "kode": "tal = input(\"Skriv eit tal: \")\nprint(tal + tal)",
+              "vent": "Skriv eit tal: 12\n1212",
+              "stdin": [
+                "12"
+              ]
+            },
+            {
+              "kode": "tal = input(\"Skriv eit tal: \")\nprint(tal + tal)",
+              "vent": "Skriv eit tal: 0\n00",
+              "stdin": [
+                "0"
+              ]
+            }
           ]
         },
         {
@@ -350,8 +503,10 @@
           "tekst": "Programmet skal spørje om eit heiltal og skrive ut det dobbelte. Med 5 som inndata skriv det ut 55. Rett typen slik at Python kan rekne med talet.",
           "startkode": "tal = input(\"Skriv eit heiltal: \")\nprint(tal + tal)",
           "hint": [
+            "Sjekk typen på det som kjem frå tastaturet.",
+            "int(\"4\") gjev heiltalet 4. Tekstpluss set saman teikna.",
             "Les feilmeldinga. Kva **type** er `tal`?",
-            "`input` gjev tekst. Pakk det i `int()` for å få eit tal."
+            "Gjer om inndata på ei eiga linje og prøv med null og eit anna heiltal."
           ],
           "testar": [
             {
@@ -387,7 +542,29 @@
               "vent": "-6"
             }
           ],
-          "loeysing": "tal = int(input(\"Skriv eit heiltal: \"))\nprint(2 * tal)"
+          "loeysing": "tal = int(input(\"Skriv eit heiltal: \"))\nprint(2 * tal)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "stdin": [
+                "12"
+              ],
+              "berre_utskrift": true,
+              "vent": "24",
+              "oppdrag": "Sjekk dobling med inndata 12.",
+              "referanse": "tal = int(input(\"Skriv eit heiltal: \"))\nprint(2 * tal)"
+            },
+            {
+              "type": "utskrift",
+              "stdin": [
+                "-5"
+              ],
+              "berre_utskrift": true,
+              "vent": "-10",
+              "oppdrag": "Sjekk dobling med inndata −5.",
+              "referanse": "tal = int(input(\"Skriv eit heiltal: \"))\nprint(2 * tal)"
+            }
+          ]
         }
       ],
       "oppsummering": "`input` spør brukaren og gjev deg **alltid tekst**. Skal du rekne med svaret, pakkar du det i `int` for heiltal eller `float` for desimaltal."
@@ -463,8 +640,10 @@
           "tekst": "Lag ein funksjon som heiter `sum_til` og tek imot eit tal `n`. Han skal leggje saman alle heiltala frå 1 til og med `n`, og **returnere** summen.",
           "startkode": "def sum_til(n):\n    sum = 0\n    # skriv lykkja her\n    return sum\n",
           "hint": [
+            "Teikn stopptalet som eit kort utanfor rekkja.",
+            "range(2, 4) gjev 2 og 3. Legg dei til ein sum som startar på null.",
             "Lykkja skal gå `for tal in range(1, n + 1)` — hugs at `range` sluttar før det siste talet.",
-            "Inni lykkja: `sum = sum + tal`"
+            "Gjer éi oppdatering per runde og plasser det endelege svaret etter lykkja."
           ],
           "testar": [
             {
@@ -492,7 +671,25 @@
               "vent": 1
             }
           ],
-          "loeysing": "def sum_til(n):\n    sum = 0\n    for tal in range(1, n + 1):\n        sum = sum + tal\n    return sum"
+          "loeysing": "def sum_til(n):\n    sum = 0\n    for tal in range(1, n + 1):\n        sum = sum + tal\n    return sum",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "sum_til",
+              "args": [
+                11
+              ],
+              "vent": 66
+            },
+            {
+              "type": "kall",
+              "fn": "sum_til",
+              "args": [
+                9
+              ],
+              "vent": 45
+            }
+          ]
         },
         {
           "id": "loekke-2",
@@ -506,7 +703,23 @@
             "3"
           ],
           "rett": 1,
-          "forklaring": "`range(3)` startar på **0** og sluttar **før** 3. Difor blir det 0, 1 og 2 — tre tal, men ikkje dei du kanskje venta."
+          "forklaring": "`range(3)` startar på **0** og sluttar **før** 3. Difor blir det 0, 1 og 2 — tre tal, men ikkje dei du kanskje venta.",
+          "hint": [
+            "Kvar startar range når det berre får eitt tal?",
+            "Merk stopptalet på ei talrekkje og hald det utanfor.",
+            "range(2) gjev 0 og 1.",
+            "Skriv éi utskriftslinje for kvar verdi i range."
+          ],
+          "oving": [
+            {
+              "kode": "for i in range(2):\n    print(i)",
+              "vent": "0\n1"
+            },
+            {
+              "kode": "for i in range(5):\n    print(i)",
+              "vent": "0\n1\n2\n3\n4"
+            }
+          ]
         },
         {
           "id": "loekke-3",
@@ -514,8 +727,10 @@
           "tekst": "Programmet skal skrive ut tala **1 til 5**, men det skriv ut noko anna. Rett det.",
           "startkode": "for i in range(5):\n    print(i)",
           "hint": [
+            "Teikn stopptalet som eit kort utanfor rekkja.",
+            "range(2, 4) gjev 2 og 3. Legg dei til ein sum som startar på null.",
             "`range(5)` gjev 0, 1, 2, 3, 4 — ikkje 1 til 5.",
-            "Gjev `range` to tal: kvar skal han starte, og kvar skal han slutte?"
+            "Gjer éi oppdatering per runde og plasser det endelege svaret etter lykkja."
           ],
           "testar": [
             {
@@ -523,7 +738,21 @@
               "vent": "1\n2\n3\n4\n5"
             }
           ],
-          "loeysing": "for i in range(1, 6):\n    print(i)"
+          "loeysing": "for i in range(1, 6):\n    print(i)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "2\n3\n4\n5\n6",
+              "oppdrag": "Skriv tala frå 2 til og med 6.",
+              "referanse": "for i in range(2, 7):\n    print(i)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "4\n5\n6\n7\n8",
+              "oppdrag": "Skriv tala frå 4 til og med 8.",
+              "referanse": "for i in range(4, 9):\n    print(i)"
+            }
+          ]
         }
       ],
       "oppsummering": "Ei `for`-lykkje gjentek det som står innrykt under henne. `range(n)` startar på **0** og sluttar **før** n. Innrykket avgjer kva som er inni lykkja og kva som er utanfor."
@@ -598,8 +827,10 @@
           "tekst": "Lag ein funksjon `storst` som tek imot to tal og **returnerer** det største av dei. Er dei like store, kan du returnere kva som helst av dei.",
           "startkode": "def storst(a, b):\n    # skriv koden her\n",
           "hint": [
-            "Bruk `if a > b:` og `return a`",
-            "Hugs `else:` med `return b`"
+            "Set inn talet i den fyrste samanlikninga.",
+            "2 > 5 gjev False. I ein if går Python då vidare til neste grein.",
+            "Marker delen av koden som lagar verdien oppgåva spør etter. Prøv eitt lite kall eller reknestykke før du endrar resten.",
+            "Bruk to prøver som vel kvar si grein, og ei tredje med like verdiar."
           ],
           "testar": [
             {
@@ -630,7 +861,27 @@
               "vent": 5
             }
           ],
-          "loeysing": "def storst(a, b):\n    if a > b:\n        return a\n    else:\n        return b"
+          "loeysing": "def storst(a, b):\n    if a > b:\n        return a\n    else:\n        return b",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "storst",
+              "args": [
+                3,
+                8
+              ],
+              "vent": 8
+            },
+            {
+              "type": "kall",
+              "fn": "storst",
+              "args": [
+                3,
+                6
+              ],
+              "vent": 6
+            }
+          ]
         },
         {
           "id": "val-2",
@@ -644,7 +895,23 @@
             "middels\nliten"
           ],
           "rett": 1,
-          "forklaring": "15 er ikkje større enn 20, så fyrste testen feilar. 15 **er** større enn 10, så «middels» blir skrive ut — og då **stoppar** Python. Resten av `elif`-ane blir ikkje sjekka i det heile, sjølv om 15 òg er større enn 5."
+          "forklaring": "15 er ikkje større enn 20, så fyrste testen feilar. 15 **er** større enn 10, så «middels» blir skrive ut — og då **stoppar** Python. Resten av `elif`-ane blir ikkje sjekka i det heile, sjølv om 15 òg er større enn 5.",
+          "hint": [
+            "Start med vilkåret øvst.",
+            "Set inn 15 på venstre side i kvar samanlikning du kjem til.",
+            "Med if tal > 20 og elif tal > 10 vil 11 gå til den andre greina.",
+            "Stopp ved fyrste sanne vilkår og les print i den greina."
+          ],
+          "oving": [
+            {
+              "kode": "tal = 25\nif tal > 20:\n    print(\"stor\")\nelif tal > 10:\n    print(\"middels\")\nelif tal > 5:\n    print(\"liten\")\nelse:\n    print(\"bitteliten\")",
+              "vent": "stor"
+            },
+            {
+              "kode": "tal = 8\nif tal > 20:\n    print(\"stor\")\nelif tal > 10:\n    print(\"middels\")\nelif tal > 5:\n    print(\"liten\")\nelse:\n    print(\"bitteliten\")",
+              "vent": "liten"
+            }
+          ]
         },
         {
           "id": "val-3",
@@ -652,8 +919,10 @@
           "tekst": "Programmet skal sjekke om passordet er rett, men det ryk med ein feilmelding. Finn og rett feilen.",
           "startkode": "passord = \"orm123\"\nif passord = \"orm123\":\n    print(\"Rett passord\")\nelse:\n    print(\"Feil passord\")",
           "hint": [
+            "Set inn talet i den fyrste samanlikninga.",
+            "2 > 5 gjev False. I ein if går Python då vidare til neste grein.",
             "Les feilmeldinga — ho peikar på `if`-linja.",
-            "Eitt `=` lagrar ein verdi. Kva bruker du for å **samanlikne**?"
+            "Bruk to prøver som vel kvar si grein, og ei tredje med like verdiar."
           ],
           "testar": [
             {
@@ -661,7 +930,21 @@
               "vent": "Rett passord"
             }
           ],
-          "loeysing": "passord = \"orm123\"\nif passord == \"orm123\":\n    print(\"Rett passord\")\nelse:\n    print(\"Feil passord\")"
+          "loeysing": "passord = \"orm123\"\nif passord == \"orm123\":\n    print(\"Rett passord\")\nelse:\n    print(\"Feil passord\")",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "Feil passord",
+              "oppdrag": "Bruk fiktivt inndata «slange» og sjekk om programmet seier ifrå om feil passord.",
+              "referanse": "passord = \"slange\"\nif passord == \"orm123\":\n    print(\"Rett passord\")\nelse:\n    print(\"Feil passord\")"
+            },
+            {
+              "type": "utskrift",
+              "vent": "Feil passord",
+              "oppdrag": "Prøv fiktiv inndata «ORM123». Samanlikn store og små bokstavar.",
+              "referanse": "passord = \"ORM123\"\nif passord == \"orm123\":\n    print(\"Rett passord\")\nelse:\n    print(\"Feil passord\")"
+            }
+          ]
         }
       ],
       "oppsummering": "`if` vel kva som skal skje. `elif` gjev fleire moglegheiter, `else` tek resten. Python stoppar ved det **fyrste** som stemmer, så rekkjefølgja betyr noko. Hugs `==` for samanlikning."
@@ -728,8 +1011,10 @@
           "tekst": "Lag ein funksjon `doblingar` som tek imot eit tal `maal`. Start på 1 og dobl heilt til du er **større eller lik** `maal`. Returner kor mange doblingar det tok.",
           "startkode": "def doblingar(maal):\n    tal = 1\n    gonger = 0\n    # skriv lykkja her\n    return gonger\n",
           "hint": [
+            "Finn kva som kan få vilkåret til å bli usant.",
+            "Frå 4 med minus 2 per runde blir verdiane 4, 2, 0.",
             "Vilkåret er `while tal < maal:`",
-            "Inni lykkja må både `tal` og `gonger` endre seg."
+            "Endre både verdien og eventuell teljar i kvar runde. Prøv ei grense som alt er nådd."
           ],
           "testar": [
             {
@@ -757,7 +1042,25 @@
               "vent": 0
             }
           ],
-          "loeysing": "def doblingar(maal):\n    tal = 1\n    gonger = 0\n    while tal < maal:\n        tal = tal * 2\n        gonger = gonger + 1\n    return gonger"
+          "loeysing": "def doblingar(maal):\n    tal = 1\n    gonger = 0\n    while tal < maal:\n        tal = tal * 2\n        gonger = gonger + 1\n    return gonger",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "doblingar",
+              "args": [
+                9
+              ],
+              "vent": 4
+            },
+            {
+              "type": "kall",
+              "fn": "doblingar",
+              "args": [
+                1001
+              ],
+              "vent": 10
+            }
+          ]
         },
         {
           "id": "while-2",
@@ -771,7 +1074,23 @@
             "10\n8\n6\n4"
           ],
           "rett": 0,
-          "forklaring": "Fyrst er `tal` 10 (skriv ut, blir 8), så 8 (skriv ut, blir 6). No er 6 **ikkje** større enn 6, så lykkja stoppar før 6 rekk å bli skrive ut."
+          "forklaring": "Fyrst er `tal` 10 (skriv ut, blir 8), så 8 (skriv ut, blir 6). No er 6 **ikkje** større enn 6, så lykkja stoppar før 6 rekk å bli skrive ut.",
+          "hint": [
+            "Sjå på vilkåret før print.",
+            "Skriv før- og etterverdien for tal i kvar runde.",
+            "Med start 7, grense 5 og steg −2 blir 7 skrive ut, og 5 stoppar lykkja.",
+            "Sjekk på nytt akkurat når tal når grensa."
+          ],
+          "oving": [
+            {
+              "kode": "tal = 12\nwhile tal > 6:\n    print(tal)\n    tal = tal - 2",
+              "vent": "12\n10\n8"
+            },
+            {
+              "kode": "tal = 9\nwhile tal > 6:\n    print(tal)\n    tal = tal - 2",
+              "vent": "9\n7"
+            }
+          ]
         },
         {
           "id": "while-3",
@@ -779,8 +1098,10 @@
           "tekst": "Programmet skal skrive ut tala **3, 2 og 1**, men det skriv ut eitt tal for lite. Rett vilkåret.",
           "startkode": "tal = 3\nwhile tal > 1:\n    print(tal)\n    tal = tal - 1",
           "hint": [
+            "Finn kva som kan få vilkåret til å bli usant.",
+            "Frå 4 med minus 2 per runde blir verdiane 4, 2, 0.",
             "Sjå på vilkåret. Skal 1 vere med?",
-            "`>` tek ikkje med grensa. Kva teikn gjer det?"
+            "Endre både verdien og eventuell teljar i kvar runde. Prøv ei grense som alt er nådd."
           ],
           "testar": [
             {
@@ -788,7 +1109,21 @@
               "vent": "3\n2\n1"
             }
           ],
-          "loeysing": "tal = 3\nwhile tal >= 1:\n    print(tal)\n    tal = tal - 1"
+          "loeysing": "tal = 3\nwhile tal >= 1:\n    print(tal)\n    tal = tal - 1",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "5\n4\n3\n2\n1",
+              "oppdrag": "Tel ned frå 5 til og med 1.",
+              "referanse": "tal = 5\nwhile tal >= 1:\n    print(tal)\n    tal = tal - 1"
+            },
+            {
+              "type": "utskrift",
+              "vent": "3\n2\n1\n0",
+              "oppdrag": "Start på 3 og ta med 0 i nedteljinga.",
+              "referanse": "tal = 3\nwhile tal >= 0:\n    print(tal)\n    tal = tal - 1"
+            }
+          ]
         }
       ],
       "oppsummering": "`while` gjentek så lenge vilkåret er sant. Noko inni lykkja må endre det som blir sjekka, elles stoppar ho aldri — og då bruker du **Stopp**-knappen."
@@ -864,8 +1199,10 @@
           "tekst": "Lag ein funksjon `gjennomsnitt` som tek imot **tre** tal og returnerer gjennomsnittet av dei.",
           "startkode": "def gjennomsnitt(a, b, c):\n    # skriv koden her\n",
           "hint": [
+            "Sjekk kva verdi kallet skal få tilbake.",
+            "Eit kall til ein funksjon som berre skriv ut, får None tilbake.",
             "Legg saman alle tre og del på 3.",
-            "Hugs `return` — ikkje `print`."
+            "Skriv eit lite testkall under definisjonen. Sjekk at svaret kjem ut der du ventar."
           ],
           "testar": [
             {
@@ -899,7 +1236,31 @@
               "vent": 1
             }
           ],
-          "loeysing": "def gjennomsnitt(a, b, c):\n    return (a + b + c) / 3"
+          "loeysing": "def gjennomsnitt(a, b, c):\n    return (a + b + c) / 3",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "gjennomsnitt",
+              "args": [
+                4,
+                4,
+                5
+              ],
+              "vent": 4.333333333333333,
+              "slingring": 4.333333333333333e-07
+            },
+            {
+              "type": "naer",
+              "fn": "gjennomsnitt",
+              "args": [
+                2,
+                4,
+                5
+              ],
+              "vent": 3.6666666666666665,
+              "slingring": 3.666666666666666e-07
+            }
+          ]
         },
         {
           "id": "fn-2",
@@ -913,7 +1274,23 @@
             "None"
           ],
           "rett": 1,
-          "forklaring": "Funksjonen **skriv ut** 10, men han **returnerer** ingenting. Ein funksjon utan `return` gjev tilbake `None`, så `svar` blir `None` — og den andre `print`-en viser det."
+          "forklaring": "Funksjonen **skriv ut** 10, men han **returnerer** ingenting. Ein funksjon utan `return` gjev tilbake `None`, så `svar` blir `None` — og den andre `print`-en viser det.",
+          "hint": [
+            "Finn dei to stadene der print blir kalla.",
+            "Følg først kallet til dobbelt. Sjekk så om funksjonen har return.",
+            "def f(): print(2) viser 2, men kallet f() gjev None tilbake.",
+            "Fyll ut det som blir skrive under kallet, og deretter verdien av svar."
+          ],
+          "oving": [
+            {
+              "kode": "def dobbelt(tal):\n    print(tal * 2)\n\nsvar = dobbelt(2)\nprint(svar)",
+              "vent": "4\nNone"
+            },
+            {
+              "kode": "def dobbelt(tal):\n    print(tal * 2)\n\nsvar = dobbelt(8)\nprint(svar)",
+              "vent": "16\nNone"
+            }
+          ]
         },
         {
           "id": "fn-3",
@@ -921,8 +1298,10 @@
           "tekst": "Funksjonen skal returnere kvadratet av eit tal, men han gjev `None` tilbake. Rett feilen.",
           "startkode": "def kvadrat(tal):\n    print(tal * tal)\n\nprint(kvadrat(5))",
           "hint": [
+            "Sjekk kva verdi kallet skal få tilbake.",
+            "Eit kall til ein funksjon som berre skriv ut, får None tilbake.",
             "Sjå på kva funksjonen gjer med svaret sitt.",
-            "`print` viser noko. `return` sender det tilbake."
+            "Skriv eit lite testkall under definisjonen. Sjekk at svaret kjem ut der du ventar."
           ],
           "testar": [
             {
@@ -942,7 +1321,25 @@
               "vent": 9
             }
           ],
-          "loeysing": "def kvadrat(tal):\n    return tal * tal\n\nprint(kvadrat(5))"
+          "loeysing": "def kvadrat(tal):\n    return tal * tal\n\nprint(kvadrat(5))",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "kvadrat",
+              "args": [
+                6
+              ],
+              "vent": 36
+            },
+            {
+              "type": "kall",
+              "fn": "kvadrat",
+              "args": [
+                4
+              ],
+              "vent": 16
+            }
+          ]
         }
       ],
       "oppsummering": "`def` lagar ein funksjon, parentesen tek imot parameterar, og `return` sender eit svar tilbake. Ein funksjon utan `return` gjev `None`."
@@ -1020,8 +1417,10 @@
           "tekst": "Lag ein funksjon `er_partal` som tek imot eit tal og returnerer `True` om det er eit partal, og `False` elles.",
           "startkode": "def er_partal(tal):\n    # skriv koden her\n",
           "hint": [
+            "Finn kva operasjon oppgåva spør etter.",
+            "8 delt på 3 gjev kvotient 2 og rest 2. Vanleg deling gjev eit desimaltal.",
             "Bruk `%`. Kva blir resten når du deler eit partal på 2?",
-            "`return tal % 2 == 0` gjer heile jobben på éi linje."
+            "Prøv ei eksakt grense og eit tal rett ved grensa."
           ],
           "testar": [
             {
@@ -1049,7 +1448,25 @@
               "vent": true
             }
           ],
-          "loeysing": "def er_partal(tal):\n    return tal % 2 == 0"
+          "loeysing": "def er_partal(tal):\n    return tal % 2 == 0",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "er_partal",
+              "args": [
+                5
+              ],
+              "vent": false
+            },
+            {
+              "type": "kall",
+              "fn": "er_partal",
+              "args": [
+                6
+              ],
+              "vent": true
+            }
+          ]
         },
         {
           "id": "mat-2",
@@ -1063,7 +1480,23 @@
             "4\n1\n3.5"
           ],
           "rett": 0,
-          "forklaring": "`//` gjev heiltalsdelinga **3** (resten blir kasta), `%` gjev resten **1**, og `/` gjev det fullstendige svaret **3.5**. Til saman: 7 = 2 gonger 3, pluss 1."
+          "forklaring": "`//` gjev heiltalsdelinga **3** (resten blir kasta), `%` gjev resten **1**, og `/` gjev det fullstendige svaret **3.5**. Til saman: 7 = 2 gonger 3, pluss 1.",
+          "hint": [
+            "Sjå på dei tre ulike delingsteikna.",
+            "Finn kvotient og rest fyrst, så desimalsvaret.",
+            "For 9 delt på 2 er kvotienten 4, resten 1 og desimalsvaret 4.5.",
+            "Følg rekkjefølgja //, % og / i dei tre linjene."
+          ],
+          "oving": [
+            {
+              "kode": "print(11 // 2)\nprint(11 % 2)\nprint(11 / 2)",
+              "vent": "5\n1\n5.5"
+            },
+            {
+              "kode": "print(9 // 2)\nprint(9 % 2)\nprint(9 / 2)",
+              "vent": "4\n1\n4.5"
+            }
+          ]
         },
         {
           "id": "mat-3",
@@ -1071,8 +1504,10 @@
           "tekst": "Programmet skal skrive ut kor mange **heile** timar 200 minutt er. Det skriv ut eit desimaltal i staden. Rett det.",
           "startkode": "minutt = 200\ntimar = minutt / 60\nprint(timar)",
           "hint": [
+            "Finn kva operasjon oppgåva spør etter.",
+            "8 delt på 3 gjev kvotient 2 og rest 2. Vanleg deling gjev eit desimaltal.",
             "`/` gjev alltid desimaltal.",
-            "Kva teikn gjev heiltalsdeling?"
+            "Prøv ei eksakt grense og eit tal rett ved grensa."
           ],
           "testar": [
             {
@@ -1080,7 +1515,21 @@
               "vent": "3"
             }
           ],
-          "loeysing": "minutt = 200\ntimar = minutt // 60\nprint(timar)"
+          "loeysing": "minutt = 200\ntimar = minutt // 60\nprint(timar)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "3",
+              "oppdrag": "Skriv kor mange heile timar 180 minutt er.",
+              "referanse": "minutt = 180\ntimar = minutt // 60\nprint(timar)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "0",
+              "oppdrag": "Skriv kor mange heile timar 40 minutt er.",
+              "referanse": "minutt = 40\ntimar = minutt // 60\nprint(timar)"
+            }
+          ]
         }
       ],
       "oppsummering": "Python følgjer vanlege reknereglar. `**` er opphøgd i, `//` er heiltalsdeling og `%` gjev resten. `/` gjev alltid desimaltal. `math` har `sqrt`, `pi` og mykje meir."
@@ -1161,7 +1610,23 @@
             "Ingen feil — det skriv ut 14"
           ],
           "rett": 1,
-          "forklaring": "`alder` er **tekst**, ikkje tal — hermeteikna gjer det. Python kan ikkje leggje talet 1 til ein tekst, og det er ein `TypeError`. Hadde det stått `alder = 13`, ville svaret vore 14."
+          "forklaring": "`alder` er **tekst**, ikkje tal — hermeteikna gjer det. Python kan ikkje leggje talet 1 til ein tekst, og det er ein `TypeError`. Hadde det stått `alder = 13`, ville svaret vore 14.",
+          "hint": [
+            "Sjå på hermeteikna rundt 13.",
+            "Skriv typen på begge sider av pluss.",
+            "\"7\" + 2 gjev TypeError, medan 7 + 2 gjev 9.",
+            "Sjekk om problemet gjeld namnet, skrivemåten eller typen."
+          ],
+          "oving": [
+            {
+              "kode": "alder = 13\nprint(alder + 1)",
+              "vent": "14"
+            },
+            {
+              "kode": "alder = 15\nprint(alder + 1)",
+              "vent": "16"
+            }
+          ]
         },
         {
           "id": "feil-2",
@@ -1169,8 +1634,10 @@
           "tekst": "Dette programmet har **to** feil. Rett begge, så det skriv ut tala 1 til 3.",
           "startkode": "for i in range(1, 4)\nprint(i)",
           "hint": [
+            "Sjå om programmet stoppar, eller om det skriv feil verdi.",
+            "print(tall) gjev NameError om berre tal har fått ein verdi.",
             "Den fyrste feilen er på `for`-linja. Kva manglar på slutten?",
-            "Den andre er innrykket: kva skal vere **inni** lykkja?"
+            "Rett éin feil om gongen. Køyr mellom kvar endring."
           ],
           "testar": [
             {
@@ -1178,7 +1645,21 @@
               "vent": "1\n2\n3"
             }
           ],
-          "loeysing": "for i in range(1, 4):\n    print(i)"
+          "loeysing": "for i in range(1, 4):\n    print(i)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "3\n4\n5\n6",
+              "oppdrag": "Skriv tala 3 til og med 6 med ei lykkje.",
+              "referanse": "for i in range(3, 7):\n    print(i)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "5\n6\n7",
+              "oppdrag": "Skriv tala 5 til og med 7 med ei lykkje.",
+              "referanse": "for i in range(5, 8):\n    print(i)"
+            }
+          ]
         },
         {
           "id": "feil-3",
@@ -1186,8 +1667,10 @@
           "tekst": "Programmet køyrer utan feilmelding, men svaret er feil. Det skal rekne ut gjennomsnittet av dei tre tala. Bruk gjerne **Variablar**-ruta til å finne ut kva som går gale.",
           "startkode": "a = 4\nb = 8\nc = 6\nsnitt = a + b + c / 3\nprint(snitt)",
           "hint": [
+            "Sjå om programmet stoppar, eller om det skriv feil verdi.",
+            "print(tall) gjev NameError om berre tal har fått ein verdi.",
             "Python reknar deling før pluss — akkurat som i matematikken.",
-            "Kva må til for at heile summen blir delt på 3?"
+            "Rett éin feil om gongen. Køyr mellom kvar endring."
           ],
           "testar": [
             {
@@ -1195,7 +1678,21 @@
               "vent": "6.0"
             }
           ],
-          "loeysing": "a = 4\nb = 8\nc = 6\nsnitt = (a + b + c) / 3\nprint(snitt)"
+          "loeysing": "a = 4\nb = 8\nc = 6\nsnitt = (a + b + c) / 3\nprint(snitt)",
+          "kodeoving": [
+            {
+              "type": "utskrift",
+              "vent": "7.0",
+              "oppdrag": "Rekn ut gjennomsnittet av 7, 8 og 6.",
+              "referanse": "a = 7\nb = 8\nc = 6\nsnitt = (a + b + c) / 3\nprint(snitt)"
+            },
+            {
+              "type": "utskrift",
+              "vent": "3.6666666666666665",
+              "oppdrag": "Rekn ut gjennomsnittet av 4, 1 og 6.",
+              "referanse": "a = 4\nb = 1\nc = 6\nsnitt = (a + b + c) / 3\nprint(snitt)"
+            }
+          ]
         }
       ],
       "oppsummering": "Feilmeldingar er normalt. Les både den norske forklaringa og den opphavlege meldinga, og start å leite på linja ho peikar på. Køyrer koden men gjev feil svar, er **Variablar**-ruta staden å sjå."

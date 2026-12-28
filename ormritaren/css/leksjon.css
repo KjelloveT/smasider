@@ -482,3 +482,63 @@ body[data-forhandsvis="1"] .orm-arbeid[data-modus="leksjon"][data-fane] #panelGr
 body[data-forhandsvis="1"] .orm-arbeid[data-modus="leksjon"][data-fane] #panelVariablar:not([hidden]) {
     display: block;
 }
+
+.orm-pilot canvas {
+    display: block;
+    max-inline-size: 100%;
+    margin-block: .5rem;
+}
+
+.orm-pilot table,
+.orm-figurtabell {
+    display: table;
+    table-layout: fixed;
+    inline-size: 100%;
+    margin-block: .5rem;
+}
+
+.orm-pilot table :is(th, td),
+.orm-figurtabell :is(th, td) {
+    min-inline-size: 0;
+    padding: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.orm-leksjon :is(button, summary) {
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    white-space: normal;
+}
+
+.orm-pilot .vp-button {
+    margin-block: .35rem;
+}
+
+.orm-pilot-bins {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+    gap: .35rem;
+    padding-inline-start: 0;
+    list-style: none;
+}
+
+.orm-pilot-bins li {
+    padding: .25rem;
+    border: 1px solid currentColor;
+}
+
+.orm-indeksar {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.orm-temaoeyer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    inline-size: 100%;
+}
+
+.orm-temaoeyer h3 {
+    inline-size: 100%;
+}

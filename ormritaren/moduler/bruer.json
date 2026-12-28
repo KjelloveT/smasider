@@ -1,0 +1,361 @@
+{
+  "cards": {
+    "feil": [
+      "Finn lina med feilen",
+      "Python må kunne lese alle linjene før programmet startar. Tekst med fleire ord treng hermeteikn.",
+      "print(Hei på deg)",
+      "Set hermeteikn rundt helsinga. Køyr på nytt.",
+      "print(\"Hei på deg\")",
+      "Hei på deg",
+      "SyntaxError"
+    ],
+    "type": [
+      "Frå tekst til tal",
+      "input gjev ein str. int gjer om tekst med eit heiltal, float les desimaltal med punktum, og str gjer eit tal om til tekst.",
+      "tekst = \"3\"\nprint(type(tekst).__name__)\nprint(tekst + tekst)",
+      "Gjer om tekst med int før du doblar. Prøv deretter float(\"3.5\") og sjå kva type du får.",
+      "tekst = \"3\"\ntal = int(tekst)\nprint(tal + tal)\nprint(type(float(\"3.5\")).__name__)",
+      "6\nfloat"
+    ],
+    "funksjon": [
+      "Frå argument til retur",
+      "def definerer funksjonen. I dobbelt(3) er 3 argumentet som får namnet tal i funksjonen. return sender resultatet tilbake til kallet.",
+      "def dobbelt(tal):\n    return tal * 2\n\nsvar = dobbelt(3)\nprint(svar)",
+      "Byt argumentet frå 3 til 8. Køyr. Prøv så å byte return med print og sjå kvar None dukkar opp.",
+      "def dobbelt(tal):\n    return tal * 2\n\nsvar = dobbelt(8)\nprint(svar)",
+      "16"
+    ],
+    "vilkaar": [
+      "To vilkår og tre moglege utfall",
+      "and krev at begge delane stemmer. or krev minst éin. not snur True og False. Når venstre del av and er False, hoppar Python over høgre del.",
+      "tal = 4\nif tal < 0:\n    print(\"negativt\")\nelif tal >= 2 and tal <= 4:\n    print(\"innanfor\")\nelse:\n    print(\"utanfor\")",
+      "Set tal til 5. Køyr. Endre så øvre grense til 5 og sjå kva grein som blir vald.",
+      "tal = 5\nif tal < 0:\n    print(\"negativt\")\nelif tal >= 2 and tal <= 5:\n    print(\"innanfor\")\nelse:\n    print(\"utanfor\")",
+      "innanfor"
+    ],
+    "liste": [
+      "Tal, plass og lengd",
+      "Ei liste har nummererte plassar. Fyrste plass er 0. Indeks −1 viser siste element, også når lista er blitt lengre.",
+      "tal = [6, 9, 4]\nprint(tal[1], len(tal))",
+      "Hent siste tal med indeks −1. Prøv så plass 3 og finn ut kvifor den plassen manglar.",
+      "tal = [6, 9, 4]\nprint(tal[-1], len(tal))",
+      "4 3"
+    ],
+    "append": [
+      "Bygg opp ei liste",
+      "append legg til eitt element sist. Eit utsnitt [1:] tek med lista frå plass 1 og ut. sorted lagar ei ny sortert liste.",
+      "tal = [7, 2]\ntal.append(5)\nprint(tal[1:])",
+      "Legg til 4 og skriv ut ei sortert liste. Sjå om originalen vart endra.",
+      "tal = [7, 2]\ntal.append(5)\ntal.append(4)\nprint(sorted(tal))",
+      "[2, 4, 5, 7]"
+    ],
+    "ordbok": [
+      "Nøkkel i staden for plass",
+      "Ei ordbok knyter verdiar til nøklar. I tilbod[0]['pris'] finn [0] fyrste kortet, og ['pris'] finn feltet på kortet.",
+      "tilbod = [{\"namn\": \"A\", \"pris\": 60}, {\"namn\": \"B\", \"pris\": 45}]\nprint(tilbod[0][\"pris\"])",
+      "Hent prisen på det andre tilbodet. Prøv så .get(\"frakt\", 0) for eit felt du manglar.",
+      "tilbod = [{\"namn\": \"A\", \"pris\": 60}, {\"namn\": \"B\", \"pris\": 45}]\nprint(tilbod[1][\"pris\"], tilbod[1].get(\"frakt\", 0))",
+      "45 0"
+    ],
+    "valuta": [
+      "Frå prosent til faktor",
+      "10 prosent opp tyder at 110 prosent av grunnlaget blir ståande. I Python skriv vi det som faktoren 1.10.",
+      "pris = 200\npris = pris * 1.10\nprint(round(pris, 2))",
+      "Bruk deretter faktor 0.90 på den nye prisen. Kva pris er no grunnlaget?",
+      "pris = 200\npris = pris * 1.10\npris = pris * 0.90\nprint(round(pris, 2))",
+      "198.0"
+    ],
+    "import": [
+      "Bibliotek og alias",
+      "import hentar eit bibliotek. as gjev det eit kort namn. Eit punktum vel ein eigenskap eller funksjon frå biblioteket.",
+      "import math as m\nprint(m.sqrt(16))",
+      "Byt alias til rekning på begge linjene. Prøv med talet 25.",
+      "import math as rekning\nprint(rekning.sqrt(25))",
+      "5.0"
+    ],
+    "tilfeldig": [
+      "Kva verdiar kan eit kast gje?",
+      "randint tek med begge endane. randrange tek med start, og stoppar før det siste talet.",
+      "import random\nrandom.seed(12)\nprint(random.randint(1, 6) in range(1, 7))",
+      "Byt randint til randrange. Vel ei øvre grense som framleis lèt 6 kome med.",
+      "import random\nrandom.seed(12)\nprint(random.randrange(1, 7) in range(1, 7))",
+      "True"
+    ],
+    "utval": [
+      "To plassar med same farge",
+      "choice trekkjer éin plass. sample trekkjer ulike plassar utan å endre den opphavlege lista. To ulike plassar kan ha same farge.",
+      "from random import sample\neske = [\"raud\", \"raud\"]\ntrekk = sample(eske, 2)\nprint(trekk, len(eske))",
+      "Legg til ei blå kule. Trekk deretter tre kuler og samanlikn talet på blå i lista og i trekket.",
+      "from random import sample\neske = [\"raud\", \"raud\", \"blaa\"]\ntrekk = sample(eske, 3)\nprint(trekk.count(\"blaa\"), len(eske))",
+      "1 3"
+    ],
+    "format": [
+      "Frå verdi til tabelltekst",
+      "Ei f-streng set inn verdien frå klammene. :>6 gjev minst seks plassar og stiller teksten til høgre. print med komma kan òg vise fleire felt.",
+      "x = 2\ny = 3 * x\nprint(f\"{x:>6} | {y}\")",
+      "Skriv same verdiar med print og komma. Kva skjer med lufta framfor x?",
+      "x = 2\ny = 3 * x\nprint(x, \"|\", y)",
+      "2 | 6"
+    ],
+    "tuppel": [
+      "To verdiar frå eit kall",
+      "return med komma sender tilbake ein tuppel. To namn på venstresida kan ta imot kvar sin verdi.",
+      "def del_opp(egg):\n    return egg // 6, egg % 6\n\nesker, rest = del_opp(14)\nprint(esker, rest)",
+      "Prøv med 18 egg og sjå kva nullen fortel.",
+      "def del_opp(egg):\n    return egg // 6, egg % 6\n\nesker, rest = del_opp(18)\nprint(esker, rest)",
+      "3 0"
+    ],
+    "uttrykk": [
+      "Frå lykkje til listeuttrykk",
+      "Ei liste med x-verdiar kan bli til ei ny liste. Prøv med for og append. [x * 2 for x in tala] lagar den same lista i eitt uttrykk.",
+      "tala = [1, 2, 3]\ndobla = []\nfor x in tala:\n    dobla.append(x * 2)\nprint(dobla)",
+      "Byt til listeuttrykket og set inn 4 sist i tala.",
+      "tala = [1, 2, 3, 4]\nprint([x * 2 for x in tala])",
+      "[2, 4, 6, 8]"
+    ],
+    "deling": [
+      "Deling, rest og type",
+      "// rundar kvotienten ned. int kuttar desimaldelen mot null. % gjev resten som høyrer til heiltalsdelinga.",
+      "print(7 // 2, 7 % 2, 7 / 2)",
+      "Byt 7 med −7. Samanlikn // og int.",
+      "print(-7 // 2, int(-7 / 2))",
+      "-4 -3"
+    ],
+    "stopp": [
+      "Frå vilkår til stopp",
+      "Ei while-lykkje treng ei endring som til slutt gjer vilkåret usant. break avsluttar den inste lykkja med det same.",
+      "tal = 3\nwhile tal > 0:\n    print(tal)\n    tal -= 1",
+      "Set tal til 0 og køyr. Skriv ut «ferdig» etter lykkja for å sjå kvar programmet held fram.",
+      "tal = 0\nwhile tal > 0:\n    print(tal)\n    tal -= 1\nprint(\"ferdig\")",
+      "ferdig"
+    ],
+    "turtle": [
+      "Flytt med pennen oppe",
+      "turtle.Turtle() lagar ei skilpadde. t.goto flyttar akkurat denne skilpadda. Ei flytting med pennen nede lagar ein strek.",
+      "import turtle\nt = turtle.Turtle()\nt.penup()\nt.goto(-40, 0)\nt.pendown()\nt.goto(40, 0)",
+      "Flytt sluttpunktet til (40, 20). Kva skjer med retninga på streken?",
+      "import turtle\nt = turtle.Turtle()\nt.penup()\nt.goto(-40, 0)\nt.pendown()\nt.goto(40, 20)",
+      ""
+    ],
+    "graf": [
+      "Punktpar på to aksar",
+      "Eit punkt får x og y frå same plass i dei to listene. plt.plot legg til ei linje. plt.show viser figuren. label= gjev linja eit namn.",
+      "import matplotlib.pyplot as plt\nx = [0, 1, 2]\ny = [1, 3, 5]\nplt.plot(x, y, label=\"2x + 1\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()",
+      "Set den andre y-verdien til 4. Finn det flytta punktet i figuren.",
+      "import matplotlib.pyplot as plt\nx = [0, 1, 2]\ny = [1, 4, 5]\nplt.plot(x, y, label=\"Endra punkt\")\nplt.show()",
+      ""
+    ],
+    "diagram": [
+      "Frå tabell til søyler",
+      "bar får ei liste med kategoriar og ei liste med tilhøyrande høgder. ylim set y-grensene. hist grupperer målingar i intervall.",
+      "import matplotlib.pyplot as plt\nplt.bar([\"A\", \"B\"], [4, 7])\nplt.ylim(0, 10)\nplt.show()",
+      "Endre B til 9. Kva akse må du lese for å finne den nye høgda?",
+      "import matplotlib.pyplot as plt\nplt.bar([\"A\", \"B\"], [4, 9])\nplt.ylim(0, 10)\nplt.show()",
+      ""
+    ],
+    "breidd": [
+      "Same pris i to punkt",
+      "Stigningstalet er endring i y delt på endring i x. Det føreset to ulike x-verdiar.",
+      "x1, y1 = 0, 20\nx2, y2 = 2, 26\nprint((y2 - y1) / (x2 - x1))",
+      "Byt y2 til 30 og rekn ut endringa per eining før du køyrer.",
+      "x1, y1 = 0, 20\nx2, y2 = 2, 30\nprint((y2 - y1) / (x2 - x1))",
+      "5.0"
+    ]
+  },
+  "routes": {
+    "grunnkurs": {
+      "print": [
+        "feil"
+      ],
+      "variablar": [
+        "feil"
+      ],
+      "input": [
+        "type",
+        "funksjon"
+      ],
+      "loekker": [
+        "funksjon",
+        "liste"
+      ],
+      "val": [
+        "vilkaar",
+        "funksjon"
+      ],
+      "while": [
+        "stopp"
+      ],
+      "funksjonar": [
+        "funksjon",
+        "tuppel"
+      ],
+      "matematikk": [
+        "deling",
+        "import"
+      ],
+      "feilmeldingar": [
+        "feil",
+        "type",
+        "vilkaar",
+        "funksjon"
+      ]
+    },
+    "algebra": {
+      "uttrykk": [
+        "format"
+      ],
+      "like": [
+        "vilkaar"
+      ],
+      "reknereglar": [
+        "valuta",
+        "liste",
+        "tilfeldig"
+      ],
+      "kvadrat-geometrisk": [
+        "turtle"
+      ],
+      "kvadrat-strategi": [
+        "deling"
+      ],
+      "likningar": [
+        "funksjon",
+        "stopp"
+      ],
+      "likningssett": [
+        "tuppel"
+      ],
+      "modellar": [
+        "stopp",
+        "vilkaar",
+        "format"
+      ]
+    },
+    "sannsyn": {
+      "tilfeldig": [
+        "import",
+        "tilfeldig",
+        "vilkaar"
+      ],
+      "hundre-kast": [
+        "liste",
+        "tilfeldig"
+      ],
+      "store-tal": [
+        "liste"
+      ],
+      "to-terningar": [
+        "liste",
+        "append",
+        "diagram"
+      ],
+      "med-tilbakelegging": [
+        "utval",
+        "append"
+      ],
+      "utan-tilbakelegging": [
+        "utval",
+        "vilkaar"
+      ],
+      "monty-hall": [
+        "tilfeldig"
+      ],
+      "teoretisk-mot-simulert": [
+        "vilkaar",
+        "tilfeldig"
+      ]
+    },
+    "statistikk": {
+      "datasett": [
+        "liste",
+        "append"
+      ],
+      "gjennomsnitt": [
+        "liste",
+        "import"
+      ],
+      "typetal": [
+        "ordbok",
+        "import"
+      ],
+      "eige-datasett": [
+        "append",
+        "ordbok"
+      ],
+      "diagram": [
+        "diagram",
+        "tilfeldig"
+      ],
+      "same-tal-to-bilete": [
+        "diagram"
+      ],
+      "les-eit-diagram": [
+        "liste"
+      ]
+    },
+    "okonomi": {
+      "prosent": [
+        "valuta",
+        "type"
+      ],
+      "renters-rente": [
+        "valuta"
+      ],
+      "sparing-kvar-maanad": [
+        "valuta",
+        "stopp"
+      ],
+      "laan": [
+        "valuta",
+        "stopp",
+        "vilkaar"
+      ],
+      "kredittkjoep": [
+        "valuta"
+      ],
+      "samanlikne": [
+        "liste",
+        "ordbok",
+        "vilkaar"
+      ],
+      "eige-budsjett": [
+        "ordbok",
+        "stopp"
+      ]
+    },
+    "funksjonar": {
+      "koordinatsystem": [
+        "turtle"
+      ],
+      "tabell": [
+        "format",
+        "valuta"
+      ],
+      "teikn-graf": [
+        "append",
+        "graf"
+      ],
+      "stigningstal": [
+        "breidd",
+        "stopp",
+        "graf"
+      ],
+      "andregrad": [
+        "graf"
+      ],
+      "eksponential": [
+        "valuta",
+        "uttrykk",
+        "graf"
+      ],
+      "samanlikne-funksjonar": [
+        "uttrykk",
+        "graf"
+      ],
+      "eige-problem": [
+        "stopp",
+        "graf"
+      ]
+    }
+  }
+}

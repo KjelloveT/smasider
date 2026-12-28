@@ -68,6 +68,9 @@ const OrmFeil = (function () {
      */
     function forklar(feil) {
         if (!feil) return '';
+        if (feil.type === 'SyntaxError' && /(?:^|\n)\s*del\s*=/.test(feil.traceback || '')) {
+            return '<code>del</code> er eit reservert ord i Python. Prøv eit namn som <code>prosentdel</code>.';
+        }
         for (const m of PRESIST) {
             if (m.type !== feil.type) continue;
             const treff = m.re.exec(feil.melding || '');
