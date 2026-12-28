@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-c1933d82d854d060",
-  "bytes": 5739912,
+  "name": "vyrdepil-sjakk-56e0f99434615b1b",
+  "bytes": 5739944,
   "paths": [
     "./",
     "./css/style.css",
@@ -202,7 +202,7 @@ self.SJAKK_PACK = {
     "../_resources/vyrdepil-design/logos/vegamot-mala.png": "5f69cbbade88e2baedbc888e462f662c878fd174e339255329d6dcb3cfef0646",
     "../livslina/assets/brand/livslina-logo.png": "29dae4ce0ae4ac9ccd98cc45031639f67f97049c5f36c0a8b50116bbbf852bb9",
     "../_resources/vyrdepil-design/logos/tevlingstreet-mala.png": "72c274647be50e61b8c9d1701cfd0c4bac2258c33cf5dbbf8e899a4a743cee7e",
-    "./js/app.mjs": "1590485db25ec92b5f566b97bdf5e558df1f1b335be64be8fdce30b708d61114",
+    "./js/app.mjs": "158c9df08191240e1ec578cb23d868677f93626b96b6d0d63a30659e586eade5",
     "./js/board.mjs": "68ec81a38cad31eacc35a4c0583e24b4c103c4ecc6acada322c0c9be2e6c7376",
     "./js/clock.mjs": "2135d2544a1659dd0729ebd38805f1a4108c08bf788d2f861fef30dec2874252",
     "./js/editor.mjs": "09e2579cd2dbfca3a4feaee772c91869472d266625919604308b8b487f86a0d7",

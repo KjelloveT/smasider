@@ -221,6 +221,7 @@ async function openPuzzles() {
         activeTheme = null;
         goal.select.disabled = false;
         extra.textContent = '3 000 nøtter klare';
+        extra.disabled = false;
         note('Den utvida pakka er klar. Vel «Start fem nøtter» for å trekkje frå heile samlinga.');
       } catch {
         if (view !== request) return;
