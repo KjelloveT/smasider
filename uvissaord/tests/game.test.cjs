@@ -183,7 +183,7 @@ test('førstegongstipset skil innstillingar frå verkeleg spelhistorikk', () => 
 
 const daysContext = load(['uvissaord/data/dagssett.js']);
 const Days = daysContext.window.OrdvettDays;
-const scheduleContext = load(['uvissaord/js/schedule.js'], { OrdvettBank: Bank, OrdvettDays: Days, Vy });
+const scheduleContext = load(['dagens-utfordring/js/calendar.js', 'uvissaord/js/schedule.js'], { OrdvettBank: Bank, OrdvettDays: Days, Vy });
 const Schedule = scheduleContext.window.OrdvettSchedule;
 const dateAfter = offset => new Date(Date.UTC(2026, 9, 24 + offset)).toISOString().slice(0, 10);
 
@@ -217,14 +217,16 @@ test('846 faste dagssett med rett nivå, 30-dagarsdekning og minst 15 dagar mell
   assert.notEqual(Schedule.daily('lett', dateAfter(0)).key, Schedule.daily('lett', dateAfter(1)).key);
   assert.notEqual(Schedule.daily('lett', dateAfter(0)).key, Schedule.daily('middels', dateAfter(0)).key);
 });
-test('kalenderen avgrensar til publiserte datoar og nivå', () => {
+test('kalenderen bevarer faste dagssett og fører årgangen vidare', () => {
   assert.throws(() => Schedule.daily('lett', '2026-10-23'));
-  assert.throws(() => Schedule.daily('lett', '2027-08-02'));
+  const continued = Schedule.daily('lett', '2027-08-02');
+  assert.equal(continued.words.length, 5);
+  assert.notEqual(continued.key, Schedule.daily('lett', '2026-10-24').key);
   assert.throws(() => Schedule.daily('utfordring', '2026-10-24'));
   assert.equal(Schedule.inRange('2027-08-01'), true);
   assert.equal(Schedule.latestArchive('2026-10-24'), null);
   assert.equal(Schedule.latestArchive('2026-10-25'), '2026-10-24');
-  assert.equal(Schedule.latestArchive('2027-09-01'), '2027-08-01');
+  assert.equal(Schedule.latestArchive('2027-09-01'), '2027-08-31');
 });
 test('arkivkalenderen viser berre spelbare dagar, utan datoar før lanseringa', () => {
   const dates = (month, today) => Array.from(Schedule.archiveDates(month, today));
@@ -233,7 +235,7 @@ test('arkivkalenderen viser berre spelbare dagar, utan datoar før lanseringa', 
   assert.deepEqual(dates('2026-10', '2026-10-25'), ['2026-10-24']);
   assert.equal(dates('2026-10', '2026-11-01').length, 8);
   assert.equal(dates('2027-01', '2027-02-01').length, 31);
-  assert.deepEqual(dates('2027-08', '2027-08-10'), ['2027-08-01']);
+  assert.deepEqual(dates('2027-08', '2027-08-10').length, 9);
   assert.deepEqual(dates('2026-13', '2027-01-01'), []);
 });
 test('dagsframgang gjenopprettar kort, ruter, kostnad og lokale feilord', () => {

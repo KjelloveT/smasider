@@ -7,8 +7,12 @@
   <title>Bragdane dine — Vyrdepil</title>
   <link rel="icon" href="/_resources/vyrde-ikon.png" sizes="384x384">
 <link rel="stylesheet" href="css/vyrdepil-design.css?v=1.10">
+  <link rel="stylesheet" href="css/dagens-samling.css">
+  <script src="dagens-utfordring/js/calendar.js?v=2" defer></script>
+  <script src="js/dagens-samling.js" defer></script>
   <script src="js/vyrdepil-icons.js" defer></script>
-  <script src="js/vyrdepil-storage.js?v=2" defer></script>
+  <script src="js/vyrdepil-storage.js?v=3" defer></script>
+  <script src="js/dagens-samling-ui.js" defer></script>
   <script src="js/vyrdepil-util.js?v=1.2" defer></script>
   <script src="js/vyrdepil-design.js?v=1.1" defer></script>
   <script src="js/vyrdepil-app-shell.js?v=8" defer></script>
@@ -25,6 +29,16 @@
         <h1 class="vp-title" id="pageTitle">Bragdane dine</h1>
         <p class="vp-prose">Her finn du alle bragdane i Heimsank, Vidfaren, Tidvis, Bolkestokk, Ormritaren og Livslina. Dei du har oppnådd er markerte, og dei låste viser kva du kan sikte mot. Trykk på eit merke for å lese kravet.</p>
         <p id="bragdCount" class="vp-small vp-bragd-count" role="status" aria-live="polite">Lastar bragdlista …</p>
+      </div>
+    </section>
+
+    <section class="vp-panel vp-panel--plain" id="dagsmerke" aria-labelledby="dailyMedalTitle">
+      <div class="vp-content">
+        <h2 class="vp-heading" id="dailyMedalTitle">Dagsmerka dine</h2>
+        <p class="daily-longest"></p>
+        <p class="daily-empty">Fullfør ei av dagens utfordringar for å få det første dagsmerket ditt.</p>
+        <ul class="daily-history"></ul>
+        <a class="vp-button vp-button--tool" href="./#dagens-utfordringar">Til Dagens utfordringar</a>
       </div>
     </section>
 

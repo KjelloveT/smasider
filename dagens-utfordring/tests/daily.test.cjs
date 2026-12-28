@@ -12,6 +12,7 @@ require('../../tidvis/js/time.js');
 require('../../duldord/js/state.js');
 for (const file of ['puzzles', 'constraints', 'search', 'logic']) require('../../sudoku/js/' + file + '.js');
 for (const file of ['calendar', 'round', 'schedule', 'puzzles', 'word-input', 'words']) require('../js/' + file + '.js');
+require('../../js/dagens-samling.js');
 vm.runInThisContext(readFileSync(resolve(__dirname, '../../talsmia/js/game.js'), 'utf8'));
 
 const original = require('../data/oppgavebank.json');
@@ -53,8 +54,10 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
   for (const day of days(date, 365)) {
     for (const task of schedule(day)) {
       if (['tidvis', 'vidfaren', 'frodebrett'].includes(task.kind)) {
-        assert.equal(task.questions.length, 4);
-        assert.equal(new Set(task.questions.map(question => question.question ?? question.answer)).size, 4);
+        const expected = day < '2026-12-29' || task.kind === 'frodebrett' ? 4
+          : [2, 3, 3, 4, 4, 5, 5][DagensSamling.info(day).level];
+        assert.equal(task.questions.length, expected);
+        assert.equal(new Set(task.questions.map(question => question.question ?? question.answer)).size, expected);
         for (const question of task.questions) {
           assert.equal(question.options.length, 4);
           assert.equal(new Set(question.options).size, 4);
@@ -64,8 +67,9 @@ test('Oppgåvene har gyldige brikker, klokkeslett og svaralternativ', () => {
       }
       if (task.kind === 'kims') {
         assert.equal(new Set(task.board.map(tile => tile[0])).size, 9);
-        assert.equal(new Set(task.hidden).size, 3);
-        assert.equal(new Set(task.tiles.map(tile => tile[0])).size, 6);
+        const blanks = day < '2026-12-29' ? 3 : [2, 2, 3, 3, 4, 4, 5][DagensSamling.info(day).level];
+        assert.equal(new Set(task.hidden).size, blanks);
+        assert.equal(new Set(task.tiles.map(tile => tile[0])).size, blanks + 3);
         for (const index of task.hidden) assert.ok(task.tiles.includes(task.board[index]));
         assert.equal(task.tiles.filter(tile => !task.board.includes(tile)).length, 3);
       }

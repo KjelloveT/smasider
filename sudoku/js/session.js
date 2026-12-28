@@ -13,12 +13,13 @@
 
   function remember(context, puzzle, state) {
     const data = read();
-    if (context.type === 'daily') {
-      // Object insertion order lets an older date move forward when played again.
-      delete data.days[context.key];
-      data.days[context.key] = state;
-      const keys = Object.keys(data.days);
-      if (keys.length > 120) delete data.days[keys[0]];
+    if (context.type === 'daily' || context.type === 'mathDaily') {
+      const days = context.type === 'daily' ? (data.days ||= {}) : (data.mathDays ||= {});
+      // Keep independent 120-day histories for classic Sudoku and Mathdoku.
+      delete days[context.key];
+      days[context.key] = state;
+      const keys = Object.keys(days);
+      if (keys.length > 120) delete days[keys[0]];
     } else if (context.type === 'practice') data.practice = { puzzle, state };
     else if (context.type === 'shared') {
       const shared = data.shared ||= {};
@@ -43,7 +44,8 @@
   }
 
   Sudoku.session = {
-    day: key => read().days[key],
+    day: key => read().days?.[key],
+    mathDay: key => read().mathDays?.[key],
     practice: () => read().practice,
     shared(key) {
       const records = read().shared || {};

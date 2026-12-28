@@ -3,7 +3,12 @@
   const Game = OrdvettGame, View = OrdvettView, Storage = OrdvettStorage;
   const Schedule = OrdvettSchedule, Effects = OrdvettEffects, Tutorial = OrdvettTutorial;
   const settings = Storage.getSettings();
-  let descriptor, round = null, chooseMode = false, tutorialReturn = null;
+  const launch = DagensSamling.route('uvissaord');
+  if (launch) {
+    DagensSamling.navigation(launch, document.querySelector('main'));
+    if (!launch.current) return;
+  }
+  let descriptor, round = null, chooseMode = false, tutorialReturn = null, savedVersion;
   function syncAnswerOffset() { View.byId('game').style.setProperty('--ov-answer-offset', `${View.byId('answerDock').offsetHeight + 24}px`); }
   function savedRound() {
     if (!descriptor.key) return null;
@@ -13,7 +18,15 @@
     if (!restored) Storage.clearDaily(descriptor.key);
     return restored;
   }
-  function persist() { if (round && descriptor.key) Storage.saveDaily(descriptor.key, Game.pack(round), Game.summary(round)); }
+  function persist(played = false) {
+    if (!round || !descriptor.key) return;
+    const snapshot = Game.pack(round), result = Game.summary(round);
+    Storage.saveDaily(descriptor.key, snapshot, result);
+    savedVersion = JSON.stringify(snapshot);
+    if (!played || descriptor.mode !== 'daily' || descriptor.level !== Schedule.collectionLevel(descriptor.date)) return;
+    const madeAttempt = snapshot.questions.some(question => question.outcome || question.purchases.length || question.guesses.length);
+    if (madeAttempt) DagensSamling.store('uvissaord', descriptor.date, result.solved === 5 ? 'solved' : result.complete ? 'complete' : 'started', result.solved);
+  }
   function setup(focus) {
     Effects.clear(); chooseMode = false; round = null;
     const today = Schedule.dateKey();
@@ -30,10 +43,25 @@
     View.feedback(null); View.show('setup', focus ? 'setupTitle' : null);
   }
   function transact(action, origin, hintId) {
+    if (descriptor.key && JSON.stringify(Storage.getDaily(descriptor.key)) !== savedVersion) {
+      const newer = savedRound();
+      if (newer) {
+        round = newer;
+        savedVersion = JSON.stringify(Storage.getDaily(descriptor.key));
+        chooseMode = false;
+        if (Game.summary(round).complete) View.results(round, descriptor);
+        else {
+          View.byId('answer').value = '';
+          update();
+          View.feedback({ message: 'Runden er oppdatert frå ei anna fane.' });
+        }
+        return { status: 'updated' };
+      }
+    }
     const bounds = origin?.getBoundingClientRect();
     const wallet = View.byId('coinCounter').getBoundingClientRect(), before = Game.summary(round).cost;
     const result = action(); chooseMode = false;
-    Tutorial.receive(result, hintId); persist(); update(result); View.feedback(result);
+    Tutorial.receive(result, hintId); persist(result.ok || result.status === 'wrong' || result.status === 'lastWrong'); update(result); View.feedback(result);
     if (result.price > 0) Effects.spend(bounds, result.price, before, Game.summary(round).cost, wallet);
     if (result.status === 'bought') {
       const card = View.byId('purchasedHints').lastElementChild;
@@ -55,9 +83,10 @@
     syncAnswerOffset();
   }
   function start() {
-    if (settings.mode === 'daily' && descriptor.date !== Schedule.currentDate()) descriptor = Schedule.daily(settings.level);
-    Storage.setSettings(settings);
+    if (!launch && settings.mode === 'daily' && descriptor.date !== Schedule.currentDate()) descriptor = Schedule.daily(settings.level);
+    if (!launch) Storage.setSettings(settings);
     round = savedRound() || Game.createRound(descriptor.words, Vy.rng(descriptor.seed)); chooseMode = false;
+    savedVersion = JSON.stringify(Storage.getDaily(descriptor.key));
     if (Game.summary(round).complete) { View.results(round, descriptor); return; }
     persist(); View.byId('answer').value = ''; View.feedback(null); update(); View.show('game', 'gameTitle');
   }
@@ -68,6 +97,7 @@
   View.byId('answerForm').addEventListener('submit', event => {
     event.preventDefault(); if (Tutorial.getActive() && !Tutorial.allows(null)) return;
     const result = transact(() => Game.guess(round, View.byId('answer').value), View.byId('guessButton'));
+    if (result.status === 'updated') return;
     if (result.status === 'lastWrong') {
       if (Tutorial.getActive()) View.byId('tutorialGuide').querySelector('button').focus();
       return;
@@ -123,6 +153,11 @@
   if (window.ResizeObserver) new ResizeObserver(syncAnswerOffset).observe(View.byId('answerDock'));
   function refreshDay() { if (!document.hidden && !round && settings.mode === 'daily' && descriptor.date !== Schedule.currentDate()) setup(false); }
   window.addEventListener('focus', refreshDay); document.addEventListener('visibilitychange', refreshDay);
+  if (launch) {
+    settings.mode = 'daily';
+    settings.level = Schedule.collectionLevel(launch.date);
+  }
   setup(false);
-  OrdvettWelcome.init(beginTutorial);
+  if (launch) start();
+  else OrdvettWelcome.init(beginTutorial);
 })();

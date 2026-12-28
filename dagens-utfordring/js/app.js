@@ -5,6 +5,11 @@
   const round = DagensRound;
   const view = DagensView;
   const tasks = DagensTasks;
+  const launch = DagensSamling.route('vyrderunden');
+  if (launch) {
+    DagensSamling.navigation(launch, document.querySelector('main'));
+    if (!launch.current) return;
+  }
   let bank, extra, apps, news, newsDate, date, daily, run;
   let booting = false;
   let requesting = false;
@@ -37,7 +42,13 @@
       }
     }
     run.revision++;
-    if (round.write(run)) return true;
+    if (round.write(run)) {
+      if (run.results.length === run.tasks.length && run.results.some(result => result.outcome !== 'skipped' || result.detail?.outcomes?.includes('correct'))) {
+        const total = round.totals(run);
+        DagensSamling.store('vyrderunden', run.date, 'complete', Math.round(total.total / 1000));
+      } else if (run.results.length) DagensSamling.store('vyrderunden', run.date, 'started');
+      return true;
+    }
     activeSince = null;
     mounted = null;
     view.problem('Dagsforsøket treng lokal lagring i nettlesaren.', () => location.reload());
@@ -206,7 +217,7 @@
 
   function enter() {
     const today = calendar.today();
-    const stored = round.read();
+    const stored = round.read(launch?.date);
     // Keep the saved snapshot across reloads, including the last feedback screen.
     run = stored?.phase === 'result' && stored.date === finishedDateLeft ? null : stored;
     date = run?.date ?? today;
@@ -218,7 +229,7 @@
       refreshDate();
       return;
     }
-    if (!run && news === null) {
+    if (!run && news === null && date < DagensSchedule.v3Start) {
       focus(view.problem('Klarte ikkje å hente oppgåvesettet for i dag.', refreshDate));
       return;
     }
@@ -278,11 +289,11 @@
     if (rollover || !holding) return;
     rollover = true;
     const requestedDate = calendar.today();
-    news = await calendar.loadNews(true);
+    news = requestedDate < DagensSchedule.v3Start ? await calendar.loadNews(true) : {};
     newsDate = requestedDate;
     rollover = false;
     if (!holding) return;
-    if (news === null) {
+    if (news === null && requestedDate < DagensSchedule.v3Start) {
       focus(view.problem('Klarte ikkje å hente oppgåvesettet for i dag.', refreshDate));
       return;
     }
@@ -311,7 +322,7 @@
           return response.json();
         }),
         tasks.loadApps(),
-        calendar.loadNews()
+        newsDate < DagensSchedule.v3Start ? calendar.loadNews() : {}
       ]);
       acquire();
     } catch {

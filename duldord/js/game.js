@@ -20,8 +20,7 @@
     current: '',
     status: 'playing',
     busy: false,       // sann medan rutene snur
-    heroHidden: false,
-    yearOver: false    // årgangen er brukt opp; då finst det ingen «i dag»
+    heroHidden: false
   };
 
   let messageTimer = null;
@@ -56,7 +55,7 @@
   }
 
   function updateHeader() {
-    const isToday = !state.yearOver && state.dayIndex === state.todayIndex;
+    const isToday = state.dayIndex === state.todayIndex;
     const selectedDate = S.dateForIndex(state.dayIndex);
     el.gameTitle.textContent = isToday ? 'Gjett dagens ord' : 'Gjett ordet';
     el.dayNum.textContent = `Dag ${state.dayIndex + 1}`;
@@ -78,25 +77,16 @@
       el.yesterdayBtn.title = accessibleLabel;
     }
 
-    // Arkivet opnar seg fyrst når dagens ord er ferdigspelt. Er årgangen omme,
-    // finst det ikkje noko dagens ord å vente på, og arkivet er alltid ope.
-    if (state.yearOver) {
-      el.archiveBtn.hidden = false;
-    } else {
-      const todayDay = Store.getDay(state.todayIndex);
-      el.archiveBtn.hidden = state.todayIndex <= 0 || !todayDay || todayDay.status === 'playing';
-    }
-
-    el.backBtn.hidden = isToday || state.yearOver;
+    // Arkivet opnar seg fyrst når dagens ord er ferdigspelt.
+    const todayDay = Store.getDay(state.todayIndex);
+    el.archiveBtn.hidden = state.todayIndex <= 0 || !todayDay || todayDay.status === 'playing';
+    el.backBtn.hidden = isToday;
   }
 
   function updateFootnote() {
-    const total = S.wordCount();
-    if (!state.yearOver && state.dayIndex === state.todayIndex) {
-      el.footnote.textContent = `Dag ${state.dayIndex + 1} av ${total} i den fyrste årgangen.`;
-    } else {
-      el.footnote.textContent = 'Du speler ein tidlegare dag.';
-    }
+    el.footnote.textContent = state.dayIndex === state.todayIndex
+      ? `Duldord nr. ${state.dayIndex + 1}.`
+      : 'Du speler ein tidlegare dag.';
   }
 
   function repaint() {
@@ -158,11 +148,24 @@
     }
 
     state.busy = true;
-    Dict.isValid(guess).then(valid => {
+    const dayIndex = state.dayIndex;
+    Dict.isValid(guess, dayIndex === S.todayIndex()).then(valid => {
+      if (dayIndex !== state.dayIndex) { state.busy = false; return; }
+      if (valid === null) {
+        state.busy = false;
+        say('Ordlista er ikkje tilgjengeleg. Prøv att når ho er lasta.');
+        return;
+      }
       if (!valid) {
         state.busy = false;
         Board.shake(rowIndex);
         say('Det ordet står ikkje i ordlista.');
+        return;
+      }
+      const current = Store.getDay(dayIndex);
+      if (JSON.stringify(current?.guesses || []) !== JSON.stringify(state.guesses)) {
+        openDay(dayIndex);
+        say('Duldord er oppdatert frå ei anna fane.');
         return;
       }
       accept(guess, rowIndex);
@@ -177,6 +180,8 @@
     const done = won || state.guesses.length >= S.MAX_GUESSES;
     state.status = won ? 'won' : (done ? 'lost' : 'playing');
     Store.saveDay(state.dayIndex, state.guesses, state.status);
+    DagensSamling.store('duldord', S.dateKeyForIndex(state.dayIndex),
+      won ? 'solved' : done ? 'complete' : 'started', state.guesses.length);
 
     Board.reveal(rowIndex, guess, state.answer).then(() => {
       Keyboard.paint(S.letterStates(state.guesses, state.answer));
@@ -260,9 +265,13 @@
     cacheElements();
     hydrateIcons();
 
-    const now = new Date();
-    el.todayDate.textContent = S.formatLongDate(now);
-    el.todayDate.dateTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const launch = DagensSamling.route('duldord');
+    if (launch) {
+      DagensSamling.navigation(launch, document.querySelector('main'));
+      if (!launch.current) return;
+    }
+    el.todayDate.dateTime = DagensSamling.today();
+    el.todayDate.textContent = S.formatLongDate(S.dateForIndex(S.todayIndex()));
 
     // Ein «attende til i dag»-knapp blir laga her framfor i HTML-en, av di
     // han berre gjev meining når ein arkivdag er open.
@@ -273,7 +282,10 @@
     el.backBtn.setAttribute('aria-label', 'Attende til dagens ord');
     el.backBtn.title = 'Attende til dagens ord';
     el.backBtn.hidden = true;
-    el.backBtn.addEventListener('click', () => openDay(state.todayIndex));
+    el.backBtn.addEventListener('click', () => {
+      state.todayIndex = S.todayIndex();
+      openDay(state.todayIndex);
+    });
     el.archiveBtn.parentNode.insertBefore(el.backBtn, el.archiveBtn);
 
     [el.helpOverlay, el.statsOverlay, el.archiveOverlay].forEach(wireModal);
@@ -308,23 +320,27 @@
         .finally(() => setTimeout(() => { el.shareLabel.textContent = 'Kopier resultatet'; }, 2000));
     });
 
-    if (state.todayIndex >= S.wordCount()) {
-      // Årgangen er brukt opp. Det finst ikkje noko dagens ord, men brettet er
-      // bygd, så arkivet kan framleis opne kva som helst av dei gamle dagane.
-      state.yearOver = true;
-      state.todayIndex = S.wordCount();
-      state.dayIndex = state.todayIndex;
-      showNotice('Årgangen er ferdig',
-        `Alle ${S.wordCount()} orda i den fyrste årgangen er brukte. Ei ny liste kjem, ` +
-        'og i mellomtida ligg heile året i arkivet.');
-      el.archiveBtn.hidden = false;
-      return;
-    }
-
     openDay(state.todayIndex);
 
+    function refreshDay() {
+      if (document.hidden) return;
+      const today = S.todayIndex();
+      if (state.todayIndex === today) return;
+      const waiting = state.dayIndex === state.todayIndex && !state.current && !state.guesses.length && !state.busy;
+      state.todayIndex = today;
+      if (waiting && !launch) openDay(today);
+      else {
+        updateHeader();
+        updateFootnote();
+        say('Ein ny dag har byrja. Du kan framleis fullføre dette ordet.', true);
+      }
+    }
+    window.addEventListener('focus', refreshDay);
+    document.addEventListener('visibilitychange', refreshDay);
+    window.setInterval(refreshDay, 15000);
+
     // Fyrste gong: opne hjelpa av seg sjølv
-    if (!Object.keys(Store.allDays()).length) openModal(el.helpOverlay);
+    if (!launch && !Object.keys(Store.allDays()).length) openModal(el.helpOverlay);
   }
 
   if (document.readyState === 'loading') {
