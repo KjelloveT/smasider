@@ -32,6 +32,7 @@
     const list=box('lab-panel');
     if(title==='Utforsk'){
       list.className='catalog';
+      list.append(L.navButton('Forskarverkstad · lag eit eige forsøk','forskar','compass'));
       for(const [id,[name,question]] of Object.entries(names)){
         const b=button('',()=>open(id,defaults[id]));
         b.className='vp-panel vp-panel--plain sample';
