@@ -182,6 +182,7 @@ body[data-vp-app="ormritaren"] .vp-migrated-mascot { width: clamp(90px, 12vw, 15
 }
 .orm-leksjon-innhald {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 22px;
   min-width: 0;

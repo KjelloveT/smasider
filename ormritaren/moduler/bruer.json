@@ -1,0 +1,1445 @@
+{
+  "cards": {
+    "feil": [
+      "Finn lina med feilen",
+      "Python må kunne lese alle linjene før programmet startar. Tekst med fleire ord treng hermeteikn.",
+      "print(Hei på deg)",
+      "Set hermeteikn rundt helsinga. Køyr på nytt.",
+      "print(\"Hei på deg\")",
+      "Hei på deg",
+      "SyntaxError"
+    ],
+    "type": [
+      "Frå tekst til tal",
+      "input gjev ein str. int gjer om tekst med eit heiltal, float les desimaltal med punktum, og str gjer eit tal om til tekst. type(3) gjev sjølve typen int. Skriv type(3).__name__ for å få berre typenamnet \"int\". Punktum hentar namnet frå typen. Har teksten komma, kan du bruke tekst.replace(\",\", \".\") for å få ein ny tekst med punktum før float les talet.",
+      "tekst = \"3\"\nprint(type(tekst).__name__)\nprint(tekst + tekst)\ndesimaltekst = \"2,5\".replace(\",\", \".\")\nprint(float(desimaltekst))",
+      "Gjer om tekst med int før du doblar. Prøv deretter float(\"3.5\") og sjå kva type du får. Prøv òg å byte 2,5 med 0,75 i replace-dømet.",
+      "tekst = \"3\"\ntal = int(tekst)\nprint(tal + tal)\nprint(type(float(\"3.5\")).__name__)",
+      "6\nfloat"
+    ],
+    "funksjon": [
+      "Frå argument til retur",
+      "def definerer funksjonen. I dobbelt(3) er 3 argumentet som får namnet tal i funksjonen. return sender resultatet tilbake til kallet.",
+      "def dobbelt(tal):\n    return tal * 2\n\nsvar = dobbelt(3)\nprint(svar)",
+      "Byt argumentet frå 3 til 8. Køyr. Prøv så å byte return med print og sjå kvar None dukkar opp.",
+      "def dobbelt(tal):\n    return tal * 2\n\nsvar = dobbelt(8)\nprint(svar)",
+      "16"
+    ],
+    "vilkaar": [
+      "To vilkår og tre moglege utfall",
+      "and krev at begge delane stemmer. or krev minst éin. not snur True og False. Når venstre del av and er False, hoppar Python over høgre del.",
+      "tal = 4\nif tal < 0:\n    print(\"negativt\")\nelif tal >= 2 and tal <= 4:\n    print(\"innanfor\")\nelse:\n    print(\"utanfor\")",
+      "Set tal til 5. Køyr. Endre så øvre grense til 5 og sjå kva grein som blir vald.",
+      "tal = 5\nif tal < 0:\n    print(\"negativt\")\nelif tal >= 2 and tal <= 5:\n    print(\"innanfor\")\nelse:\n    print(\"utanfor\")",
+      "innanfor"
+    ],
+    "liste": [
+      "Tal, plass og lengd",
+      "Ei liste har nummererte plassar. Fyrste plass er 0. Indeks −1 viser siste element, også når lista er blitt lengre.",
+      "tal = [6, 9, 4]\nprint(tal[1], len(tal))",
+      "Hent siste tal med indeks −1. Prøv så plass 3 og finn ut kvifor den plassen manglar.",
+      "tal = [6, 9, 4]\nprint(tal[-1], len(tal))",
+      "4 3"
+    ],
+    "append": [
+      "Bygg opp ei liste",
+      "append legg til eitt element sist. Eit utsnitt [1:] tek med lista frå plass 1 og ut. sorted lagar ei ny sortert liste.",
+      "tal = [7, 2]\ntal.append(5)\nprint(tal[1:])",
+      "Legg til 4 og skriv ut ei sortert liste. Sjå om originalen vart endra.",
+      "tal = [7, 2]\ntal.append(5)\ntal.append(4)\nprint(sorted(tal))",
+      "[2, 4, 5, 7]"
+    ],
+    "ordbok": [
+      "Nøkkel i staden for plass",
+      "Ei ordbok knyter verdiar til nøklar. I tilbod[0]['pris'] finn [0] fyrste kortet, og ['pris'] finn feltet på kortet.",
+      "tilbod = [{\"namn\": \"A\", \"pris\": 60}, {\"namn\": \"B\", \"pris\": 45}]\nprint(tilbod[0][\"pris\"])",
+      "Hent prisen på det andre tilbodet. Prøv så .get(\"frakt\", 0) for eit felt du manglar.",
+      "tilbod = [{\"namn\": \"A\", \"pris\": 60}, {\"namn\": \"B\", \"pris\": 45}]\nprint(tilbod[1][\"pris\"], tilbod[1].get(\"frakt\", 0))",
+      "45 0"
+    ],
+    "valuta": [
+      "Frå prosent til faktor",
+      "10 prosent opp tyder at 110 prosent av grunnlaget blir ståande. I Python skriv vi det som faktoren 1.10.",
+      "pris = 200\npris = pris * 1.10\nprint(round(pris, 2))",
+      "Bruk deretter faktor 0.90 på den nye prisen. Kva pris er no grunnlaget?",
+      "pris = 200\npris = pris * 1.10\npris = pris * 0.90\nprint(round(pris, 2))",
+      "198.0"
+    ],
+    "import": [
+      "Bibliotek og alias",
+      "import hentar eit bibliotek. as gjev det eit kort namn. Eit punktum vel ein eigenskap eller funksjon frå biblioteket.",
+      "import math as m\nprint(m.sqrt(16))",
+      "Byt alias til rekning på begge linjene. Prøv med talet 25.",
+      "import math as rekning\nprint(rekning.sqrt(25))",
+      "5.0"
+    ],
+    "tilfeldig": [
+      "Kva verdiar kan eit kast gje?",
+      "randint tek med begge endane. randrange tek med start, og stoppar før det siste talet.",
+      "import random\nrandom.seed(12)\nprint(random.randint(1, 6) in range(1, 7))",
+      "Byt randint til randrange. Vel ei øvre grense som framleis lèt 6 kome med.",
+      "import random\nrandom.seed(12)\nprint(random.randrange(1, 7) in range(1, 7))",
+      "True"
+    ],
+    "utval": [
+      "To plassar med same farge",
+      "choice trekkjer éin plass. sample trekkjer ulike plassar utan å endre den opphavlege lista. To ulike plassar kan ha same farge.",
+      "from random import sample\neske = [\"raud\", \"raud\"]\ntrekk = sample(eske, 2)\nprint(trekk, len(eske))",
+      "Legg til ei blå kule. Trekk deretter tre kuler og samanlikn talet på blå i lista og i trekket.",
+      "from random import sample\neske = [\"raud\", \"raud\", \"blaa\"]\ntrekk = sample(eske, 3)\nprint(trekk.count(\"blaa\"), len(eske))",
+      "1 3"
+    ],
+    "format": [
+      "Frå verdi til tabelltekst",
+      "Ei f-streng set inn verdien frå klammene. :>6 gjev minst seks plassar og stiller teksten til høgre. print med komma kan òg vise fleire felt.",
+      "x = 2\ny = 3 * x\nprint(f\"{x:>6} | {y}\")",
+      "Skriv same verdiar med print og komma. Kva skjer med lufta framfor x?",
+      "x = 2\ny = 3 * x\nprint(x, \"|\", y)",
+      "2 | 6"
+    ],
+    "tuppel": [
+      "To verdiar frå eit kall",
+      "return med komma sender tilbake ein tuppel. To namn på venstresida kan ta imot kvar sin verdi.",
+      "def del_opp(egg):\n    return egg // 6, egg % 6\n\nesker, rest = del_opp(14)\nprint(esker, rest)",
+      "Prøv med 18 egg og sjå kva nullen fortel.",
+      "def del_opp(egg):\n    return egg // 6, egg % 6\n\nesker, rest = del_opp(18)\nprint(esker, rest)",
+      "3 0"
+    ],
+    "uttrykk": [
+      "Frå lykkje til listeuttrykk",
+      "Ei liste med x-verdiar kan bli til ei ny liste. Prøv med for og append. [x * 2 for x in tala] lagar den same lista i eitt uttrykk.",
+      "tala = [1, 2, 3]\ndobla = []\nfor x in tala:\n    dobla.append(x * 2)\nprint(dobla)",
+      "Byt til listeuttrykket og set inn 4 sist i tala.",
+      "tala = [1, 2, 3, 4]\nprint([x * 2 for x in tala])",
+      "[2, 4, 6, 8]"
+    ],
+    "deling": [
+      "Deling, rest og type",
+      "// rundar kvotienten ned. int kuttar desimaldelen mot null. % gjev resten som høyrer til heiltalsdelinga.",
+      "print(7 // 2, 7 % 2, 7 / 2)",
+      "Byt 7 med −7. Samanlikn // og int.",
+      "print(-7 // 2, int(-7 / 2))",
+      "-4 -3"
+    ],
+    "stopp": [
+      "Frå vilkår til stopp",
+      "Ei while-lykkje treng ei endring som til slutt gjer vilkåret usant. break avsluttar den inste lykkja med det same.",
+      "tal = 3\nwhile tal > 0:\n    print(tal)\n    tal -= 1",
+      "Set tal til 0 og køyr. Skriv ut «ferdig» etter lykkja for å sjå kvar programmet held fram.",
+      "tal = 0\nwhile tal > 0:\n    print(tal)\n    tal -= 1\nprint(\"ferdig\")",
+      "ferdig"
+    ],
+    "turtle": [
+      "Flytt med pennen oppe",
+      "turtle.Turtle() lagar ei skilpadde. t.goto flyttar akkurat denne skilpadda. Ei flytting med pennen nede lagar ein strek.",
+      "import turtle\nt = turtle.Turtle()\nt.penup()\nt.goto(-40, 0)\nt.pendown()\nt.goto(40, 0)",
+      "Flytt sluttpunktet til (40, 20). Kva skjer med retninga på streken?",
+      "import turtle\nt = turtle.Turtle()\nt.penup()\nt.goto(-40, 0)\nt.pendown()\nt.goto(40, 20)",
+      ""
+    ],
+    "graf": [
+      "Punktpar på to aksar",
+      "Eit punkt får x og y frå same plass i dei to listene. plt.plot legg til ei linje. plt.show viser figuren. label= gjev linja eit namn.",
+      "import matplotlib.pyplot as plt\nx = [0, 1, 2]\ny = [1, 3, 5]\nplt.plot(x, y, label=\"2x + 1\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()",
+      "Set den andre y-verdien til 4. Finn det flytta punktet i figuren.",
+      "import matplotlib.pyplot as plt\nx = [0, 1, 2]\ny = [1, 4, 5]\nplt.plot(x, y, label=\"Endra punkt\")\nplt.show()",
+      ""
+    ],
+    "diagram": [
+      "Frå tabell til søyler",
+      "bar får ei liste med kategoriar og ei liste med tilhøyrande høgder. ylim set y-grensene. hist grupperer målingar i intervall.",
+      "import matplotlib.pyplot as plt\nplt.bar([\"A\", \"B\"], [4, 7])\nplt.ylim(0, 10)\nplt.show()",
+      "Endre B til 9. Kva akse må du lese for å finne den nye høgda?",
+      "import matplotlib.pyplot as plt\nplt.bar([\"A\", \"B\"], [4, 9])\nplt.ylim(0, 10)\nplt.show()",
+      ""
+    ],
+    "breidd": [
+      "Same pris i to punkt",
+      "Stigningstalet er endring i y delt på endring i x. Det føreset to ulike x-verdiar.",
+      "x1, y1 = 0, 20\nx2, y2 = 2, 26\nprint((y2 - y1) / (x2 - x1))",
+      "Byt y2 til 30 og rekn ut endringa per eining før du køyrer.",
+      "x1, y1 = 0, 20\nx2, y2 = 2, 30\nprint((y2 - y1) / (x2 - x1))",
+      "5.0"
+    ],
+    "oppdatering": [
+      "Legg til eller trekk frå på same plass",
+      "total += 2 tyder total = total + 2. tal -= 1 tyder tal = tal - 1. Python les den gamle verdien før han lagrar den nye.",
+      "total = 4\ntotal += 2\nprint(total)\ntotal -= 1\nprint(total)",
+      "Endre den fyrste oppdateringa til å leggje til 3. Føresjå båe utskriftene.",
+      "total = 4\ntotal += 3\nprint(total)\ntotal -= 1\nprint(total)",
+      "7\n6"
+    ],
+    "kortvilkaar": [
+      "Vel ein verdi med if og else",
+      "Fyrst den vanlege if-setninga. Den kompakte forma stor_verdi if vilkaar else liten_verdi vel éin verdi. Berre den valde sida blir rekna ut.",
+      "tal = 3\nif tal > 4:\n    merke = \"stor\"\nelse:\n    merke = \"liten\"\nprint(merke)\nprint(\"stor\" if tal > 4 else \"liten\")",
+      "Set tal til 5. Kontroller om dei to måtane å velje på gjev same verdi.",
+      "tal = 5\nif tal > 4:\n    merke = \"stor\"\nelse:\n    merke = \"liten\"\nprint(merke)\nprint(\"stor\" if tal > 4 else \"liten\")",
+      "stor\nstor"
+    ]
+  },
+  "routes": {
+    "grunnkurs": {
+      "print": [
+        "feil"
+      ],
+      "variablar": [
+        "feil"
+      ],
+      "input": [
+        "type",
+        "funksjon"
+      ],
+      "loekker": [
+        "funksjon",
+        "liste",
+        "oppdatering",
+        "append"
+      ],
+      "val": [
+        "vilkaar",
+        "funksjon"
+      ],
+      "while": [
+        "stopp",
+        "oppdatering"
+      ],
+      "funksjonar": [
+        "funksjon",
+        "tuppel"
+      ],
+      "matematikk": [
+        "deling",
+        "import"
+      ],
+      "feilmeldingar": [
+        "feil",
+        "type",
+        "vilkaar",
+        "funksjon"
+      ]
+    },
+    "algebra": {
+      "uttrykk": [
+        "format",
+        "kortvilkaar"
+      ],
+      "like": [
+        "vilkaar"
+      ],
+      "reknereglar": [
+        "valuta",
+        "liste",
+        "tilfeldig"
+      ],
+      "kvadrat-geometrisk": [
+        "turtle"
+      ],
+      "kvadrat-strategi": [
+        "deling"
+      ],
+      "likningar": [
+        "funksjon",
+        "stopp"
+      ],
+      "likningssett": [
+        "tuppel",
+        "kortvilkaar"
+      ],
+      "modellar": [
+        "stopp",
+        "vilkaar",
+        "format"
+      ]
+    },
+    "sannsyn": {
+      "tilfeldig": [
+        "import",
+        "tilfeldig",
+        "vilkaar"
+      ],
+      "hundre-kast": [
+        "liste",
+        "tilfeldig"
+      ],
+      "store-tal": [
+        "liste"
+      ],
+      "to-terningar": [
+        "liste",
+        "append",
+        "diagram",
+        "oppdatering"
+      ],
+      "med-tilbakelegging": [
+        "utval",
+        "append"
+      ],
+      "utan-tilbakelegging": [
+        "utval",
+        "vilkaar"
+      ],
+      "monty-hall": [
+        "tilfeldig"
+      ],
+      "teoretisk-mot-simulert": [
+        "vilkaar",
+        "tilfeldig"
+      ]
+    },
+    "statistikk": {
+      "datasett": [
+        "liste",
+        "append"
+      ],
+      "gjennomsnitt": [
+        "liste",
+        "import"
+      ],
+      "typetal": [
+        "ordbok",
+        "import"
+      ],
+      "eige-datasett": [
+        "append",
+        "ordbok"
+      ],
+      "diagram": [
+        "diagram",
+        "tilfeldig"
+      ],
+      "same-tal-to-bilete": [
+        "diagram"
+      ],
+      "les-eit-diagram": [
+        "liste"
+      ]
+    },
+    "okonomi": {
+      "prosent": [
+        "valuta",
+        "type"
+      ],
+      "renters-rente": [
+        "valuta"
+      ],
+      "sparing-kvar-maanad": [
+        "valuta",
+        "stopp"
+      ],
+      "laan": [
+        "valuta",
+        "stopp",
+        "vilkaar",
+        "oppdatering",
+        "kortvilkaar"
+      ],
+      "kredittkjoep": [
+        "valuta"
+      ],
+      "samanlikne": [
+        "liste",
+        "ordbok",
+        "vilkaar"
+      ],
+      "eige-budsjett": [
+        "ordbok",
+        "stopp"
+      ]
+    },
+    "funksjonar": {
+      "koordinatsystem": [
+        "turtle"
+      ],
+      "tabell": [
+        "format",
+        "valuta",
+        "kortvilkaar"
+      ],
+      "teikn-graf": [
+        "append",
+        "graf"
+      ],
+      "stigningstal": [
+        "breidd",
+        "stopp",
+        "graf"
+      ],
+      "andregrad": [
+        "graf"
+      ],
+      "eksponential": [
+        "valuta",
+        "uttrykk",
+        "graf"
+      ],
+      "samanlikne-funksjonar": [
+        "uttrykk",
+        "graf"
+      ],
+      "eige-problem": [
+        "stopp",
+        "graf"
+      ]
+    }
+  },
+  "explore": {
+    "print": "Skriv to ulike meldingar med eitt print-kall. Prøv både komma og linjeskift. Kva må ei melding innehalde for å sjå ut akkurat som to print-kall?",
+    "variablar": "Lag ei handleliste med to prisar og to mengder. Endre berre éin pris og føresjå endringa i totalsummen før du køyrer.",
+    "input": "Lag ei kasselinje som kan lese 3.50 kroner og skrive det dobbelte. Kva skjer med inndata 3,50? Forklar når du ville godteke begge skrivemåtane.",
+    "loekker": "Lag ei talrekkje der siste verdi er 10 og avstanden er 3. Finn to range-kall med ulike stopptal som lagar akkurat same rekkje.",
+    "val": "Skriv tre prisnivå for billettar. Prøv éin verdi rett under, på og rett over kvar grense. Korleis røper eitt tal at rekkjefølgja på greinene er feil?",
+    "while": "Prøv å telje ned frå 7 med steg 2. Korleis kan du stoppe om talet hoppar forbi null?",
+    "funksjonar": "Lag ein funksjon som svarar både kor mange fulle esker du får og kor mange egg som blir att. Prøv to ulike eskestorleikar. Kvar vil du plassere utskrifta?",
+    "matematikk": "Skriv ut kvotient, rest og kontrollsummen når du deler eit negativt tal på 3. Kva endrar seg om du kuttar desimalane med int?",
+    "feilmeldingar": "Lag to program med same mål. Det eine skal stoppe med feil, det andre skal køyre og gje feil svar. Forklar korleis du kan oppdage den andre feilen.",
+    "uttrykk": "Finn to ulike uttrykk som gjev same verdi ved x = 2 og ulike verdiar ved x = 0. Lag ei tabell som viser båe delane.",
+    "like": "Vel to uttrykk som er like for to x-verdiar. Prøv å finne eit motdøme med eit negativt x. Kva kan du konkludere?",
+    "reknereglar": "Vel eit tal like over 100 og eit like under. Bruk same formel med talet 100 som utgangspunkt og samanlikn med vanleg gonging.",
+    "kvadrat-geometrisk": "Vel sider på 3 og 5 ruter. Merk dei fire delane med areal og forklar kva som skjer i teikninga om du byter om sidene.",
+    "kvadrat-strategi": "Finn to tal som har same avstand frå 100. Rekn ut produktet deira ved hjelp av éi kvadratsetning og forklar kvifor eit ledd forsvinn.",
+    "likningar": "Lag eit mål der likninga har ei heiltalsløysing akkurat utanfor søkjeintervallet. Endre intervallet og forklar kvifor konklusjonen endrar seg.",
+    "likningssett": "Endre hovud- og beintalet slik at problemet får berre éin dyreart. Finn så eit tilfelle med same tal på hovud som ikkje kan løysast.",
+    "modellar": "Finn ein damstorleik der modellen når kapasiteten nøyaktig. Samanlikn fyrste dag ved >= og > og vel kva som svarar til ordet full.",
+    "tilfeldig": "Lag ein firesida og ein åttesida terning. Samanlikn sjansen for minst fire auge i dei to modellane med same tal kast.",
+    "hundre-kast": "Bruk ei lita liste med faste kast før du brukar random. Flytt nullstillinga og forklar kva opplysningar som då forsvinn.",
+    "store-tal": "Del 1000 kast i ti blokker. Samanlikn delen seksarar i kvar blokk med den samla delen. Kan ei lita blokk treffe nærare teorien?",
+    "to-terningar": "Tel alle ordna par som gjev 6 og 8. Kvifor får dei like mange par? Prøv å lage det same spegelmønsteret for to firesida terningar.",
+    "med-tilbakelegging": "Gje kvar kule eige nummer. Kan den same blå kula trekkjast to gonger? Finn både sjansen for det og sjansen for to blå.",
+    "utan-tilbakelegging": "Legg til ei blå kule. Teikn greina etter ein raud og etter ein blå start. Kva gjer at sjansen for blå i neste trekk blir ulik?",
+    "monty-hall": "Lag ein tabell der fyrstevalet alltid er dør 1 og bilen flyttar seg gjennom dørene. Forklar kva rad som vinn ved å halde.",
+    "teoretisk-mot-simulert": "Gjer om vilkåret frå minst éin seksar til akkurat éin. Tel dei ordna para for hand og samanlikn med ei styrt prøverekkje.",
+    "datasett": "Flytt ein verdi frå midten til slutten av lista. Kva kan endre seg når du spør etter ein indeks? Kva endrar seg ved min, max og len?",
+    "gjennomsnitt": "Lag to lister med same median og ulikt gjennomsnitt. Endre berre eitt tal og forklar kvifor medianen blir ståande.",
+    "typetal": "Finn ei liste med to typetal, og prøv kva statistics.mode returnerer om du snur lista. Kva bør ei forklaring om datasettet seie?",
+    "eige-datasett": "Lag to fiktive klassar der gjennomsnittet er det same. Finn eit anna nøkkeltal som skil klassane, og legg det til i oppsummeringa.",
+    "diagram": "Teikn dei same fiktive målingane med fire og åtte intervall i histogrammet. Kva kan du sjå i det eine diagrammet som er vanskelegare i det andre?",
+    "same-tal-to-bilete": "Vis 40, 41 og 42 med både søyler og punkt. Samanlikn kva nedre aksegrense gjer med søylelengda og med avstanden mellom punkta.",
+    "les-eit-diagram": "Vel åtte fiktive elevar og lag ei overskrift som stemmer i ei lita undergruppe, men ikkje i heile utvalet. Vis nemnaren for båe.",
+    "prosent": "Finn kva nedgang som nøyaktig opphevar ein auke på 25 %. Test på to ulike startprisar og forklar kva for beløp prosentane gjeld.",
+    "renters-rente": "Samanlikn to modellar, éin med ein fast sum i rente og éin med same prosent kvart år. Start likt og finn når skilnaden blir synleg.",
+    "sparing-kvar-maanad": "Prøv den same renta med innskot før og etter renta kvar månad. Kva skjer den fyrste månaden viss startbeløpet er null?",
+    "laan": "Samanlikn ei betaling under, lik og over den fyrste renta. Bruk ei tabellrad til å grunngje kva som skjer ved kvart val.",
+    "kredittkjoep": "Lag eit tilbod der termingebyra til saman er større enn eingongsgebyret. Endre talet på terminar og finn når rangeringa snur.",
+    "samanlikne": "Konstruer to ulike tilbod med identisk totalkostnad. Byt rekkjefølgja og forklar kva programmet treng for å føretrekkje det eine.",
+    "eige-budsjett": "Lag eit fiktivt budsjett med ei uventa utgift. Samanlikn sparinga om utgifta kjem éin gong eller kvar månad.",
+    "koordinatsystem": "Teikn ei strek frå (−20, −10) til (20, 10). Spegl henne i y-aksen og forklar kva koordinat som endrar seg.",
+    "tabell": "Lag to tabellar for ulike startprisar og same pris per minutt. Samanlikn skilnaden mellom radene når minutta aukar.",
+    "teikn-graf": "Teikn x² fyrst med tre punkt og så med ni. Finn ein x-verdi der den rette streken mellom to punkt ligg over den eksakte verdien.",
+    "stigningstal": "Vel to punkt med same x. Forklar korleis ein kan teikne den loddrette streken, sjølv om uttrykket for stigningstalet ikkje kan evaluerast.",
+    "andregrad": "Flytt den eksakte botnen til x = 2,25. Kor mykje bommar eit søk som berre prøver heiltal? Samanlikn med eit søk i mindre steg.",
+    "eksponential": "Vel eit stigningstal som gjer at eksponentialfunksjonen kjem fyrst over utanfor x-området i figuren. Vis korleis du kan finne det utan å gjette frå grafen.",
+    "samanlikne-funksjonar": "Samanlikn 10/x og 10/(x + 1). Hopp over kvart udefinert punkt utan å teikne ein samanhengande strek tvers over brotet.",
+    "eige-problem": "Byt tanken med ei oppgåve om kapasiteten til ein buss. Forklar kva for parameterar som framleis passar, og kvar tankmodellen sluttar å gje meining."
+  },
+  "first": {
+    "grunnkurs": {
+      "input": [
+        "funksjon",
+        "type"
+      ],
+      "loekker": [
+        "funksjon",
+        "oppdatering",
+        "append"
+      ],
+      "while": [
+        "oppdatering"
+      ]
+    },
+    "algebra": {
+      "uttrykk": [
+        "kortvilkaar"
+      ],
+      "likningssett": [
+        "kortvilkaar"
+      ]
+    },
+    "sannsyn": {
+      "to-terningar": [
+        "oppdatering",
+        "append"
+      ]
+    },
+    "funksjonar": {
+      "tabell": [
+        "kortvilkaar"
+      ]
+    },
+    "okonomi": {
+      "laan": [
+        "oppdatering",
+        "kortvilkaar"
+      ]
+    }
+  },
+  "apply": {
+    "input": {
+      "title": "Valider to skrivemåtar",
+      "tekst": "Skriv pris_i_oere(tekst). Gjer om norsk desimalkomma til punktum og returner heile øre. Kan du godta både 3,50 og 3.50 med same kode?",
+      "startkode": "def pris_i_oere(tekst):\n    pass",
+      "loeysing": "def pris_i_oere(tekst):\n    kroner = float(tekst.replace(',', '.'))\n    return round(100 * kroner)",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "pris_i_oere",
+          "args": [
+            "3,50"
+          ],
+          "vent": 350
+        },
+        {
+          "type": "kall",
+          "fn": "pris_i_oere",
+          "args": [
+            "0.05"
+          ],
+          "vent": 5
+        },
+        {
+          "type": "kall",
+          "fn": "pris_i_oere",
+          "args": [
+            "12"
+          ],
+          "vent": 1200
+        }
+      ],
+      "hint": [
+        "Sjå etter kva skil dei to skrivemåtane.",
+        "Byt komma med punktum i teksten før du gjer han om til tal.",
+        "\"2,75\".replace(\",\", \".\") gjev \"2.75\", og float kan lese den nye teksten.",
+        "Gjer om den nye teksten, gong med 100 og rund til næraste heile øre."
+      ]
+    },
+    "loekker": {
+      "title": "Bygg ein kalkulasjonstabell",
+      "tekst": "Returner lista over rullande summar av tala til og med n. For n = 3 skal lista innehalde summen etter kvar av dei tre rundane.",
+      "startkode": "def summane(n):\n    pass",
+      "loeysing": "def summane(n):\n    total = 0\n    svar = []\n    for tal in range(1, n + 1):\n        total += tal\n        svar.append(total)\n    return svar",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "summane",
+          "args": [
+            3
+          ],
+          "vent": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "summane",
+          "args": [
+            0
+          ],
+          "vent": []
+        },
+        {
+          "type": "kall",
+          "fn": "summane",
+          "args": [
+            5
+          ],
+          "vent": [
+            1,
+            3,
+            6,
+            10,
+            15
+          ]
+        }
+      ],
+      "hint": [
+        "Vi vil ha summen etter kvar runde, ikkje berre til slutt.",
+        "Hald ein teljar for summen og ei liste for dei førre summane.",
+        "Etter tala 1 og 2 skal lista vere [1, 3].",
+        "I lykkja oppdaterer du summen og bruker append på lista. Returner lista etter lykkja."
+      ]
+    },
+    "val": {
+      "title": "Lag tre fraktreglar",
+      "tekst": "Skriv frakt(kr). Returner 0 frå 500 kr, 49 frå 250 kr og 79 elles. Skriv ut dei to grenseverdiane for å forklare kvifor kvar grein er vald.",
+      "startkode": "def frakt(kr):\n    pass",
+      "loeysing": "def frakt(kr):\n    if kr >= 500:\n        return 0\n    if kr >= 250:\n        return 49\n    return 79",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "frakt",
+          "args": [
+            249
+          ],
+          "vent": 79
+        },
+        {
+          "type": "kall",
+          "fn": "frakt",
+          "args": [
+            250
+          ],
+          "vent": 49
+        },
+        {
+          "type": "kall",
+          "fn": "frakt",
+          "args": [
+            499
+          ],
+          "vent": 49
+        },
+        {
+          "type": "kall",
+          "fn": "frakt",
+          "args": [
+            500
+          ],
+          "vent": 0
+        }
+      ],
+      "hint": [
+        "Merk dei to stadene der prisen skiftar.",
+        "Prøv nøyaktig 250 og 500 før du skriv vilkåra.",
+        "Ei grense på 500 som skal vere med, bruker >=.",
+        "Sjekk høgaste grensa fyrst, og returner éin pris i kvar grein."
+      ]
+    },
+    "like": {
+      "title": "Finn fyrste motdøme",
+      "tekst": "Skriv motdoeme(start, stopp). Leit etter fyrste heiltal i det lukka intervallet der x² og x er ulike. Returner None dersom intervallet ikkje inneheld eit motdøme.",
+      "startkode": "def motdoeme(start, stopp):\n    pass",
+      "loeysing": "def motdoeme(start, stopp):\n    for x in range(start, stopp + 1):\n        if x*x != x:\n            return x\n    return None",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "motdoeme",
+          "args": [
+            0,
+            1
+          ],
+          "vent": null
+        },
+        {
+          "type": "kall",
+          "fn": "motdoeme",
+          "args": [
+            0,
+            2
+          ],
+          "vent": 2
+        },
+        {
+          "type": "kall",
+          "fn": "motdoeme",
+          "args": [
+            -2,
+            2
+          ],
+          "vent": -2
+        }
+      ],
+      "hint": [
+        "Kva tyder det at uttrykka er ulike?",
+        "Følg intervallet frå venstre til høgre, med endepunkta med.",
+        "Med x = 0 og 1 er x*x lik x. Prøv x = 2.",
+        "Returner fyrste x som gjev ulike verdiar. Vent med None til etter heile lykkja."
+      ]
+    },
+    "likningssett": {
+      "title": "Finn alle kjøpa som passar",
+      "tekst": "Lag ei liste over kor mange femkroningar du kan bruke når resten av myntane er tikroningar. Funksjonen får talet på myntar og beløpet. Bruk stigande rekkjefølgje.",
+      "startkode": "def myntar(tal, kroner):\n    pass",
+      "loeysing": "def myntar(tal, kroner):\n    treff = []\n    for fem in range(tal + 1):\n        if 5*fem + 10*(tal-fem) == kroner:\n            treff.append(fem)\n    return treff",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "myntar",
+          "args": [
+            4,
+            25
+          ],
+          "vent": [
+            3
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "myntar",
+          "args": [
+            3,
+            15
+          ],
+          "vent": [
+            3
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "myntar",
+          "args": [
+            3,
+            17
+          ],
+          "vent": []
+        }
+      ],
+      "hint": [
+        "Kva blir att til tikroningar når du vel kor mange femkroningar du bruker?",
+        "Prøv frå null femkroningar til alle myntane.",
+        "Med fire myntar og to femkroningar er totalsummen 5*2 + 10*2.",
+        "Legg talet på femkroningar i resultatlista berre når summen stemmer."
+      ]
+    },
+    "modellar": {
+      "title": "Skil to vekstmodellar",
+      "tekst": "Returner differansen mellom dobling frå 1 og fast auke med 2 frå 1, etter n steg. Sjekk om forteiknet endrar seg undervegs.",
+      "startkode": "def skilnad(n):\n    pass",
+      "loeysing": "def skilnad(n):\n    eks = 2**n\n    line = 1 + 2*n\n    return eks - line",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "skilnad",
+          "args": [
+            1
+          ],
+          "vent": -1
+        },
+        {
+          "type": "kall",
+          "fn": "skilnad",
+          "args": [
+            3
+          ],
+          "vent": 1
+        },
+        {
+          "type": "kall",
+          "fn": "skilnad",
+          "args": [
+            0
+          ],
+          "vent": 0
+        }
+      ],
+      "hint": [
+        "Båe modellane startar på 1.",
+        "Tenk på dobling og fast auke kvar for seg.",
+        "Etter to steg er dobling 4, medan 1 + 2 + 2 er 5.",
+        "Rekn ut potensen og den lineære modellen kvar for seg. Trekk den lineære frå den eksponentielle."
+      ]
+    },
+    "hundre-kast": {
+      "title": "Grupper ei prøverekkje",
+      "tekst": "Få ein ferdig serie med gyldige terningkast. Returner ei liste med tre teljarar for 1–2, 3–4 og 5–6. Sjekk at summen av teljarane alltid er lengda på serien.",
+      "startkode": "def grupper(kast):\n    pass",
+      "loeysing": "def grupper(kast):\n    svar = [0,0,0]\n    for auge in kast:\n        svar[(auge-1)//2] += 1\n    return svar",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "grupper",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "vent": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "grupper",
+          "args": [
+            [
+              2,
+              2,
+              6
+            ]
+          ],
+          "vent": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "grupper",
+          "args": [
+            []
+          ],
+          "vent": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "hint": [
+        "Lag tre boksar og merk kva kast som høyrer til kvar.",
+        "Start med tre nullar, og vel éi boks per kast.",
+        "1 og 2 gjev boks 0, 3 og 4 gjev boks 1. Prøv (auge - 1) // 2.",
+        "Oppdater berre den valde boksen i kvar runde. Returner dei tre teljarane."
+      ]
+    },
+    "to-terningar": {
+      "title": "Bygg den teoretiske modellen",
+      "tekst": "Tel alle ordna par frå to terningar med s sider. Returner lista over talet på par som gjev kvar sum. Bruk summen som indeks.",
+      "startkode": "def talpar(s):\n    pass",
+      "loeysing": "def talpar(s):\n    frekvens = [0]*(2*s+1)\n    for fyrste in range(1,s+1):\n        for andre in range(1,s+1):\n            frekvens[fyrste+andre] += 1\n    return frekvens",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "talpar",
+          "args": [
+            2
+          ],
+          "vent": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "talpar",
+          "args": [
+            3
+          ],
+          "vent": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "talpar",
+          "args": [
+            1
+          ],
+          "vent": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "hint": [
+        "Finn største moglege sum før du lagar teljarane.",
+        "Lag plass både til indeks 0 og til største sum.",
+        "Med to sider er største sum 4, så lista treng fem plassar.",
+        "La kvar verdi frå den fyrste terningen møte alle verdiar frå den andre. Tel ved indeks a + b."
+      ]
+    },
+    "teoretisk-mot-simulert": {
+      "title": "Lag ein annan treffregel",
+      "tekst": "Returner kor mange av dei førehandsvalde terningpara som har akkurat éin seksar. Sjekk særleg (6, 6) og para som inneheld ein femmar.",
+      "startkode": "def akkurat_ein(par):\n    pass",
+      "loeysing": "def akkurat_ein(par):\n    treff = 0\n    for a,b in par:\n        if (a == 6) != (b == 6):\n            treff += 1\n    return treff",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "akkurat_ein",
+          "args": [
+            [
+              [
+                6,
+                6
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ]
+          ],
+          "vent": 2
+        },
+        {
+          "type": "kall",
+          "fn": "akkurat_ein",
+          "args": [
+            [
+              [
+                6,
+                6
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          "vent": 0
+        },
+        {
+          "type": "kall",
+          "fn": "akkurat_ein",
+          "args": [
+            [
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                1,
+                6
+              ]
+            ]
+          ],
+          "vent": 3
+        }
+      ],
+      "hint": [
+        "Sjekk (6, 6) og (5, 6) kvar for seg.",
+        "Skriv ned to ja/nei-svar, eitt for kvar terning.",
+        "Ved (6, 6) er båe svara sanne. Ved (5, 6) er dei ulike.",
+        "Tel eit treff når (a == 6) og (b == 6) har ulike verdiar."
+      ]
+    },
+    "datasett": {
+      "title": "Filtrer fiktive målingar",
+      "tekst": "Returner ei ny liste med målingane over grensa i opphavleg rekkjefølgje. Behald tal som kjem att. Prøv med ein verdi lik grensa.",
+      "startkode": "def over(tal, grense):\n    pass",
+      "loeysing": "def over(tal, grense):\n    svar = []\n    for verdi in tal:\n        if verdi > grense:\n            svar.append(verdi)\n    return svar",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "over",
+          "args": [
+            [
+              3,
+              7,
+              5,
+              7
+            ],
+            5
+          ],
+          "vent": [
+            7,
+            7
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "over",
+          "args": [
+            [],
+            5
+          ],
+          "vent": []
+        },
+        {
+          "type": "kall",
+          "fn": "over",
+          "args": [
+            [
+              5,
+              8,
+              2,
+              6
+            ],
+            5
+          ],
+          "vent": [
+            8,
+            6
+          ]
+        }
+      ],
+      "hint": [
+        "Kva skal skje med ein verdi som er lik grensa?",
+        "Gå gjennom originalen utan å sortere.",
+        "Med grense 5 skal 7 og 7 frå [7, 5, 7] båe vere med.",
+        "Bruk append for kvar verdi som er strengt større enn grensa."
+      ]
+    },
+    "gjennomsnitt": {
+      "title": "Samanlikn før og etter",
+      "tekst": "Bygg ein funksjon som reknar skilnaden mellom gjennomsnittet før og etter at éi måling blir lagd til. Returner endringa i taleiningar.",
+      "startkode": "def endring(tal, ny):\n    pass",
+      "loeysing": "def endring(tal, ny):\n    return (sum(tal)+ny)/(len(tal)+1) - sum(tal)/len(tal)",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "endring",
+          "args": [
+            [
+              2,
+              4
+            ],
+            9
+          ],
+          "vent": 2
+        },
+        {
+          "type": "kall",
+          "fn": "endring",
+          "args": [
+            [
+              4
+            ],
+            0
+          ],
+          "vent": -2
+        },
+        {
+          "type": "kall",
+          "fn": "endring",
+          "args": [
+            [
+              2,
+              6
+            ],
+            4
+          ],
+          "vent": 0
+        }
+      ],
+      "hint": [
+        "Før og etter har ulikt tal på målingar.",
+        "Rekn den gamle summen éin gong.",
+        "Med [2,4] og ny verdi 9 går snittet frå 3 til 5.",
+        "Legg den nye verdien til i summen og éin til nemnaren. Trekk det gamle snittet frå det nye."
+      ]
+    },
+    "typetal": {
+      "title": "Finn alle typetala",
+      "tekst": "Returner alle verdiane som deler den høgaste frekvensen, sortert frå minst til størst. Tom liste inn skal gje tom liste ut.",
+      "startkode": "def typetala(tal):\n    pass",
+      "loeysing": "def typetala(tal):\n    tel = {}\n    for verdi in tal:\n        tel[verdi] = tel.get(verdi, 0) + 1\n    if not tel:\n        return []\n    return sorted(verdi for verdi in tel if tel[verdi] == max(tel.values()))",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "typetala",
+          "args": [
+            [
+              9,
+              2,
+              9,
+              2
+            ]
+          ],
+          "vent": [
+            2,
+            9
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "typetala",
+          "args": [
+            [
+              4,
+              1,
+              4
+            ]
+          ],
+          "vent": [
+            4
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "typetala",
+          "args": [
+            []
+          ],
+          "vent": []
+        }
+      ],
+      "hint": [
+        "Vi treng plass til fleire typetal når frekvensane er like.",
+        "Tel kor ofte kvar ulik verdi kjem før du vel noko.",
+        "I [2,4,2,4] har båe teljar 2, så båe må vere med.",
+        "Finn høgaste teljar og sorter berre verdiane som har akkurat den teljaren."
+      ]
+    },
+    "prosent": {
+      "title": "Samanlikn start og slutt",
+      "tekst": "Returner sluttprisen etter ein auke og ein nedgang på dei oppgjevne prosentane. Kva nedgang opphevar ein auke på 25 %?",
+      "startkode": "def sluttpris(pris, auke, ned):\n    pass",
+      "loeysing": "def sluttpris(pris, auke, ned):\n    return pris * (1+auke/100) * (1-ned/100)",
+      "testar": [
+        {
+          "type": "naer",
+          "fn": "sluttpris",
+          "args": [
+            200,
+            25,
+            20
+          ],
+          "vent": 200,
+          "slingring": 1e-08
+        },
+        {
+          "type": "naer",
+          "fn": "sluttpris",
+          "args": [
+            100,
+            10,
+            10
+          ],
+          "vent": 99,
+          "slingring": 1e-08
+        },
+        {
+          "type": "naer",
+          "fn": "sluttpris",
+          "args": [
+            80,
+            0,
+            25
+          ],
+          "vent": 60,
+          "slingring": 1e-08
+        }
+      ],
+      "hint": [
+        "Den andre prosenten gjeld den endra prisen.",
+        "Gjer kvar prosent om til ein faktor.",
+        "25 % opp gjev 1,25. Ein nedgang på 20 % gjev 0,8.",
+        "Bruk fyrst 1 + auke/100 og så 1 - ned/100. Test faktorane på same startpris."
+      ]
+    },
+    "laan": {
+      "title": "Før éi rad i ein lånetabell",
+      "tekst": "Returner [rente, betaling, restgjeld] etter éin månad. Lat betalinga vere høgst det som er skuldig. Prøv ei betaling under renta.",
+      "startkode": "def rad(gjeld, rentesats, termin):\n    pass",
+      "loeysing": "def rad(gjeld, rentesats, termin):\n    rente = gjeld*rentesats\n    betaling = min(termin,gjeld+rente)\n    return [rente,betaling,gjeld+rente-betaling]",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "rad",
+          "args": [
+            100,
+            0.1,
+            120
+          ],
+          "vent": [
+            10,
+            110,
+            0
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "rad",
+          "args": [
+            100,
+            0.1,
+            5
+          ],
+          "vent": [
+            10,
+            5,
+            105
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "rad",
+          "args": [
+            100,
+            0.1,
+            10
+          ],
+          "vent": [
+            10,
+            10,
+            100
+          ]
+        }
+      ],
+      "hint": [
+        "Renta kjem før betalinga.",
+        "Finn alt som er skuldig etter renta, før du bestemmer betalinga.",
+        "Ved gjeld 100 og rente 10 kan betalinga høgst vere 110.",
+        "Bruk min til å avgrense betalinga. Trekk betalinga frå gjelda etter renta."
+      ]
+    },
+    "samanlikne": {
+      "title": "Finn alle billegaste tilbod",
+      "tekst": "Få ei liste med [namn, totalpris]. Returner alle namna som deler lågaste pris, i same rekkjefølgje som i lista. Sjekk kva eit likt tilbod gjer med svaret.",
+      "startkode": "def like_billege(tilbod):\n    pass",
+      "loeysing": "def like_billege(tilbod):\n    if not tilbod:\n        return []\n    minste = min(sum_kr for _,sum_kr in tilbod)\n    return [namn for namn,sum_kr in tilbod if sum_kr == minste]",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "like_billege",
+          "args": [
+            [
+              [
+                "B",
+                100
+              ],
+              [
+                "A",
+                110
+              ],
+              [
+                "C",
+                100
+              ]
+            ]
+          ],
+          "vent": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "like_billege",
+          "args": [
+            [
+              [
+                "A",
+                110
+              ],
+              [
+                "B",
+                100
+              ]
+            ]
+          ],
+          "vent": [
+            "B"
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "like_billege",
+          "args": [
+            []
+          ],
+          "vent": []
+        }
+      ],
+      "hint": [
+        "I ei liste kan fleire tilbod vere like billege.",
+        "Finn den lågaste totalprisen før du samlar namna.",
+        "Om A kostar 50, B 70 og C 50, skal A og C med i den rekkjefølgja.",
+        "Gå gjennom lista att. Ta med namnet kvar gong prisen er lik den lågaste. Prøv òg ei tom liste."
+      ]
+    },
+    "tabell": {
+      "title": "Bygg to prisalternativ i same tabell",
+      "tekst": "Lag ei liste med éi rad [minutt, pris_A, pris_B] per verdi. A kostar 10 + 2 kr per minutt og B kostar 16 + 1 kr per minutt. Finn rada der prisane er like.",
+      "startkode": "def prisliste(minutt):\n    pass",
+      "loeysing": "def prisliste(minutt):\n    rader = []\n    for t in minutt:\n        rader.append([t,10+2*t,16+t])\n    return rader",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "prisliste",
+          "args": [
+            [
+              0,
+              6,
+              8
+            ]
+          ],
+          "vent": [
+            [
+              0,
+              10,
+              16
+            ],
+            [
+              6,
+              22,
+              22
+            ],
+            [
+              8,
+              26,
+              24
+            ]
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "prisliste",
+          "args": [
+            []
+          ],
+          "vent": []
+        },
+        {
+          "type": "kall",
+          "fn": "prisliste",
+          "args": [
+            [
+              7
+            ]
+          ],
+          "vent": [
+            [
+              7,
+              24,
+              23
+            ]
+          ]
+        }
+      ],
+      "hint": [
+        "Skriv éi rad for null minutt for hand.",
+        "I kvar rad kjem begge prisane frå det same minuttalet.",
+        "Ved seks minutt blir prisen for A 10 + 12, for B 16 + 6.",
+        "Lag rada [t, pris_A, pris_B] for kvart t og legg henne i lista."
+      ]
+    },
+    "teikn-graf": {
+      "title": "Send punkt vidare til grafen",
+      "tekst": "Returner koordinatlista for y = x² − 1, med eitt punkt [x, y] per x i same rekkjefølgje. Finn kva punkt som ligg på x-aksen.",
+      "startkode": "def koordinatar(xs):\n    pass",
+      "loeysing": "def koordinatar(xs):\n    return [[x,x*x-1] for x in xs]",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "koordinatar",
+          "args": [
+            [
+              -1,
+              0,
+              2
+            ]
+          ],
+          "vent": [
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "koordinatar",
+          "args": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "vent": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "kall",
+          "fn": "koordinatar",
+          "args": [
+            []
+          ],
+          "vent": []
+        }
+      ],
+      "hint": [
+        "Kvart x-tal skal gje eitt punkt.",
+        "Rekn ut y før du set begge koordinatane i same liste.",
+        "Når x er 0, er y = 0**2 - 1 = -1.",
+        "Bruk append til å leggje til [x, x*x - 1] for kvart tal utan å byte rekkjefølgje."
+      ]
+    },
+    "stigningstal": {
+      "title": "Klassifiser to punkt",
+      "tekst": "Returner «loddrett», «vassrett», «stig» eller «fell». Prøv dei same to punkta i motsett rekkjefølgje og sjekk om svaret held seg.",
+      "startkode": "def retning(x1, y1, x2, y2):\n    pass",
+      "loeysing": "def retning(x1, y1, x2, y2):\n    if x1 == x2:\n        return 'loddrett'\n    if y1 == y2:\n        return 'vassrett'\n    if (y2-y1)/(x2-x1) > 0:\n        return 'stig'\n    return 'fell'",
+      "testar": [
+        {
+          "type": "kall",
+          "fn": "retning",
+          "args": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "vent": "loddrett"
+        },
+        {
+          "type": "kall",
+          "fn": "retning",
+          "args": [
+            1,
+            2,
+            5,
+            2
+          ],
+          "vent": "vassrett"
+        },
+        {
+          "type": "kall",
+          "fn": "retning",
+          "args": [
+            5,
+            8,
+            2,
+            3
+          ],
+          "vent": "stig"
+        },
+        {
+          "type": "kall",
+          "fn": "retning",
+          "args": [
+            3,
+            1,
+            0,
+            5
+          ],
+          "vent": "fell"
+        }
+      ],
+      "hint": [
+        "Spør fyrst om dei to x-verdiane er like.",
+        "Sjå deretter om dei to y-verdiane er like.",
+        "Frå (0,2) til (2,0) er endringa i y negativ medan endringa i x er positiv.",
+        "Etter dei loddrette og vassrette tilfella kan forteiknet til (y2-y1)/(x2-x1) skilje stig frå fell."
+      ]
+    }
+  }
+}

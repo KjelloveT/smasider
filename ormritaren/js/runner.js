@@ -82,7 +82,7 @@ const OrmRunner = (function () {
             case 'klar':
                 klar = true;
                 clearTimeout(stilleTimer);
-                cb.onKlar?.(m.versjon);
+                cb.onKlar?.(m.versjon, m.pyodideVersjon);
                 break;
             case 'oppstartsfeil':
                 clearTimeout(stilleTimer);
@@ -98,13 +98,13 @@ const OrmRunner = (function () {
                 cb.onInput?.(m.ledetekst, svarPaaInput);
                 break;
             case 'steg':
-                cb.onSteg?.(m.linje, m.variablar);
+                cb.onSteg?.(m.linje, m.trace);
                 break;
             case 'teikn':
                 cb.onTeikn?.(m.kommandoar);
                 break;
             case 'bilete':
-                cb.onBilete?.(m.base64);
+                cb.onBilete?.(m.base64, m.axes);
                 break;
             case 'pakkeliste':
                 cb.onPakkeliste?.(m.pakkar);
@@ -113,9 +113,16 @@ const OrmRunner = (function () {
                 avsluttKoyring();
                 cb.onFerdig?.(m.feil, m.variablar || []);
                 break;
+            case 'koyrstart':
+                cb.onKoyrstart?.();
+                if (!m.stegvis) tregTimer = setTimeout(() => cb.onTreg?.(true), TREG_MS);
+                break;
+            case 'testkoyring':
+                ventandeTestar.get(m.id)?.startKoyring();
+                break;
             case 'testsvar': {
-                const svar = ventandeTestar.get(m.id);
-                if (svar) { ventandeTestar.delete(m.id); svar(m.resultat); }
+                const test = ventandeTestar.get(m.id);
+                if (test) { ventandeTestar.delete(m.id); test.svar(m.resultat); }
                 break;
             }
         }
@@ -142,7 +149,7 @@ const OrmRunner = (function () {
 
     /** Køyrer koden ei linje om gongen. Krev delt minne, som input(). */
     function koyrStegvis(kode) {
-        if (!klar || koyrer) return false;
+        if (!klar || koyrer || ventandeTestar.size) return false;
         if (!harSAB) return false;
         koyrer = true;
         cb.onStart?.();
@@ -164,26 +171,26 @@ const OrmRunner = (function () {
     }
 
     function koyr(kode) {
-        if (!klar || koyrer) return false;
+        if (!klar || koyrer || ventandeTestar.size) return false;
         koyrer = true;
         cb.onStart?.();
-        clearTimeout(tregTimer);
-        tregTimer = setTimeout(() => cb.onTreg?.(true), TREG_MS);
         worker.postMessage({ type: 'koyr', kode, sab });
         return true;
     }
 
     /** Drep workeren midt i ei køyring og bygg han opp att. */
-    function stopp() {
+    function byggOppAtt(melding, manuallyStopped) {
         if (!worker) return;
         worker.terminate();
         avsluttKoyring();
         // Ein test som var undervegs får aldri svar frå ein daud worker.
-        ventandeTestar.forEach(svar => svar([{ ok: false, melding: 'Køyringa vart stoppa.' }]));
+        ventandeTestar.forEach(test => test.svar([{ ok: false, melding }]));
         ventandeTestar.clear();
-        cb.onStoppa?.();
+        cb.onStoppa?.(manuallyStopped);
         lagWorker();
     }
+
+    function stopp() { byggOppAtt("Køyringa vart stoppa.", true); }
 
     /* ---- retting -------------------------------------------------------- */
 
@@ -197,6 +204,7 @@ const OrmRunner = (function () {
      * Stopp-knappen — som eleven ikkje har nokon grunn til å tenkje på når
      * han nettopp bad om å få svaret retta. */
     const TEST_GRENSE_MS = 10000;
+    const TEST_FOEREBUING_MS = 120000;
 
     /**
      * Køyrer testane mot koden og gjev eitt resultat per test.
@@ -204,26 +212,33 @@ const OrmRunner = (function () {
      * dei kan ikkje smitte over på kvarandre eller på eleven si eiga køyring.
      * @returns {Promise<Array<{ok:boolean, melding?:string, fekk?:string, vente?:string}>>}
      */
-    function test(kode, testar) {
+    function test(kode, testar, onFase) {
         if (!klar) {
             return Promise.resolve([{ ok: false, melding: 'Python er ikkje klar enno.' }]);
         }
-        return new Promise((svar) => {
+        if (koyrer || ventandeTestar.size) {
+            return Promise.resolve([{ ok: false, melding: 'Vent til køyringa som er i gang, er ferdig.' }]);
+        }
+        return new Promise((resolve) => {
             const id = ++testTeljar;
+            let klokke = setTimeout(() => byggOppAtt(
+                'Rettemotoren eller biblioteka vart ikkje klare i tide. Prøv å sjekke på nytt.', false
+            ), TEST_FOEREBUING_MS);
 
-            const klokke = setTimeout(() => {
-                if (!ventandeTestar.has(id)) return;
-                ventandeTestar.delete(id);
-                // Workeren står fast i elevkoden og tek ikkje imot meldingar.
-                // Einaste utvegen er å drepe han og byggje han opp att.
-                worker.terminate();
-                lagWorker();
-                cb.onStoppa?.();
-                svar([{ ok: false, melding:
-                    'Rettinga brukte for lang tid. Har koden ei lykkje som aldri sluttar?' }]);
-            }, TEST_GRENSE_MS);
-
-            ventandeTestar.set(id, (resultat) => { clearTimeout(klokke); svar(resultat); });
+            ventandeTestar.set(id, {
+                startKoyring() {
+                    clearTimeout(klokke);
+                    klokke = setTimeout(() => byggOppAtt(
+                        'Koden brukte for lang tid i prøvene. Sjekk om ei lykkje manglar stoppvilkår.', false
+                    ), TEST_GRENSE_MS);
+                    onFase?.('kode');
+                },
+                svar(resultat) {
+                    clearTimeout(klokke);
+                    resolve(resultat);
+                }
+            });
+            onFase?.('foerebuing');
             worker.postMessage({ type: 'test', id, kode, testar });
         });
     }

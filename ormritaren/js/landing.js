@@ -38,6 +38,20 @@
             if (modular.length) boks.appendChild(teiknGruppe(gruppe, modular));
         });
 
+        const previews = document.getElementById('orm-laerarlenkjer');
+        if (previews) {
+            const list = document.createElement('ul');
+            for (const module of (katalog.modular || []).filter(item => item.klar !== false)) {
+                const item = document.createElement('li');
+                const link = document.createElement('a');
+                link.textContent = module.tittel;
+                link.href = 'kode.html?' + new URLSearchParams({ laerar: '1', modul: module.id });
+                item.appendChild(link);
+                list.appendChild(item);
+            }
+            previews.appendChild(list);
+        }
+
         if (window.hydrateIcons) hydrateIcons(document);
 
         // Leksjonslistene kjem etterpå, i parallell. Modulfilene er små —
@@ -228,7 +242,7 @@
         const tal = document.createElement('span');
         tal.className = 'orm-framgang-tal';
         tal.textContent = ferdige
-            ? `${ferdige} av ${total} ferdige`
+            ? `${ferdige} av ${total} gjennomgåtte`
             : `${total} leksjonar`;
         boks.appendChild(tal);
 
@@ -241,8 +255,8 @@
 
         const samandrag = document.createElement('summary');
         samandrag.textContent = maal.length === 1
-            ? 'Kompetansemål'
-            : `Kompetansemål (${maal.length})`;
+            ? 'Læreplan og lokale mål'
+            : `Læreplan og lokale mål (${maal.length})`;
         boks.appendChild(samandrag);
 
         const liste = document.createElement('ul');

@@ -9,7 +9,8 @@
  */
 const OrmGrafikk = (function () {
 
-    let lerret, ctx, biletboks;
+    let lerret, ctx, biletboks, turtleStatus;
+    let lastLine = null;
     let kø = [];               // kommandoar som ventar på å bli teikna
     let spelar = false;
     let fart = 6;              // 0 = teikn alt med ein gong (turtle sin «fastest»)
@@ -25,6 +26,7 @@ const OrmGrafikk = (function () {
     function init(el, callback) {
         lerret = el.lerret;
         biletboks = el.bilete;
+        turtleStatus = document.getElementById('turtleStatus');
         onEndra = callback;
         ctx = lerret.getContext('2d');
         tilpassStorleik();
@@ -61,6 +63,7 @@ const OrmGrafikk = (function () {
 
         // Teikn opp att med ein gong, utan animasjon.
         markorLag = null;
+        lastLine = null;
         ctx.save();
         historikk.forEach(utfoer);
         ctx.restore();
@@ -79,6 +82,8 @@ const OrmGrafikk = (function () {
         spelar = false;
         skilpadde = null;
         harInnhald = false;
+        lastLine = null;
+        if (turtleStatus) turtleStatus.hidden = true;
         if (ctx) ctx.clearRect(0, 0, lerret.width, lerret.height);
         if (lerret) lerret.hidden = true;
         if (biletboks) biletboks.textContent = '';
@@ -116,7 +121,10 @@ const OrmGrafikk = (function () {
         // då ville bufferen stått att med feil storleik og heile teikninga
         // blitt skalert og forskjøvet.
         tilpassStorleik();
-        if (document.hidden) { tømKøen(); return; }
+        if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            tømKøen();
+            return;
+        }
         spelar = true;
         requestAnimationFrame(steg);
     }
@@ -175,7 +183,10 @@ const OrmGrafikk = (function () {
             if (skilpadde) { skilpadde.x = nx; skilpadde.y = ny; }
             else skilpadde = { x: nx, y: ny, v: 0, synleg: true };
 
-            if (aktivLinje.gjort >= aktivLinje.lengd - 1e-9) aktivLinje = null;
+            if (aktivLinje.gjort >= aktivLinje.lengd - 1e-9) {
+                lastLine = aktivLinje.k;
+                aktivLinje = null;
+            }
         }
         ctx.restore();
 
@@ -197,6 +208,7 @@ const OrmGrafikk = (function () {
     function utfoer(k) {
         switch (k.k) {
             case 'linje':
+                lastLine = k;
                 strek(k.x1, k.y1, k.x2, k.y2, k.farge, k.tjukn);
                 skilpadde = { x: k.x2, y: k.y2, v: skilpadde ? skilpadde.v : 0,
                               synleg: skilpadde ? skilpadde.synleg : true };
@@ -236,10 +248,22 @@ const OrmGrafikk = (function () {
 
             case 'skilpadde':
                 skilpadde = { x: k.x, y: k.y, v: k.v, synleg: k.synleg };
+                const point = (x, y) => '(' + Math.round(x * 100) / 100 + ', ' + Math.round(y * 100) / 100 + ')';
+                const pen = k.pennNede ? 'penn nede' : 'penn oppe';
+                const where = 'Skilpadde ved ' + point(k.x, k.y) + ', ' + pen + '.';
+                const line = lastLine
+                    ? ' Siste strek frå ' + point(lastLine.x1, lastLine.y1)
+                        + ' til ' + point(lastLine.x2, lastLine.y2) + '.' : '';
+                if (turtleStatus) {
+                    turtleStatus.textContent = where + line;
+                    turtleStatus.hidden = false;
+                }
+                lerret.setAttribute('aria-label', where + line);
                 if (typeof k.fart === 'number') fart = k.fart;
                 break;
 
             case 'tøm':
+                lastLine = null;
                 ctx.clearRect(0, 0, lerret.width, lerret.height);
                 harInnhald = false;
                 break;
@@ -297,17 +321,52 @@ const OrmGrafikk = (function () {
 
     /* ---- matplotlib ------------------------------------------------- */
 
-    function visBilete(base64) {
+    function visBilete(base64, axes = []) {
         const img = document.createElement('img');
         img.className = 'orm-plott';
-        img.alt = 'Figur frå matplotlib';
+        img.alt = axes.map(axis => axis.title).filter(Boolean).join(' · ') || 'Figur frå matplotlib';
         img.src = 'data:image/png;base64,' + base64;
         biletboks.appendChild(img);
+
+        const number = new Intl.NumberFormat('nn', { maximumSignificantDigits: 7 });
+        const format = value => value === null ? 'manglar' : number.format(value);
+        for (const axis of axes) {
+            const details = document.createElement('details');
+            details.className = 'vp-accordion';
+            const summary = document.createElement('summary');
+            summary.textContent = 'Aksar og verdiar' + (axis.title ? ' · ' + axis.title : '');
+            const body = document.createElement('div');
+            body.className = 'vp-accordion-body';
+            const limits = document.createElement('p');
+            limits.textContent = (axis.x || 'x') + ' frå ' + axis.xlim.map(format).join(' til ')
+                + '. ' + (axis.y || 'y') + ' frå ' + axis.ylim.map(format).join(' til ') + '.';
+            body.appendChild(limits);
+            for (const series of axis.series) {
+                const table = document.createElement('table');
+                table.className = 'vp-data-table orm-figurtabell';
+                const caption = table.createCaption();
+                const name = series.name && !series.name.startsWith('_') ? series.name : series.kind;
+                caption.textContent = name + ' · ' + series.points.length + ' av ' + series.count + ' verdiar';
+                const heading = table.createTHead().insertRow();
+                for (const label of [axis.x || 'x', axis.y || 'y']) {
+                    const th = document.createElement('th');
+                    th.scope = 'col';
+                    th.textContent = label;
+                    heading.appendChild(th);
+                }
+                const rows = table.createTBody();
+                for (const values of series.points) {
+                    const row = rows.insertRow();
+                    for (const value of values) row.insertCell().textContent = format(value);
+                }
+                body.appendChild(table);
+            }
+            details.append(summary, body);
+            biletboks.appendChild(details);
+        }
         vis();
     }
 
-    /* Seier frå til appen om at panelet må visast — det står skjult til
-     * programmet faktisk lagar noko som skal dit. */
     function vis() {
         onEndra?.();
     }

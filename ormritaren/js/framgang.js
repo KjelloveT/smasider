@@ -97,6 +97,11 @@ const OrmFramgang = (function () {
         return ny;
     }
 
+    function recordSolved(modul, leksjon, task) {
+        const solved = hent(modul, leksjon)?.solved || [];
+        if (!solved.includes(task)) merk(modul, leksjon, { solved: [...solved, task] });
+    }
+
     function telForsok(modul, leksjon) {
         const no = hent(modul, leksjon);
         return merk(modul, leksjon, { forsok: (no ? no.forsok : 0) + 1 });
@@ -119,5 +124,5 @@ const OrmFramgang = (function () {
         synkBragd(false);
     }
 
-    return { alle, hent, merk, telForsok, erFerdig, talFerdige, neste, nullstill, setCatalogue, biblioteksframgang };
+    return { alle, hent, merk, recordSolved, telForsok, erFerdig, talFerdige, neste, nullstill, setCatalogue, biblioteksframgang };
 })();

@@ -56,12 +56,12 @@
           },
           {
             "tekst": "No set vi merke langs x-aksen med ei lykkje. Kvart merke er ein liten strek opp og ned.",
-            "kode": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nturtle.penup()\nturtle.goto(0, -150)\nturtle.pendown()\nturtle.goto(0, 150)\n\nfor x in range(-200, 201, 20):\n    turtle.penup()\n    turtle.goto(x, -5)\n    turtle.pendown()\n    turtle.goto(x, 5)"
+            "kode": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nturtle.penup()\nturtle.goto(0, -150)\nturtle.pendown()\nturtle.goto(0, 150)\n\nfor x in range(-200, 201, 10):\n    turtle.penup()\n    turtle.goto(x, -5)\n    turtle.pendown()\n    turtle.goto(x, 5)"
           },
           {
-            "tekst": "Og gøymer skilpadda til slutt, så figuren står rein.",
-            "kode": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nturtle.penup()\nturtle.goto(0, -150)\nturtle.pendown()\nturtle.goto(0, 150)\n\nfor x in range(-200, 201, 20):\n    turtle.penup()\n    turtle.goto(x, -5)\n    turtle.pendown()\n    turtle.goto(x, 5)\n\nturtle.hideturtle()",
-            "proev": "Legg til same slags merke langs y-aksen."
+            "tekst": "Set merke kvar tiande eining på y-aksen òg. Gøym skilpadda til slutt.",
+            "kode": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nturtle.penup()\nturtle.goto(0, -150)\nturtle.pendown()\nturtle.goto(0, 150)\n\nfor x in range(-200, 201, 10):\n    turtle.penup()\n    turtle.goto(x, -5)\n    turtle.pendown()\n    turtle.goto(x, 5)\n\n\nfor y in range(-150, 151, 10):\n    turtle.penup()\n    turtle.goto(-3, y)\n    turtle.pendown()\n    turtle.goto(3, y)\n\nturtle.hideturtle()",
+            "proev": "Vel færre merke på begge aksane, til dømes eitt per 50 einingar. Kva parameter styrer avstanden?"
           }
         ]
       },
@@ -72,8 +72,10 @@
           "tekst": "Lag ein funksjon `punkt_paa_linje` som tek imot ein `x`-verdi og returnerer `y` for linja **y = 2x + 1**.",
           "startkode": "def punkt_paa_linje(x):\n    # skriv koden her\n",
           "hint": [
+            "Sjå kva akse som skal få streken, og når pennen rører papiret.",
+            "Frå (0, 0) til (20, 0) er rørsla vassrett. Med pennen oppe blir det ingen strek.",
             "Uttrykket er `2 * x + 1`",
-            "Hugs `return`."
+            "Sjekk startpunktet og sluttpunktet, og om det kom ein ekstra strek."
           ],
           "testar": [
             {
@@ -101,7 +103,25 @@
               "vent": -3
             }
           ],
-          "loeysing": "def punkt_paa_linje(x):\n    return 2 * x + 1"
+          "loeysing": "def punkt_paa_linje(x):\n    return 2 * x + 1",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "punkt_paa_linje",
+              "args": [
+                1
+              ],
+              "vent": 3
+            },
+            {
+              "type": "kall",
+              "fn": "punkt_paa_linje",
+              "args": [
+                2
+              ],
+              "vent": 5
+            }
+          ]
         },
         {
           "id": "koord-2",
@@ -115,30 +135,77 @@
             "0 2 4"
           ],
           "rett": 0,
-          "forklaring": "`range(-4, 5, 2)` startar på -4, hoppar to og to, og stoppar **før** 5. Difor blir det -4, -2, 0, 2 og 4. Same tellemåten som du brukte i grunnkurset, men med negative tal."
+          "forklaring": "`range(-4, 5, 2)` startar på -4, hoppar to og to, og stoppar **før** 5. Difor blir det -4, -2, 0, 2 og 4. Same tellemåten som du brukte i grunnkurset, men med negative tal.",
+          "hint": [
+            "Sjå kva start, stopp og steg i range er.",
+            "Skriv verdiane på ei talrekkje.",
+            "range(-4, 5, 4) gjev −4, 0 og 4.",
+            "Ta stega fram mot stopptalet og sjekk kva end= gjer med linjeskiftet."
+          ],
+          "oving": [
+            {
+              "kode": "for x in range(-4, 5, 4):\n    print(x, end=\" \")",
+              "vent": "-4 0 4"
+            },
+            {
+              "kode": "for x in range(-4, 1, 2):\n    print(x, end=\" \")",
+              "vent": "-4 -2 0"
+            }
+          ]
         },
         {
           "id": "koord-3",
           "type": "rett",
-          "tekst": "Programmet skal teikne x-aksen, men det dreg ein strek frå der skilpadda stod i staden. Rett det.",
+          "tekst": "Programmet skal teikne x-aksen, men det dreg ein strek frå der skilpadda stod i staden. Rett det. Teikn eitt linjestykke frå (−200, 0) til (200, 0).",
           "startkode": "import turtle\nturtle.speed(0)\n\nturtle.goto(-200, 0)\nturtle.goto(200, 0)\n\nsvar = turtle.position()",
           "hint": [
+            "Sjå kva akse som skal få streken, og når pennen rører papiret.",
+            "Frå (0, 0) til (20, 0) er rørsla vassrett. Med pennen oppe blir det ingen strek.",
             "Skilpadda startar i origo og teiknar heile vegen ho flyttar seg.",
-            "Bruk `penup()` før den fyrste `goto`, og `pendown()` etter."
+            "Sjekk startpunktet og sluttpunktet, og om det kom ein ekstra strek."
           ],
           "testar": [
             {
-              "type": "inneheld",
-              "vent": "penup",
-              "grunn": "Løft pennen før du flyttar til startpunktet"
-            },
-            {
-              "type": "inneheld",
-              "vent": "pendown",
-              "grunn": "Set pennen ned att før du teiknar"
+              "type": "turtle",
+              "vent": [
+                [
+                  -200,
+                  0,
+                  200,
+                  0
+                ]
+              ]
             }
           ],
-          "loeysing": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nsvar = turtle.position()"
+          "loeysing": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nsvar = turtle.position()",
+          "kodeoving": [
+            {
+              "type": "turtle",
+              "vent": [
+                [
+                  -150,
+                  0,
+                  200,
+                  0
+                ]
+              ],
+              "oppdrag": "Teikn frå (−150, 0) til (200, 0).",
+              "referanse": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-150, 0)\nturtle.pendown()\nturtle.goto(200, 0)\n\nsvar = turtle.position()"
+            },
+            {
+              "type": "turtle",
+              "vent": [
+                [
+                  -200,
+                  0,
+                  120,
+                  0
+                ]
+              ],
+              "oppdrag": "Teikn frå (−200, 0) til (120, 0).",
+              "referanse": "import turtle\nturtle.speed(0)\n\nturtle.penup()\nturtle.goto(-200, 0)\nturtle.pendown()\nturtle.goto(120, 0)\n\nsvar = turtle.position()"
+            }
+          ]
         }
       ],
       "oppsummering": "Skilpadda flyttar seg med `goto(x, y)` og teiknar undervegs. `penup()` og `pendown()` avgjer om ho set spor. Origo `(0, 0)` er midt på flata."
@@ -169,7 +236,7 @@
         },
         {
           "type": "kode",
-          "kode": "for minutt in range(0, 31, 5):\n    print(minutt, \"minutt koster\", pris(minutt))"
+          "kode": "for minutt in range(0, 31, 5):\n    print(minutt, \"minutt kostar\", pris(minutt))"
         },
         {
           "type": "merk",
@@ -214,8 +281,10 @@
           "tekst": "Ein taxi tek **45 kroner** i startgebyr og **12 kroner per kilometer**. Lag ein funksjon `taxipris` som tek imot tal kilometer og returnerer prisen.",
           "startkode": "def taxipris(km):\n    # skriv koden her\n",
           "hint": [
+            "Finn startverdien før endringa per eining.",
+            "Med pris = 12 + 3 * t er prisen 12 for t = 0 og 15 for t = 1.",
             "Startgebyret er konstantleddet — det kjem uansett.",
-            "`return 45 + 12 * km`"
+            "Sjekk fyrste rad og neste rad før du går vidare."
           ],
           "testar": [
             {
@@ -243,7 +312,25 @@
               "vent": 81
             }
           ],
-          "loeysing": "def taxipris(km):\n    return 45 + 12 * km"
+          "loeysing": "def taxipris(km):\n    return 45 + 12 * km",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "taxipris",
+              "args": [
+                1
+              ],
+              "vent": 57
+            },
+            {
+              "type": "kall",
+              "fn": "taxipris",
+              "args": [
+                2
+              ],
+              "vent": 69
+            }
+          ]
         },
         {
           "id": "tab-2",
@@ -257,7 +344,23 @@
             "7 9 11"
           ],
           "rett": 0,
-          "forklaring": "`f(0)` er 5 (berre konstantleddet), `f(1)` er 7, `f(2)` er 9. Verdien aukar med **2** for kvart steg — det er stigningstalet."
+          "forklaring": "`f(0)` er 5 (berre konstantleddet), `f(1)` er 7, `f(2)` er 9. Verdien aukar med **2** for kvart steg — det er stigningstalet.",
+          "hint": [
+            "Sjå på argumentet til funksjonen.",
+            "Finn leddet som står att når argumentet er null.",
+            "Med pris(t) = 10 + 2 * t er prisen ved 0 lik 10.",
+            "Rekn ut dei oppgjevne kalla i rekkjefølgje."
+          ],
+          "oving": [
+            {
+              "kode": "def f(x):\n    return 10 + 2 * x\n\nprint(f(0), f(1), f(2))",
+              "vent": "10 12 14"
+            },
+            {
+              "kode": "def f(x):\n    return 0 + 3 * x\n\nprint(f(0), f(1), f(2))",
+              "vent": "0 3 6"
+            }
+          ]
         },
         {
           "id": "tab-3",
@@ -265,8 +368,10 @@
           "tekst": "Funksjonen skal gje prisen for eit abonnement på **99 kroner i månaden pluss 2 kroner per GB**, men konstantleddet og stigningstalet har bytt plass. Rett det.",
           "startkode": "def abonnement(gb):\n    return 2 + 99 * gb",
           "hint": [
+            "Finn startverdien før endringa per eining.",
+            "Med pris = 12 + 3 * t er prisen 12 for t = 0 og 15 for t = 1.",
             "Kva kostar det om du ikkje bruker eitt einaste GB?",
-            "Det faste beløpet skal stå åleine, og prisen per GB skal gongast med `gb`."
+            "Sjekk fyrste rad og neste rad før du går vidare."
           ],
           "testar": [
             {
@@ -286,7 +391,25 @@
               "vent": 119
             }
           ],
-          "loeysing": "def abonnement(gb):\n    return 99 + 2 * gb"
+          "loeysing": "def abonnement(gb):\n    return 99 + 2 * gb",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "abonnement",
+              "args": [
+                1
+              ],
+              "vent": 101
+            },
+            {
+              "type": "kall",
+              "fn": "abonnement",
+              "args": [
+                2
+              ],
+              "vent": 103
+            }
+          ]
         }
       ],
       "oppsummering": "Ein funksjon i Python er den same tanken som ein funksjon i matematikken. Konstantleddet er det du får uansett; stigningstalet er endringa per eining."
@@ -317,7 +440,7 @@
         },
         {
           "type": "merk",
-          "tekst": "Ein graf i eit dataprogram er alltid **punkt som blir bundne saman med rette strekar**. Tek du få nok punkt, ser ei kurve ut som ein knekt strek. Fleire punkt gjev jamnare kurve."
+          "tekst": "Med vanleg plt.plot blir nabopunkta bundne saman med rette strekar. Ei krum funksjon kan sjå knekt ut når vi bruker få punkt. Teikninga viser det utvalet vi gav til programmet."
         },
         {
           "type": "avsnitt",
@@ -358,7 +481,10 @@
           "tekst": "Lag ein funksjon `y_verdiar` som tek imot ei liste med x-verdiar og returnerer ei liste med `3x - 2` for kvar av dei.",
           "startkode": "def y_verdiar(x_liste):\n    y = []\n    # skriv lykkja her\n    return y\n",
           "hint": [
-            "`for x in x_liste:` og så `y.append(3 * x - 2)`"
+            "Sjekk kva verdi som står på same indeks i begge listene.",
+            "Om f(2) er 5, skal punktet med x = 2 ha y = 5.",
+            "`for x in x_liste:` og så `y.append(3 * x - 2)`",
+            "Følg ei rad frå funksjonskallet til lista og attende til punktet på grafen."
           ],
           "testar": [
             {
@@ -398,7 +524,41 @@
               "vent": []
             }
           ],
-          "loeysing": "def y_verdiar(x_liste):\n    y = []\n    for x in x_liste:\n        y.append(3 * x - 2)\n    return y"
+          "loeysing": "def y_verdiar(x_liste):\n    y = []\n    for x in x_liste:\n        y.append(3 * x - 2)\n    return y",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "y_verdiar",
+              "args": [
+                [
+                  1,
+                  1,
+                  2
+                ]
+              ],
+              "vent": [
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "type": "kall",
+              "fn": "y_verdiar",
+              "args": [
+                [
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "vent": [
+                4,
+                1,
+                4
+              ]
+            }
+          ]
         },
         {
           "id": "graf-2",
@@ -412,24 +572,194 @@
             "[0, 2, 4]"
           ],
           "rett": 1,
-          "forklaring": "Lykkja går over 0, 1 og 2, og legg til kvadratet av kvart: 0, 1 og 4. Dette er dei fyrste punkta på ein andregradsgraf."
+          "forklaring": "Lykkja går over 0, 1 og 2, og legg til kvadratet av kvart: 0, 1 og 4. Dette er dei fyrste punkta på ein andregradsgraf.",
+          "hint": [
+            "Finn lista før lykkja.",
+            "Tel kor mange gonger append køyrer, og les kva som blir lagt til.",
+            "Om du startar med tal = 4, blir tal * tal lik 16.",
+            "Følg nøyaktig dei tre verdiane range lagar og skriv den ferdige lista."
+          ],
+          "oving": [
+            {
+              "kode": "x = []\nfor tal in range(0, 3):\n    x.append(tal + tal)\nprint(x)",
+              "vent": "[0, 2, 4]"
+            },
+            {
+              "kode": "x = []\nfor tal in range(0, 3):\n    x.append(tal * 3)\nprint(x)",
+              "vent": "[0, 3, 6]"
+            }
+          ]
         },
         {
           "id": "graf-3",
           "type": "rett",
           "tekst": "Programmet skal teikne grafen, men begge listene inneheld x-verdiar. Rett det.",
-          "startkode": "import matplotlib.pyplot as plt\n\ndef f(x):\n    return 2 * x + 1\n\nx = []\ny = []\nfor tal in range(-5, 6):\n    x.append(tal)\n    y.append(tal)\n\nprint(y)",
+          "startkode": "import matplotlib.pyplot as plt\n\ndef f(x):\n    return 2 * x + 1\n\nx = []\ny = []\nfor tal in range(-5, 6):\n    x.append(tal)\n    y.append(tal)\n\nplt.plot(x, y)\nplt.show()",
           "hint": [
+            "Sjekk kva verdi som står på same indeks i begge listene.",
+            "Om f(2) er 5, skal punktet med x = 2 ha y = 5.",
             "Sjå på kva som blir lagt i `y`.",
-            "y-verdien er funksjonen av tal, ikkje tal sjølv: `y.append(f(tal))`"
+            "Følg ei rad frå funksjonskallet til lista og attende til punktet på grafen."
           ],
           "testar": [
             {
-              "type": "utskrift",
-              "vent": "[-9, -7, -5, -3, -1, 1, 3, 5, 7, 9, 11]"
+              "type": "figur",
+              "form": "linje",
+              "vent": [
+                [
+                  -5,
+                  -9
+                ],
+                [
+                  -4,
+                  -7
+                ],
+                [
+                  -3,
+                  -5
+                ],
+                [
+                  -2,
+                  -3
+                ],
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  5,
+                  11
+                ]
+              ]
             }
           ],
-          "loeysing": "import matplotlib.pyplot as plt\n\ndef f(x):\n    return 2 * x + 1\n\nx = []\ny = []\nfor tal in range(-5, 6):\n    x.append(tal)\n    y.append(f(tal))\n\nprint(y)"
+          "loeysing": "import matplotlib.pyplot as plt\n\ndef f(x):\n    return 2 * x + 1\n\nx = []\ny = []\nfor tal in range(-5, 6):\n    x.append(tal)\n    y.append(f(tal))\n\nplt.plot(x, y)\nplt.show()",
+          "kodeoving": [
+            {
+              "type": "figur",
+              "form": "linje",
+              "vent": [
+                [
+                  -5,
+                  -14
+                ],
+                [
+                  -4,
+                  -11
+                ],
+                [
+                  -3,
+                  -8
+                ],
+                [
+                  -2,
+                  -5
+                ],
+                [
+                  -1,
+                  -2
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  4,
+                  13
+                ],
+                [
+                  5,
+                  16
+                ]
+              ],
+              "oppdrag": "Byt funksjon til 3x + 1. Teikn over same x-verdiar.",
+              "referanse": "import matplotlib.pyplot as plt\n\ndef f(x):\n    return 3 * x + 1\n\nx = []\ny = []\nfor tal in range(-5, 6):\n    x.append(tal)\n    y.append(f(tal))\n\nplt.plot(x, y)\nplt.show()"
+            },
+            {
+              "type": "figur",
+              "form": "linje",
+              "vent": [
+                [
+                  -5,
+                  -11
+                ],
+                [
+                  -4,
+                  -9
+                ],
+                [
+                  -3,
+                  -7
+                ],
+                [
+                  -2,
+                  -5
+                ],
+                [
+                  -1,
+                  -3
+                ],
+                [
+                  0,
+                  -1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  5,
+                  9
+                ]
+              ],
+              "oppdrag": "Byt funksjon til 2x − 1. Teikn over same x-verdiar.",
+              "referanse": "import matplotlib.pyplot as plt\n\ndef f(x):\n    return 2 * x - 1\n\nx = []\ny = []\nfor tal in range(-5, 6):\n    x.append(tal)\n    y.append(f(tal))\n\nplt.plot(x, y)\nplt.show()"
+            }
+          ]
         }
       ],
       "oppsummering": "Ein graf blir laga av to lister: x-verdiar og dei tilhøyrande y-verdiane. `plt.plot(x, y)` bind punkta saman med rette strekar."
@@ -503,11 +833,13 @@
         {
           "id": "stig-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `stigningstal` som tek imot to punkt — `x1, y1, x2, y2` — og returnerer stigningstalet til linja gjennom dei.",
-          "startkode": "def stigningstal(x1, y1, x2, y2):\n    # skriv koden her\n",
+          "tekst": "Lag ein funksjon `stigningstal` som tek imot to punkt — `x1, y1, x2, y2` — og returnerer stigningstalet til linja gjennom dei. Returner None når x-verdiane er like, sidan nemnaren då er null.",
+          "startkode": "def stigningstal(x1, y1, x2, y2):\n    if x1 == x2:\n        return None\n    # skriv koden her\n",
           "hint": [
+            "Finn endring langs kvar akse.",
+            "Frå (1, 2) til (3, 8) er endringa 6 delt på 2, altså 3.",
             "Endringa i y delt på endringa i x.",
-            "`return (y2 - y1) / (x2 - x1)`"
+            "Sjekk kva som skjer når x-verdiane er like eller y minkar."
           ],
           "testar": [
             {
@@ -542,9 +874,46 @@
                 4
               ],
               "vent": 0
+            },
+            {
+              "type": "kall",
+              "fn": "stigningstal",
+              "args": [
+                2,
+                1,
+                2,
+                5
+              ],
+              "vent": null
             }
           ],
-          "loeysing": "def stigningstal(x1, y1, x2, y2):\n    return (y2 - y1) / (x2 - x1)"
+          "loeysing": "def stigningstal(x1, y1, x2, y2):\n    if x1 == x2:\n        return None\n    return (y2 - y1) / (x2 - x1)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "stigningstal",
+              "args": [
+                1,
+                1,
+                3,
+                7
+              ],
+              "vent": 3.0,
+              "slingring": 3e-07
+            },
+            {
+              "type": "naer",
+              "fn": "stigningstal",
+              "args": [
+                2,
+                1,
+                3,
+                7
+              ],
+              "vent": 6.0,
+              "slingring": 6e-07
+            }
+          ]
         },
         {
           "id": "stig-2",
@@ -558,16 +927,34 @@
             "0 1 2"
           ],
           "rett": 0,
-          "forklaring": "Verdien minkar med **3** for kvart steg: 4, 1, -2. Stigningstalet er difor -3, og linja går nedover mot høgre."
+          "forklaring": "Verdien minkar med **3** for kvart steg: 4, 1, -2. Stigningstalet er difor -3, og linja går nedover mot høgre.",
+          "hint": [
+            "Sjå på minusteiknet framfor 3 * x.",
+            "Rekn uttrykket fyrst med x = 0, så med 1 og 2.",
+            "For g(x) = 9 − 3x er g(1) lik 6.",
+            "Les svara i rekkjefølgja på kalla inne i print."
+          ],
+          "oving": [
+            {
+              "kode": "def f(x):\n    return 4 - 2 * x\n\nprint(f(0), f(1), f(2))",
+              "vent": "4 2 0"
+            },
+            {
+              "kode": "def f(x):\n    return 4 + 3 * x\n\nprint(f(0), f(1), f(2))",
+              "vent": "4 7 10"
+            }
+          ]
         },
         {
           "id": "stig-3",
           "type": "rett",
-          "tekst": "Funksjonen skal rekne ut stigningstalet, men han deler feil veg. Rett det.",
-          "startkode": "def stigningstal(x1, y1, x2, y2):\n    return (x2 - x1) / (y2 - y1)",
+          "tekst": "Funksjonen skal rekne ut stigningstalet, men han deler feil veg. Rett det. Returner None når x-verdiane er like, sidan nemnaren då er null.",
+          "startkode": "def stigningstal(x1, y1, x2, y2):\n    if x1 == x2:\n        return None\n    return (x2 - x1) / (y2 - y1)",
           "hint": [
+            "Finn endring langs kvar akse.",
+            "Frå (1, 2) til (3, 8) er endringa 6 delt på 2, altså 3.",
             "Stigningstalet er endring i **y** per endring i **x**.",
-            "Kva skal stå øvst i brøken?"
+            "Sjekk kva som skjer når x-verdiane er like eller y minkar."
           ],
           "testar": [
             {
@@ -591,9 +978,46 @@
                 1
               ],
               "vent": -2
+            },
+            {
+              "type": "kall",
+              "fn": "stigningstal",
+              "args": [
+                2,
+                1,
+                2,
+                5
+              ],
+              "vent": null
             }
           ],
-          "loeysing": "def stigningstal(x1, y1, x2, y2):\n    return (y2 - y1) / (x2 - x1)"
+          "loeysing": "def stigningstal(x1, y1, x2, y2):\n    if x1 == x2:\n        return None\n    return (y2 - y1) / (x2 - x1)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "stigningstal",
+              "args": [
+                1,
+                1,
+                3,
+                7
+              ],
+              "vent": 3.0,
+              "slingring": 3e-07
+            },
+            {
+              "type": "naer",
+              "fn": "stigningstal",
+              "args": [
+                2,
+                1,
+                3,
+                7
+              ],
+              "vent": 6.0,
+              "slingring": 6e-07
+            }
+          ]
         }
       ],
       "oppsummering": "Stigningstalet er endring i y delt på endring i x — det same som «endring per eining». I `y = ax + b` er `a` stigningstalet og `b` er skjeringspunktet med y-aksen."
@@ -612,7 +1036,8 @@
         },
         {
           "type": "kode",
-          "kode": "def f(x):\n    return x * x"
+          "kode": "def f(x):\n    return x * x",
+          "tekst": "Når a > 0 vender parablen opp og har eit botnpunkt. Når a < 0 vender ho ned og har eit toppunkt. Med a = 0 får vi ei lineær eller konstant funksjon."
         },
         {
           "type": "avsnitt",
@@ -632,7 +1057,7 @@
         },
         {
           "type": "avsnitt",
-          "tekst": "Vil du finne botnpunktet utan å rekne, kan du la programmet leite: prøv mange x-verdiar og hugs den som gav lågast y."
+          "tekst": "Søk gjennom eit utval x-verdiar og hugs den lågaste y-verdien. Det gjev det lågaste av punkta du faktisk prøvde. Det eksakte botnpunktet kan liggje mellom dei."
         }
       ],
       "doeme": {
@@ -666,11 +1091,13 @@
         {
           "id": "andre-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `botnpunkt` som tek imot ein `a`, `b` og `c` for `y = ax² + bx + c`, og returnerer **x-verdien** i botnpunktet. Formelen er `-b / (2a)`.",
+          "tekst": "Lag ein funksjon `botnpunkt` som tek imot ein `a`, `b` og `c` for `y = ax² + bx + c`, og returnerer **x-verdien** i botnpunktet. Formelen er `-b / (2a)`. Bruk a > 0. Då har parablen eit botnpunkt.",
           "startkode": "def botnpunkt(a, b, c):\n    # skriv koden her\n",
           "hint": [
-            "`return -b / (2 * a)`",
-            "`c` blir ikkje brukt — han flyttar kurva opp og ned, ikkje sidevegs."
+            "Sjekk forteiknet til a og kva koordinat oppgåva spør etter.",
+            "I (x − 2)² er y minst når x = 2.",
+            "`c` blir ikkje brukt — han flyttar kurva opp og ned, ikkje sidevegs.",
+            "Rekn ut funksjonsverdien på begge sider av det valde punktet."
           ],
           "testar": [
             {
@@ -704,7 +1131,31 @@
               "vent": -2
             }
           ],
-          "loeysing": "def botnpunkt(a, b, c):\n    return -b / (2 * a)"
+          "loeysing": "def botnpunkt(a, b, c):\n    return -b / (2 * a)",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "botnpunkt",
+              "args": [
+                2,
+                -4,
+                3
+              ],
+              "vent": 1.0,
+              "slingring": 1e-07
+            },
+            {
+              "type": "naer",
+              "fn": "botnpunkt",
+              "args": [
+                3,
+                -4,
+                3
+              ],
+              "vent": 0.6666666666666666,
+              "slingring": 1e-07
+            }
+          ]
         },
         {
           "id": "andre-2",
@@ -718,7 +1169,23 @@
             "9 0 -9"
           ],
           "rett": 1,
-          "forklaring": "Eit negativt tal gonga med seg sjølv blir **positivt**: (-3) gonger (-3) er 9. Difor er parabelen symmetrisk om y-aksen — same verdi på begge sider."
+          "forklaring": "Eit negativt tal gonga med seg sjølv blir **positivt**: (-3) gonger (-3) er 9. Difor er parabelen symmetrisk om y-aksen — same verdi på begge sider.",
+          "hint": [
+            "Sjå på kva tal som blir kvadrert.",
+            "Set inn x før du reknar ut resten av uttrykket.",
+            "Med x = −2 blir x ** 2 lik 4.",
+            "Rekn fyrst potensen, så produkt og sum."
+          ],
+          "oving": [
+            {
+              "kode": "def f(x):\n    return -x ** 2\n\nprint(f(-3), f(0), f(3))",
+              "vent": "-9 0 -9"
+            },
+            {
+              "kode": "def f(x):\n    return 2 * x ** 2\n\nprint(f(-3), f(0), f(3))",
+              "vent": "18 0 18"
+            }
+          ]
         },
         {
           "id": "andre-3",
@@ -726,8 +1193,10 @@
           "tekst": "Funksjonen skal vere `y = x² + 2`, men han gongar med 2 i staden for å opphøgje i andre. Rett det.",
           "startkode": "def f(x):\n    return x * 2 + 2",
           "hint": [
+            "Sjekk forteiknet til a og kva koordinat oppgåva spør etter.",
+            "I (x − 2)² er y minst når x = 2.",
             "`x * 2` er gonging. Kva teikn gjev potens?",
-            "`x ** 2` er x opphøgd i andre."
+            "Rekn ut funksjonsverdien på begge sider av det valde punktet."
           ],
           "testar": [
             {
@@ -755,10 +1224,28 @@
               "vent": 18
             }
           ],
-          "loeysing": "def f(x):\n    return x ** 2 + 2"
+          "loeysing": "def f(x):\n    return x ** 2 + 2",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "f",
+              "args": [
+                2
+              ],
+              "vent": 6
+            },
+            {
+              "type": "kall",
+              "fn": "f",
+              "args": [
+                5
+              ],
+              "vent": 27
+            }
+          ]
         }
       ],
-      "oppsummering": "`x ** 2` gjev ein parabel. Stigningstalet er ikkje lenger fast — kurva er flat nær botnpunktet og brattare lenger ute. Botnpunktet ligg i `x = -b / (2a)`."
+      "oppsummering": "For y = ax² + bx + c med a ≠ 0 ligg ekstremalpunktet ved x = -b / (2a). For a > 0 er det botnpunkt, og for a < 0 er det toppunkt."
     },
     {
       "id": "eksponential",
@@ -781,7 +1268,7 @@
         },
         {
           "type": "merk",
-          "tekst": "Ein eksponentialfunksjon startar ofte lågare enn ein lineær, og ser uskuldig ut lenge. Men han **tek alltid att** til slutt, uansett kor stort stigningstalet på den lineære er. Det er verdt å sjå med eigne auge."
+          "tekst": "Med positiv startverdi og vekstfaktor større enn 1 tek eksponentialfunksjonen til slutt att ei veksande linje. Ein vekstfaktor på 1 gjev ein konstant verdi, og ein faktor mellom 0 og 1 gjev nedgang."
         },
         {
           "type": "avsnitt",
@@ -794,7 +1281,7 @@
       ],
       "doeme": {
         "kode": "import matplotlib.pyplot as plt\n\ndef lineaer(x):\n    return 100 + 50 * x\n\ndef eksponentiell(x):\n    return 100 * 1.1 ** x\n\nx = list(range(0, 41))\nplt.plot(x, [lineaer(t) for t in x], label=\"100 + 50x\")\nplt.plot(x, [eksponentiell(t) for t in x], label=\"100 · 1,1^x\")\nplt.legend()\nplt.grid(True)\nplt.show()",
-        "oppmoding": "Kvar krysser kurvene kvarandre? Prøv å auke stigningstalet frå 50 til 500 — kryssar dei framleis?"
+        "oppmoding": "Begge kurvene har verdien 100 ved x = 0. Auk stigningstalet frå 50 til 500 og prøv x-verdiar til 70. Kvar kjem den eksponentielle fyrst strengt over?"
       },
       "loype": {
         "tittel": "Kva veks raskast?",
@@ -810,7 +1297,7 @@
           },
           {
             "tekst": "Vi finn punktet der den eksponentielle tek att.",
-            "kode": "def lineaer(x):\n    return 100 + 50 * x\n\ndef eksponentiell(x):\n    return 100 * 1.1 ** x\n\nfor x in range(0, 60):\n    if eksponentiell(x) > lineaer(x):\n        print(\"Tek att ved x =\", x)\n        break"
+            "kode": "def lineaer(x):\n    return 100 + 50 * x\n\ndef eksponentiell(x):\n    return 100 * 1.1 ** x\n\nfor x in range(0, 201):\n    if eksponentiell(x) > lineaer(x):\n        print(\"Tek att ved x =\", x)\n        break\nelse:\n    print(\"Ingen passering for heiltals-x frå 0 til 200.\")"
           },
           {
             "tekst": "Og teiknar begge.",
@@ -823,11 +1310,13 @@
         {
           "id": "eks-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `tek_att` som tek imot eit stigningstal `a` og eit grunntal `g`, og returnerer den fyrste heiltals-`x` der `100 * g ** x` er større enn `100 + a * x`. Prøv `x` frå 0 og oppover.",
-          "startkode": "def tek_att(a, g):\n    x = 0\n    # skriv lykkja her\n    return x\n",
+          "tekst": "Lag ein funksjon `tek_att` som tek imot eit stigningstal `a` og eit grunntal `g`, og returnerer den fyrste heiltals-`x` der `100 * g ** x` er større enn `100 + a * x`. Prøv `x` frå 0 og oppover. Her er stigningstalet ikkje-negativt. For g ≤ 1 kjem inga slik passering; returner None. For g > 1, leit vidare.",
+          "startkode": "def tek_att(a, g):\n    if g <= 1:\n        return None\n    x = 0\n    # skriv lykkja her\n    return x\n",
           "hint": [
+            "Finn kva faktor som blir brukt for kvart nytt steg.",
+            "100 gonger 1.10 to gonger blir 121. Faktor 1 gjev framleis 100.",
             "`while 100 * g ** x <= 100 + a * x:` og så `x = x + 1`",
-            "Lykkja stoppar av seg sjølv fordi eksponentiell vekst alltid tek att."
+            "Kontroller når passering kan skje, og prøv både ein faktor over 1 og faktor 1."
           ],
           "testar": [
             {
@@ -856,9 +1345,56 @@
                 2
               ],
               "vent": 1
+            },
+            {
+              "type": "kall",
+              "fn": "tek_att",
+              "args": [
+                10,
+                1
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "tek_att",
+              "args": [
+                10,
+                0.9
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "tek_att",
+              "args": [
+                0,
+                1.5
+              ],
+              "vent": 1
             }
           ],
-          "loeysing": "def tek_att(a, g):\n    x = 0\n    while 100 * g ** x <= 100 + a * x:\n        x = x + 1\n    return x"
+          "loeysing": "def tek_att(a, g):\n    if g <= 1:\n        return None\n    x = 0\n    while 100 * g ** x <= 100 + a * x:\n        x = x + 1\n    return x",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "tek_att",
+              "args": [
+                52,
+                1.1
+              ],
+              "vent": 30
+            },
+            {
+              "type": "kall",
+              "fn": "tek_att",
+              "args": [
+                50,
+                1.12
+              ],
+              "vent": 22
+            }
+          ]
         },
         {
           "id": "eks-2",
@@ -872,7 +1408,23 @@
             "1 2 100"
           ],
           "rett": 1,
-          "forklaring": "Alt opphøgd i null er **1**. `2 ** 10` er 1024 — doblar du ti gonger, blir det over tusen. Det er denne veksten som gjer renters rente og smitte så kraftig."
+          "forklaring": "Alt opphøgd i null er **1**. `2 ** 10` er 1024 — doblar du ti gonger, blir det over tusen. Det er denne veksten som gjer renters rente og smitte så kraftig.",
+          "hint": [
+            "Sjå på kva tal som står etter **.",
+            "Tenk på 2 ** n som 1 gonga med 2 n gonger.",
+            "2 ** 3 er 2 · 2 · 2, altså 8.",
+            "Start frå 1 i kvart av dei tre uttrykka, og tel kor mange doblingar det ber om."
+          ],
+          "oving": [
+            {
+              "kode": "print(2 ** 0, 2 ** 1, 2 ** 3)",
+              "vent": "1 2 8"
+            },
+            {
+              "kode": "print(2 ** 0, 2 ** 1, 2 ** 4)",
+              "vent": "1 2 16"
+            }
+          ]
         },
         {
           "id": "eks-3",
@@ -880,8 +1432,10 @@
           "tekst": "Funksjonen skal vere eksponentiell — `100 * 1.1 ** x` — men han er lineær. Rett det.",
           "startkode": "def f(x):\n    return 100 * 1.1 * x",
           "hint": [
+            "Finn kva faktor som blir brukt for kvart nytt steg.",
+            "100 gonger 1.10 to gonger blir 121. Faktor 1 gjev framleis 100.",
             "Skilnaden er eitt teikn.",
-            "`*` gongar. `**` opphøgjer i."
+            "Kontroller når passering kan skje, og prøv både ein faktor over 1 og faktor 1."
           ],
           "testar": [
             {
@@ -901,17 +1455,38 @@
               "vent": 121.00000000000001
             }
           ],
-          "loeysing": "def f(x):\n    return 100 * 1.1 ** x"
+          "loeysing": "def f(x):\n    return 100 * 1.1 ** x",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "f",
+              "args": [
+                1
+              ],
+              "vent": 110.00000000000001,
+              "slingring": 1.1000000000000001e-05
+            },
+            {
+              "type": "naer",
+              "fn": "f",
+              "args": [
+                3
+              ],
+              "vent": 133.10000000000005,
+              "slingring": 1.3310000000000005e-05
+            }
+          ]
         }
       ],
-      "oppsummering": "Lineær vekst legg til det same kvar gong; eksponentiell gongar med det same. Den eksponentielle tek alltid att til slutt, same kor slak han ser ut i starten."
+      "oppsummering": "Lineær vekst legg til det same. Eksponentiell vekst gongar med det same. Med positiv startverdi og faktor større enn 1 tek den eksponentielle til slutt att veksande lineære funksjonar. Sjekk kva x-område figuren faktisk viser."
     },
     {
       "id": "samanlikne-funksjonar",
       "tittel": "Fire funksjonstypar i same figur",
       "kompetansemaal": [
         "10. trinn: utforske og samanlikne eigenskapar ved lineære funksjonar, eksponentialfunksjonar, brøkfunksjonar og andregradsfunksjonar ved å bruke digitale verktøy",
-        "10. trinn: lese og forklare tekstbasert programkode i Python"
+        "10. trinn: lese og forklare tekstbasert programkode i Python",
+        "Lokalt øvingsmål: Forklar kva punkt kodelinja legg til i figuren."
       ],
       "tekst": [
         {
@@ -924,7 +1499,7 @@
         },
         {
           "type": "merk",
-          "tekst": "Ein brøkfunksjon er ikkje definert i `x = 0` — du kan ikkje dele på null. Prøver du, får du `ZeroDivisionError`. Difor må du hoppe over det punktet når du teiknar."
+          "tekst": "Ein brøkfunksjon er udefinert der nemnaren er 0. For 100 / x gjeld det x = 0. For 10 / (x + 1) gjeld det x = −1, og x = 0 er lov."
         },
         {
           "type": "avsnitt",
@@ -941,7 +1516,7 @@
         }
       ],
       "doeme": {
-        "kode": "import matplotlib.pyplot as plt\n\nx = [i / 10 for i in range(1, 101)]\n\nplt.plot(x, [2 * t + 1 for t in x], label=\"lineær 2x+1\")\nplt.plot(x, [t ** 2 for t in x], label=\"andregrad x²\")\nplt.plot(x, [1.5 ** t for t in x], label=\"eksponentiell 1,5^x\")\nplt.plot(x, [10 / t for t in x], label=\"brøk 10/x\")\nplt.ylim(0, 30)\nplt.grid(True)\nplt.legend()\nplt.show()",
+        "kode": "import matplotlib.pyplot as plt\n\nx = [i / 10 for i in range(1, 101)]\n\nplt.plot(x, [2 * t + 1 for t in x], label=\"lineær 2x+1\")\nplt.plot(x, [t ** 2 for t in x], label=\"andregrad x²\")\nplt.plot(x, [1.5 ** t for t in x], label=\"eksponentiell 1,5^x\")\nplt.plot(x, [10 / t for t in x], label=\"brøk 10/x\")\nplt.ylim(0, 105)\nplt.grid(True)\nplt.legend()\nplt.show()",
         "oppmoding": "Kva kurve veks raskast heilt til høgre i figuren? Utvid x til 20 og sjå om svaret endrar seg."
       },
       "loype": {
@@ -971,11 +1546,13 @@
         {
           "id": "saml-f-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `per_person` som tek imot ei rekning og eit tal personar, og returnerer kva kvar må betale. Er talet personar **0**, skal han returnere `0` i staden for å ryke.",
+          "tekst": "Lag ein funksjon `per_person` som tek imot ei rekning og eit tal personar, og returnerer kva kvar må betale. Er talet personar **0**, skal han returnere `0` i staden for å ryke. Ved null er delinga matematisk udefinert. Her er 0 eit avtalt svar frå programmet.",
           "startkode": "def per_person(rekning, personar):\n    # skriv koden her\n",
           "hint": [
+            "Finn kva x-verdi som kan få nemnaren til å bli null.",
+            "Ved x = 2 er 10 / x lik 5. Ved x = 0 er det udefinert.",
             "Bruk ein `if` for å sjekke om `personar` er 0.",
-            "Elles: `return rekning / personar`"
+            "Sjekk fyrste og siste gyldige x-verdi, og sjå at figuren viser begge."
           ],
           "testar": [
             {
@@ -1006,7 +1583,29 @@
               "vent": 12.5
             }
           ],
-          "loeysing": "def per_person(rekning, personar):\n    if personar == 0:\n        return 0\n    return rekning / personar"
+          "loeysing": "def per_person(rekning, personar):\n    if personar == 0:\n        return 0\n    return rekning / personar",
+          "kodeoving": [
+            {
+              "type": "naer",
+              "fn": "per_person",
+              "args": [
+                201,
+                5
+              ],
+              "vent": 40.2,
+              "slingring": 4.0200000000000005e-06
+            },
+            {
+              "type": "naer",
+              "fn": "per_person",
+              "args": [
+                199,
+                5
+              ],
+              "vent": 39.8,
+              "slingring": 3.979999999999999e-06
+            }
+          ]
         },
         {
           "id": "saml-f-2",
@@ -1020,36 +1619,185 @@
             "25.0\n12.5\n6.5"
           ],
           "rett": 0,
-          "forklaring": "`/` gjev alltid desimaltal. For kvar dobling av talet under brøkstreken blir svaret **halvert** — 25, 12.5, 6.25. Det er formen på ein brøkfunksjon."
+          "forklaring": "`/` gjev alltid desimaltal. For kvar dobling av talet under brøkstreken blir svaret **halvert** — 25, 12.5, 6.25. Det er formen på ein brøkfunksjon.",
+          "hint": [
+            "Samanlikn nemnarane i dei tre linjene.",
+            "Sjå kva som skjer når nemnaren doblar seg.",
+            "12 delt på 2 er 6. Delt på 4 blir det halvparten, 3.",
+            "Følg same endring i kvar linje og hugs at / skriv desimaltal."
+          ],
+          "oving": [
+            {
+              "kode": "print(80 / 4)\nprint(80 / 8)\nprint(80 / 16)",
+              "vent": "20.0\n10.0\n5.0"
+            },
+            {
+              "kode": "print(120 / 4)\nprint(120 / 8)\nprint(120 / 16)",
+              "vent": "30.0\n15.0\n7.5"
+            }
+          ]
         },
         {
           "id": "saml-f-3",
           "type": "rett",
-          "tekst": "Programmet skal teikne `10 / x`, men det ryk med `ZeroDivisionError`. Rett området så null ikkje er med.",
-          "startkode": "def f(x):\n    return 10 / x\n\ny = []\nfor x in range(0, 11):\n    y.append(f(x))",
+          "tekst": "Programmet skal teikne `10 / x`, men det ryk med `ZeroDivisionError`. Rett området så null ikkje er med. Vis punkta for heiltala frå 1 til 10.",
+          "startkode": "import matplotlib.pyplot as plt\n\nx = list(range(0, 11))\ny = []\nfor tal in x:\n    y.append(10 / tal)\n\nplt.plot(x, y)\nplt.show()",
           "hint": [
+            "Finn kva x-verdi som kan få nemnaren til å bli null.",
+            "Ved x = 2 er 10 / x lik 5. Ved x = 0 er det udefinert.",
             "Kva skjer når `x` er 0?",
-            "La lykkja starte på 1 i staden."
+            "Sjekk fyrste og siste gyldige x-verdi, og sjå at figuren viser begge."
           ],
           "testar": [
             {
-              "type": "kall",
-              "fn": "f",
-              "args": [
-                2
-              ],
-              "vent": 5
-            },
-            {
-              "type": "inneheld",
-              "vent": "range(1,",
-              "grunn": "Lykkja må starte på 1, ikkje 0"
+              "type": "figur",
+              "form": "linje",
+              "vent": [
+                [
+                  1,
+                  10.0
+                ],
+                [
+                  2,
+                  5.0
+                ],
+                [
+                  3,
+                  3.3333333333333335
+                ],
+                [
+                  4,
+                  2.5
+                ],
+                [
+                  5,
+                  2.0
+                ],
+                [
+                  6,
+                  1.6666666666666667
+                ],
+                [
+                  7,
+                  1.4285714285714286
+                ],
+                [
+                  8,
+                  1.25
+                ],
+                [
+                  9,
+                  1.1111111111111112
+                ],
+                [
+                  10,
+                  1.0
+                ]
+              ]
             }
           ],
-          "loeysing": "def f(x):\n    return 10 / x\n\ny = []\nfor x in range(1, 11):\n    y.append(f(x))"
+          "loeysing": "import matplotlib.pyplot as plt\n\nx = list(range(1, 11))\ny = []\nfor tal in x:\n    y.append(10 / tal)\n\nplt.plot(x, y)\nplt.show()",
+          "kodeoving": [
+            {
+              "type": "figur",
+              "form": "linje",
+              "vent": [
+                [
+                  1,
+                  20.0
+                ],
+                [
+                  2,
+                  10.0
+                ],
+                [
+                  3,
+                  6.666666666666667
+                ],
+                [
+                  4,
+                  5.0
+                ],
+                [
+                  5,
+                  4.0
+                ],
+                [
+                  6,
+                  3.3333333333333335
+                ],
+                [
+                  7,
+                  2.857142857142857
+                ],
+                [
+                  8,
+                  2.5
+                ],
+                [
+                  9,
+                  2.2222222222222223
+                ],
+                [
+                  10,
+                  2.0
+                ]
+              ],
+              "oppdrag": "Teikn 20/x for heiltala frå 1 til 10.",
+              "referanse": "import matplotlib.pyplot as plt\n\nx = list(range(1, 11))\ny = []\nfor tal in x:\n    y.append(20 / tal)\n\nplt.plot(x, y)\nplt.show()"
+            },
+            {
+              "type": "figur",
+              "form": "linje",
+              "vent": [
+                [
+                  1,
+                  15.0
+                ],
+                [
+                  2,
+                  7.5
+                ],
+                [
+                  3,
+                  5.0
+                ],
+                [
+                  4,
+                  3.75
+                ],
+                [
+                  5,
+                  3.0
+                ],
+                [
+                  6,
+                  2.5
+                ],
+                [
+                  7,
+                  2.142857142857143
+                ],
+                [
+                  8,
+                  1.875
+                ],
+                [
+                  9,
+                  1.6666666666666667
+                ],
+                [
+                  10,
+                  1.5
+                ]
+              ],
+              "oppdrag": "Teikn 15/x for heiltala frå 1 til 10.",
+              "referanse": "import matplotlib.pyplot as plt\n\nx = list(range(1, 11))\ny = []\nfor tal in x:\n    y.append(15 / tal)\n\nplt.plot(x, y)\nplt.show()"
+            }
+          ]
         }
       ],
-      "oppsummering": "Fire typar: lineær, andregrad, eksponentiell og brøk. Brøkfunksjonen er ikkje definert i null — du kan ikkje dele på null, og må hoppe over det punktet."
+      "oppsummering": "Samanlikn kurvene over eit namngjeve x-område. Prøv å flytte ei aksegrense og sjå korleis det endrar biletet. Brøkfunksjonar er udefinerte der nemnaren er null."
     },
     {
       "id": "eige-problem",
@@ -1117,11 +1865,13 @@
         {
           "id": "modell-1",
           "type": "skriv",
-          "tekst": "Lag ein funksjon `minutt_til_full` som tek imot startmengd, påfyll per minutt og kor mykje bassenget tek, og returnerer kor mange heile minutt det tek å fylle det.",
-          "startkode": "def minutt_til_full(start, per_minutt, kapasitet):\n    minutt = 0\n    # skriv lykkja her\n    return minutt\n",
+          "tekst": "Lag ein funksjon `minutt_til_full` som tek imot startmengd, påfyll per minutt og kor mykje bassenget tek, og returnerer kor mange heile minutt det tek å fylle det. Returner 0 om bassenget alt er fullt, og None om det står att å fylle og påfyllet er null eller negativt.",
+          "startkode": "def minutt_til_full(start, per_minutt, kapasitet):\n    if start >= kapasitet:\n        return 0\n    if per_minutt <= 0:\n        return None\n    minutt = 0\n    # skriv lykkja her\n    return minutt\n",
           "hint": [
+            "Sjekk start, endring per steg og grensa modellen gjeld for.",
+            "Med 8 liter i tanken, grense 12 og 3 liter per minutt treng vi to heile minutt.",
             "`while start < kapasitet:` og legg til `per_minutt` kvar runde.",
-            "Hugs å telje minutta."
+            "Prøv ei grense som alt er nådd og ei endring på null."
           ],
           "testar": [
             {
@@ -1153,9 +1903,71 @@
                 500
               ],
               "vent": 0
+            },
+            {
+              "type": "kall",
+              "fn": "minutt_til_full",
+              "args": [
+                100,
+                0,
+                100
+              ],
+              "vent": 0
+            },
+            {
+              "type": "kall",
+              "fn": "minutt_til_full",
+              "args": [
+                0,
+                0,
+                100
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "minutt_til_full",
+              "args": [
+                0,
+                -1,
+                100
+              ],
+              "vent": null
+            },
+            {
+              "type": "kall",
+              "fn": "minutt_til_full",
+              "args": [
+                95,
+                3,
+                100
+              ],
+              "vent": 2
             }
           ],
-          "loeysing": "def minutt_til_full(start, per_minutt, kapasitet):\n    minutt = 0\n    while start < kapasitet:\n        start = start + per_minutt\n        minutt = minutt + 1\n    return minutt"
+          "loeysing": "def minutt_til_full(start, per_minutt, kapasitet):\n    if start >= kapasitet:\n        return 0\n    if per_minutt <= 0:\n        return None\n    minutt = 0\n    while start < kapasitet:\n        start = start + per_minutt\n        minutt = minutt + 1\n    return minutt",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "minutt_til_full",
+              "args": [
+                199,
+                50,
+                2500
+              ],
+              "vent": 47
+            },
+            {
+              "type": "kall",
+              "fn": "minutt_til_full",
+              "args": [
+                200,
+                52,
+                2500
+              ],
+              "vent": 45
+            }
+          ]
         },
         {
           "id": "modell-2",
@@ -1169,7 +1981,23 @@
             "60 130"
           ],
           "rett": 0,
-          "forklaring": "110 cm for ein tiåring er rimeleg. **530 cm for ein åttiåring er over fem meter** — modellen er openbert gal der. Ein modell gjeld berre i eit visst område, og du finn grensa ved å sjekke mot noko du veit."
+          "forklaring": "110 cm for ein tiåring er rimeleg. **530 cm for ein åttiåring er over fem meter** — modellen er openbert gal der. Ein modell gjeld berre i eit visst område, og du finn grensa ved å sjekke mot noko du veit.",
+          "hint": [
+            "Finn startverdien og endringa per år.",
+            "Rekn produktet før du legg til 50.",
+            "Med modellen 30 + 8 * alder er verdien ved alder 5 lik 70.",
+            "Rekn ut begge svara. Vurder så om 530 cm er ei rimeleg høgd for ein vaksen."
+          ],
+          "oving": [
+            {
+              "kode": "def hoegde(alder):\n    return 50 + 5 * alder\n\nprint(hoegde(10), hoegde(80))",
+              "vent": "100 450"
+            },
+            {
+              "kode": "def hoegde(alder):\n    return 50 + 4 * alder\n\nprint(hoegde(10), hoegde(80))",
+              "vent": "90 370"
+            }
+          ]
         },
         {
           "id": "modell-3",
@@ -1177,8 +2005,10 @@
           "tekst": "Modellen skal seie kor mykje vatn som er i bassenget, men han startar på null og gløymer dei 200 litrane som var der frå før. Rett det.",
           "startkode": "def vatn(minutt):\n    return 50 * minutt",
           "hint": [
+            "Sjekk start, endring per steg og grensa modellen gjeld for.",
+            "Med 8 liter i tanken, grense 12 og 3 liter per minutt treng vi to heile minutt.",
             "Kva skal funksjonen gje når `minutt` er 0?",
-            "Legg til startmengda som eit konstantledd."
+            "Prøv ei grense som alt er nådd og ei endring på null."
           ],
           "testar": [
             {
@@ -1198,7 +2028,25 @@
               "vent": 700
             }
           ],
-          "loeysing": "def vatn(minutt):\n    return 200 + 50 * minutt"
+          "loeysing": "def vatn(minutt):\n    return 200 + 50 * minutt",
+          "kodeoving": [
+            {
+              "type": "kall",
+              "fn": "vatn",
+              "args": [
+                1
+              ],
+              "vent": 250
+            },
+            {
+              "type": "kall",
+              "fn": "vatn",
+              "args": [
+                2
+              ],
+              "vent": 300
+            }
+          ]
         }
       ],
       "oppsummering": "Ein modell er ein funksjon som beskriv noko verkeleg. Sjekk alltid om svaret er fornuftig for verdiar du kjenner — og hugs at ein modell berre gjeld i eit visst område."

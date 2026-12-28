@@ -14,6 +14,10 @@ for i in range(1, 6):
     const el = {};
     let aktivFilId = null;
     let ulagraEndringar = false;
+    const taskDrafts = new Map();
+    const query = new URLSearchParams(location.search);
+    const editorPreview = query.get('forhandsvis') === '1';
+    const preview = editorPreview || query.get('laerar') === '1';
 
     document.addEventListener('DOMContentLoaded', start);
 
@@ -54,45 +58,60 @@ for i in range(1, 6):
 
         if (!OrmRunner.harStdin()) el.isolasjonsVarsel.hidden = false;
 
-        lastFiler();
+        if (preview) document.querySelector('.orm-toppverktoy').hidden = true;
+        else lastFiler();
         startMotor();
         startLeksjonEllerFri();
     }
 
     /* ---- leksjonsmodus --------------------------------------------------- */
 
-    const loeyste = new Set();
-
-    /** Utan ?modul= er dette den frie arbeidsflata, akkurat som før. */
+    /** Utan modul-ID opnar den frie arbeidsflata. */
     async function startLeksjonEllerFri() {
         const url = new URLSearchParams(location.search);
-        const modulId = url.get('modul');
-        if (url.get('forhandsvis') === '1') { startForhandsvising(); return; }
-        if (!modulId) { gjenopprett(); return; }
+        const route = new URLSearchParams(location.hash.slice(1));
+        const modulId = route.get('modul') || url.get('modul');
+        if (editorPreview) { startForhandsvising(); return; }
+        window.addEventListener('hashchange', () => {
+            const next = new URLSearchParams(location.hash.slice(1));
+            if (!next.has('modul')) return;
+            if (next.get('modul') !== OrmLeksjon.modul()?.id || next.get('leksjon') !== OrmLeksjon.leksjon()?.id) {
+                location.reload();
+                return;
+            }
+            const task = OrmLeksjon.finnOppgave(next.get('oppgave'));
+            if (task) {
+                visFane('leksjon');
+                OrmLeksjon.focusTask(el.panelLeksjonInnhald, task.id);
+            }
+        });
+        if (!modulId) { if (!preview) gjenopprett(); return; }
 
         OrmOppgaver.init({
             opneKode: (kode, oppgaveId) => opneKode(kode, oppgaveId),
-            sjekk: (oppgave) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || []),
+            sjekk: (oppgave, onFase) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || [], onFase),
             loest: (id) => {
-                loeyste.add(id);
+                if (preview) return;
                 const modul = OrmLeksjon.modul();
                 const leksjon = OrmLeksjon.leksjon();
                 if (!modul || !leksjon) return;
-                OrmFramgang.merk(modul.id, leksjon.id,
-                    OrmLeksjon.alleLoeyste(loeyste) ? { status: 'ferdig' } : {});
+                if (OrmLeksjon.finnOppgave(id)) OrmFramgang.recordSolved(modul.id, leksjon.id, id);
+                OrmLeksjon.updateSolved(el.panelLeksjonInnhald);
             }
         });
 
         OrmLeksjon.init({
+            preview,
             opneKode: (kode) => opneKode(kode),
             opneLoypesteg: (kode, nye) => {
-                opneKode(kode);
+                if (!opneKode(kode)) return false;
                 OrmEditor.markerNyeLinjer(nye);
+                return true;
             }
         });
 
         try {
-            await OrmLeksjon.last(modulId, url.get('leksjon'));
+            await OrmLeksjon.last(modulId, route.get('leksjon') || url.get('leksjon'));
         } catch (feil) {
             el.panelLeksjon.hidden = false;
             el.arbeidsflate.dataset.modus = 'leksjon';
@@ -102,7 +121,7 @@ for i in range(1, 6):
                 ' Du kan framleis bruke arbeidsflata som fri programmering.';
             el.panelLeksjonInnhald.appendChild(p);
             oppdaterLeksjonsrullhint();
-            gjenopprett();
+            if (!preview) gjenopprett();
             return;
         }
 
@@ -115,6 +134,11 @@ for i in range(1, 6):
         // Leksjonar treng ikkje fillista i vegen, men ho skal framleis finnast.
         setFilnamn(OrmLeksjon.leksjon().tittel + '.py');
         OrmEditor.set(OrmLeksjon.leksjon().doeme?.kode || '# Skriv koden din her\n');
+        visFane('leksjon');
+        const sharedTask = OrmLeksjon.finnOppgave(route.get('oppgave'));
+        if (sharedTask) {
+            OrmLeksjon.focusTask(el.panelLeksjonInnhald, sharedTask.id);
+        }
         ulagraEndringar = false;
         oppdaterLagreknapp();
     }
@@ -134,15 +158,18 @@ for i in range(1, 6):
 
         OrmOppgaver.init({
             opneKode: (kode, oppgaveId) => opneKode(kode, oppgaveId),
-            sjekk: (oppgave) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || []),
+            sjekk: (oppgave, onFase) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || [], onFase),
             loest: () => {}
         });
 
         OrmLeksjon.init({
+            preview: true,
+            editorPreview: true,
             opneKode: (kode) => opneKode(kode),
             opneLoypesteg: (kode, nye) => {
-                opneKode(kode);
+                if (!opneKode(kode)) return false;
                 OrmEditor.markerNyeLinjer(nye);
+                return true;
             }
         });
 
@@ -150,14 +177,19 @@ for i in range(1, 6):
         el.panelLeksjon.hidden = false;
         el.leksjonFane.hidden = false;
 
-        window.addEventListener('message', (e) => {
+        const support = OrmLeksjon.loadBridges();
+        let renderVersion = 0;
+        window.addEventListener('message', async (e) => {
             // Berre vår eiga side kan styre denne visinga.
-            if (e.origin !== location.origin) return;
+            if (e.origin !== location.origin || e.source !== window.parent) return;
             const m = e.data;
             if (!m || typeof m !== 'object') return;
 
             if (m.type === 'ormritaren:leksjon') {
-                OrmLeksjon.settLeksjon(m.modul, m.indeks || 0);
+                const version = ++renderVersion;
+                const bridges = await support;
+                if (version !== renderVersion) return;
+                OrmLeksjon.settLeksjon(m.modul, m.indeks || 0, bridges);
                 OrmLeksjon.teikn(el.panelLeksjonInnhald);
                 oppdaterLeksjonsrullhint();
                 // Koden i editoren skal følgje dømet, men ikkje riste laus
@@ -230,14 +262,23 @@ for i in range(1, 6):
     /** Legg kode i editoren. Spør fyrst om eleven har endra noko sjølv —
      *  utforsking skal ikkje straffast med tap av arbeid. */
     function opneKode(kode, oppgaveId) {
-        if (ulagraEndringar &&
-            !confirm('Du har endra koden. Hente inn den nye koden likevel?')) return;
-        OrmEditor.set(kode);
+        const currentTask = el.arbeidsflate.dataset.oppgave;
+        if (currentTask && currentTask === oppgaveId && ulagraEndringar) {
+            visFane('kode');
+            return true;
+        }
+        if (ulagraEndringar && !currentTask &&
+            !confirm('Du har endra koden. Hente inn den nye koden likevel?')) return false;
+        if (ulagraEndringar && currentTask) taskDrafts.set(currentTask, OrmEditor.hent());
+        const draft = taskDrafts.get(oppgaveId);
+        OrmEditor.set(draft ?? kode);
         OrmEditor.reinsk();
-        ulagraEndringar = false;
+        ulagraEndringar = draft !== undefined;
         oppdaterLagreknapp();
         visFane('kode');
         if (oppgaveId) el.arbeidsflate.dataset.oppgave = oppgaveId;
+        else delete el.arbeidsflate.dataset.oppgave;
+        return true;
     }
 
     /* ---- motoren ------------------------------------------------------- */
@@ -248,9 +289,10 @@ for i in range(1, 6):
 
         OrmRunner.init({
             onFramdrift: (steg) => OrmUI.status(steg, 'ventar'),
-            onKlar: (versjon) => {
+            onKlar: (versjon, pyodideVersjon) => {
                 OrmUI.status('Klar', 'klar');
                 el.pythonVersjon.textContent = versjon ? `· Python ${versjon}` : '';
+                el.pythonVersjon.title = pyodideVersjon ? 'Pyodide ' + pyodideVersjon : '';
                 el.koyrKnapp.disabled = false;
             },
             onOppstartsfeil: (melding) => {
@@ -264,16 +306,17 @@ for i in range(1, 6):
                 OrmUI.tomUtskrift();
                 OrmGrafikk.tom();
                 OrmEditor.reinsk();
-                OrmUI.status('Køyrer …', 'koyrer');
+                OrmUI.status('Førebur køyring og sjekkar bibliotek …', 'ventar');
                 el.koyrKnapp.disabled = true;
                 el.stoppKnapp.disabled = false;
             },
+            onKoyrstart: () => OrmUI.status('Køyrer …', 'koyrer'),
             onUtskrift: (tekst, erFeil) => OrmUI.skriv(tekst, erFeil),
             onTeikn: (kommandoar) => OrmGrafikk.leggTil(kommandoar),
-            onBilete: (base64) => OrmGrafikk.visBilete(base64),
+            onBilete: (base64, axes) => OrmGrafikk.visBilete(base64, axes),
             onPakkeliste: (pakkar) => OrmPakkar.settLasta(pakkar),
             onInput: (ledetekst, svar) => OrmUI.spor(ledetekst, svar, () => OrmRunner.stopp()),
-            onSteg: (linje, variablar) => visSteg(linje, variablar),
+            onSteg: (linje, trace) => visSteg(linje, trace),
             onTreg: (treg) => OrmUI.visTreg(treg),
             onFerdig: (feil, variablar) => {
                 avsluttStegmodus();
@@ -288,10 +331,10 @@ for i in range(1, 6):
                     OrmUI.status('Ferdig', 'klar');
                 }
             },
-            onStoppa: () => {
+            onStoppa: (manuallyStopped) => {
                 avsluttStegmodus();
                 el.stoppKnapp.disabled = true;
-                OrmUI.skriv('\n— Du stoppa programmet. —\n', true);
+                if (manuallyStopped) OrmUI.skriv('\n— Du stoppa programmet. —\n', true);
                 OrmUI.status('Startar Python på nytt …', 'ventar');
             }
         });
@@ -336,11 +379,30 @@ for i in range(1, 6):
         OrmRunner.koyrStegvis(OrmEditor.hent());
     }
 
-    function visSteg(linje, variablar) {
+    function visSteg(linje, trace) {
         stegTeljar++;
         OrmEditor.markerKoyrelinje(linje);
-        OrmUI.visVariablar(variablar);
-        el.stegInfo.textContent = `Linje ${linje} — steg ${stegTeljar}`;
+        OrmUI.visVariablar(trace.variables, trace.scope);
+        const changes = trace.previous.filter(event => event.kind === 'change');
+        const returned = trace.previous.findLast(event => event.kind === 'return');
+        const called = trace.previous.findLast(event => event.kind === 'call');
+        const previous = changes.at(-1);
+        const flow = trace.previous.findLast(event => event.kind === 'range' || event.kind === 'branch');
+        const messages = [];
+        if (flow?.kind === 'range') {
+            messages.push(flow.round === null ? 'Lykkja på linje ' + flow.line + ' er ferdig.'
+                : 'Runde ' + flow.round + ' i lykkja på linje ' + flow.line + '.');
+        } else if (flow?.kind === 'branch') {
+            messages.push('Vilkår på linje ' + flow.line + ': ' + (flow.taken ? 'sant.' : 'usant.'));
+        }
+        if (called) messages.push('Nytt kall: ' + called.name + '.');
+        if (returned) messages.push(returned.name + ' gav tilbake ' + returned.value + '.');
+        if (previous) {
+            messages.push('Sist endra: ' + previous.name + ' frå ' + (previous.before ?? 'utan verdi')
+                + ' til ' + (previous.after ?? 'sletta') + '.');
+        }
+        if (!spelarAv) el.stegInfo.textContent = 'Neste linje: ' + linje + '. ' + messages.join(' ');
+
         visSteglinje(linje);
 
         // På mobil ligg utskrift og grafikk bak fanar. Vi byter ikkje fane av
@@ -426,12 +488,12 @@ for i in range(1, 6):
             oppdaterLagreknapp();
         });
 
-        let skrift = OrmLager.tilstand().skrift || 15;
+        let skrift = preview ? 15 : OrmLager.tilstand().skrift || 15;
         OrmEditor.setSkrift(skrift);
         const stillSkrift = (delta) => {
             skrift = Math.min(30, Math.max(11, skrift + delta));
             OrmEditor.setSkrift(skrift);
-            OrmLager.setTilstand({ skrift });
+            if (!preview) OrmLager.setTilstand({ skrift });
         };
         el.skriftMindre.addEventListener('click', () => stillSkrift(-1));
         el.skriftMeir.addEventListener('click', () => stillSkrift(1));
@@ -559,6 +621,10 @@ for i in range(1, 6):
         if (!fil) return;
         aktivFilId = fil.id;
         setFilnamn(fil.namn);
+        if (ulagraEndringar && el.arbeidsflate.dataset.oppgave) {
+            taskDrafts.set(el.arbeidsflate.dataset.oppgave, OrmEditor.hent());
+        }
+        delete el.arbeidsflate.dataset.oppgave;
         OrmEditor.set(fil.kode);
         ulagraEndringar = false;
         oppdaterLagreknapp();
@@ -572,6 +638,10 @@ for i in range(1, 6):
         if (ulagraEndringar && !confirm('Du har endringar som ikkje er lagra. Lage ei ny fil likevel?')) return;
         aktivFilId = null;
         setFilnamn('nytt-program.py');
+        if (ulagraEndringar && el.arbeidsflate.dataset.oppgave) {
+            taskDrafts.set(el.arbeidsflate.dataset.oppgave, OrmEditor.hent());
+        }
+        delete el.arbeidsflate.dataset.oppgave;
         OrmEditor.set('# Skriv koden din her\n');
         ulagraEndringar = false;
         oppdaterLagreknapp();

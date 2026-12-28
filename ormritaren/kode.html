@@ -35,7 +35,8 @@
 <script src="js/ui.js" defer></script>
 <script src="js/framgang.js?v=1" defer></script>
 <script src="js/oppgaver.js" defer></script>
-<script src="js/leksjon.js?v=1" defer></script>
+<script src="js/pilot.js" defer></script>
+<script src="js/leksjon.js?v=2" defer></script>
 <script src="js/app.js" defer></script>
   <script src="../js/vyrdepil-footer.js?v=2" defer></script>
 </head>
@@ -154,7 +155,7 @@
                   <span class="orm-status" id="status" role="status" aria-live="polite">Startar …</span>
                   <span class="orm-pythonversjon" id="pythonVersjon"></span>
                 </div>
-                <span class="orm-snarveg">Ctrl + Enter</span>
+                <span class="orm-snarveg">Ctrl + Enter køyrer. Escape, så Tab, går vidare frå editoren.</span>
               </div>
             </div>
           </section>
@@ -198,6 +199,7 @@
             </div>
             <div class="box-body orm-grafikkkropp">
               <canvas id="lerret" class="orm-lerret" aria-label="Teikneflate for turtle" hidden></canvas>
+              <p id="turtleStatus" class="orm-turtle-status" hidden></p>
               <div id="biletboks" class="orm-biletboks"></div>
             </div>
           </section>

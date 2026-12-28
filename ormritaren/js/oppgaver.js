@@ -50,10 +50,13 @@ const OrmOppgaver = (function () {
 
         const tittel = document.createElement('span');
         tittel.className = 'orm-oppgavenummer';
-        tittel.textContent = `Oppgåve ${nr}`;
-        topp.appendChild(tittel);
+        if (nr !== undefined) {
+            tittel.textContent = 'Oppgåve ' + nr;
+            topp.appendChild(tittel);
+        }
         boks.appendChild(topp);
 
+        boks.dataset.taskId = oppgave.id;
         const kropp = document.createElement('div');
         kropp.className = 'box-body orm-oppgavekropp';
         boks.appendChild(kropp);
@@ -65,7 +68,11 @@ const OrmOppgaver = (function () {
             kropp.appendChild(p);
         }
 
-        if (oppgave.type === 'les') byggLes(oppgave, kropp, boks);
+        if (oppgave.type === 'les') {
+            byggLes(oppgave, kropp, boks);
+            hintTrapp(oppgave, kropp);
+            if (oppgave.oving?.length) readingPractice(oppgave, kropp);
+        }
         else byggKode(oppgave, kropp, boks);
 
         return boks;
@@ -74,6 +81,12 @@ const OrmOppgaver = (function () {
     /* ---- skriv og rett -------------------------------------------------- */
 
     function byggKode(oppgave, kropp, boks) {
+        if ((oppgave.startkode || '').split('\n').some(line => line.trim() === 'pass')) {
+            const placeholder = document.createElement('p');
+            placeholder.className = 'orm-oppgavetekst';
+            OrmTekst.set(placeholder, 'Linje med `pass` gjer ingenting. Ho held plassen open til du skriv di eiga kode der.');
+            kropp.appendChild(placeholder);
+        }
         const knappar = document.createElement('div');
         knappar.className = 'orm-oppgaveknappar';
 
@@ -97,26 +110,38 @@ const OrmOppgaver = (function () {
         const svarboks = document.createElement('div');
         svarboks.className = 'orm-svar';
         svarboks.hidden = true;
+        svarboks.setAttribute('role', 'status');
         kropp.appendChild(svarboks);
 
-        const hjelp = hintTrapp(oppgave, kropp);
+        const practice = oppgave.kodeoving?.length ? codingPractice(oppgave) : null;
+        hintTrapp(oppgave, kropp, () => {
+            if (practice) practice.open = true;
+        });
+        if (practice) kropp.appendChild(practice);
 
         sjekk.addEventListener('click', async () => {
             sjekk.disabled = true;
-            sjekk.textContent = 'Sjekkar …';
-            const resultat = await vert.sjekk(oppgave);
-            sjekk.disabled = false;
-            sjekk.textContent = 'Sjekk svaret';
-            visResultat(svarboks, resultat, oppgave, boks, hjelp);
+            sjekk.textContent = 'Førebur retting …';
+            try {
+                const resultat = await vert.sjekk(oppgave, fase => {
+                    sjekk.textContent = fase === 'kode' ? 'Sjekkar koden …' : 'Førebur retting og sjekkar bibliotek …';
+                });
+                visResultat(svarboks, resultat, oppgave, boks);
+            } finally {
+                sjekk.disabled = false;
+                sjekk.textContent = 'Sjekk svaret';
+            }
         });
     }
 
-    function visResultat(svarboks, resultat, oppgave, boks, hjelp) {
+    function visResultat(svarboks, resultat, oppgave, boks) {
         svarboks.textContent = '';
         svarboks.hidden = false;
 
         const feila = resultat.filter(r => !r.ok);
-        const rett = feila.length === 0;
+        const rett = resultat.length > 0 && feila.length === 0;
+        const methods = resultat.filter(r => r.metode);
+        const answers = resultat.filter(r => !r.metode);
 
         boks.classList.toggle('orm-oppgave-rett', rett);
         svarboks.className = 'orm-svar ' + (rett ? 'orm-svar-rett' : 'orm-svar-feil');
@@ -124,13 +149,17 @@ const OrmOppgaver = (function () {
         const tittel = document.createElement('p');
         tittel.className = 'orm-svartittel';
         tittel.textContent = rett
-            ? 'Rett! Alle testane gjekk gjennom.'
+            ? 'Svaret stemde i alle prøvene.'
             : (feila.length === 1 ? 'Ikkje heilt enno:' : `${feila.length} ting stemmer ikkje:`);
         svarboks.appendChild(tittel);
 
+        if (methods.length && answers.length && answers.every(r => r.ok) && !rett) {
+            const answerStatus = document.createElement('p');
+            answerStatus.textContent = 'Resultatet stemde. Prøv no metoden frå oppgåva.';
+            svarboks.appendChild(answerStatus);
+        }
         if (rett) {
             vert.loest(oppgave.id);
-            hjelp?.avslør();
             return;
         }
 
@@ -141,6 +170,11 @@ const OrmOppgaver = (function () {
             li.textContent = f.melding || 'Testen gjekk ikkje gjennom.';
             if (f.linje) li.textContent += ` (linje ${f.linje})`;
 
+            if (f.type && f.type !== 'ValueError') {
+                const reason = document.createElement('p');
+                reason.innerHTML = OrmFeil.forklar(f);
+                li.appendChild(reason);
+            }
             if (f.fekk !== undefined) {
                 const jf = document.createElement('div');
                 jf.className = 'orm-svarjamfoer';
@@ -151,7 +185,6 @@ const OrmOppgaver = (function () {
             liste.appendChild(li);
         });
         svarboks.appendChild(liste);
-        hjelp?.tilby();
     }
 
     function jamfoerrad(merkelapp, verdi) {
@@ -168,6 +201,26 @@ const OrmOppgaver = (function () {
     }
 
     /* ---- les ------------------------------------------------------------ */
+
+    function readingFeedback(task, selected) {
+        const actual = task.alternativ[selected];
+        const expected = task.alternativ[task.rett];
+        const lines = value => value.trim().split(String.fromCharCode(10));
+        if (lines(actual).length !== lines(expected).length) {
+            return 'Tel kor mange gonger print faktisk blir kalla, og sjekk kvar linjeskifta kjem.';
+        }
+        const different = lines(expected).findIndex((line, i) => line !== lines(actual)[i]);
+        if (different > 0) {
+            return 'Følg med vidare etter den fyrste utskrifta. Sjå spesielt på utskriftslinje ' + (different + 1) + '.';
+        }
+        if (/Error$/.test(actual) || /Error$/.test(expected)) {
+            return 'Sjå om Python stoppar før køyring, eller nett når ei utrekning bruker ein verdi.';
+        }
+        if (actual.includes('None') !== expected.includes('None')) {
+            return 'Sjekk skiljet mellom det som blir skrive ut og det funksjonen sender tilbake.';
+        }
+        return task.hint?.[0] || 'Følg koden éi linje om gongen før du vel igjen.';
+    }
 
     function byggLes(oppgave, kropp, boks) {
         const pre = document.createElement('pre');
@@ -210,6 +263,7 @@ const OrmOppgaver = (function () {
         svarKnapp.type = 'button';
         svarKnapp.className = 'vp-button btn orm-btn-sjekk';
         svarKnapp.textContent = 'Svar';
+        gruppe.addEventListener('change', () => { svarKnapp.disabled = false; });
         knappar.appendChild(svarKnapp);
         kropp.appendChild(knappar);
 
@@ -218,6 +272,7 @@ const OrmOppgaver = (function () {
         svarboks.hidden = true;
         kropp.appendChild(svarboks);
 
+        svarboks.setAttribute('role', 'status');
         svarKnapp.addEventListener('click', () => {
             const valt = gruppe.querySelector('input:checked');
             if (!valt) {
@@ -237,7 +292,16 @@ const OrmOppgaver = (function () {
             tittel.textContent = rett ? 'Rett!' : 'Ikkje heilt.';
             svarboks.appendChild(tittel);
 
-            if (oppgave.forklaring) {
+            const lastAnswer = document.createElement('p');
+            lastAnswer.textContent = 'Sist svart: ' + oppgave.alternativ[Number(valt.value)];
+            svarboks.appendChild(lastAnswer);
+
+            if (!rett) {
+                const retry = document.createElement('p');
+                OrmTekst.set(retry, readingFeedback(oppgave, Number(valt.value)));
+                svarboks.appendChild(retry);
+            }
+            if (rett && oppgave.forklaring) {
                 const f = document.createElement('p');
                 f.className = 'orm-svarforklaring';
                 OrmTekst.set(f, oppgave.forklaring);
@@ -249,25 +313,159 @@ const OrmOppgaver = (function () {
             const proev = document.createElement('button');
             proev.type = 'button';
             proev.className = 'vp-button btn orm-btn-liten';
-            proev.textContent = 'Køyr koden og sjå sjølv';
+            proev.textContent = 'Hent koden';
             proev.addEventListener('click', () => vert.opneKode(oppgave.kode, oppgave.id));
             svarboks.appendChild(proev);
 
             if (rett) vert.loest(oppgave.id);
-            svarKnapp.disabled = true;
+            svarKnapp.textContent = rett ? 'Svar' : 'Prøv igjen';
+            svarKnapp.disabled = rett;
         });
+    }
+
+    function pythonValue(value) {
+        if (value === null) return 'None';
+        if (typeof value === 'boolean') return value ? 'True' : 'False';
+        if (Array.isArray(value)) return '[' + value.map(pythonValue).join(', ') + ']';
+        return JSON.stringify(value);
+    }
+
+    function codingPractice(task) {
+        const details = document.createElement('details');
+        details.className = 'vp-accordion';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Øv meir';
+        const body = document.createElement('div');
+        body.className = 'vp-accordion-body';
+        const prompt = document.createElement('p');
+        const context = document.createElement('p');
+        const guessLabel = document.createElement('label');
+        guessLabel.textContent = 'Kva verdi ventar du?';
+        const prediction = document.createElement('input');
+        prediction.type = 'text';
+        prediction.className = 'vp-input';
+        guessLabel.appendChild(prediction);
+        const predictions = task.kodeoving.map(() => '');
+        prediction.addEventListener('input', () => { predictions[index] = prediction.value; });
+        const check = document.createElement('button');
+        check.type = 'button';
+        check.className = 'vp-button vp-button--primary';
+        check.textContent = 'Prøv koden med dette tilfellet';
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'vp-button vp-button--tool';
+        next.textContent = 'Byt øving';
+        const status = document.createElement('p');
+        status.setAttribute('role', 'status');
+        let index = 0;
+        function render() {
+            const exercise = task.kodeoving[index];
+            prompt.textContent = 'Øving ' + (index + 1) + ' av ' + task.kodeoving.length;
+            if (exercise.oppdrag) {
+                context.textContent = exercise.oppdrag;
+            } else {
+                const args = (exercise.args || []).map(pythonValue).join(', ');
+                context.textContent = 'Følg kallet ' + exercise.fn + '(' + args + ').'
+                    + (exercise.trekk ? ' Prøva bruker ei fast rekkje med ' + exercise.trekk.length + ' tilfeldige val.' : '');
+            }
+            guessLabel.hidden = Boolean(exercise.oppdrag || exercise.trekk || exercise.type === 'sannsyn');
+            prediction.value = predictions[index];
+            status.textContent = '';
+        }
+        check.addEventListener('click', async () => {
+            check.disabled = true;
+            next.disabled = true;
+            status.textContent = 'Prøver koden i editoren …';
+            const { referanse, oppdrag, ...test } = task.kodeoving[index];
+            try {
+                const results = await vert.sjekk({ ...task, testar: [test] }, fase => {
+                    status.textContent = fase === 'kode' ? 'Prøver koden …' : 'Førebur prøva og sjekkar bibliotek …';
+                });
+                const outcome = results[0];
+                status.textContent = outcome?.ok
+                    ? ('Programmet gav venta resultat i denne øvinga.'
+                        + (!guessLabel.hidden && prediction.value.trim()
+                            ? ' Samanlikn gissinga di med ' + pythonValue(test.vent) + '.' : ''))
+                    : (outcome?.melding || 'Klarte ikkje sjekke programmet.');
+            } finally {
+                check.disabled = false;
+                next.disabled = false;
+            }
+        });
+        next.addEventListener('click', () => {
+            index = (index + 1) % task.kodeoving.length;
+            render();
+        });
+        render();
+        body.append(prompt, context, guessLabel, check, next, status);
+        details.append(summary, body);
+        return details;
+    }
+
+    function readingPractice(task, container) {
+        const details = document.createElement('details');
+        details.className = 'vp-accordion';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Øv meir';
+        const body = document.createElement('div');
+        body.className = 'vp-accordion-body';
+        const prompt = document.createElement('p');
+        const source = document.createElement('pre');
+        source.className = 'orm-leskode';
+        const label = document.createElement('label');
+        label.textContent = 'Skriv utskrifta eller namnet på feilen';
+        const input = document.createElement('textarea');
+        input.className = 'vp-input';
+        input.rows = 3;
+        label.appendChild(input);
+        const status = document.createElement('p');
+        status.setAttribute('role', 'status');
+        const check = document.createElement('button');
+        check.type = 'button';
+        check.className = 'vp-button vp-button--primary';
+        check.textContent = 'Sjekk øvinga';
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'vp-button vp-button--tool';
+        next.textContent = 'Byt øving';
+        const attempts = task.oving.map(() => '');
+        let index = 0;
+        const show = () => {
+            const active = task.oving[index];
+            prompt.textContent = 'Øving ' + (index + 1) + ' av ' + task.oving.length
+                + (active.stdin ? '. Inndata: ' + active.stdin.join(', ') : '');
+            source.textContent = active.kode;
+            input.value = attempts[index];
+            status.textContent = '';
+        };
+        const normalise = text => text.trim().split(String.fromCharCode(10))
+            .map(line => line.trimEnd()).join(String.fromCharCode(10));
+        input.addEventListener('input', () => { attempts[index] = input.value; });
+        check.addEventListener('click', () => {
+            status.textContent = normalise(input.value) === normalise(task.oving[index].vent)
+                ? 'Svaret stemmer.'
+                : 'Følg kvar linje i koden og prøv igjen. Sjekk mellomrom og linjeskift dersom du ventar utskrift.';
+        });
+        next.addEventListener('click', () => {
+            index = (index + 1) % task.oving.length;
+            show();
+            input.focus();
+        });
+        show();
+        body.append(prompt, source, label, check, next, status);
+        details.append(summary, body);
+        container.appendChild(details);
     }
 
     /* ---- hint ----------------------------------------------------------- */
 
-    /** Hint kjem eitt om gongen, og fyrst etter eit mislukka forsøk. */
-    function hintTrapp(oppgave, kropp) {
+    /** Hint kan opnast før fyrste forsøk. Kvar oppgåve held si eiga trapp. */
+    function hintTrapp(oppgave, kropp, afterSolution) {
         const hint = oppgave.hint || [];
         if (!hint.length && !oppgave.loeysing) return null;
 
         const boks = document.createElement('div');
         boks.className = 'orm-hintboks';
-        boks.hidden = true;
         kropp.appendChild(boks);
 
         let vist = 0;
@@ -275,11 +473,12 @@ const OrmOppgaver = (function () {
         const knapp = document.createElement('button');
         knapp.type = 'button';
             knapp.className = 'vp-button btn orm-btn-liten orm-btn-hint';
-        knapp.textContent = hint.length ? 'Vis eit hint' : 'Vis løysingsforslag';
+        knapp.textContent = hint.length ? 'Eg treng eit lite hint' : 'Vis løysingsforslag';
         boks.appendChild(knapp);
 
         const liste = document.createElement('div');
         liste.className = 'orm-hintliste';
+        liste.setAttribute('aria-live', 'polite');
         boks.insertBefore(liste, knapp);
 
         knapp.addEventListener('click', () => {
@@ -295,13 +494,10 @@ const OrmOppgaver = (function () {
             } else if (oppgave.loeysing) {
                 visLoeysing(liste, oppgave.loeysing);
                 knapp.hidden = true;
+                afterSolution?.();
             }
         });
 
-        return {
-            tilby: () => { boks.hidden = false; },
-            avslør: () => { boks.hidden = false; }
-        };
     }
 
     function visLoeysing(liste, loeysing) {
