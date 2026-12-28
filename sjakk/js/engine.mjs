@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Game, uci } from './game.mjs';
 
-const workerUrl = new URL('../vendor/stockfish-19.0.2/stockfish-19-lite-single.js', import.meta.url);
+const workerUrls = {
+  lite: new URL('../vendor/stockfish-19.0.2/stockfish-19-lite-single.js', import.meta.url),
+  full: new URL('../vendor/stockfish-19.0.2-full/stockfish-19-single.js', import.meta.url)
+};
 export const ENGINE = 'Stockfish 19 Lite';
 
 export class Engine {
-  constructor() {
+  constructor(variant = 'lite') {
+    this.variant = variant;
+    this.label = variant === 'full' ? 'Stockfish 19 Full' : ENGINE;
     this.cancel = () => {};
   }
 
@@ -18,7 +23,7 @@ export class Engine {
     if (rootMove && !legal.has(rootMove)) return Promise.reject(new Error('Trekket kan ikkje analyserast.'));
     if (!legal.size) return Promise.resolve({ move: null });
     return new Promise((resolve, reject) => {
-      const worker = new Worker(workerUrl);
+      const worker = new Worker(workerUrls[this.variant]);
       let active = true;
       let info = null;
       let phase = 'uci';
@@ -82,6 +87,12 @@ export class Engine {
   }
 
   async probe() {
+    if (this.variant === 'full') {
+      const asset = await fetch(workerUrls.full, { method: 'HEAD' }).catch(() => null);
+      if (navigator.onLine && (!asset?.ok || !/javascript|ecmascript/.test(asset.headers.get('Content-Type') || ''))) {
+        throw new Error('Fullmotoren manglar. Vel Lite eller legg inn fullpakken fyrst.');
+      }
+    }
     const answer = await this.search(new Game('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1'), { nodes: 1600 });
     if (!['f7g7', 'f7h7', 'f7f8', 'f7e8'].includes(answer.move)) throw new Error('Motoren greidde ikkje kontrollstillinga.');
   }

@@ -70,7 +70,8 @@ byId('about').addEventListener('click', () => showDialog('Om sjakk', [
   element('p', 'Sjakkstien © 2026 Kjellove Bjørge. GNU GPL versjon 3 gjev deg rett til å dele og endre programmet. Programmet blir levert utan garanti.'),
   externalLink('Les GPLv3-lisensen', 'COPYING'),
   externalLink('Lisensar, opphav og byggjemåte', 'KJELDER.md'),
-  externalLink('Last ned korresponderande kjelde', 'source/sjakkstien-kjelde.tar.gz')
+  externalLink('Last ned korresponderande kjelde', 'source/sjakkstien-kjelde.tar.gz'),
+  externalLink('Kjelde til den valfrie fullmotoren', 'source/stockfish-full-kjelde.tar.gz')
 ]));
 
 function externalLink(label, href) {
@@ -725,7 +726,7 @@ function render() {
   board.root.inert = Boolean(session?.handoff);
   const result = !exercise && game?.result;
   byId('task-text').textContent = (editor ? 'Vel ei brikke frå lista og set henne på ei rute.' : exercise?.prompt) || (session ? session.config.machine
-    ? (session.config.practice ? 'Øving mot Stockfish Lite' : 'Parti mot Stockfish Lite') : 'To ved same brett' : '');
+    ? ((session.config.practice ? 'Øving mot ' : 'Parti mot ') + session.engine.label) : 'To ved same brett' : '');
   byId('turn-text').textContent = result ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
   byId('progress').textContent = mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
     : mode === 'puzzles' ? (cursor + 1) + ' av ' + round.length

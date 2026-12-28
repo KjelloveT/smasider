@@ -25,6 +25,7 @@ def normalise(info):
 with target.open("wb") as file, GzipFile(filename="", mode="wb", fileobj=file, mtime=0) as zipped:
     with tarfile.open(fileobj=zipped, mode="w") as archive:
         for path in sorted(paths):
-            if path.is_file() and path != target and "__pycache__" not in path.parts:
+            if path.is_file() and path != target and "__pycache__" not in path.parts and \
+                    "stockfish-19.0.2-full" not in path.parts and path.name != "stockfish-full-kjelde.tar.gz":
                 archive.add(path, arcname=path.relative_to(root), recursive=False, filter=normalise)
 print(target.relative_to(root), target.stat().st_size, "byte")

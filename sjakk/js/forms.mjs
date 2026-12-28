@@ -14,7 +14,7 @@ function checkbox(label) {
 export function playForm(start) {
   const form = element('form', '', 'chess-form');
   const choices = element('div', '', 'chess-selectors');
-  const opponent = selectField('Motspelar', [['machine', 'Stockfish Lite'], ['local', 'To ved same brett']]);
+  const opponent = selectField('Motspelar', [['machine', 'Stockfish Lite'], ['full', 'Stockfish Full (valfri, 99 MB)'], ['local', 'To ved same brett']]);
   const side = selectField('Di side', [['w', 'Kvit'], ['b', 'Svart'], ['random', 'Tilfeldig']]);
   const level = selectField('Motstand', [['0', 'Roleg'], ['7', 'Vanleg'], ['14', 'Utfordring'], ['20', 'Full styrke']]);
   const mode = selectField('Spelemåte', [['practice', 'Øv med hjelp'], ['match', 'Parti med skjult hjelp']]);
@@ -54,7 +54,8 @@ export function playForm(start) {
     event.preventDefault();
     const time = timing.select.value;
     start({
-      machine: opponent.select.value === 'machine',
+      machine: opponent.select.value !== 'local',
+      variant: opponent.select.value === 'full' ? 'full' : 'lite',
       human: side.select.value === 'random' ? (Math.random() < .5 ? 'w' : 'b') : side.select.value,
       skill: Number(level.select.value),
       practice: mode.select.value === 'practice',

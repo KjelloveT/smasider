@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-f4a7e0a132928337",
-  "bytes": 5724710,
+  "name": "vyrdepil-sjakk-32623137876e44d3",
+  "bytes": 5725503,
   "paths": [
     "./",
     "./css/style.css",
@@ -200,17 +200,17 @@ self.SJAKK_PACK = {
     "../_resources/vyrdepil-design/logos/vegamot-mala.png": "5f69cbbade88e2baedbc888e462f662c878fd174e339255329d6dcb3cfef0646",
     "../livslina/assets/brand/livslina-logo.png": "29dae4ce0ae4ac9ccd98cc45031639f67f97049c5f36c0a8b50116bbbf852bb9",
     "../_resources/vyrdepil-design/logos/tevlingstreet-mala.png": "72c274647be50e61b8c9d1701cfd0c4bac2258c33cf5dbbf8e899a4a743cee7e",
-    "./js/app.mjs": "246b1ff9787728004ccb6efdc5c8b8bc5a94a40a7911b2b4883aa359b4acd23c",
+    "./js/app.mjs": "ee7f4b4b7a72349983c338f2e04b3dafb8f94b10177e66424d6af97a0952cd46",
     "./js/board.mjs": "68ec81a38cad31eacc35a4c0583e24b4c103c4ecc6acada322c0c9be2e6c7376",
     "./js/clock.mjs": "2135d2544a1659dd0729ebd38805f1a4108c08bf788d2f861fef30dec2874252",
     "./js/editor.mjs": "09e2579cd2dbfca3a4feaee772c91869472d266625919604308b8b487f86a0d7",
-    "./js/engine.mjs": "ba43235eaed22b90c6be3bea188f9fd768db8c7169ac5630a7f58df14fbe8667",
+    "./js/engine.mjs": "ff5eb3192d19b9c78d12335c162bc3b9e5c0593ae0336c8ace7dbc6e847f409e",
     "./js/exercises.mjs": "ac59f51bebb37ee86c06899216b8bb0755b326e0250ef3b60be99366a080cd5f",
-    "./js/forms.mjs": "e699da6c25684fc3c9e286fcc4d4dbfdc41796403f47d5d0800bc6c689d3ee83",
+    "./js/forms.mjs": "985d31f9d5234a99db02fb879ab1b3943b06b51272cdfc1e76faafb09cfbfcc7",
     "./js/game.mjs": "98929c28e8f25bc0e02a8cfbde45d7c5f3210203d0c63c845eaabf70ab840a87",
     "./js/lessons.mjs": "9f84528fc788a1d373ab0656ebad64739eeda7b6de98b1320548b2d625f08289",
     "./js/offline.mjs": "46bec48cea23704741f8f8a3c93285621a6103d49d603ba35f8edcede48fcb5e",
-    "./js/play.mjs": "af13b83dd714c526179858fc08b22d1962c80086a1edba86d45dfa4fc0d80dc3",
+    "./js/play.mjs": "704bb6db12ff48781e9ba0acd4b7670e62fc468281f44142049e4e5f92dbb6a8",
     "./js/preferences.mjs": "59017e6fb0483288aeaf68c66621dda2fa6ae6ddb8782dee7a099770d33a6151",
     "./js/progress.mjs": "bf457eda8be16bfbd7bb2a4919c7685c15b606a7fe660846e0b82f5888f9b7e1",
     "./js/sharing.mjs": "5ed27ab4a33a4f4e8ae6fbe9d35c59a8043c13d37db451be2dd6dc3add372a49",
@@ -233,6 +233,8 @@ self.SJAKK_PACK = {
     "./pieces/wR.svg": "05746153e11de3ff4a43d6725f704e226e5d5b49c6ff170ed598d3e9883f2cd5"
   },
   "optional": {
-    "./data/notter-ekstra.json": "8343409e15d4502d256316dd2b35b3c4f315eeb02c64a7bcbd647f3bc27902ba"
+    "./data/notter-ekstra.json": "8343409e15d4502d256316dd2b35b3c4f315eeb02c64a7bcbd647f3bc27902ba",
+    "./vendor/stockfish-19.0.2-full/stockfish-19-single.js": "e0e7d840d43fdd3070ff90390573dc75f89ff36798ac94b9daf1e5a83343fd08",
+    "./vendor/stockfish-19.0.2-full/stockfish-19-single.wasm": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740"
   }
 };

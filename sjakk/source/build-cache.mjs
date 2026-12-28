@@ -39,9 +39,15 @@ for (const path of paths) {
   hash.update(data);
   bytes += data.length;
 }
-const extra = './data/notter-ekstra.json';
+const extraPaths = ['./data/notter-ekstra.json', './data/temapakkar.json',
+  './vendor/stockfish-19.0.2-full/stockfish-19-single.js',
+  './vendor/stockfish-19.0.2-full/stockfish-19-single.wasm'];
+const catalogPath = resolve(app, './data/temapakkar.json');
+if (existsSync(catalogPath)) {
+  for (const pack of JSON.parse(readFileSync(catalogPath)).packs) extraPaths.push('./data/' + pack.id + '.json');
+}
 const optional = {};
-if (existsSync(resolve(app, extra))) {
+for (const extra of extraPaths.filter(path => existsSync(resolve(app, path)))) {
   const payload = readFileSync(resolve(app, extra));
   optional[extra] = createHash('sha256').update(payload).digest('hex');
   hash.update(payload);

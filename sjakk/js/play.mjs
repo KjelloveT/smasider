@@ -9,7 +9,7 @@ export class Play {
     this.changed = changed;
     this.started = started;
     this.game = new Game(config.fen);
-    this.engine = new Engine();
+    this.engine = new Engine(config.variant);
     this.clock = config.minutes ? new Clock(config.minutes, config.increment) : null;
     this.clockHistory = [];
     this.held = Boolean(config.machine);

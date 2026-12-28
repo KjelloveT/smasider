@@ -97,6 +97,7 @@ jobs:
           git archive HEAD | tar -x -C _deploy-content
           node .github/frodebrett/daily-news.mjs _deploy-content
           if [ -f _deploy-content/sjakk/source/build-cache.mjs ]; then
+            python3 _deploy-content/sjakk/source/install-full.py
             node _deploy-content/sjakk/source/build-cache.mjs
             python3 _deploy-content/sjakk/source/package-source.py
           fi
