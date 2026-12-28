@@ -6,11 +6,16 @@ Før denne etappen hadde Utforsk og Open tavle ti forsøk. Skål, pose, mynt, é
 
 Forsøk 11 er tilfeldig vandring i Kastetind. Etter det andre Galton-oppdraget kan eleven gå vidare til det frie brettet. Dei to visingane brukar dei same registrerte vala. Elevane kan byggje ein veg, telje vegar og skrive ein brøk for kvar av 63 kombinasjonar av lengd og mål. Dei kan også samanlikne A og B på tavla. Ingen nye krav til framgang.
 
+## Forskarverkstad
+
+Vel Forskarverkstad frå Meny eller Utforsk. Frå eit spørsmål byggjer eleven to oppsett og formulerer ei hypotese før første runde. Skåla endrar tilbakelegging, terningane sidetalet på den andre terningen, hjulet grensa mellom raudt og blått, og vandringa talet på steg. Treffkravet og serielengda er felles. Dette gir 112 ordna par og fem serielengder, til saman 560 planar.
+
+Etter A kan eleven gjenta A med uendra reglar. Denne kontrollserien blir halden utanfor A/B-samanlikninga. Etter B får eleven sjå både teoretiske sjansar og faktiske treffdelar. Ei stipla teorilinje viser at modellen ligg fast også når serien varierer. Tre hint på kvart arbeidssteg støttar eleven fram mot ein eigen konklusjon. Notatet er til eigenkontroll. Verkstaden vurderer ikkje fritekst og lagrar ikkje svar eller data.
+
 ### Vidare etappar
 
-1. Forskarverkstad. La elevane formulere ei hypotese og samanlikne seriar med same modell før dei endrar éin parameter.
-2. Utvida lærarverktøy. Prøv ut kva klassen treng utover dagens deling, to tavlefelt og skjult teori.
-3. Programmering. Knyt val, løkker og teljarar til eit kjent forsøk. Samanlikn resultat med den same matematiske modellen.
+1. Utvida lærarverktøy. Prøv ut kva klassen treng utover dagens deling, to tavlefelt og skjult teori.
+2. Programmering. Knyt val, løkker og teljarar til eit kjent forsøk. Samanlikn resultat med den same matematiske modellen.
 
 Kontroller plassen i Azure med den ferdige distribusjonen før kvar etappe.
 

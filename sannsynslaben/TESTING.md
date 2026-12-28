@@ -42,3 +42,10 @@ Køyr `node --test sannsynslaben/tests/*.cjs` frå rota. Testane brukar Node og 
 - Sjekk at avspeling, visingsbyte og eigne konstruksjonar ikkje tel nye turar. Fire steg og mål null skal gi 6/16 = 3/8 = 0,375 = 37,5 %. Prøv to rette rekkjefølgjer, feil svar, tre hint og ein likeverdig brøk.
 - Kontroller alle måla i begge visingar. Prøv tastatur, smal skjerm, forstørring av teljetreet, deling i ny fane, skjult teori, A/B, pause, framhald og nullstilling.
 - For å måle førehandsvisinga, pakk ut `git archive HEAD` i ei tom mappe, køyr `node .github/frodebrett/daily-news.mjs MAPPE` som i Azure og summer filstorleikane i byte.
+
+## Forskarverkstad
+
+- Opne via Meny og Utforsk. Test alle fire spørsmåla ved 320, 390 og 1280 px. Endre planen og sjekk at treffkravet og talet på rundar er felles. Sjekk tre hint på kvart arbeidssteg.
+- Prøv éin runde, så resten. Gjenta A før B og sjekk at opphavlege A står fast. Samanlikn tabell, figurar og grafar, og gjenta begge med uendra plan. Lik treffdel kan oppstå sjølv når sjansane er ulike.
+- Skriv ei grunngiving, gå tilbake til data og sjekk at utkastet er der. Opne den delte planen i ein ny fane. Sjekk at han byrjar på plansteget utan hypotese, konklusjon eller resultat. Fragmentet har berre versjon, modell, to innstillingar, fellesparameter og serielengd. Ugyldige fragment skal gå til spørsmålsvalet.
+- Kontroller nettverk og lagring før og etter, og prøv dei gamle oppdraga og tavla. Ingen svar skal ut av nettlesaren, og forsøket skal ikkje endre framgang på stien.

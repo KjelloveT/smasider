@@ -57,7 +57,7 @@
     view.classList.add('transition');host.append(view);
   }
   function menu(done){
-    host.append(panel(h('Sannsynslaben'),row(nav('Verdskart','kart','map'),nav('Open tavle','tavle','presentation')),
+    host.append(panel(h('Sannsynslaben'),row(nav('Verdskart','kart','map'),nav('Open tavle','tavle','presentation'),nav('Forskarverkstad','forskar','compass')),
       row(nav('Utforsk','utforsk','compass'),nav('Lær','laer','bookOpen'),nav('Utfordringar','oppdrag','target'),nav('Undervisning','undervisning','graduationCap')),
       p('Denne nettlesaren hugsar berre kva oppdrag du har fullført.'),
       button('Slett framgang',async()=>{
@@ -71,7 +71,8 @@
     const route=hash||'sti';
     const [page,a,b]=route.split('-'),w=Number(a)-1;
     const extra=L.paths.parse(route);
-    const trail=!!extra||/^veg-[1-6]$/.test(route)||/^(sti|kart|meny|tavle(?:-.*)?|(?:reise|overgang)-[1-5])$/.test(route)
+    const research=page==='forskar';
+    const trail=research||!!extra||/^veg-[1-6]$/.test(route)||/^(sti|kart|meny|tavle(?:-.*)?|(?:reise|overgang)-[1-5])$/.test(route)
       ||(/^verd-[1-6](?:-[1-9])?$/.test(route)&&(!b||Number(b)<=worldSteps[w].length))
       ||(/^steg-[1-9]\d?$/.test(route)&&w<missions.length);
     root.classList.toggle('trail-mode',trail);
@@ -85,7 +86,8 @@
     host.replaceChildren();host.scrollIntoView({block:'start'});
     root.classList.toggle('teaching',teacher);
     const previous=last;last={page,w};
-    if(extra)L.paths.lesson(host,extra);
+    if(research)L.research.open(host,route);
+    else if(extra)L.paths.lesson(host,extra);
     else if(page==='veg')L.paths.fork(host,w);
     else if(teacher)stopBoard=L.openBoard(host,route);
     else if(page==='meny')menu(done);
@@ -114,7 +116,7 @@
       activity(w,host,i=>{location.hash=L.afterMission(i);},complete);
     }
     root.scrollIntoView({block:'start'});
-    if(!extra&&(page!=='steg'||missions[w].world!==0))tabs.firstChild.focus({preventScroll:true});
+    if(!research&&!extra&&(page!=='steg'||missions[w].world!==0))tabs.firstChild.focus({preventScroll:true});
     return true;
   }
   L.mobile.addEventListener('change',()=>{if(['sti','verd','kart'].includes(last?.page))trailRoute(location.hash.slice(1));});

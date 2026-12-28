@@ -238,5 +238,5 @@
     render();
     return practice;
   }
-  Object.assign(L,{walkGoal:goal,walkSettings,walkIcon,walkScene,walkChart,walkPractice,walkCoordinates:coordinates});
+  Object.assign(L,{walkGoal:goal,walkSettings,walkIcon,walkScene,walkChart,walkPractice,walkCoordinates:coordinates,walkDiagram:diagram,walkTree:tree});
 })(Lab);
