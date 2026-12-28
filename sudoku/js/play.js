@@ -60,18 +60,31 @@
       }
     }
 
-    function save() {
+    function save(move, direction) {
       if (context.onChange) context.onChange(state);
-      else Sudoku.session.remember(context, puzzle, state);
+      else {
+        const latest = context.type === 'daily' ? Sudoku.session.day(context.key)
+          : context.type === 'mathDaily' ? Sudoku.session.mathDay(context.date) : null;
+        if (latest) {
+          state = Sudoku.session.initialState(puzzle, latest);
+          for (const [field, value] of Object.entries(move[direction])) state[field][move.cell] = value;
+        }
+        Sudoku.session.remember(context, puzzle, state);
+      }
+      if (context.dailyId) {
+        const hasMove = state.values.some((value, cell) => value && !puzzle.givens[cell]) || state.notes.some(Boolean);
+        if (hasMove) DagensSamling.store(context.dailyId, context.date, 'started');
+      }
     }
 
-    function finished(animate = true) {
+    function finished(animate = true, played = false) {
       if (model.cells.some(cell => !state.values[cell])) {
         if (celebrated) complete.replaceChildren();
         celebrated = false;
         return;
       }
       const wrong = Sudoku.search.conflicts(model, state.values);
+      if (played && context.dailyId && !wrong.size) DagensSamling.store(context.dailyId, context.date, 'solved');
       if (wrong.size) {
         if (celebrated) complete.replaceChildren();
         celebrated = false;
@@ -95,8 +108,9 @@
         board.setFocus();
       }
       resetFeedback();
-      save();
-      finished();
+      save(move, direction);
+      if (move.before.values !== undefined) finished(true, true);
+      else finished();
       render();
     }
 

@@ -11,6 +11,9 @@
 
 const VyrdepilStorage = (function() {
     const ROOT_KEY = 'VyrdepilStorage';
+    const DAILY_PREFIX = ROOT_KEY + ':daily:1:';
+    const DAILY_AWARD_PREFIX = ROOT_KEY + ':daily-award:1:';
+    const dailyMemory = new Map();
     const BRAGD_VERSION = 1;
     const ASSET_DB = 'VyrdepilAssets';
     const ASSET_STORE = 'assets';
@@ -626,9 +629,82 @@ const VyrdepilStorage = (function() {
         clearGameAssets(game).catch(function () {});
     }
     
+    function recordDailyChallenge(date, id, status, result) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^[a-z]+$/.test(id) || ![1, 2, 3].includes(status)) return false;
+        // Separate keys for each status keep a stale tab from replacing a completed attempt.
+        const key = DAILY_PREFIX + date + ':' + id + ':' + status;
+        const value = Number.isInteger(result) && result >= 0 ? String(result) : '';
+        try {
+            if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+            return true;
+        } catch (error) {
+            if (!dailyMemory.has(key)) dailyMemory.set(key, value);
+            const quota = error?.name === 'QuotaExceededError' || error?.name === 'NS_ERROR_DOM_QUOTA_REACHED';
+            switchToMemory(quota ? 'quota' : 'unavailable', undefined, getData());
+            return false;
+        }
+    }
+
+    function getDailyChallenges() {
+        const entries = new Map();
+        function read(key, value) {
+            const parts = key.slice(DAILY_PREFIX.length).split(':');
+            const [date, id, rank] = parts;
+            const status = Number(rank);
+            if (parts.length !== 3 || ![1, 2, 3].includes(status)) return;
+            const pair = date + ':' + id;
+            if ((entries.get(pair)?.status || 0) >= status) return;
+            const result = /^\d+$/.test(value) ? Number(value) : null;
+            entries.set(pair, { date, id, status, result });
+        }
+        try {
+            for (let index = 0; index < localStorage.length; index++) {
+                const key = localStorage.key(index);
+                if (key?.startsWith(DAILY_PREFIX)) read(key, localStorage.getItem(key));
+            }
+        } catch (error) {
+            if (!memoryMode) switchToMemory('unavailable', undefined, getData());
+        }
+        dailyMemory.forEach((value, key) => read(key, value));
+        return Array.from(entries.values());
+    }
+
+    function queueDailyAward(date, threshold) {
+        const key = DAILY_AWARD_PREFIX + date + ':' + threshold;
+        try {
+            if (localStorage.getItem(key) === null) localStorage.setItem(key, 'pending');
+        } catch { /* The challenge itself has its own storage fallback. */ }
+    }
+
+    function withDailyAwardLock(announce) {
+        if (navigator.locks) return navigator.locks.request('vyrdepil-daily-award', announce);
+        // A read/write transaction serialises announcements in browsers without Web Locks.
+        return assetTransaction('readwrite', function (store) {
+            const request = store.count();
+            request.addEventListener('success', announce, { once: true });
+            return request;
+        });
+    }
+
+    function claimDailyAward(date, threshold) {
+        const key = DAILY_AWARD_PREFIX + date + ':' + threshold;
+        try {
+            if (localStorage.getItem(key) !== 'pending') return false;
+            localStorage.setItem(key, 'shown');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
     function clearAll() {
         try {
             localStorage.removeItem(ROOT_KEY);
+            for (let index = localStorage.length - 1; index >= 0; index--) {
+                const key = localStorage.key(index);
+                if (key?.startsWith(DAILY_PREFIX) || key?.startsWith(DAILY_AWARD_PREFIX)) localStorage.removeItem(key);
+            }
+            dailyMemory.clear();
         } catch (error) {
             return Promise.reject(error);
         }
@@ -666,6 +742,11 @@ const VyrdepilStorage = (function() {
         updateBragdProgress,
         getBragdData,
         importBragdData,
+        recordDailyChallenge,
+        getDailyChallenges,
+        queueDailyAward,
+        claimDailyAward,
+        withDailyAwardLock,
         getStatus,
         getAllData,
         getRecoveryRaw,

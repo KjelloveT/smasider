@@ -22,7 +22,7 @@
       .catch(err => {
         // Klarer vi ikkje å hente lista, er det betre å sleppe alle gjett
         // gjennom enn å låse spelaren ute frå spelet.
-        console.warn('Duldord: fekk ikkje lasta ordlista, godtek alle ord.', err);
+        console.warn('Duldord: fekk ikkje lasta ordlista.', err);
         words = null;
         return null;
       })
@@ -33,8 +33,8 @@
   /** Byrjar nedlastinga i bakgrunnen utan at nokon ventar på henne. */
   function warm() { load(); }
 
-  function isValid(word) {
-    return load().then(set => !set || set.has(word));
+  function isValid(word, requireDictionary = false) {
+    return load().then(set => set ? set.has(word) : requireDictionary ? null : true);
   }
 
   global.DuldordDictionary = { warm, isValid };

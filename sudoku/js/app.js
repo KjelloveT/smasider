@@ -1,6 +1,11 @@
 /* Inngangane til dagens brett, fri øving, opplæring og arbeidshefte. */
 (function (global, Sudoku) {
   'use strict';
+  const launch = DagensSamling.route('sudoku', 'mathdoku');
+  if (launch) {
+    DagensSamling.navigation(launch, document.querySelector('main'));
+    if (!launch.current) return;
+  }
   const get = selector => document.querySelector(selector);
   const share = Sudoku.sharing.connect(get('#sdk-share-dialog'));
   const play = Sudoku.play.connect(get('#sdk-play'), share);
@@ -41,8 +46,19 @@
     return Object.hasOwn(Sudoku.puzzles.variants, record?.puzzle?.variant) ? record : null;
   }
 
+  function showMath(date) {
+    const puzzle = Sudoku.mathDaily.puzzleFor(date);
+    if (!puzzle) { play.noDailyPuzzle(); return; }
+    dayCaption.textContent = 'Dagens Mathdoku · ' + Sudoku.daily.label(date);
+    dayInput.disabled = true;
+    dayInput.value = date;
+    todayButton.disabled = true;
+    play.show(puzzle, { type: 'mathDaily', key: date, dailyId: 'mathdoku', date }, Sudoku.session.mathDay(date));
+  }
+
   function showDaily() {
-    const max = day < Sudoku.daily.last ? day : Sudoku.daily.last;
+    if (launch?.id === 'mathdoku' && mode === 'daily' && followToday) { showMath(launch.date); return; }
+    const max = day;
     const puzzle = Sudoku.daily.puzzleFor(date);
     dayInput.max = max;
     dayInput.value = puzzle ? date : '';
@@ -50,7 +66,7 @@
     dayCaption.textContent = puzzle ? Sudoku.daily.label(date)
       : date < Sudoku.daily.first ? 'Dagsoppgåvene startar ' + Sudoku.daily.label(Sudoku.daily.first) + '.'
         : 'Dagens oppgåve ligg utanfor banken. Vel ein dag i arkivet.';
-    if (puzzle) play.show(puzzle, { type: 'daily', key: date }, Sudoku.session.day(date));
+    if (puzzle) play.show(puzzle, { type: 'daily', key: date, dailyId: date === day ? 'sudoku' : null, date }, Sudoku.session.day(date));
     else play.noDailyPuzzle();
   }
 
@@ -58,7 +74,7 @@
     const now = Sudoku.daily.today();
     if (day === now) return;
     day = now;
-    if (followToday) date = day;
+    if (followToday && !launch) date = day;
     if (mode === 'daily') showDaily();
   }
 
@@ -225,7 +241,7 @@
   global.setInterval(refreshDate, 20000);
   global.addEventListener('hashchange', openSharedHash);
   const key = global.history.state?.sudokuShare;
-  const saved = !Sudoku.share.matches(global.location.hash) && Sudoku.session.shared(key);
+  const saved = !launch && !Sudoku.share.matches(global.location.hash) && Sudoku.session.shared(key);
   if (saved) showShared(key, saved);
   else {
     switchTo('daily');

@@ -129,11 +129,10 @@ class DailyRoundTest(unittest.TestCase):
         self.assertEqual(len(completed["results"]), 6)
         second.reload()
         second.get_by_role("button", name="Opne dagens utfordring").click()
-        retry = second.get_by_role("button", name="Prøv att")
-        retry.wait_for()
+        # The newer schedule needs only the fixed bank, even if news is offline.
+        second.get_by_role("button", name="Vis oppgåva").wait_for()
         self.assertEqual(self.state(second), completed)
-        self.news_available = True
-        retry.click()
+        self.assertFalse(second.get_by_role("button", name="Prøv att").is_visible())
         self.start(second)
         self.assertEqual(self.state(second)["date"], "2027-01-19")
 
