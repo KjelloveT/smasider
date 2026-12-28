@@ -95,6 +95,11 @@ def _die_position(frame, face):
         raise ValueError("Bruk eit avgrensa terningkast med choice, randint eller randrange.")
     if frame.f_code.co_name == "choice":
         faces = tuple(frame.f_locals["seq"])
+    elif frame.f_code.co_name == "randint":
+        # Python 3.14 may call _randbelow directly rather than via randrange.
+        start = frame.f_locals["a"]
+        stop = frame.f_locals["b"]
+        faces = tuple(range(start, stop + 1))
     elif frame.f_code.co_name == "randrange":
         start = frame.f_locals["start"]
         stop = frame.f_locals["stop"]

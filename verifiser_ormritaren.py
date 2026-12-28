@@ -178,6 +178,7 @@ def dice_order_regressions(task):
     reference = task["loeysing"]
     call = "random.randint(1, 6)"
     assert call in reference, task["id"]
+    yield "randint frå referansen", reference, True
     for faces in permutations(range(1, 7)):
         yield "rekkje " + str(faces), reference.replace(call, f"random.choice({list(faces)})"), True
     for label, expression, expected in (
