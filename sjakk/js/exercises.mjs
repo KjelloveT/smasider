@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { Game, nameMove, sideName, uci } from './game.mjs';
+import { lessons, lessonFen, lessonMoveCorrect } from './lessons.mjs';
+
+export class Exercise {
+  constructor(item, teacher = false) {
+    this.item = item;
+    this.game = item.diagram ? null : new Game(item.mate ? item.fen : lessonFen(item));
+    this.diagram = item.diagram;
+    this.found = new Set();
+    this.tree = item.tree;
+    this.hint = 0;
+    this.marks = [];
+    this.done = false;
+    this.teacher = teacher;
+    this.reply = '';
+  }
+
+  get prompt() {
+    if (this.item.prompt) return this.item.prompt;
+    return sideName(this.game.turn) + ' trekkjer. Set matt ' + (this.item.mate === 1 ? 'i eitt trekk.' : 'innan to trekk.');
+  }
+
+  answers() {
+    if (this.tree) return Object.keys(this.tree);
+    return this.game?.legal.map(uci).filter(move => lessonMoveCorrect(this.item, this.game, move)) || [];
+  }
+
+  choose(square) {
+    if (this.done) return '';
+    if (this.item.id === 'snu' && !this.flipped) return 'Snu brettet fyrst. Finn så ' + this.item.squares[0] + '.';
+    if (!this.item.squares.includes(square)) return square + ' passar ikkje her. ' + this.item.hint;
+    if (this.found.has(square)) return square + ' er alt merkt.';
+    this.found.add(square);
+    this.done = this.found.size === this.item.squares.length;
+    return this.done ? this.item.reason : square + ' passar. ' + this.found.size + ' av ' + this.item.squares.length + ' funne.';
+  }
+
+  move(notation) {
+    if (this.done) return '';
+    const move = this.game.legal.find(candidate => uci(candidate) === notation);
+    if (!move) return 'Det trekket er ulovleg i denne stillinga.';
+    const answer = this.answers().includes(notation);
+    if (!answer) {
+      this.attempt = this.game.at(this.game.line.length);
+      this.attempt.move(notation);
+      if (this.attempt.chess.isStalemate()) return 'Patt. ' + sideName(this.attempt.turn) + ' har ingen lovlege trekk. Står kongen i sjakk? Prøv att.';
+      return nameMove(move) + '. ' + (this.item.mate
+        ? 'Det finst ei redning etter dette trekket. Sjå etter ei anna sjakk eller bruk eit hint.'
+        : this.item.hint);
+    }
+    this.attempt = null;
+    this.game.move(notation);
+    this.marks = [];
+    this.hint = 0;
+    if (!this.tree) {
+      this.done = true;
+      return this.item.reason;
+    }
+    this.tree = this.tree[notation];
+    if (this.game.chess.isCheckmate()) {
+      this.done = true;
+      return 'Sjakk matt. Kongen kan korkje flytte til ei trygg rute, slå brikka som gjev sjakk eller stengje for sjakken.';
+    }
+    const response = Object.keys(this.tree)[0];
+    const reply = this.game.move(response);
+    this.tree = this.tree[response];
+    return 'Rett fyrste trekk. ' + sideName(reply.color) + ' svarar med ' + nameMove(reply) + '. Finn matt no.';
+  }
+
+  help() {
+    if (this.done) return '';
+    if (this.item.id === 'snu' && !this.flipped) return 'Snu brettet før du vel ruta.';
+    const squares = this.item.squares?.filter(square => !this.found.has(square));
+    const answer = this.answers()[0];
+    this.hint = Math.min(4, this.hint + 1);
+    this.attempt = null;
+    if (this.hint === 1) return this.item.hint || 'Kvar kan du gje sjakk? Sjekk også kva fluktruter kongen har.';
+    const target = squares?.[0] || answer?.slice(2, 4);
+    if (!target) return '';
+    if (!answer) {
+      if (this.hint === 2) {
+        this.marks = [target[0] + (Number(target[1]) === 8 ? 7 : Number(target[1]) + 1)];
+        return 'Sjå i lina med bokstaven ' + target[0] + '.';
+      }
+      this.marks = [target];
+      if (this.hint === 3) return 'Prøv den markerte ruta, ' + target + '.';
+      return 'Døme på éi rute. ' + this.choose(target);
+    }
+    if (this.hint === 2) {
+      this.marks = [target];
+      return 'Undersøk den markerte ruta ' + target + '.';
+    }
+    this.marks = [answer.slice(0, 2), target];
+    if (this.hint === 3) return 'Sjå frå ' + answer.slice(0, 2) + ' mot ' + target + '.';
+    this.usedHint = true;
+    return 'Slik kan du gjere det. ' + this.move(answer);
+  }
+}
+
+export function makeRound(puzzles, mate, side) {
+  const available = puzzles.filter(item => (!mate || item.mate === mate) &&
+    (!side || item.fen.split(' ')[1] === side));
+  const groups = [available.filter(item => item.mate === 1), available.filter(item => item.mate === 2)];
+  const seen = new Set();
+  const sample = list => {
+    const options = list.filter(item => !seen.has(item.id));
+    if (!options.length) return null;
+    const item = options[Math.floor(Math.random() * options.length)];
+    seen.add(item.id);
+    return item;
+  };
+  return [groups[0], groups[0], groups[1], groups[0], groups[1]].map(list => sample(list) || sample(available)).filter(Boolean);
+}

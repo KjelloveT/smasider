@@ -1,0 +1,77 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.chess-app { max-width: 74rem; }
+.chess-app [hidden], .chess-app #board [hidden] { display: none !important; }
+.chess-panel, .chess-utilities { padding: clamp(.75rem, 2.5vw, 1.75rem); }
+.chess-panel h2, .chess-panel h3 { margin-block: 0 .55rem; }
+.chess-panel p { max-width: 68ch; }
+.start-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-block: 1rem; }
+.start-links > button { display: grid; gap: .15rem; min-height: 6rem; padding: .75rem; }
+.start-links strong { font-size: clamp(1.15rem, 2vw, 1.55rem); }
+.start-links span { font-weight: 500; }
+.chess-actions, .activity-head, .chess-utilities { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.chess-actions:empty, #extra:empty { display: none; }
+#home > .chess-actions, #continue { margin-block-start: 1.1rem; }
+.activity-head { margin-bottom: .65rem; }
+.activity-head h2 { margin: 0; }
+#progress { font-weight: 700; margin-inline-start: auto; }
+.chess-utilities { margin-block: 1rem; justify-content: space-between; }
+.chess-utilities p { margin: 0; }
+.chess-work { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); gap: .8rem 1.5rem; align-items: start; }
+.work-heading { grid-column: 1 / -1; }
+.work-heading p { margin-block: .25rem; }
+#task-text { font-size: 1.13rem; font-weight: 650; }
+#turn-text { font-weight: 650; }
+#board { border: 3px solid #142820; aspect-ratio: 1; display: grid; grid-template-rows: repeat(8, 1fr); position: relative; isolation: isolate; }
+.board-row { display: grid; grid-template-columns: repeat(8, 1fr); min-height: 0; }
+.square { display: grid; place-items: center; min-width: 0; min-height: 0; cursor: pointer; position: relative; user-select: none; background: #f7e5bb; color: #142820; touch-action: manipulation; }
+.square.dark { background: #76946e; color: #0f2415; }
+.square.last { background: #ebce80; }
+.square.selected, .square.marked { box-shadow: inset 0 0 0 4px #263f78; }
+.square.marked { box-shadow: inset 0 0 0 4px #6b2d76; }
+.square.check { background: repeating-linear-gradient(135deg, #f4b7ac 0 7px, #ed8d7d 7px 13px); }
+.square:focus-visible { outline: 3px solid white; outline-offset: -5px; box-shadow: inset 0 0 0 3px #142820; z-index: 1; }
+.square img { width: 85%; height: 85%; object-fit: contain; pointer-events: none; }
+.square.target::after, .square.capture::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.square.target::after { width: 26%; aspect-ratio: 1; background: #142820; }
+.square.capture::after { inset: 5%; border: 3px solid #142820; }
+.square-rank, .square-file { position: absolute; font: 700 clamp(.57rem, 1.4vw, .82rem)/1 system-ui, sans-serif; pointer-events: none; }
+.square-rank { inset: 3px auto auto 3px; }
+.square-file { inset: auto 3px 3px auto; }
+#board.high-contrast .square:not(.last):not(.check) { background: #fff7e3; }
+#board.high-contrast .square.dark:not(.last):not(.check) { background: #9eae96; }
+#board.high-contrast .square.dark { background-image: radial-gradient(#152818 1px, transparent 1px); background-size: 6px 6px; }
+.chess-clock { display: flex; justify-content: space-between; padding: .2rem .45rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.controls-column { display: grid; gap: .75rem; min-width: 0; }
+.move-status { margin: 0; min-height: 3rem; display: block; }
+.move-history { padding-inline-start: 1.7rem; max-height: 12rem; overflow: auto; }
+#setup { display: grid; gap: 1rem; }
+#setup:empty { display: none; }
+.chess-form, .chess-dialog-body { display: grid; gap: .8rem; }
+.chess-form fieldset { margin: 0; }
+.chess-form select, .chess-form textarea { max-width: 100%; }
+.chess-form textarea { min-height: 8rem; overflow-wrap: anywhere; }
+.chess-selectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; }
+.chess-dialog-body { padding: .75rem clamp(.75rem, 3vw, 1.5rem) 1.5rem; }
+.chess-dialog-body p { margin: 0; }
+.chess-app .vp-button, #chess-dialog .vp-button { min-height: 44px; }
+.chess-parts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; }
+#activity:fullscreen { overflow: auto; max-width: none; padding: 1rem; }
+#activity:fullscreen .chess-work { grid-template-columns: minmax(0, min(68vh, 62vw)) minmax(0, 1fr); }
+@media (max-width: 700px) {
+  .start-links, .chess-work { grid-template-columns: minmax(0, 1fr); }
+  .start-links > button { min-height: 3.6rem; }
+  .board-column { width: min(100%, 32rem); justify-self: center; }
+  #progress { margin-inline-start: 0; }
+}
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 590px) {
+  .chess-work { grid-template-columns: minmax(0, min(75vh, 52vw)) minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .square { border: 1px solid CanvasText; }
+  .square.dark { forced-color-adjust: none; }
+  .square.selected, .square.marked, .square:focus-visible { outline: 3px solid Highlight; outline-offset: -4px; }
+}
+@media print {
+  .vp-header, .vp-footer, .vp-app-intro, .chess-utilities, .chess-actions, .activity-head button { display: none !important; }
+  #board { max-width: 15cm; print-color-adjust: exact; }
+}

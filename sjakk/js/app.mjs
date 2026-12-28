@@ -1,0 +1,692 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { Board } from './board.mjs';
+import { Game, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
+import { Engine, ENGINE } from './engine.mjs';
+import { Exercise, makeRound } from './exercises.mjs';
+import { groups, lessons } from './lessons.mjs';
+import { openingIndex, openingMatch, loadData, previewOpening } from './study.mjs';
+import { importForm, openingForm, playForm, showSetup } from './forms.mjs';
+import { preferences } from './preferences.mjs';
+import { Play } from './play.mjs';
+import { startOffline } from './offline.mjs';
+import { byId, button, clockText, closeDialog, element, readMoves, resultText, selectField, setOptions, showDialog } from './ui.mjs';
+
+const local = preferences();
+const studyEngine = new Engine();
+const modes = {
+  learn: 'Lær sjakk', play: 'Spel', puzzles: 'Løys ei nøtt',
+  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti'
+};
+const teacherIds = ['springar-midten', 'matt-eller-patt', 'gaffel'];
+const byLesson = new Map(lessons.map((lesson, index) => [lesson.id, index]));
+const board = new Board(byId('board'), pick, cancelSelection, drag);
+
+let mode = 'home', view = 0;
+let session, exercise, review, round, cursor = 0;
+let flipped = false, selected = null, status = '';
+let openingRows, openings;
+let teacherPreview;
+let teacherMarks = [];
+let teacherMarking = false, teacherFrom = '';
+let showOpeningPlan = false;
+let legalKey = '', historyKey = '';
+
+const setup = byId('setup');
+const work = byId('work');
+const mainActions = byId('primary-actions');
+const moreActions = byId('secondary-actions');
+const structure = byId('activity');
+const getGame = () => session?.game || teacherPreview || exercise?.attempt || exercise?.game || review?.position;
+const getPlayable = () => session ? session.canMove : (!exercise?.done || mode === 'teacher') && !exercise?.attempt && Boolean(getGame());
+const note = (message, move) => {
+  status = message || (move ? sideName(move.color) + ' · ' + nameMove(move) + '.' : '');
+  render();
+};
+
+document.querySelectorAll('[data-open]').forEach(control => {
+  control.addEventListener('click', () => open(control.dataset.open));
+});
+byId('continue').addEventListener('click', () => open('learn', byLesson.get(local.state.last) || 0));
+byId('settings').addEventListener('click', () => local.show(render));
+byId('about').addEventListener('click', () => showDialog('Om sjakk', [
+  element('p', 'Sjakkstien køyrer på denne eininga. Du kan spele to saman, øve med den lokale Stockfish-motoren og ta med eigne parti som FEN eller PGN.'),
+  element('p', 'Spel med vanlege sjakkreglar. Materialtesten kjenner att vanlege daude stillingar. Sjeldne, låste stillingar kan krevje ei manuell avgjerd.'),
+  element('p', 'Sjakkstien © 2026 Kjellove Bjørge. GNU GPL versjon 3 gjev deg rett til å dele og endre programmet. Programmet blir levert utan garanti.'),
+  externalLink('Les GPLv3-lisensen', 'COPYING'),
+  externalLink('Lisensar, opphav og byggjemåte', 'KJELDER.md'),
+  externalLink('Last ned korresponderande kjelde', 'source/sjakkstien-kjelde.tar.gz')
+]));
+
+function externalLink(label, href) {
+  const link = element('a', label, 'vp-button vp-button--tool');
+  link.href = href;
+  return link;
+}
+
+function open(next, lessonIndex = 0) {
+  session?.stop();
+  studyEngine.cancel();
+  session = exercise = review = round = teacherPreview = null;
+  teacherMarks = [];
+  teacherMarking = false;
+  teacherFrom = '';
+  showOpeningPlan = false;
+  flipped = false;
+  selected = null;
+  status = '';
+  mode = next;
+  view++;
+  showSetup();
+  byId('extra').replaceChildren();
+  byId('home').hidden = next !== 'home';
+  byId('intro').hidden = next !== 'home';
+  structure.hidden = next === 'home';
+  work.hidden = true;
+  byId('activity-title').textContent = modes[next] || '';
+  byId(next === 'home' ? 'home-title' : 'activity-title').focus();
+  if (next === 'home') {
+    byId('continue').hidden = !local.state.remember || !byLesson.has(local.state.last);
+  }
+  if (next === 'play') showSetup(playForm(beginPlay));
+  if (next === 'learn') openLesson(lessonIndex);
+  if (next === 'puzzles') openPuzzles();
+  if (next === 'teacher') openTeacher(0);
+  if (next === 'import') showSetup(importForm(game => startReview(game)));
+  if (next === 'openings') openOpenings();
+}
+
+function activate() {
+  work.hidden = false;
+  selected = null;
+  status = '';
+  legalKey = historyKey = '';
+  render();
+}
+
+function beginPlay(config) {
+  session?.stop();
+  if (mode !== 'play') open('play');
+  showSetup();
+  const current = new Play(config, note, () => note(''));
+  session = current;
+  flipped = config.machine && config.human === 'b';
+  activate();
+  current.boot();
+}
+
+function showLessonSelect() {
+  const field = selectField('Vel oppdrag', lessons.map((lesson, index) =>
+    [String(index), groups[lesson.group] + ' · ' + lesson.title]), String(cursor));
+  field.select.addEventListener('change', () => openLesson(Number(field.select.value), true));
+  showSetup(field.wrapper);
+}
+
+function openLesson(index, focus = false) {
+  cursor = index;
+  exercise = new Exercise(lessons[index]);
+  local.state.last = exercise.item.id;
+  local.save();
+  flipped = false;
+  if (!focus || !setup.querySelector('select')) showLessonSelect();
+  else setup.querySelector('select').value = String(cursor);
+  activate();
+  if (focus) board.focus();
+}
+
+async function openPuzzles() {
+  const request = view;
+  const loading = element('p', 'Lastar nøttepakka frå Vyrdepil …');
+  loading.setAttribute('role', 'status');
+  showSetup(loading);
+  try {
+    const { puzzles } = await loadData('notter.json');
+    if (request !== view) return;
+    const goal = selectField('Vel nøttepakke', [['0', 'Fem blanda'], ['1', 'Matt i eitt'], ['2', 'Matt i to']]);
+    const side = selectField('Side', [['', 'Begge fargar'], ['w', 'Kvit'], ['b', 'Svart']]);
+    const controls = element('div', '', 'chess-actions');
+    const start = () => {
+      round = makeRound(puzzles, Number(goal.select.value), side.select.value);
+      openPuzzle(0);
+    };
+    controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', start, 'primary'));
+    showSetup(controls);
+    start();
+  } catch (error) {
+    if (request === view) showSetup(element('p', error.message), button('Prøv att', openPuzzles));
+  }
+}
+
+function openPuzzle(index) {
+  cursor = index;
+  exercise = new Exercise(round[index]);
+  flipped = exercise.game.turn === 'b';
+  activate();
+}
+
+function openTeacher(index) {
+  cursor = index;
+  exercise = new Exercise(lessons[byLesson.get(teacherIds[index])], true);
+  teacherPreview = null;
+  teacherMarks = [];
+  teacherFrom = '';
+  teacherMarking = false;
+  const chapters = setup.querySelector('select') ? null
+    : selectField('Tavleoppdrag', teacherIds.map((id, i) => [String(i), lessons[byLesson.get(id)].title]), String(index));
+  if (chapters) {
+    const tools = element('div', '', 'chess-actions');
+    chapters.select.addEventListener('change', () => openTeacher(Number(chapters.select.value)));
+    tools.append(chapters.wrapper, button('Fullskjerm', async () => {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (structure.requestFullscreen) await structure.requestFullscreen().catch(() => note('Fullskjerm er utilgjengeleg på denne eininga.'));
+      else note('Fullskjerm er utilgjengeleg på denne eininga.');
+    }));
+    showSetup(tools);
+  } else {
+    setup.querySelector('select').value = String(index);
+  }
+  activate();
+}
+
+async function openOpenings() {
+  const request = view;
+  showSetup(element('p', 'Lastar det lokale opningsregisteret …'));
+  try {
+    openingRows ||= await loadData('opningar.json');
+    openings ||= openingIndex(openingRows);
+    if (request !== view) return;
+    showSetup(openingForm(openingRows, (moves, name, plans) => {
+      startReview(previewOpening(moves), { name, plans, fromOpening: true });
+    }));
+  } catch (error) {
+    if (request === view) showSetup(element('p', error.message), button('Prøv att', openOpenings));
+  }
+}
+
+function startReview(source, options = {}) {
+  open('review');
+  review = { source, position: options.retry ? source.at(options.ply) : null,
+    ply: options.ply ?? source.line.length, ...options };
+  review.position ||= source.at(review.ply);
+  if (review.ply === source.line.length) review.position.adjudication = source.adjudication;
+  if (options.name) byId('activity-title').textContent = options.name;
+  activate();
+  if (options.retry) note('Prøv eit alternativ før du opnar motorvurderinga.');
+  if (!openings) {
+    loadData('opningar.json').then(rows => {
+      openingRows ||= rows;
+      openings ||= openingIndex(rows);
+      if (mode === 'review') render();
+    }).catch(() => {});
+  }
+}
+
+function reviewAt(ply) {
+  studyEngine.cancel();
+  review.analysis = '';
+  review.ply = ply;
+  review.position = review.source.at(ply);
+  if (ply === review.source.line.length) review.position.adjudication = review.source.adjudication;
+  selected = null;
+  note('');
+}
+
+function showPromotion(moves) {
+  showDialog('Vel forvandlingsbrikke', moves.map(move => button(pieceNames[move.promotion], () => {
+    closeDialog();
+    playMove(uci(move));
+  }, 'tool')));
+}
+
+function pick(square) {
+  if (mode === 'teacher' && teacherMarking) {
+    if (!teacherFrom) { teacherFrom = square; note('Vel den andre ruta.'); return; }
+    teacherMarks = [teacherFrom, square];
+    teacherMarking = false;
+    teacherFrom = '';
+    note('Rutene er markerte.');
+    return;
+  }
+  if (exercise?.diagram && !teacherPreview) {
+    if (mode === 'teacher' && !showOpeningPlan) {
+      if (exercise.found.has(square)) exercise.found.delete(square);
+      else exercise.found.add(square);
+      note('Forslag på brettet: ' + Array.from(exercise.found).join(', ') + '.');
+    } else {
+      complete(exercise.choose(square));
+    }
+    return;
+  }
+  if (!getPlayable()) return;
+  const game = getGame();
+  const piece = game.chess.get(square);
+  if (selected && selected !== square) {
+    const moves = readMoves(game, selected).filter(move => move.to === square);
+    if (moves.length > 1) { showPromotion(moves); return; }
+    if (moves.length) { playMove(uci(moves[0])); return; }
+    if (!piece || piece.color !== game.turn) { note('Frå ' + selected + ' til ' + square + ' er ikkje lovleg no.'); return; }
+  }
+  selected = selected !== square && piece?.color === game.turn ? square : null;
+  note(selected ? square + ' · ' + pieceNames[piece.type] + ' vald.' : 'Vel ei brikke som har tur.');
+}
+
+function cancelSelection() {
+  selected = null;
+  teacherMarking = false;
+  note('Valet er fjerna.');
+}
+
+function drag(from, to) {
+  if (!getPlayable() || !getGame() || from === to) return;
+  selected = from;
+  pick(to);
+}
+
+function complete(message) {
+  if (exercise.done && mode !== 'teacher') {
+    const key = exercise.item.id;
+    local.state.completed[key] = Math.max(local.state.completed[key] || 0, exercise.usedHint ? 1 : 2);
+    local.save();
+  }
+  note(message);
+}
+
+function playMove(notation) {
+  if (!getPlayable()) return;
+  const game = getGame();
+  if (!game.legal.some(move => uci(move) === notation)) { note('Trekket er ulovleg i denne stillinga.'); return; }
+  selected = null;
+  if (session) {
+    studyEngine.cancel();
+    session.make(notation);
+    if (session.config.auto && !session.config.machine) flipped = session.game.turn === 'b';
+    render();
+  } else if (mode === 'teacher') {
+    teacherPreview ||= exercise.game.at(0);
+    const move = teacherPreview.move(notation, { study: true });
+    note('', move);
+  } else if (exercise) {
+    complete(exercise.move(notation));
+  } else if (review) {
+    studyEngine.cancel();
+    review.analysis = '';
+    const move = game.move(notation, { study: true });
+    review.branch = true;
+    note('', move);
+  }
+}
+
+function ask(title, explanation, action) {
+  showDialog(title, [element('p', explanation), button('Stadfest', () => {
+    closeDialog();
+    action();
+  }, 'primary')]);
+}
+
+function claimDraw() {
+  const game = session.game;
+  if (game.claimReason()) {
+    game.claim();
+    session.stop();
+    note('');
+    return;
+  }
+  const claims = game.legal.filter(move => game.claimReason(uci(move)));
+  if (!claims.length) { note('Stillinga har enno ikkje nok repetisjonar eller trekk utan slag og bondetrekk.'); return; }
+  const field = selectField('Vel trekket som ville utløyse kravet', claims.map(move => [uci(move), nameMove(move)]));
+  showDialog('Krev remis', [field.wrapper, button('Krev utan å utføre trekket', () => {
+    if (game.claim(field.select.value)) session.stop();
+    closeDialog();
+    note('');
+  }, 'primary')]);
+}
+
+function exerciseActions() {
+  const actions = [];
+  if (exercise.attempt) actions.push(['Prøv att', () => {
+    exercise.attempt = null; selected = null; note('Prøv eit nytt trekk.');
+  }, 'primary']);
+  if (!exercise.done) actions.push(['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4', () => {
+    exercise.usedHint = true;
+    complete(exercise.help());
+  }, 'tool']);
+  if (exercise.done) {
+    if (mode === 'learn' && cursor < lessons.length - 1) {
+      actions.push(['Neste oppdrag', () => openLesson(cursor + 1, true), 'positive']);
+    } else if (mode === 'puzzles' && cursor < round.length - 1) {
+      actions.push(['Neste nøtt', () => { openPuzzle(cursor + 1); board.focus(); }, 'positive']);
+    } else {
+      actions.push(['Til framsida', () => open('home'), 'positive']);
+    }
+  }
+  return actions;
+}
+
+function resetExercise() {
+  if (mode === 'learn') openLesson(cursor, true);
+  else if (mode === 'puzzles') openPuzzle(cursor);
+  else resetTeacher();
+}
+
+function resetTeacher() {
+  teacherPreview = null;
+  selected = null;
+  exercise.found.clear();
+  exercise.hint = 0;
+  exercise.done = false;
+  exercise.marks = [];
+  showOpeningPlan = false;
+  if (!exercise.diagram) exercise = new Exercise(exercise.item, true);
+  note('Attende ved utgangspunktet.');
+}
+
+function teacherActions() {
+  return [
+    [showOpeningPlan ? 'Skjul svar' : 'Vis svar', () => {
+      if (showOpeningPlan) { resetTeacher(); return; }
+      resetTeacher();
+      showOpeningPlan = true;
+      if (exercise.diagram) {
+        exercise.marks = exercise.item.squares;
+      } else {
+        exercise.marks = exercise.answers().flatMap(move => [move.slice(0, 2), move.slice(2, 4)]);
+      }
+      note(exercise.item.reason);
+    }, 'primary'],
+    ['Til startstillinga', resetTeacher, 'tool'],
+    [teacherMarking ? 'Avbryt merking' : 'Merk to ruter', () => {
+      teacherMarking = !teacherMarking;
+      teacherFrom = '';
+      note(teacherMarking ? 'Vel fyrste rute.' : 'Merking avbroten.');
+    }],
+    ['Fjern merking', () => { teacherMarks = []; note('Merkinga er fjerna.'); }],
+    ['Del oppdraget', shareTeacher]
+  ];
+}
+
+function teacherFragment() {
+  return '#tavle=1:' + exercise.item.id;
+}
+
+async function shareTeacher() {
+  const url = new URL(location.href);
+  url.hash = teacherFragment();
+  try {
+    await navigator.clipboard.writeText(url.href);
+    note('Lenkja er kopiert. Mottakaren får oppdraget utan fasit.');
+  } catch {
+    const field = element('input', '', 'vp-input');
+    field.readOnly = true;
+    field.value = url.href;
+    field.setAttribute('aria-label', 'Lenkje til oppdraget');
+    showDialog('Del oppdraget', [field]);
+    field.select();
+  }
+}
+
+function exportText(text, name) {
+  if (globalThis.Vy?.downloadBlob) {
+    globalThis.Vy.downloadBlob(new Blob([text], { type: 'text/plain;charset=utf-8' }), name);
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  const link = element('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function playActions() {
+  const { game, config } = session;
+  if (game.result) {
+    return [
+      ['Prøv siste trekk om att', () => {
+        const source = session.game;
+        startReview(source, { retry: true, ply: Math.max(0, source.line.length - 1) });
+      }, 'primary'],
+      ['Omkamp', () => beginPlay({ ...session.config, human: other(session.config.human) }), 'tool'],
+      ['Last ned PGN', () => exportText(getGame().exportPgn(), 'sjakkparti.pgn')]
+    ];
+  }
+  if (session.failed) return [
+    ['Prøv motoren att', () => session.boot(), 'primary'],
+    ['Hald fram to saman', () => session.local(), 'tool']
+  ];
+  if (session.handoff) return [['Gje vidare til ' + sideName(game.turn).toLowerCase(), () => session.handOver(), 'primary']];
+  if (session.held) return session.busy ? [] : [['Hald fram', () => session.resume(), 'primary']];
+  const actions = [['Pause', () => session.pause(), 'tool']];
+  if ((!config.machine || config.practice) && game.line.length) {
+    actions.push(['Angre', () => {
+      if (session.config.machine) session.undo();
+      else ask('Angre trekket?', 'Begge spelarane må vere samde om å ta trekket attende.', () => session.undo());
+    }]);
+  }
+  if (config.machine && config.practice && session.canMove) actions.push(['Hint', playHint]);
+  if (session.canMove) actions.push(['Krev remis', claimDraw]);
+  if (!config.machine || session.humanTurn) {
+    actions.push(['Tilby remis', () => {
+      if (session.config.machine) { note('Mot maskina kan du krevje remis når reglane gjev høve til det.'); return; }
+      ask('Godta remis?', 'Begge spelarane må vere samde.', () => session.finish('Remisavtale'));
+    }]);
+    actions.push(['Gje opp', () => {
+      const side = session.game.turn;
+      ask(sideName(side) + ' gjev opp?', 'Partiet sluttar når du stadfestar.', () => session.finish(sideName(side) + ' gav opp', other(side)));
+    }]);
+  }
+  return actions;
+}
+
+async function playHint() {
+  const current = session;
+  const game = current.game;
+  const key = game.chess.fen();
+  note('Leitar etter eit trekk …');
+  try {
+    const { move } = await studyEngine.search(game, { nodes: 6000 });
+    if (session === current && game.chess.fen() === key && current.canMove) {
+      note('Undersøk brikka på ' + move.slice(0, 2) + '. Kva kan ho gjere?');
+    }
+  } catch (error) {
+    if (session === current && error.name !== 'AbortError') note(error.message);
+  }
+}
+
+function reviewActions() {
+  return [
+    ['Førre trekk', () => reviewAt(review.ply - 1), 'tool', review.ply === 0],
+    ['Neste trekk', () => reviewAt(review.ply + 1), 'tool', review.ply >= review.source.line.length],
+    ...(review.branch ? [['Attende til partiet', () => { review.branch = false; reviewAt(review.ply); }]] : []),
+    ['Motorvurdering', runReview, 'tool'],
+    ['Last ned PGN', () => exportText(getGame().exportPgn(), 'sjakkparti.pgn')],
+    ['Last ned FEN', () => exportText(getGame().chess.fen() + '\n', 'stilling.fen')]
+  ];
+}
+
+function scoreText(info) {
+  if (!info) return 'Ingen ferdig vurdering.';
+  if (info.type === 'mate') return (info.value > 0 ? 'Kvit' : 'Svart') + ' kan setje matt om ' + Math.abs(info.value) + ' trekk.';
+  const number = new Intl.NumberFormat('nn', { maximumFractionDigits: 2, signDisplay: 'always' });
+  const side = info.value > 20 ? 'Kvit står betre.' : info.value < -20 ? 'Svart står betre.' : 'Om lag jamt.';
+  return side + ' Vurdering frå kvit si side ' + number.format(info.value / 100) + '. Djupn ' + info.depth + ', ' + info.time + ' ms.';
+}
+
+async function runReview() {
+  const current = review;
+  const game = review.position;
+  const key = game.chess.fen();
+  if (game.chess.isCheckmate() || game.chess.isStalemate()) { note(resultText(game.result)); return; }
+  const played = !review.branch && current.source.line[current.ply];
+  note('Undersøkjer stillinga med ' + ENGINE + ' …');
+  try {
+    const result = await studyEngine.search(game, { nodes: 18000 });
+    if (review !== current || game.chess.fen() !== key || review.position !== game) return;
+    const move = game.legal.find(candidate => uci(candidate) === result.move);
+    let text = ENGINE + ' føretrekkjer ' + nameMove(move) + '. ' + scoreText(result.info);
+    if (played && uci(played) !== result.move) {
+      const context = await studyEngine.search(game, { nodes: 18000, rootMove: uci(played) });
+      if (review !== current || game.chess.fen() !== key || review.position !== game) return;
+      text += ' Spela trekk: ' + nameMove(played) + '. ' + scoreText(context.info);
+    }
+    review.analysis = text;
+    note('Motorvurderinga er klar.');
+  } catch (error) {
+    if (review === current && error.name !== 'AbortError') note(error.message);
+  }
+}
+
+function actionList(container, definitions) {
+  const signature = JSON.stringify([view, definitions.map(([label, , style, disabled]) => [label, style, disabled])]);
+  if (container.dataset.signature === signature) return;
+  const previous = document.activeElement;
+  const focusInside = container.contains(previous);
+  const previousIndex = Array.from(container.children).indexOf(previous);
+  const children = definitions.map(([label, action, variant, disabled]) => {
+    const control = button(label, action, variant);
+    control.disabled = Boolean(disabled);
+    return control;
+  });
+  container.replaceChildren(...children);
+  container.dataset.signature = signature;
+  if (focusInside) {
+    const next = children.find(item => item.textContent === previous.textContent && !item.disabled)
+      || children.slice(Math.max(0, previousIndex)).find(item => !item.disabled)
+      || children.find(item => !item.disabled);
+    if (next) next.focus();
+    else board.focus();
+  }
+}
+
+function renderClock() {
+  for (const [index, id] of ['top-clock', 'bottom-clock'].entries()) {
+    const node = byId(id);
+    node.hidden = !session?.clock;
+    if (node.hidden) continue;
+    const side = (index === 0) !== flipped ? 'b' : 'w';
+    const turn = side === session.game.turn;
+    const active = turn && !session.held && !session.handoff && !session.game.result;
+    const millis = turn ? session.clock.remaining(side) : session.clock.times[side];
+    const text = sideName(side) + ' · ' + clockText(millis) + (active ? ' · trekkjer' : '');
+    if (node.textContent !== text) node.textContent = text;
+  }
+}
+
+function renderHistory(game) {
+  const detail = byId('history');
+  detail.hidden = !game?.line.length || mode === 'teacher' || Boolean(exercise);
+  if (detail.hidden) return;
+  const key = game.start + '|' + game.line.map(uci).join(' ');
+  if (key === historyKey) return;
+  historyKey = key;
+  byId('moves').replaceChildren(...game.line.map(move => element('li', sideName(move.color) + ' · ' + nameMove(move))));
+}
+
+function renderExtra(game) {
+  if (!review) return;
+  const list = [];
+  const index = openings && openingMatch(openings, game);
+  const named = review.name || index?.name;
+  if (named) {
+    const description = named + (index?.transposed ? ' · same stilling via ei anna trekkrekkje' : '') +
+      (index?.earlier ? ' · tidlegare i partiet' : '');
+    list.push(element('p', description));
+  }
+  if (review.plans && !review.branch && review.ply === review.source.line.length) {
+    list.push(...review.plans.map(text => element('p', text)));
+  }
+  if (review.analysis) list.push(element('p', review.analysis));
+  byId('extra').replaceChildren(...list);
+}
+
+function render() {
+  if (mode === 'home') {
+    byId('continue').hidden = !local.state.remember || !byLesson.has(local.state.last);
+    return;
+  }
+  if (work.hidden) return;
+  const game = getGame();
+  const diagram = exercise?.diagram;
+  const last = game?.line.at(-1);
+  const selection = game && getPlayable() && selected ? readMoves(game, selected) : [];
+  const coordinates = local.state.coordinates;
+  const marks = [...(exercise?.marks || []), ...(exercise?.found || []), ...teacherMarks];
+  board.root.classList.toggle('high-contrast', local.state.contrast);
+  board.render({ game, diagram, selected, targets: local.state.marks ? selection.map(move => move.to) : [],
+    marks, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates });
+  board.root.style.visibility = session?.handoff ? 'hidden' : '';
+  board.root.inert = Boolean(session?.handoff);
+  const result = !exercise && game?.result;
+  byId('task-text').textContent = exercise?.prompt || (session ? session.config.machine
+    ? (session.config.practice ? 'Øving mot Stockfish Lite' : 'Parti mot Stockfish Lite') : 'To ved same brett' : '');
+  byId('turn-text').textContent = result ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
+  byId('progress').textContent = mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
+    : mode === 'puzzles' ? (cursor + 1) + ' av ' + round.length
+      : mode === 'teacher' ? (cursor + 1) + ' av ' + teacherIds.length
+        : review ? 'Trekk ' + review.ply + ' av ' + review.source.line.length : '';
+  let feedback = result ? resultText(result) : status;
+  if (!feedback && game?.chess.isCheck()) feedback = sideName(game.turn) + ' står i sjakk.';
+  if (!feedback) feedback = diagram ? 'Vel ei rute på brettet.' : 'Vel brikka du vil flytte.';
+  if (!result && status && game?.chess.isCheck() && !status.includes('sjakk')) feedback += ' ' + sideName(game.turn) + ' står i sjakk.';
+  const live = byId('move-status');
+  if (live.textContent !== feedback) live.textContent = feedback;
+  const legal = game && getPlayable() && !(mode === 'teacher' && !showOpeningPlan) ? readMoves(game, selected) : [];
+  const list = byId('legal-moves');
+  const options = legal.map(move => [uci(move), nameMove(move)]);
+  const key = JSON.stringify(options);
+  if (key !== legalKey) {
+    legalKey = key;
+    setOptions(list, options.length ? options : [['', 'Ingen trekk tilgjengelege']]);
+  }
+  list.disabled = !legal.length;
+  byId('play-legal').disabled = !legal.length;
+  byId('coordinate-form').hidden = !game || !getPlayable();
+  byId('more-moves').hidden = !game || Boolean(session?.handoff);
+  renderHistory(game);
+  renderClock();
+  renderExtra(game);
+  actionList(mainActions, session ? playActions() : mode === 'teacher' ? teacherActions() : exercise ? exerciseActions() : reviewActions());
+  const extra = [['Snu brettet', () => {
+    flipped = !flipped;
+    if (exercise) exercise.flipped = flipped;
+    render();
+  }]];
+  if (exercise && mode !== 'teacher') extra.push(['Start oppgåva om att', resetExercise]);
+  if (review?.fromOpening) extra.push(['Spel frå stillinga', () => {
+    const fen = getGame().chess.fen();
+    open('play');
+    showSetup(playForm(config => beginPlay({ ...config, fen })));
+  }]);
+  actionList(moreActions, extra);
+}
+
+byId('coordinate-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const input = byId('coordinate');
+  const notation = input.value.trim().toLowerCase();
+  if (/^[a-h][1-8][a-h][1-8]$/.test(notation) && getGame()) {
+    const moves = getGame().legal.filter(move => uci(move).startsWith(notation));
+    if (moves.length > 1) { showPromotion(moves); return; }
+  }
+  playMove(notation);
+});
+byId('play-legal').addEventListener('click', () => playMove(byId('legal-moves').value));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    session?.pause();
+    studyEngine.cancel();
+  }
+});
+let lastTick = performance.now();
+setInterval(() => {
+  const now = performance.now();
+  if (session?.clock && !session.game.adjudication) {
+    if (now - lastTick > 2500) session.pause();
+    if (!session.game.result) session.timeout();
+    renderClock();
+  }
+  lastTick = now;
+}, 200);
+
+const fragment = /^#tavle=1:([a-z0-9-]{1,40})$/.exec(location.hash);
+open(fragment && teacherIds.includes(fragment[1]) ? 'teacher' : 'home');
+if (fragment && teacherIds.includes(fragment[1])) openTeacher(teacherIds.indexOf(fragment[1]));
+startOffline(() => !session || Boolean(session.game.result));

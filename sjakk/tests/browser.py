@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: GPL-3.0-only
+import json
+import os
+import sys
+from pathlib import Path
+from time import monotonic
+from urllib.parse import urlparse
+
+from playwright.sync_api import expect, sync_playwright
+
+base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8173/"
+base = base.rstrip("/") + "/"
+host = urlparse(base).netloc
+run_dir = Path(os.environ.get("SJAKK_TEST_OUTPUT", "/tmp"))
+issues = []
+requests = set()
+
+def watch(page, context):
+    context.on("request", lambda request: requests.add(request.url))
+    page.on("pageerror", lambda error: issues.append(str(error)))
+    page.on("console", lambda message: issues.append(message.text) if message.type == "error" else None)
+    page.on("response", lambda response: issues.append(f"{response.status} {response.url}") if response.status >= 400 else None)
+
+def square(page, coordinate):
+    return page.locator(f'#board [data-square="{coordinate}"]')
+
+def status(page, content):
+    expect(page.locator("#move-status")).to_contain_text(content)
+
+def back(page):
+    page.locator('#activity [data-open="home"]').click()
+
+def enter(page, mode):
+    page.locator(f'#home [data-open="{mode}"]').click()
+
+def make(page, start, end):
+    square(page, start).click()
+    square(page, end).click()
+
+with sync_playwright() as playwright:
+    chromium = playwright.chromium.launch(
+        executable_path=os.environ.get("SJAKK_CHROMIUM"), args=["--no-sandbox"])
+    context = chromium.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True, permissions=["clipboard-read", "clipboard-write"])
+    page = context.new_page()
+    watch(page, context)
+    page.set_default_timeout(8000)
+    page.goto(base)
+    expect(page.locator('a[href="sjakk/index.html"]').first).to_be_visible()
+    started = monotonic()
+    page.locator('a[href="sjakk/index.html"]').first.click()
+    expect(page.locator("#offline")).to_have_text("Klar utan nett", timeout=35000)
+    cold = monotonic() - started
+    assert page.evaluate("navigator.serviceWorker.controller.scriptURL.endsWith('/sjakk/sw.js')")
+    assert page.evaluate("location.pathname").startswith("/sjakk/")
+    assert page.evaluate("VyrdepilStorage.getGameState('sjakk')") is None
+
+    enter(page, "learn")
+    assert page.locator('#board [tabindex="0"]').count() == 1
+    square(page, "a1").focus()
+    page.keyboard.press("Enter")
+    status(page, "a er lina")
+    page.get_by_role("button", name="Neste oppdrag").click()
+    page.locator("#setup select").select_option("5")
+    square(page, "c6").click()
+    status(page, "Snu brettet fyrst")
+    page.get_by_role("button", name="Snu brettet").click()
+    square(page, "c6").click()
+    status(page, "Koordinatane følgjer")
+    page.locator("#setup select").select_option(label="Første parti · Byt bonden til springar")
+    make(page, "a7", "a8")
+    expect(page.get_by_role("dialog", name="Vel forvandlingsbrikke")).to_be_visible()
+    page.get_by_role("button", name="springar", exact=True).focus()
+    page.keyboard.press("Enter")
+    status(page, "Ved forvandling")
+    page.get_by_role("button", name="Innstillingar").click()
+    page.get_by_label("Hugs framgang på denne eininga").check()
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("dialog", name="Innstillingar")).not_to_be_visible()
+    expect(page.get_by_role("button", name="Innstillingar")).to_be_focused()
+    back(page)
+    expect(page.get_by_role("button", name="Hald fram frå sist")).to_be_visible()
+
+    enter(page, "play")
+    page.get_by_label("Motspelar").select_option("local")
+    page.get_by_label("Klokke").select_option("10")
+    page.get_by_role("button", name="Start partiet").click()
+    square(page, "e2").focus()
+    page.keyboard.press("Enter")
+    page.keyboard.press("ArrowUp")
+    page.keyboard.press("ArrowUp")
+    expect(square(page, "e4")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(square(page, "e4")).to_have_attribute("aria-label", "e4, kvit bonde")
+    assert any(value in page.locator("#bottom-clock").inner_text() for value in ["10:05", "10:04", "10:03"])
+    square(page, "e7").drag_to(square(page, "e5"))
+    expect(square(page, "e5")).to_have_attribute("aria-label", "e5, svart bonde")
+    page.get_by_role("button", name="Angre", exact=True).click()
+    page.get_by_role("button", name="Stadfest").click()
+    expect(square(page, "e7")).to_have_attribute("aria-label", "e7, svart bonde")
+    page.get_by_role("button", name="Pause").click()
+    make(page, "e7", "e5")
+    status(page, "pause")
+    page.get_by_role("button", name="Hald fram", exact=True).click()
+    page.get_by_role("button", name="Gje opp").click()
+    page.get_by_role("button", name="Stadfest").click()
+    status(page, "Kvit vinn")
+    page.get_by_role("button", name="Prøv siste trekk om att").click()
+    status(page, "Prøv eit alternativ")
+    page.get_by_role("button", name="Motorvurdering").click()
+    expect(page.locator("#extra")).to_contain_text("Stockfish 19 Lite", timeout=20000)
+    back(page)
+
+    enter(page, "teacher")
+    assert not page.locator("#board .marked").count()
+    page.get_by_role("button", name="Vis svar").click()
+    assert page.locator("#board .marked").count() == 8
+    page.get_by_role("button", name="Skjul svar").click()
+    assert not page.locator("#board .marked").count()
+    page.get_by_role("button", name="Del oppdraget").click()
+    link = page.evaluate("navigator.clipboard.readText()")
+    assert link.endswith("#tavle=1:springar-midten"), link
+    back(page)
+
+    enter(page, "import")
+    page.get_by_label("FEN eller PGN").fill('[White "Testnamn"]\n\n1. e4 (1. d4) e5 {Tekst} 2. Nf3 *')
+    page.get_by_role("button", name="Opne på brettet").click()
+    page.get_by_role("button", name="Opne hovudlinja").click()
+    expect(square(page, "f3")).to_have_attribute("aria-label", "f3, kvit springar")
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Last ned PGN").click()
+    contents = Path(download.value.path()).read_text()
+    assert "e4 e5 2. Nf3" in contents and "Testnamn" not in contents and "Tekst" not in contents
+    back(page)
+
+    enter(page, "openings")
+    page.get_by_role("button", name="Italiensk", exact=True).click()
+    expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit løpar")
+    expect(page.locator("#extra")).to_contain_text("kort rokade")
+    page.get_by_role("button", name="Førre trekk").click()
+    expect(page.locator("#extra")).not_to_contain_text("kort rokade")
+    back(page)
+
+    enter(page, "puzzles")
+    page.get_by_label("Vel nøttepakke").select_option("1")
+    page.get_by_role("button", name="Start fem nøtter").click()
+    for _ in range(4):
+        page.get_by_role("button", name="Hint").first.click()
+    status(page, "Sjakk matt")
+    page.get_by_role("button", name="Neste nøtt").click()
+    expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
+    assert not page.locator("#board .marked").count()
+    back(page)
+
+    page.close()
+    context.set_offline(True)
+    page = context.new_page()
+    watch(page, context)
+    started = monotonic()
+    page.goto(base + "sjakk/")
+    expect(page.locator("#offline")).to_have_text("Klar utan nett", timeout=20000)
+    warm = monotonic() - started
+    expect(page.get_by_role("button", name="Hald fram frå sist")).to_be_visible()
+    enter(page, "play")
+    page.get_by_role("button", name="Start partiet").click()
+    expect(page.locator("#move-status")).to_have_text("Vel brikka du vil flytte.", timeout=20000)
+    make(page, "e2", "e4")
+    expect(page.locator("#moves li")).to_have_count(2, timeout=20000)
+    page.get_by_role("button", name="Angre", exact=True).click()
+    expect(square(page, "e2")).to_have_attribute("aria-label", "e2, kvit bonde")
+    expect(page.locator("#moves")).not_to_be_visible()
+    back(page)
+    enter(page, "puzzles")
+    expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
+    back(page)
+    enter(page, "teacher")
+    expect(page.get_by_role("button", name="Vis svar")).to_be_visible()
+    back(page)
+    page.get_by_role("button", name="Innstillingar").click()
+    page.get_by_role("button", name="Gløym meg på denne eininga").click()
+    assert page.evaluate("VyrdepilStorage.getGameState('sjakk')") is None
+
+    for width in [320, 390, 768, 1280]:
+        mobile = chromium.new_context(viewport={"width": width, "height": 900}, has_touch=True, reduced_motion="reduce")
+        page = mobile.new_page()
+        watch(page, mobile)
+        page.goto(base + "sjakk/")
+        expect(page.locator('#home [data-open="learn"]')).to_be_visible()
+        if width in (390, 1280):
+            page.screenshot(path=str(run_dir / f"sjakk-start-{width}.png"))
+        page.locator('#home [data-open="learn"]').tap()
+        square(page, "a1").tap()
+        status(page, "a er lina")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        if width in (390, 1280):
+            page.screenshot(path=str(run_dir / f"sjakk-board-{width}.png"))
+        mobile.close()
+
+    external = [url for url in requests if urlparse(url).netloc and urlparse(url).netloc != host]
+    assert not external, external
+    assert not issues, issues
+    print(json.dumps({"chromium": chromium.version, "coldReadySeconds": round(cold, 2),
+                      "offlineReadySeconds": round(warm, 2), "externalRequests": len(external),
+                      "errors": len(issues), "mobileWidths": [320, 390, 768, 1280]}, ensure_ascii=False))

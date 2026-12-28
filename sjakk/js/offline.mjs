@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { byId } from './ui.mjs';
+import { Engine } from './engine.mjs';
+
+export async function startOffline(canUpdate) {
+  const notice = byId('offline');
+  const update = byId('update');
+  if (!('serviceWorker' in navigator)) {
+    notice.textContent = 'Fråkopla omstart krev HTTPS eller ein lokal nettstad.';
+    return;
+  }
+  let registration;
+  const checkUpdate = () => { update.hidden = !registration?.waiting || !navigator.serviceWorker.controller; };
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type === 'sjakk-check-update') {
+      event.ports[0]?.postMessage(canUpdate());
+    }
+    if (event.data?.type === 'sjakk-update-blocked') {
+      refreshing = false;
+      notice.textContent = 'Avslutt aktive sjakkparti i alle faner før du byter utgåve.';
+    }
+  });
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) location.reload();
+  });
+  update.addEventListener('click', () => {
+    if (!canUpdate()) {
+      notice.textContent = 'Avslutt partiet før du byter utgåve.';
+      return;
+    }
+    refreshing = true;
+    registration?.waiting?.postMessage({ type: 'sjakk-update' });
+  });
+  try {
+    registration = await navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { updateViaCache: 'none' });
+    registration.addEventListener('updatefound', () => registration.installing?.addEventListener('statechange', checkUpdate));
+    checkUpdate();
+    const controller = await new Promise((resolve, reject) => {
+      if (navigator.serviceWorker.controller) { resolve(navigator.serviceWorker.controller); return; }
+      const timer = setTimeout(() => reject(new Error('Fråkopla pakke er ikkje ferdig. Last sida på nytt for å prøve att.')), 30000);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        clearTimeout(timer);
+        resolve(navigator.serviceWorker.controller);
+      }, { once: true });
+    });
+    if (!controller || controller.scriptURL !== new URL('../sw.js', import.meta.url).href) {
+      throw new Error('Fråkopla pakke ventar på å ta over sida. Last henne på nytt.');
+    }
+    const channel = new MessageChannel();
+    const complete = await new Promise(resolve => {
+      const timer = setTimeout(() => resolve(false), 6000);
+      channel.port1.onmessage = event => { clearTimeout(timer); resolve(event.data === true); };
+      controller.postMessage({ type: 'sjakk-status' }, [channel.port2]);
+    });
+    channel.port1.close();
+    if (!complete) throw new Error('Fråkopla pakke manglar filer. Fjern pakken i innstillingane og last sida på nytt.');
+    notice.textContent = 'Brettet er klart. Kontrollerer den lokale motoren …';
+    try {
+      await new Engine().probe();
+      notice.textContent = 'Klar utan nett';
+    } catch {
+      notice.textContent = 'Brettet er klart utan nett. Den lokale motoren bestod ikkje prøva.';
+    }
+  } catch (error) {
+    notice.textContent = error.message;
+  }
+}

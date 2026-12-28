@@ -58,6 +58,16 @@
       "desc": ["Seks steg med nye oppgåver frå Vyrdepil kvar dag. Løys dei på tid og finn nye spel å prøve."]
     },
     {
+      "id": "sjakk",
+      "name": "Sjakkstien",
+      "href": "sjakk/index.html",
+      "cat": "matematikk_programmering",
+      "btn": "Opne Sjakkstien",
+      "img": "sjakk/pieces/logo.png",
+      "audience": ["Elevar", "Lærarar"],
+      "desc": ["Lær sjakk steg for steg, spel mot Stockfish eller ein ven og løys sjakknøtter. Opne same brettet på tavla."]
+    },
+    {
       "id": "sannsynslaben",
       "name": "Sannsynslaben",
       "href": "sannsynslaben/index.html",

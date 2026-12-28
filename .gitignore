@@ -40,3 +40,6 @@ __pycache__/
 _kjelder/ljodstigen-lyd/
 /.codex-remote-attachments/
 /.worktrees/
+
+# Sjakkstien sitt kjeldetilbod blir bygd frå den aktuelle pakka.
+/sjakk/source/sjakkstien-kjelde.tar.gz
