@@ -13,6 +13,20 @@ from playwright.sync_api import expect, sync_playwright
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    responses = {}
+
+    def do_GET(self):
+        if self.path not in self.responses:
+            return super().do_GET()
+        mime, body = self.responses[self.path][:2]
+        self.send_response(200)
+        self.send_header('Content-Type', mime)
+        self.send_header('Content-Length', str(len(body)))
+        for name, value in self.responses[self.path][2:]:
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(body)
+
     def log_message(self, *args):
         pass
 
@@ -288,6 +302,87 @@ class CollectionTest(unittest.TestCase):
         page.get_by_role('link', name='Merkesamlinga mi').click()
         expect(page.locator('.daily-history li')).to_have_count(1)
         expect(page.locator('.daily-history')).to_contain_text('Diamant')
+
+    def test_bad_asset_does_not_overwrite_working_offline_game(self):
+        if os.environ.get('DAILY_BASE'):
+            self.skipTest('Testen treng ein lokal tenar som kan simulere Azure-fallback.')
+        self.addCleanup(QuietHandler.responses.clear)
+        page = self.player()
+        page.wait_for_function('() => navigator.serviceWorker.controller !== null')
+        self.open(page, 'Talsmia')
+        expression = page.evaluate('DagensOppgaver.numbers(DagensSamling.today()).witnesses[0]')
+        page.get_by_label('Rekneuttrykket ditt').fill(expression)
+        page.get_by_role('button', name='Sjekk svaret').click()
+        prior, prior_type = page.evaluate("""async () => {
+          const url = new URL('js/game.js', location);
+          const cached = await caches.match(url);
+          return [await cached.text(), cached.headers.get('content-type')];
+        }""")
+        self.assertIn('parseAndEvaluate', prior)
+        wrong = ('text/html; charset=utf-8', b'<!doctype html><title>Feil Azure-fallback</title>')
+        QuietHandler.responses['/talsmia/js/game.js'] = wrong
+        received = page.evaluate("""async () => {
+          const response = await fetch('js/game.js', {cache: 'reload'});
+          return [response.status, await response.text()];
+        }""")
+        self.assertEqual(received, [200, prior])
+        for extension, mime in [('js', 'text/html'), ('css', 'text/javascript'),
+                                ('json', 'text/plain'), ('wasm', 'text/html')]:
+            url = 'bad-fixture.' + extension
+            QuietHandler.responses['/talsmia/' + url] = (mime, wrong[1])
+            self.assertEqual(page.evaluate("""async url => {
+              const response = await fetch(url);
+              return [response.status, Boolean(await caches.match(new URL(url, location)))];
+            }""", url), [502, False])
+        QuietHandler.responses['/talsmia/fresh-only.js'] = ('text/javascript', b'void 1;')
+        self.assertTrue(page.evaluate("""async () => {
+          const url = new URL('fresh-only.js', location);
+          await fetch(url);
+          return Boolean(await caches.match(url));
+        }"""))
+        QuietHandler.responses['/talsmia/fresh-only.js'] = (
+            'text/javascript', b'void 0;', ('Cache-Control', 'no-store'))
+        self.assertEqual(page.evaluate("""async () => {
+          const url = new URL('fresh-only.js', location);
+          const response = await fetch(url, {cache: 'reload'});
+          return [response.status, Boolean(await caches.match(url))];
+        }"""), [200, False])
+        page.context.set_offline(True)
+        page.reload(wait_until='domcontentloaded')
+        expect(page.get_by_text('Godt jobba! Du har løyst dagens oppgåve.')).to_be_visible()
+        self.assertEqual(page.evaluate("""async () => [
+          typeof Game.parseAndEvaluate,
+          (await caches.match(new URL('js/game.js', location))).headers.get('content-type'),
+          DagensSamling.records()[DagensSamling.today()].talsmia.status
+        ]"""), ['function', prior_type, 3])
+        page.context.set_offline(False)
+
+    def test_bad_precache_file_prevents_worker_activation(self):
+        if os.environ.get('DAILY_BASE'):
+            self.skipTest('Testen treng ein lokal tenar som kan simulere Azure-fallback.')
+        self.addCleanup(QuietHandler.responses.clear)
+        QuietHandler.responses['/worker-test-start.html'] = ('text/html', b'<!doctype html><title>Tom testside</title>')
+        url = '/js/vyrdepil-storage.js?v=4'
+        QuietHandler.responses[url] = ('text/html', b'<!doctype html><title>Feil Azure-fallback</title>')
+        context = self.browser.new_context()
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.goto(self.base + 'worker-test-start.html')
+        worker = page.evaluate("""async () => {
+          const registration = await navigator.serviceWorker.register('dagens-cache.js');
+          const worker = registration.installing || registration.waiting || registration.active;
+          if (!worker) return 'redundant';
+          return new Promise(resolve => {
+            const check = () => {
+              if (['activated', 'redundant'].includes(worker.state)) resolve(worker.state);
+            };
+            worker.addEventListener('statechange', check);
+            check();
+          });
+        }""")
+        self.assertEqual(worker, 'redundant')
+        self.assertFalse(page.evaluate('async url => Boolean(await caches.match(url))', url))
+        self.assertFalse(page.evaluate('Boolean(navigator.serviceWorker.controller)'))
 
     def test_old_progress_and_simultaneous_home_tabs(self):
         page = self.player()
