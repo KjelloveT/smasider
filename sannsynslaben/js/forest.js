@@ -92,9 +92,9 @@
       instructions.id='forest-instructions';
       let reply;
       if(state.reply){
-        const {question:asked,label,correct,expected}=state.reply;
-        const verdict=correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
-        reply=box('forest-reply'+(correct?'':' revise'),bold(asked),el('span','',verdict));
+        const {question:asked,label,correct,expected,prediction}=state.reply;
+        const verdict=prediction?'Du valde «'+label+'».':correct?'Rett! Du svarte «'+label+'».':'Du svarte «'+label+'». Rett svar er «'+expected+'».';
+        reply=box('forest-reply'+(prediction?' prediction':correct?'':' revise'),bold(asked),el('span','',verdict));
         reply.id='forest-reply';
       }
       const prompt=title.endsWith('?')||(index===4&&pos===0);

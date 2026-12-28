@@ -68,8 +68,13 @@
           button('Blå · '+(n?'7 av 9':'7 av 10'),()=>api.tip('Denne greina gir blå. Oppdraget spør etter to raude.'),'tool')));
     }
     return [
-      s=>question(s,'gjett','Gjett',m.guess,index<=16?
-        'Stokken har fire kortsortar og ingen jokrar.':'Sjå på dei moglege vala før du svarar.',firstView(s),m.choices),
+      s=>question(s,'gjett','Gjett',m.guess,[
+        'På hjulet talde vi delar. No tel vi kort i ein stokk utan jokrar.',
+        'Sist la vi kortet tilbake. No blir det liggjande på bordet.',
+        'To kort gav to trekk. No kastar vi ein mynt to gonger. Det andre kastet er uavhengig av det første.',
+        'Fleire myntpar gav treff. No kan eitt terningkast passe til to reglar samtidig.',
+        'Som med korta legg vi ikkje tilbake det vi trekkjer. Kva endrar seg i skåla?'
+      ][index-15],firstView(s),m.choices),
       practice,
       s=>question(s,'grunn','Forstå',m.question,index===19?'Bruk sjansen for første raude og sjansen for neste raude frå den endra skåla.':
         'Bruk det du såg i førre steg til å grunngi svaret.',firstView(s,true),m.answers,hints),

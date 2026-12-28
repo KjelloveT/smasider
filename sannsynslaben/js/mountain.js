@@ -34,6 +34,7 @@
       }
       body.append(row);
     }
+    if(pick)L.gridKeys(table,sides);
     return table;
   }
 
@@ -53,7 +54,10 @@
         index===8?['Tel dei markerte rutene.','Seks par gir sju. Det er 6 × 6 par i alt.']:
           ['Finn summane som har ei rute i alle seks radene.','Prøv 7, 8 og 9 i rad A = 1 og deretter i rad A = 6.']);
     return [
-      s=>question(s,'gjett','Gjett',mission.guess,'Terning A har seks sider. Terning B har '+sides+' sider.',
+      s=>question(s,'gjett','Gjett',mission.guess,index===7?
+        'A viser 2 og B viser 5. Då skriv vi (2, 5). Byter vi om tala, får vi eit anna par, (5, 2).':
+        index===8?'To terningar har seks sider kvar. Tenk på kor mange par som gir kvar sum.':
+          'Terning A har framleis seks sider. Sjå etter summar som finst i alle radene.',
         [art('dice')],mission.choices),
       s=>{
         const selected=s.pairs??[];
@@ -67,7 +71,7 @@
         const text=index===7?'Finn rad 2 og kolonne 5. Trykk i ruta der dei møtest.':
           'Trykk på kvar rute der A og B til saman gir '+target+'. Trykk igjen for å fjerne valet.';
         return screen('merk','Prøv',index===7?'Finn paret (2, 5)':'Merk dei rette para',text,view,
-          note('Valde ruter',String(selected.length)),
+          note('Valde ruter',selected.length+' · Bruk piltastane for å flytte deg i tabellen.'),
           ready?api.next('Neste steg'):button('Hint',()=>api.hint(s,
             wrong?'Minst éi vald rute passar ikkje. Les rad og kolonne på nytt.':
               hint?'Den neste ruta er markert. Finn talet på A og B.':
@@ -109,12 +113,24 @@
         [scene()],mission.choices),
       s=>{
         const values=s.values??[];
-        return screen('kast','Prøv',coin?'Kast mynten':'Sjå etter seksarar',
-          'Trykk for å kaste. Resultata kjem i rekkjefølgje frå venstre mot høgre.',
-          [scene(values)],values.length===limit?api.next('Neste steg'):api.action('Kast '+(values.length+1)+' av '+limit,()=>{
+        const cast=n=>{
+          const batch=range(n).map(()=>{
             const t=trial(mission.id,mission.v);
-            api.update({values:[...values,coin?t.hit:t.bin]});
-          }));
+            return coin?t.hit:t.bin;
+          });
+          api.update({values:values.concat(batch)});
+        };
+        const single=api.action('Kast '+(values.length+1)+' av '+limit,()=>cast(1));
+        single.dataset.control='cast';
+        const count=hits(values);
+        const outcome=coin?(count===10?'like mange av kvar':count>10?'flest kron':'flest mynt'):
+          count+' '+(count===1?'seksar':'seksarar');
+        return screen('kast','Prøv',coin?'Kast mynten':'Sjå etter seksarar',
+          values.length===limit?'I denne serien fekk du '+outcome+'. Kva kan endre seg i ein ny serie?':
+            'Trykk for å kaste. Les frå venstre mot høgre.',
+          [scene(values)],values.length===limit?api.next('Neste steg'):
+            single,
+          values.length>=3&&limit-values.length>1?button('Kast resten',()=>cast(limit-values.length),'tool'):null);
       },
       s=>question(s,'vurder','Forstå',mission.question,coin?
         'Tenk deg at dei fem førre kasta vart kron. Vi kastar den same rettferdige mynten igjen.':

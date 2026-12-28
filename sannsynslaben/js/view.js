@@ -39,14 +39,25 @@
     wrap.append(row(label,out),input);
     return wrap;
   }
-  const fmt=n=>n.toLocaleString('nn-NO',{maximumFractionDigits:4});
+  // Keep Norwegian notation even in browsers with a reduced locale database.
+  const groupDigits=text=>text.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+  function fmt(n,places=4){
+    const [whole,part]=Number(n).toFixed(places).split('.');
+    const decimals=part?.replace(/0+$/,'');
+    return groupDigits(whole)+(decimals?','+decimals:'');
+  }
+  function scientific(value){
+    const [mantissa,exponent]=value.toExponential(3).split('e');
+    return mantissa.replace('.',',')+' × 10'+exponent.replace('+','').replace(/[-\d]/g,
+      ch=>ch==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(ch)]);
+  }
   function percent(p){
-    if(p>0 && p<0.000001)return '≈ '+(100*p).toExponential(3).replace('.',',')+' %';
+    if(p>0 && p<0.000001)return '≈ '+(p<1e-8?scientific(100*p):fmt(100*p,6))+' %';
     if(p<1 && p>0.999999)return '> 99,9999 %';
     return (Math.abs(Math.round(p*1e6)-p*1e6)>1e-8?'≈ ':'')+fmt(100*p)+' %';
   }
   function fraction(t){
-    return t.raw+(t.simple!==t.raw?' = '+t.simple:'');
+    return groupDigits(t.raw+(t.simple!==t.raw?' = '+t.simple:''));
   }
   function line(p){
     const track=box('probability');
@@ -67,5 +78,5 @@
     }
     return grid;
   }
-  Object.assign(L,{el,box,row,panel,p,h,bold,button,art,fold,slider,fmt,percent,fraction,line,hundred});
+  Object.assign(L,{el,box,row,panel,p,h,bold,button,art,fold,slider,fmt,scientific,percent,fraction,line,hundred});
 })(Lab);

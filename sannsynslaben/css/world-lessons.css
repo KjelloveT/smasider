@@ -54,3 +54,10 @@
 .stars-bin strong { text-align:right; }
 .stars-bar { height:13px; border-left:2px solid var(--vp-frame); background:var(--vp-stone); }
 .stars-bar::before { content:""; display:block; width:var(--bar); height:100%; background:#33634b; }
+
+.forest-reply.prediction { background:var(--vp-sky); }
+.door-example .door-face { border:2px solid var(--vp-frame); padding-block:10px; }
+.door-example .door-face:first-child { border-width:4px; }
+.door-example .has-prize { background:var(--vp-honey); }
+.mountain-casts:has(> :nth-child(20)) { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.mountain-casts:has(> :nth-child(20)) .mountain-token { aspect-ratio:auto; min-height:46px; }

@@ -52,7 +52,7 @@
         'Du kan få den same fargen fleire gonger på rad. Eit snurr endrar ikkje storleiken på sektorane.']
     ][index-10];
     return [
-      s=>question(s,'gjett','Gjett',m.guess,'Sjå kor stor plass kvar sektor har. Kvar bokstav i stripa er éin del.',view(s),m.choices),
+      s=>question(s,'gjett','Gjett',m.guess,index===12?'Heile hjulet er 360°. Tenk deg fire like store delar.':'Samanlikn hjulet med stripa. Alle rutene i stripa er like store.',view(s),m.choices),
       ...(edit?[s=>{
         const v=s.weights??m.v;
         const done=target(v);

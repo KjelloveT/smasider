@@ -8,10 +8,10 @@
     function cards(ids){
       return box('stars-cards',...ids.map(card));
     }
-    function three(s){
+    function three(s,matching=false){
       const current=s.shuffled??[0,1,2];
       return [box('stars-group',bold(s.shuffled?'Stokka rekkje':'Startrekkja'),cards(current)),
-        ...(s.shuffled?[note('Samanlikn','Finn den same rekkja blant vala.')]:[])];
+        ...(matching&&s.shuffled?[note('Samanlikn','Finn den same rekkja blant vala.')]:[])];
     }
     function inserts(s,interactive=false){
       return box('stars-cards',...range(7).map(i=>{
@@ -43,6 +43,7 @@
           grid.append(control);
         }
       }
+      if(interactive)L.gridKeys(grid,5);
       return grid;
     }
     function numbers(s){
@@ -52,7 +53,7 @@
         return tag;
       }));
       return [note('Valet vårt','Tala 1–7. Rekkefølgja tel ikkje.'),chosen,
-        ...(s.bins?[box('stars-group',bold('Treff i 1 000 forsøk'),...s.bins.map((count,i)=>
+        ...(s.bins?[box('stars-group',bold('Treff i 1\u00a0000 forsøk'),...s.bins.map((count,i)=>
           (()=>{
             const bar=el('span','stars-bar');
             bar.style.setProperty('--bar',count/Math.max(...s.bins)*100+'%');
@@ -80,7 +81,7 @@
       if(index===25){
         return screen('rekkje','Prøv',s.shuffled?'Finn den stokka rekkja':'Stokk dei tre korta',
           'Les frå venstre mot høgre. Same kort på ulike plassar gir ei ny rekkje.',
-          three(s),s.shuffled?box('forest-choices',...orders.map(order=>{
+          three(s,true),s.shuffled?box('forest-choices',...orders.map(order=>{
             const name=order.map(i=>['A','2','3'][i]).join(' – ');
             return button(name,()=>order.every((id,i)=>s.shuffled[i]===id)?api.advance():
               api.hint(s,(s.hintLevel??0)?'Samanlikn første og andre plass før du vel.':'Sjå på kortet lengst til venstre.'),'tool');
@@ -96,14 +97,14 @@
         const selected=s.pairs??[];
         return screen('par','Prøv','Finn para med to ulike tal',
           'Vel kvart par éin gong. Bruk den ruta der det minste talet står først.',
-          [pairTable(s,true)],note('Valde par',String(selected.length)),
+          [pairTable(s,true)],note('Valde par',selected.length+' · Du kan flytte deg med piltastane.'),
           selected.length===10&&selected.every(k=>Math.floor(k/10)<k%10)?api.next('Neste steg'):
             button('Hint',()=>api.hint(s,(s.hintLevel??0)?'Dei rette rutene ligg over diagonalen med like tal.':
               'Prøv 1 saman med 2, 3, 4 og 5. Gå så til rada for 2.'),'quiet'));
       }
       if(index===28)return screen('serie','Prøv','Trekk sju ulike tal',
         'Vi trekkjer sju ulike tal i kvart forsøk. Etter kvart forsøk er alle 34 tala med igjen.',
-        numbers(s),api.action('Prøv 1 000 forsøk',()=>{
+        numbers(s),api.action('Prøv 1\u00a0000 forsøk',()=>{
           const bins=Array(8).fill(0);
           for(let i=0;i<1000;i++)bins[L.trial('numbers',[34,7]).bin]++;
           api.update({bins});
@@ -123,18 +124,32 @@
       ['Samanlikn kvar plass for seg. Vil eitt kort på feil plass gi ei identisk rekkje?', 'Rekkja er identisk berre om ingen av dei 52 plassane har eit anna kort.']
     ][index-25];
     return [
-      s=>question(s,'gjett','Gjett',m.guess,'Sjå på korta eller tala før du svarar.',index===27?[note('To tal','Prøv å sjå for deg 1 og 3 i begge rekkjefølgjene.')]:visual(s),m.choices),
+      s=>question(s,'gjett','Gjett',m.guess,[
+        'Tenk på kva kort som kan liggje først, og kva du då kan velje som neste kort.',
+        'Hald A, 2 og 3 i same rekkjefølgje. Tenk deg at du får eit kort til.',
+        'Vel to ulike tal frå 1 til 5. Tenk deg at du set ring rundt tala på eit ark.',
+        'Vi vel sju tal på førehand. Alle sju må vere med i trekkinga.',
+        'Vi stokkar alle korta. Samanlikn med rekkja vi starta med.'
+      ][index-25],index===26?[cards([0,1,2])]:index===27?[note('To tal','1 og 3 eller 3 og 1')]:visual(s),m.choices),
+      ...(index===28?[()=>screen('utval','Samanlikn','Frå to tal til sju',
+        'Med to tal av fem kan vi telje alle para. Sjå kor mange fleire utval vi får når vi vel sju av 34.',
+        [pairTable({}),note('2 av 5','4 + 3 + 2 + 1 = 10 par. Berre eitt av para gir to rette.'),
+          note('7 av 34','5\u00a0379\u00a0616 ulike utval. Berre eitt gir alle rette.')],api.next('Neste steg'))]:[]),
       practice,
       s=>question(s,'grunn','Forstå',s.bins?.[7]>0?'Du fekk alle rette. Kva kan skje i ein ny serie?':m.question,
         index===28?'Skil mellom det som hende i serien, og det som er mogleg i modellen.':
-          'Bruk plassane, korta eller dei valde para til å grunngi svaret.',visual(s),
+          index===27?'Kvifor tel vi berre rutene over diagonalen?':
+          index===29?'Tenk deg at to kort byter plass. Er rekkja framleis den same?':
+            index===26?'Kvart av dei seks opphavlege oppsetta får like mange nye rekkjer.':
+              'Alle dei seks rekkjene er like sannsynlege.',visual(s),
         s.bins?.[7]>0?['Det kan skje igjen','Det skjer alltid','Det kan aldri skje igjen']:m.answers,hints),
       s=>screen('forklaring','Forklaring',[
         'Tre val, to val, eitt val','Fire nye for kvar gammal rekkje','Ti ulike par',
         'Svært liten sjanse kan framleis gi treff','Alle plassane må stemme'
       ][index-25],m.why,[
-        ...visual(s),...(index===28?[note('Teoretisk sjanse','1 av 5 379 616 ≈ 0,000019 %')]:[]),
-        ...(index===29?[note('Teoretisk sjanse','1 av 52! · om lag 1,24 × 10⁻⁶⁸')]:[])
+        ...visual(s),...(index===28?[note('Teoretisk sjanse','1 av 5\u00a0379\u00a0616 ≈ 0,000019 %')]:[]),
+        ...(index===29?[note('Kor mange rekkjer?','52 val først, så 51, så 50 og vidare. Vi skriv 52 × 51 × … × 1 som 52!'),
+          note('Teoretisk sjanse','1 av 52! · om lag 1,24 × 10⁻⁶⁸')]:[])
       ])
     ];
   }

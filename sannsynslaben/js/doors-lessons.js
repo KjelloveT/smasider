@@ -27,8 +27,8 @@
       ...(n===100?[hundredDoors()]:[doors({})]),
       note('I modellen · Byte',(n-1)+' av '+n),
       note('I modellen · Bli','1 av '+n),
-      ...(s.batch?[note('I dei same '+s.batch.total+' rundane',
-        'Byte vann '+s.batch.wins+' · Bli vann '+(s.batch.total-s.batch.wins))]:[])
+      ...(s.batch?[note('I dei same '+L.fmt(s.batch.total)+' rundane',
+        'Byte vann '+L.fmt(s.batch.wins)+' · Bli vann '+L.fmt(s.batch.total-s.batch.wins))]:[])
     ];
     const cases=(s,interactive=false)=>box('door-cases',...range(3).map(i=>{
       const label='Premie bak dør '+(i+1);
@@ -54,7 +54,7 @@
       }
       if(index===23){
         const selected=s.selected??[];
-        return screen('merk','Prøv','Kvar kan premien liggje?',
+        return screen('merk','Prøv','Når vinn du ved å byte?',
           'Du vel alltid dør 1 først. Merk dei plasseringane der byte vinn. Verten opnar berre ei tom dør som du ikkje valde.',
           [cases(s,true)],selected.length===2&&selected.includes(1)&&selected.includes(2)?api.next('Neste steg'):
             button('Hint',()=>api.hint(s,(s.hintLevel??0)?'Med premie bak dør 2 må verten opne dør 3. Kva skjer om premien ligg bak dør 3?':
@@ -75,8 +75,12 @@
       ['Du startar alltid med dør 1. Tel dei to andre plasseringane.', 'Av tre like sannsynlege plasseringar gir to treff ved byte.'],
       ['Kor ofte valde du rett då alle hundre dørene var stengde?', '99 av 100 moglege premieplasseringar er utanfor førstevalet. Då er premiedøra bytevalet.']
     ][index-20];
-    const intro=index<=21?[doors({})]:index===23?[note('Førsteval','Dør 1 kvar gong')]:[
-      note('Regelen til verten','Opnar '+(n-2)+' tomme dører og held førstevalet og eitt byteval stengde.')];
+    const intro=index<=21?[doors({})]:index===23?[
+      note('Førsteval','Du vel dør 1 i alle tre radene.'),
+      ...range(3).map(prize=>box('door-lesson door-example',...range(3).map(i=>
+        box('door-face'+(i===prize?' has-prize':''),bold('Dør '+(i+1)),el('span','',i===prize?'Premie':'Tom')))))
+    ]:[
+      note('Regelen til verten','Verten opnar '+(n===3?'éi tom dør':'98 tomme dører')+'. Du kan bli ved førstevalet eller byte til den andre stengde døra.')];
     return [
       s=>question(s,'gjett','Gjett',m.guess,'Premien er like sannsynleg bak kvar dør før du vel.',intro,m.choices),
       practice,

@@ -120,7 +120,7 @@
       scale,slider('Tenkt tal forsøk · 10 opphøgd i',s.exponent,70,x=>{s.exponent=x;s.render();},''),
       bold('Reknedøme med 10^'+s.exponent+' uavhengige forsøk'),
       p('Minst eitt treff · 1 − (1 − p)ᴺ. Sannsynet er '+(probability===1&&chance<1?'≈ 100 %':percent(probability))),
-      p('Venta tal treff · N × p ≈ '+(n*chance).toExponential(3).replace('.',',')+'. Dette er ei utrekning. Ingen ekstra forsøk er køyrde.'));
+      p('Venta tal treff · N × p ≈ '+L.scientific(n*chance)+'. Dette er ei utrekning. Ingen ekstra forsøk er køyrde.'));
   }
   function metric(label,main,extra,value){
     return panel(bold(label),el('strong','metric',main),p(extra),value==null?null:line(value));
@@ -137,7 +137,7 @@
         row(...data.recent.map(x=>el('span',x?'yes':'no',x?'✓':'–'))));
       if(show){
         const diff=(f-model.p)*100;
-        group.append(p('Venta tal treff ≈ '+(data.n*model.p<0.0001&&model.p>0?(data.n*model.p).toExponential(3).replace('.',','):fmt(data.n*model.p))+
+        group.append(p('Venta tal treff ≈ '+(data.n*model.p<0.0001&&model.p>0?L.scientific(data.n*model.p):fmt(data.n*model.p))+
           '. '+(Math.abs(diff)<0.0001?'Treffdelen ligg svært nær modellen.':fmt(Math.abs(diff))+' prosentpoeng '+(diff>0?'over':'under')+' modellen.')+
           (!data.hits&&model.p>0?' Ingen treff enno. Hendinga er framleis mogleg.':'')));
       }
