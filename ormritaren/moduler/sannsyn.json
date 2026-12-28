@@ -77,107 +77,38 @@
           ],
           "testar": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "kast",
-              "args": [],
-              "vent": 1,
-              "trekk": [
-                [
-                  6,
-                  0
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 6,
-              "trekk": [
-                [
-                  6,
-                  5
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 4,
-              "trekk": [
-                [
-                  6,
-                  3
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 2,
-              "trekk": [
-                [
-                  6,
-                  1
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 5,
-              "trekk": [
-                [
-                  6,
-                  4
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 3,
-              "trekk": [
-                [
-                  6,
-                  2
-                ]
-              ]
+              "modell": "terning",
+              "utfallsrom": [
+                6
+              ],
+              "vent": 6
             }
           ],
           "loeysing": "import random\n\ndef kast():\n    return random.randint(1, 6)",
           "kodeoving": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "kast",
-              "args": [],
               "vent": 8,
-              "trekk": [
-                [
-                  8,
-                  7
-                ]
-              ],
               "oppdrag": "Modeller ein åttesida terning med utfall 1 til og med 8.",
-              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 8)"
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 8)",
+              "modell": "terning",
+              "utfallsrom": [
+                8
+              ]
             },
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "kast",
-              "args": [],
               "vent": 4,
-              "trekk": [
-                [
-                  4,
-                  3
-                ]
-              ],
               "oppdrag": "Modeller ein firesida terning med utfall 1 til og med 4.",
-              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 4)"
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 4)",
+              "modell": "terning",
+              "utfallsrom": [
+                4
+              ]
             }
           ]
         },
@@ -224,107 +155,38 @@
           ],
           "testar": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "kast",
-              "args": [],
-              "vent": 1,
-              "trekk": [
-                [
-                  6,
-                  0
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 6,
-              "trekk": [
-                [
-                  6,
-                  5
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 4,
-              "trekk": [
-                [
-                  6,
-                  3
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 2,
-              "trekk": [
-                [
-                  6,
-                  1
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 5,
-              "trekk": [
-                [
-                  6,
-                  4
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "kast",
-              "args": [],
-              "vent": 3,
-              "trekk": [
-                [
-                  6,
-                  2
-                ]
-              ]
+              "modell": "terning",
+              "utfallsrom": [
+                6
+              ],
+              "vent": 6
             }
           ],
           "loeysing": "import random\n\ndef kast():\n    return random.randint(1, 6)",
           "kodeoving": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "kast",
-              "args": [],
               "vent": 8,
-              "trekk": [
-                [
-                  8,
-                  7
-                ]
-              ],
               "oppdrag": "Modeller ein åttesida terning med utfall 1 til og med 8.",
-              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 8)"
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 8)",
+              "modell": "terning",
+              "utfallsrom": [
+                8
+              ]
             },
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "kast",
-              "args": [],
               "vent": 4,
-              "trekk": [
-                [
-                  4,
-                  3
-                ]
-              ],
               "oppdrag": "Modeller ein firesida terning med utfall 1 til og med 4.",
-              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 4)"
+              "referanse": "import random\n\ndef kast():\n    return random.randint(1, 4)",
+              "modell": "terning",
+              "utfallsrom": [
+                4
+              ]
             }
           ]
         }
@@ -1650,7 +1512,7 @@
         {
           "id": "med-1",
           "type": "skriv",
-          "tekst": "Ei eske har fire raude og éi blå kule. Lag ein funksjon `andel_blaa` som trekkjer `n` gonger **med** tilbakelegging og returnerer delen blå.",
+          "tekst": "Ei eske har fire raude og éi blå kule. Lag ein funksjon `andel_blaa` som trekkjer `n` gonger **med** tilbakelegging og returnerer delen blå. Bruk n > 0. Du kan leggje kulene i kva rekkjefølgje du vil.",
           "startkode": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"raud\", \"blaa\"]\n\ndef andel_blaa(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
             "Sjekk kor mange kuler det er av kvar farge.",
@@ -1660,105 +1522,41 @@
           ],
           "testar": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "andel_blaa",
-              "args": [
-                4
+              "modell": "kuler",
+              "utfallsrom": [
+                5
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  4
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "andel_blaa",
-              "args": [
-                2
-              ],
-              "vent": 0,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ]
-              ]
+              "vent": 1,
+              "raude": 4
             }
           ],
           "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"raud\", \"blaa\"]\n\ndef andel_blaa(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"blaa\":\n            treff = treff + 1\n    return treff / n",
           "kodeoving": [
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "andel_blaa",
-              "args": [
-                4
+              "modell": "kuler",
+              "utfallsrom": [
+                5
               ],
-              "vent": 0.5,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  4
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 2,
+              "referanse": "import random\n\neske = ['raud', 'raud', 'raud', 'blaa', 'blaa']\n\ndef andel_blaa(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"blaa\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 2 blå og 3 raude. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 3
             },
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "andel_blaa",
-              "args": [
-                4
+              "modell": "kuler",
+              "utfallsrom": [
+                5
               ],
-              "vent": 1.0,
-              "trekk": [
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  4
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 3,
+              "referanse": "import random\n\neske = ['raud', 'raud', 'blaa', 'blaa', 'blaa']\n\ndef andel_blaa(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"blaa\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 3 blå og 2 raude. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 2
             }
           ]
         },
@@ -1795,7 +1593,7 @@
         {
           "id": "med-3",
           "type": "rett",
-          "tekst": "Esken skal ha tre raude og to blå, og funksjonen skal gje kring 0,6 for raud. Han gjev noko heilt anna. Finn feilen i esken.",
+          "tekst": "Esken skal ha tre raude og to blå, og funksjonen skal gje kring 0,6 for raud. Han gjev noko heilt anna. Finn feilen i esken. Bruk n > 0. Du kan leggje kulene i kva rekkjefølgje du vil.",
           "startkode": "import random\n\neske = [\"raud\", \"blaa\"]\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
           "hint": [
             "Sjekk kor mange kuler det er av kvar farge.",
@@ -1805,105 +1603,41 @@
           ],
           "testar": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "andel_raud",
-              "args": [
-                4
+              "modell": "kuler",
+              "utfallsrom": [
+                5
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  2
-                ],
-                [
-                  5,
-                  1
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "andel_raud",
-              "args": [
-                2
-              ],
-              "vent": 0.5,
-              "trekk": [
-                [
-                  5,
-                  2
-                ],
-                [
-                  5,
-                  3
-                ]
-              ]
+              "vent": 3,
+              "raude": 3
             }
           ],
           "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
           "kodeoving": [
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "andel_raud",
-              "args": [
-                4
+              "modell": "kuler",
+              "utfallsrom": [
+                5
               ],
-              "vent": 1.0,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  5,
-                  2
-                ],
-                [
-                  5,
-                  1
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 1,
+              "referanse": "import random\n\neske = ['raud', 'blaa', 'blaa', 'blaa', 'blaa']\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 1 raude og 4 blå. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 1
             },
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "andel_raud",
-              "args": [
-                4
+              "modell": "kuler",
+              "utfallsrom": [
+                5
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  1
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  5,
-                  2
-                ],
-                [
-                  5,
-                  1
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 2,
+              "referanse": "import random\n\neske = ['raud', 'raud', 'blaa', 'blaa', 'blaa']\n\ndef andel_raud(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 2 raude og 3 blå. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 2
             }
           ]
         }
@@ -1966,7 +1700,7 @@
         {
           "id": "utan-1",
           "type": "skriv",
-          "tekst": "Esken har tre raude og to blå. Lag ein funksjon `to_blaa` som trekkjer to kuler **utan** tilbakelegging `n` gonger, og returnerer delen der begge vart blå. Bruk fem plassar med tre raude fyrst, så to blå. Vel to av dei fem plassane utan tilbakelegging i kvar runde. Bruk n > 0.",
+          "tekst": "Esken har tre raude og to blå. Lag ein funksjon `to_blaa` som trekkjer to kuler **utan** tilbakelegging `n` gonger, og returnerer delen der begge vart blå. Vel to av dei fem plassane utan tilbakelegging i kvar runde. Bruk n > 0. Du kan leggje kulene i kva rekkjefølgje du vil.",
           "startkode": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_blaa(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
             "Sjå kva som endrar seg rett etter fyrste trekk.",
@@ -1976,161 +1710,44 @@
           ],
           "testar": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "to_blaa",
-              "args": [
+              "modell": "kuler",
+              "utfallsrom": [
+                5,
                 4
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "to_blaa",
-              "args": [
-                2
-              ],
-              "vent": 0,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  0
-                ]
-              ]
+              "vent": 2,
+              "raude": 3
             }
           ],
           "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_blaa(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"blaa\" and trekk[1] == \"blaa\":\n            treff = treff + 1\n    return treff / n",
           "kodeoving": [
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "to_blaa",
-              "args": [
+              "modell": "kuler",
+              "utfallsrom": [
+                5,
                 4
               ],
-              "vent": 0.5,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 6,
+              "referanse": "import random\n\neske = ['raud', 'raud', 'blaa', 'blaa', 'blaa']\n\ndef to_blaa(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"blaa\" and trekk[1] == \"blaa\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 3 blå og 2 raude. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 2
             },
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "to_blaa",
-              "args": [
+              "modell": "kuler",
+              "utfallsrom": [
+                5,
                 4
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  3
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 12,
+              "referanse": "import random\n\neske = ['raud', 'blaa', 'blaa', 'blaa', 'blaa']\n\ndef to_blaa(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"blaa\" and trekk[1] == \"blaa\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 4 blå og 1 raude. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 1
             }
           ]
         },
@@ -2167,7 +1784,7 @@
         {
           "id": "utan-3",
           "type": "rett",
-          "tekst": "Funksjonen skal trekkje **utan** tilbakelegging, men han trekkjer med. Difor blir svaret for høgt. Rett det. Bruk fem plassar med tre raude fyrst, så to blå. Vel to av dei fem plassane utan tilbakelegging i kvar runde. Bruk n > 0.",
+          "tekst": "Funksjonen skal trekkje **utan** tilbakelegging, men han trekkjer med. Difor blir svaret for høgt. Rett det. Vel to av dei fem plassane utan tilbakelegging i kvar runde. Bruk n > 0. Du kan leggje kulene i kva rekkjefølgje du vil.",
           "startkode": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        if random.choice(eske) == \"raud\" and random.choice(eske) == \"raud\":\n            treff = treff + 1\n    return treff / n",
           "hint": [
             "Sjå kva som endrar seg rett etter fyrste trekk.",
@@ -2177,161 +1794,44 @@
           ],
           "testar": [
             {
-              "type": "kall",
+              "type": "sannsyn",
               "fn": "to_raude",
-              "args": [
+              "modell": "kuler",
+              "utfallsrom": [
+                5,
                 4
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ]
-              ]
-            },
-            {
-              "type": "kall",
-              "fn": "to_raude",
-              "args": [
-                2
-              ],
-              "vent": 0,
-              "trekk": [
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  0
-                ]
-              ]
+              "vent": 6,
+              "raude": 3
             }
           ],
           "loeysing": "import random\n\neske = [\"raud\", \"raud\", \"raud\", \"blaa\", \"blaa\"]\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"raud\" and trekk[1] == \"raud\":\n            treff = treff + 1\n    return treff / n",
           "kodeoving": [
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "to_raude",
-              "args": [
+              "modell": "kuler",
+              "utfallsrom": [
+                5,
                 4
               ],
-              "vent": 0.5,
-              "trekk": [
-                [
-                  5,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 2,
+              "referanse": "import random\n\neske = ['raud', 'raud', 'blaa', 'blaa', 'blaa']\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"raud\" and trekk[1] == \"raud\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 2 raude og 3 blå. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 2
             },
             {
-              "type": "naer",
+              "type": "sannsyn",
               "fn": "to_raude",
-              "args": [
+              "modell": "kuler",
+              "utfallsrom": [
+                5,
                 4
               ],
-              "vent": 0.75,
-              "trekk": [
-                [
-                  5,
-                  2
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  4
-                ],
-                [
-                  4,
-                  3
-                ]
-              ],
-              "slingring": 1e-07
+              "vent": 12,
+              "referanse": "import random\n\neske = ['raud', 'raud', 'raud', 'raud', 'blaa']\n\ndef to_raude(n):\n    treff = 0\n    for i in range(n):\n        trekk = random.sample(eske, 2)\n        if trekk[0] == \"raud\" and trekk[1] == \"raud\":\n            treff = treff + 1\n    return treff / n",
+              "oppdrag": "Byt innhaldet i eska til 4 raude og 1 blå. Behald trekkjeregelen. Før du køyrer: rekn ut den teoretiske delen for denne eska.",
+              "raude": 4
             }
           ]
         }
@@ -2919,6 +2419,48 @@
                 [
                   6,
                   0
+                ]
+              ]
+            },
+            {
+              "type": "kall",
+              "fn": "minst_ein_seksar",
+              "args": [
+                4
+              ],
+              "vent": 0,
+              "trekk": [
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  3
                 ]
               ]
             }

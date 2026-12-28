@@ -12,6 +12,7 @@ import ast
 import builtins
 import contextlib
 import io
+from itertools import product
 import random
 import json
 import math
@@ -85,7 +86,7 @@ def _hent_funksjon(modul, namn):
 
 
 @contextlib.contextmanager
-def _controlled_draws(draws):
+def _controlled_draws(draws, red_count=None):
     """Feed zero-based outcomes to the bounded draws in random's standard API."""
     if draws is None:
         yield
@@ -103,6 +104,22 @@ def _controlled_draws(draws):
         index += 1
         if bound != expected_bound:
             raise ValueError(f"Trekket hadde {bound} moglege utfall, venta {expected_bound}.")
+        if red_count is not None and bound == 5:
+            # choice og sample får den faktiske eska. Lågare nivå, til dømes
+            # randrange og pop, blir prøvd med uttømmande posisjonskombinasjonar.
+            caller = sys._getframe(1)
+            if caller.f_globals is random.__dict__:
+                population = {
+                    "choice": "seq",
+                    "sample": "population",
+                }.get(caller.f_code.co_name)
+                values = caller.f_locals.get(population) if population else None
+                if isinstance(values, (list, tuple, range)):
+                    aliases = {"raud": "raud", "blaa": "blå", "blå": "blå"}
+                    colours = [aliases.get(value.casefold()) if type(value) is str else None
+                               for value in values]
+                    if None not in colours and colours.count("raud") != red_count:
+                        raise ValueError("Eska har feil tal på raude og blå kuler ved trekket.")
         return outcome
 
     generator._randbelow = draw
@@ -294,8 +311,53 @@ def _change_initial_values(src, values):
     return compile(ast.fix_missing_locations(tree), PROGRAM_FILE, "exec")
 
 
+def _probability_test(program, test):
+    """Enumerate positions with their correct weights, regardless of colour order."""
+    bounds = test["utfallsrom"]
+    modul, _, _ = _ferskt_program(program, test)
+    fn, error = _hent_funksjon(modul, test["fn"])
+    if error:
+        return {"ok": False, "melding": error}
+
+    def run(sequences, args):
+        draws = [(bound, index) for sequence in sequences for bound, index in zip(bounds, sequence)]
+        with _controlled_draws(draws, test.get("raude")):
+            return _kall(fn, args)
+
+    sequences = list(product(*(range(bound) for bound in bounds)))
+    if test["modell"] == "terning":
+        faces = [run([sequence], []) for sequence in sequences]
+        if all(type(face) is int for face in faces) and sorted(faces) == list(range(1, bounds[0] + 1)):
+            return {"ok": True}
+        return {"ok": False, "melding": "Alle sidene skal vere heiltal frå 1 til "
+                + str(bounds[0]) + " og ha same sjanse."}
+
+    hits = {}
+    for sequence in sequences:
+        result = run([sequence], [1])
+        if type(result) not in (int, float) or result not in (0, 1):
+            return {"ok": False, "melding": "Éin runde skal gje delen 0 ved bom og 1 ved treff."}
+        hits[sequence] = result
+    if sum(hits.values()) != test["vent"]:
+        return {"ok": False, "melding": "Sjekk kor mange kuler det er av kvar farge, "
+                "og kva kombinasjonar som tel som treff."}
+
+    # Sjekk både alle plassar og nye seriar som gjentek den same plassen.
+    # Tala i dei korte seriane følgjer av utfalla i enkeltrundane ovanfor.
+    miss = next(seq for seq, hit in hits.items() if not hit)
+    hit = next(seq for seq, value in hits.items() if value)
+    for series in (sequences, [miss, hit, hit], [hit, miss, miss, miss]):
+        fraction = run(series, [len(series)])
+        expected = sum(hits[sequence] for sequence in series) / len(series)
+        if type(fraction) not in (int, float) or not math.isclose(fraction, expected, abs_tol=1e-9):
+            return {"ok": False, "melding": "Tel treff i alle rundane og del på talet på rundar."}
+    return {"ok": True}
+
+
 def _ein_test(src, program, test):
     typ = test.get("type")
+    if typ == "sannsyn":
+        return _probability_test(program, test)
     if typ == "figur":
         return _figure_test(program, test)
     if typ == "turtle":
