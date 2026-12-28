@@ -50,8 +50,10 @@ const OrmOppgaver = (function () {
 
         const tittel = document.createElement('span');
         tittel.className = 'orm-oppgavenummer';
-        tittel.textContent = `Oppgåve ${nr}`;
-        topp.appendChild(tittel);
+        if (nr !== undefined) {
+            tittel.textContent = 'Oppgåve ' + nr;
+            topp.appendChild(tittel);
+        }
         boks.appendChild(topp);
 
         boks.dataset.taskId = oppgave.id;
@@ -313,6 +315,13 @@ const OrmOppgaver = (function () {
         });
     }
 
+    function pythonValue(value) {
+        if (value === null) return 'None';
+        if (typeof value === 'boolean') return value ? 'True' : 'False';
+        if (Array.isArray(value)) return '[' + value.map(pythonValue).join(', ') + ']';
+        return JSON.stringify(value);
+    }
+
     function codingPractice(task) {
         const details = document.createElement('details');
         details.className = 'vp-accordion';
@@ -322,6 +331,14 @@ const OrmOppgaver = (function () {
         body.className = 'vp-accordion-body';
         const prompt = document.createElement('p');
         const context = document.createElement('p');
+        const guessLabel = document.createElement('label');
+        guessLabel.textContent = 'Kva verdi ventar du?';
+        const prediction = document.createElement('input');
+        prediction.type = 'text';
+        prediction.className = 'vp-input';
+        guessLabel.appendChild(prediction);
+        const predictions = task.kodeoving.map(() => '');
+        prediction.addEventListener('input', () => { predictions[index] = prediction.value; });
         const check = document.createElement('button');
         check.type = 'button';
         check.className = 'vp-button vp-button--primary';
@@ -339,10 +356,12 @@ const OrmOppgaver = (function () {
             if (exercise.oppdrag) {
                 context.textContent = exercise.oppdrag;
             } else {
-                const args = JSON.stringify(exercise.args || []).slice(1, -1);
+                const args = (exercise.args || []).map(pythonValue).join(', ');
                 context.textContent = 'Følg kallet ' + exercise.fn + '(' + args + ').'
                     + (exercise.trekk ? ' Prøva bruker ei fast rekkje med ' + exercise.trekk.length + ' tilfeldige val.' : '');
             }
+            guessLabel.hidden = Boolean(exercise.oppdrag || exercise.trekk || exercise.type === 'sannsyn');
+            prediction.value = predictions[index];
             status.textContent = '';
         }
         check.addEventListener('click', async () => {
@@ -354,7 +373,9 @@ const OrmOppgaver = (function () {
                 const results = await vert.sjekk({ ...task, testar: [test] });
                 const outcome = results[0];
                 status.textContent = outcome?.ok
-                    ? 'Programmet gav venta resultat i denne øvinga.'
+                    ? ('Programmet gav venta resultat i denne øvinga.'
+                        + (!guessLabel.hidden && prediction.value.trim()
+                            ? ' Samanlikn gissinga di med ' + pythonValue(test.vent) + '.' : ''))
                     : (outcome?.melding || 'Klarte ikkje sjekke programmet.');
             } finally {
                 check.disabled = false;
@@ -366,7 +387,7 @@ const OrmOppgaver = (function () {
             render();
         });
         render();
-        body.append(prompt, context, check, next, status);
+        body.append(prompt, context, guessLabel, check, next, status);
         details.append(summary, body);
         return details;
     }

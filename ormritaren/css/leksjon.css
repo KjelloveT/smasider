@@ -542,3 +542,11 @@ body[data-forhandsvis="1"] .orm-arbeid[data-modus="leksjon"][data-fane] #panelVa
 .orm-temaoeyer h3 {
     inline-size: 100%;
 }
+
+.orm-bru {
+    margin-block: .65rem;
+}
+
+.orm-toppverktoy[hidden] {
+    display: none;
+}

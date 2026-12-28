@@ -15,6 +15,9 @@ for i in range(1, 6):
     let aktivFilId = null;
     let ulagraEndringar = false;
     const taskDrafts = new Map();
+    const query = new URLSearchParams(location.search);
+    const editorPreview = query.get('forhandsvis') === '1';
+    const preview = editorPreview || query.get('laerar') === '1';
 
     document.addEventListener('DOMContentLoaded', start);
 
@@ -55,7 +58,8 @@ for i in range(1, 6):
 
         if (!OrmRunner.harStdin()) el.isolasjonsVarsel.hidden = false;
 
-        lastFiler();
+        if (preview) document.querySelector('.orm-toppverktoy').hidden = true;
+        else lastFiler();
         startMotor();
         startLeksjonEllerFri();
     }
@@ -67,7 +71,7 @@ for i in range(1, 6):
         const url = new URLSearchParams(location.search);
         const route = new URLSearchParams(location.hash.slice(1));
         const modulId = route.get('modul') || url.get('modul');
-        if (url.get('forhandsvis') === '1') { startForhandsvising(); return; }
+        if (editorPreview) { startForhandsvising(); return; }
         window.addEventListener('hashchange', () => {
             const next = new URLSearchParams(location.hash.slice(1));
             if (!next.has('modul')) return;
@@ -81,12 +85,13 @@ for i in range(1, 6):
                 OrmLeksjon.focusTask(el.panelLeksjonInnhald, task.id);
             }
         });
-        if (!modulId) { gjenopprett(); return; }
+        if (!modulId) { if (!preview) gjenopprett(); return; }
 
         OrmOppgaver.init({
             opneKode: (kode, oppgaveId) => opneKode(kode, oppgaveId),
             sjekk: (oppgave) => OrmRunner.test(OrmEditor.hent(), oppgave.testar || []),
             loest: (id) => {
+                if (preview) return;
                 const modul = OrmLeksjon.modul();
                 const leksjon = OrmLeksjon.leksjon();
                 if (!modul || !leksjon) return;
@@ -96,6 +101,7 @@ for i in range(1, 6):
         });
 
         OrmLeksjon.init({
+            preview,
             opneKode: (kode) => opneKode(kode),
             opneLoypesteg: (kode, nye) => {
                 if (!opneKode(kode)) return false;
@@ -115,7 +121,7 @@ for i in range(1, 6):
                 ' Du kan framleis bruke arbeidsflata som fri programmering.';
             el.panelLeksjonInnhald.appendChild(p);
             oppdaterLeksjonsrullhint();
-            gjenopprett();
+            if (!preview) gjenopprett();
             return;
         }
 
@@ -157,6 +163,8 @@ for i in range(1, 6):
         });
 
         OrmLeksjon.init({
+            preview: true,
+            editorPreview: true,
             opneKode: (kode) => opneKode(kode),
             opneLoypesteg: (kode, nye) => {
                 if (!opneKode(kode)) return false;
@@ -169,14 +177,19 @@ for i in range(1, 6):
         el.panelLeksjon.hidden = false;
         el.leksjonFane.hidden = false;
 
-        window.addEventListener('message', (e) => {
+        const support = OrmLeksjon.loadBridges();
+        let renderVersion = 0;
+        window.addEventListener('message', async (e) => {
             // Berre vår eiga side kan styre denne visinga.
-            if (e.origin !== location.origin) return;
+            if (e.origin !== location.origin || e.source !== window.parent) return;
             const m = e.data;
             if (!m || typeof m !== 'object') return;
 
             if (m.type === 'ormritaren:leksjon') {
-                OrmLeksjon.settLeksjon(m.modul, m.indeks || 0);
+                const version = ++renderVersion;
+                const bridges = await support;
+                if (version !== renderVersion) return;
+                OrmLeksjon.settLeksjon(m.modul, m.indeks || 0, bridges);
                 OrmLeksjon.teikn(el.panelLeksjonInnhald);
                 oppdaterLeksjonsrullhint();
                 // Koden i editoren skal følgje dømet, men ikkje riste laus
@@ -474,12 +487,12 @@ for i in range(1, 6):
             oppdaterLagreknapp();
         });
 
-        let skrift = OrmLager.tilstand().skrift || 15;
+        let skrift = preview ? 15 : OrmLager.tilstand().skrift || 15;
         OrmEditor.setSkrift(skrift);
         const stillSkrift = (delta) => {
             skrift = Math.min(30, Math.max(11, skrift + delta));
             OrmEditor.setSkrift(skrift);
-            OrmLager.setTilstand({ skrift });
+            if (!preview) OrmLager.setTilstand({ skrift });
         };
         el.skriftMindre.addEventListener('click', () => stillSkrift(-1));
         el.skriftMeir.addEventListener('click', () => stillSkrift(1));
