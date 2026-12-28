@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-e087d4ac9f3089dc",
-  "bytes": 5738853,
+  "name": "vyrdepil-sjakk-c1933d82d854d060",
+  "bytes": 5739912,
   "paths": [
     "./",
     "./css/style.css",
@@ -116,7 +116,8 @@ self.SJAKK_PACK = {
     "./pieces/wN.svg",
     "./pieces/wP.svg",
     "./pieces/wQ.svg",
-    "./pieces/wR.svg"
+    "./pieces/wR.svg",
+    "./data/temapakkar.json"
   ],
   "digests": {
     "./": "249b00326c61ac398998fded7d50734854d336fcf79eedda11f4fe8cca97a722",
@@ -232,11 +233,21 @@ self.SJAKK_PACK = {
     "./pieces/wN.svg": "43d8bed9cd40836335072a20f52d30237e6e2cbe304ffb13e258fa1d576c156a",
     "./pieces/wP.svg": "a8bd79f344ea69a577cdd7b11cbab7bbebfc157cce01c6d29b8f2edf1c44068e",
     "./pieces/wQ.svg": "9c0a960b360e08cea48eedab54e852107145de289b81a82fe27942045e2ab665",
-    "./pieces/wR.svg": "05746153e11de3ff4a43d6725f704e226e5d5b49c6ff170ed598d3e9883f2cd5"
+    "./pieces/wR.svg": "05746153e11de3ff4a43d6725f704e226e5d5b49c6ff170ed598d3e9883f2cd5",
+    "./data/temapakkar.json": "521f3c628bce2993c9f0c8b2f6112d248b5a862dd0085918de5c86ab219f51f6"
   },
   "optional": {
     "./data/notter-ekstra.json": "8343409e15d4502d256316dd2b35b3c4f315eeb02c64a7bcbd647f3bc27902ba",
     "./vendor/stockfish-19.0.2-full/stockfish-19-single.js": "e0e7d840d43fdd3070ff90390573dc75f89ff36798ac94b9daf1e5a83343fd08",
-    "./vendor/stockfish-19.0.2-full/stockfish-19-single.wasm": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740"
+    "./vendor/stockfish-19.0.2-full/stockfish-19-single.wasm": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740",
+    "./data/opning-matt-1.json": "d5fecf3819df8df630f4a370d4fdc77ca81067e839d2b7edb83b429924cf2886",
+    "./data/bakre-rad-matt-2.json": "d3122c71a3a89b2bca0601fa5240b63ca66389e74fbcf4de31ef487dc9b4eccb",
+    "./data/offer-matt-2.json": "66a74e6288c983b8bfd233fe922e399f37d55031bc7ccff29cb335ff10d571df",
+    "./data/kongeangrep-matt-1.json": "916626909f3eb3f4fe76f5b3566d53ff49b54153cb42b69ef3b79676f115a498",
+    "./data/kongeangrep-matt-2.json": "3e264f6a0e3e0b1fd211acaf879ef5f88ff5bfdfe51baa06e224b00f44f87d34",
+    "./data/midtspel-matt-1.json": "a469aad41d2ebe56436624d94125f7400f9cb175f3fc8a9f83d26883a58a8198",
+    "./data/midtspel-matt-2.json": "76634288ddf4f567118d688e14706f5217ed470089169f09fe32b6f424101c44",
+    "./data/sluttspel-matt-1.json": "37bab2e6ec9be373fe726d6004f6f3b4028db6eea17150753b45f37679117b5b",
+    "./data/sluttspel-matt-2.json": "f1f1c34b0740486117fd54e30360241217d7d2072d7086d3bac2b5a6b7188664"
   }
 };
