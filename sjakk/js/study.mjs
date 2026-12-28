@@ -8,10 +8,12 @@ export function mateTree(chess, depth, solvingSide = chess.turn()) {
   const attacker = chess.turn() === solvingSide;
   const moves = chess.moves({ verbose: true });
   if (!moves.length) return null;
+  if (depth === 1 && attacker) {
+    const mates = moves.filter(move => move.san.endsWith('#'));
+    return mates.length ? Object.fromEntries(mates.map(move => [uci(move), {}])) : null;
+  }
   const tree = {};
   for (const move of moves) {
-    // Last turn can only succeed by delivering mate.
-    if (depth === 1 && attacker && !move.san.endsWith('#')) continue;
     chess.move(move);
     const branch = mateTree(chess, depth - 1, solvingSide);
     chess.undo();

@@ -86,3 +86,76 @@ test('alle 3865 opningar kan spelast att og slåast opp med stillingsnøklar', (
     assert.ok(openingMatch(index, game), name);
   }
 });
+
+test('repetisjon tek vare på tidlegare framgang og avgrensar dagssett', async () => {
+  const { orderPuzzles, readProgress, recordResult } = await import('../js/progress.mjs');
+  const completed = {};
+  recordResult(completed, 'test-a', false, 1);
+  assert.deepEqual(completed['test-a'], { level: 2, streak: 1, due: 2 });
+  recordResult(completed, 'test-a', false, 2);
+  assert.equal(completed['test-a'].due, 5);
+  recordResult(completed, 'test-a', true, 5);
+  assert.deepEqual(completed['test-a'], { level: 1, streak: 0, due: 6 });
+  assert.equal(readProgress({ 'test-b': 2 })['test-b'].level, 2);
+  const items = [{ id: 'test-a' }, { id: 'test-b' }];
+  assert.deepEqual(orderPuzzles(items, completed, 6), { due: [items[0]], new: [items[1]] });
+});
+
+test('vel fem unike nøtter med rett side og mategrep', async () => {
+  const { makeRound } = await import('../js/exercises.mjs');
+  const { puzzles } = json('../data/notter.json');
+  for (const side of ['w','b']) {
+    for (const mate of [1,2]) {
+      const round = makeRound(puzzles, mate, side);
+      assert.equal(round.length, 5);
+      assert.equal(new Set(round.map(puzzle => puzzle.id)).size, 5);
+      assert.ok(round.every(puzzle => puzzle.mate === mate && puzzle.fen.split(' ')[1] === side));
+    }
+  }
+});
+
+test('2 700 valfrie nøtter, unike stillingar og spelbare komplette forsvar', () => {
+  const base = json('../data/notter.json').puzzles;
+  const { puzzles, version } = json('../data/notter-ekstra.json');
+  assert.equal(version, 1);
+  assert.equal(puzzles.length, 2700);
+  assert.equal(new Set([...base, ...puzzles].map(item => item.id)).size, 3000);
+  const rows = new Map(readFileSync(new URL('../source/puzzles-extra.csv', import.meta.url), 'utf8')
+    .trimEnd().split('\n').slice(1).map(row => row.split(',')).map(row => [row[0], row]));
+  const keys = new Set(base.map(item => positionKey(new Game(item.fen).chess)));
+  const counts = {};
+  for (const item of puzzles) {
+    const [, fen, line] = rows.get(item.id);
+    const [setup, ...solution] = line.split(' ');
+    const game = new Game(fen);
+    assert.ok(game.move(setup, { study: true }), item.id);
+    assert.equal(game.chess.fen(), item.fen, item.id);
+    const key = positionKey(game.chess);
+    assert.ok(!keys.has(key), item.id);
+    keys.add(key);
+    const kind = item.mate + game.turn;
+    counts[kind] = (counts[kind] || 0) + 1;
+    const walk = (node, ply) => {
+      const moves = Object.keys(node);
+      if (!moves.length) {
+        assert.equal(ply, item.mate * 2 - 1, item.id);
+        assert.ok(game.chess.isCheckmate(), item.id);
+        return;
+      }
+      if (ply % 2) assert.deepEqual(moves.sort(), game.legal.map(uci).sort(), item.id);
+      for (const [move, next] of Object.entries(node)) {
+        assert.ok(game.move(move, { study: true }), item.id);
+        walk(next, ply + 1);
+        game.undo();
+      }
+    };
+    walk(item.tree, 0);
+    let branch = item.tree;
+    for (const move of solution) {
+      branch = branch[move];
+      assert.ok(branch, item.id);
+    }
+    assert.equal(Object.keys(branch).length, 0, item.id);
+  }
+  assert.deepEqual(counts, { '1b': 675, '1w': 675, '2b': 675, '2w': 675 });
+});

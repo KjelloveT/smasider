@@ -8,9 +8,9 @@ function squares(id, group, title, prompt, targets, reason, hint, diagram = {}) 
 }
 
 function piece(id, title, type, from, targets, prompt, reason, hint, extras = {}) {
-  return squares(id, 1, title, prompt, targets, reason, hint, {
+  return { ...squares(id, 1, title, prompt, targets, reason, hint, {
     [from]: { type, color: 'w' }, ...extras
-  });
+  }), origin: from };
 }
 
 function move(id, group, title, fen, goal, prompt, reason, hint) {
@@ -30,7 +30,7 @@ export const lessons = [
   piece('tarn-sperre', 'Ei eiga brikke sperrar', 'r', 'b2', 'c2 d2', 'Kor langt kan tårnet gå mot f2? Merk alle lovlege mål på vegen.', 'Det kvite tårnet stoppar føre den kvite bonden på e2.', 'Stans ei rute før den kvite bonden.', { e2: { type: 'p', color: 'w' } }),
   piece('tarn-slag', 'Tårnet kan slå', 'r', 'b2', 'c2 d2 e2', 'Merk alle lovlege mål mot f2 når bonden er svart.', 'På e2 kan tårnet slå bonden. Trekket endar på e2.', 'Tårnet kan gå fram til og med ruta med den svarte bonden.', { e2: { type: 'p', color: 'b' } }),
   piece('lopar-skratt', 'Løparen går skrått', 'b', 'c1', 'd2 e3 f4 g5 h6', 'Merk den lange diagonalen opp mot høgre.', 'Alle rutene på diagonalen har same farge som c1.', 'Frå c1 aukar du bokstaven og talet saman.'),
-  piece('lopar-to', 'To vegar frå hjørnet', 'b', 'a8', 'b7 c6 d5 e4 f3 g2 h1', 'Merk alle lovlege mål for løparen på a8.', 'Hjørnet har éin diagonal vidare inn på brettet.', 'Gå eitt steg mot høgre og eitt ned kvar gong.'),
+  piece('lopar-to', 'Éin diagonal frå hjørnet', 'b', 'a8', 'b7 c6 d5 e4 f3 g2 h1', 'Merk alle lovlege mål for løparen på a8.', 'Hjørnet har éin diagonal vidare inn på brettet.', 'Gå eitt steg mot høgre og eitt ned kvar gong.'),
   piece('lopar-sperre', 'Løparen blir stansa', 'b', 'c1', 'd2 e3', 'Merk måla på diagonalen fram mot g5.', 'Bonden på f4 er kvit. Løparen stoppar på ruta før.', 'Finn den kvite bonden på diagonalen.', { f4: { type: 'p', color: 'w' } }),
   piece('dronning', 'Dronninga tek begge vegane', 'q', 'a1', 'a2 a3 a4 a5 a6 a7 a8 b1 c1 d1 e1 f1 g1 h1 b2 c3 d4 e5 f6 g7 h8', 'Finn alle måla dronninga har frå a1.', 'Dronninga har vegane til tårnet og løparen samla i éi brikke.', 'Finn først ei line, så ei rad og til slutt ein diagonal.'),
   piece('springar-midten', 'Springaren hoppar', 'n', 'd4', 'c6 e6 b5 f5 b3 f3 c2 e2', 'Merk alle rutene springaren kan hoppe til frå d4.', 'I midten fekk du åtte mål. Ruter under hoppet sperrar ikkje.', 'Tel to steg i ei retning og eitt steg til sida.', { d5: { type: 'p', color: 'w' } }),

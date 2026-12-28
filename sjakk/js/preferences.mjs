@@ -1,28 +1,35 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { byId, button, closeDialog, element, showDialog } from './ui.mjs';
+import { readProgress } from './progress.mjs';
 
-const defaults = () => ({ version: 1, remember: false, coordinates: true, contrast: false, marks: true, completed: {}, last: null });
+const defaults = () => ({ version: 2, remember: false, rememberGame: false, lastGame: null, coordinates: true, contrast: false, marks: true, completed: {}, last: null });
 
 export function preferences() {
   const storage = typeof VyrdepilStorage === 'undefined' ? null : VyrdepilStorage;
   const saved = storage?.getGameState('sjakk');
   const state = defaults();
-  if (saved?.version === 1 && saved.remember === true) {
-    state.remember = true;
+  if ([1, 2].includes(saved?.version)) {
+    state.remember = saved.remember === true;
+    state.rememberGame = saved.rememberGame === true;
+    if (state.rememberGame && typeof saved.lastGame === 'string' && saved.lastGame.length < 64000) {
+      state.lastGame = saved.lastGame;
+    }
     for (const key of ['coordinates', 'contrast', 'marks']) {
       if (typeof saved[key] === 'boolean') state[key] = saved[key];
     }
-    if (saved.completed && typeof saved.completed === 'object') {
-      for (const [id, entry] of Object.entries(saved.completed).slice(0, 500)) {
-        if (/^[a-zA-Z0-9-]{1,40}$/.test(id) && [1, 2].includes(entry)) state.completed[id] = entry;
-      }
-    }
-    if (typeof saved.last === 'string' && /^[a-z0-9-]{1,40}$/.test(saved.last)) state.last = saved.last;
+    if (state.remember) state.completed = readProgress(saved.completed);
+    if (state.remember && typeof saved.last === 'string' && /^[a-z0-9-]{1,40}$/.test(saved.last)) state.last = saved.last;
   }
   const save = () => {
-    if (!state.remember || !storage) return false;
-    storage.setGameState('sjakk', state);
-    return storage.getStatus().mode === 'persistent' && storage.getGameState('sjakk')?.remember === true;
+    if (!storage) return false;
+    if (!state.remember && !state.rememberGame) {
+      if (storage.hasGameState('sjakk')) storage.clearGameState('sjakk');
+      return true;
+    }
+    const data = { ...state, completed: state.remember ? state.completed : {},
+      last: state.remember ? state.last : null, lastGame: state.rememberGame ? state.lastGame : null };
+    storage.setGameState('sjakk', data);
+    return storage.getStatus().mode === 'persistent';
   };
   function setting(label, key, render, status) {
     const wrapper = element('label', '', 'vp-choice');
@@ -31,17 +38,19 @@ export function preferences() {
     input.checked = state[key];
     input.addEventListener('change', () => {
       state[key] = input.checked;
-      if (key === 'remember' && !state.remember) storage?.clearGameState('sjakk');
-      if (state.remember && !save()) {
+      if (key === 'rememberGame' && !state.rememberGame) state.lastGame = null;
+      if (!save()) {
         state.remember = false;
+        state.rememberGame = false;
         status.textContent = 'Lagring er utilgjengeleg. Du kan halde fram i denne økta.';
-        byId('remember-setting').checked = false;
+        for (const field of ['remember', 'rememberGame']) byId(field + '-setting').checked = false;
       } else {
-        status.textContent = state.remember ? 'Framgang blir hugsa på denne nettlesarprofilen.' : 'Framgangen blir berre halden i denne økta.';
+        status.textContent = state.remember || state.rememberGame
+          ? 'Dei valde opplysningane blir hugsa på denne nettlesarprofilen.' : 'Val og framgang blir berre haldne i denne økta.';
       }
       render();
     });
-    if (key === 'remember') { input.id = 'remember-setting'; input.disabled = !storage; }
+    if (key === 'remember' || key === 'rememberGame') { input.id = key + '-setting'; input.disabled = !storage; }
     wrapper.append(input, document.createTextNode(' ' + label));
     return wrapper;
   }
@@ -51,8 +60,9 @@ export function preferences() {
       const status = element('p');
       status.setAttribute('role', 'status');
       showDialog('Innstillingar', [
-        element('p', 'Øktmodus er standard. Andre som brukar same nettlesarprofil, kan sjå framgang dersom du vel å hugse henne.'),
+        element('p', 'Øktmodus er standard. Andre som brukar same nettlesarprofil, kan sjå det du vel å hugse.'),
         setting('Hugs framgang på denne eininga', 'remember', render, status),
+        setting('Hugs siste anonyme parti', 'rememberGame', render, status),
         setting('Vis koordinatar', 'coordinates', render, status),
         setting('Sterkare kontrast på brettet', 'contrast', render, status),
         setting('Marker lovlege mål etter val', 'marks', render, status),

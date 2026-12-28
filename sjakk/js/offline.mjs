@@ -50,11 +50,15 @@ export async function startOffline(canUpdate) {
     const channel = new MessageChannel();
     const complete = await new Promise(resolve => {
       const timer = setTimeout(() => resolve(false), 6000);
-      channel.port1.onmessage = event => { clearTimeout(timer); resolve(event.data === true); };
+      channel.port1.onmessage = event => { clearTimeout(timer); resolve(event.data); };
       controller.postMessage({ type: 'sjakk-status' }, [channel.port2]);
     });
     channel.port1.close();
-    if (!complete) throw new Error('Fråkopla pakke manglar filer. Fjern pakken i innstillingane og last sida på nytt.');
+    if (!complete?.board) throw new Error('Fråkopla pakke manglar filer. Fjern pakken i innstillingane og last sida på nytt.');
+    if (!complete.engine) {
+      notice.textContent = 'Brettet er klart utan nett. Motoren manglar. Slett fråkopla pakke i innstillingane og last inn på nytt for å reparere.';
+      return;
+    }
     notice.textContent = 'Brettet er klart. Kontrollerer den lokale motoren …';
     try {
       await new Engine().probe();

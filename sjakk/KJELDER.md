@@ -9,19 +9,21 @@
 | `nn-61e7af4bb97d.nnue` | Chris Bao (sscg13), offisielt Stockfish-nett, CC0. [Lisens](https://github.com/official-stockfish/networks/blob/master/LICENSE), [nettfil](https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue) | Redigerbar vektfil frå Sjakkbrettet 1.7, med sjekksum som samsvarer med det versjonsbundne filnamnet i Stockfish-kjelda. WASM-fila har nettet innebygt. |
 | Cburnett | Colin M. L. Burnett, GPL-2.0-or-later. [Lisensoversikt](https://github.com/lichess-org/lila/blob/eab0a91b911ee3ff50b29743fe017000c4e68932/COPYING.md), [SVG-kjelde](https://github.com/lichess-org/lila/tree/eab0a91b911ee3ff50b29743fe017000c4e68932/public/piece/cburnett) | Tolv redigerbare originalar i `pieces/` med GPLv2-tekst. Ti identiske SVG-filer frå Sjakkbrettet. Dei to løparane kjem direkte frå den siterte revisjonen. GPLv3 er vald i kombinasjon med Sjakkstien. |
 | Lichess-opningar | [chess-openings](https://github.com/lichess-org/chess-openings), CC0 | Dei fem TSV-filene i `source/` er frå Sjakkbrettet 1.7 si kjeldesamling. Byggjefila indekserer lovleg UCI-trekkrekkje og stillingsnøkkel. 3 865 oppslagslinjer. |
-| Lichess-nøtter | [Lichess Open Database](https://database.lichess.org/#puzzles), CC0 | Utdrag frå `lichess_db_puzzle.csv.zst`, henta 28. desember 2026. `source/puzzles.csv` bevarer dei 300 valde radene med ID, FEN, innleiande trekk, løysing, rating, uvisse, popularitet, tal på forsøk og tema. Parti-ID, nettadresser og dagsdato er fjerna. |
+| qrcode-generator 1.4.4 | Kazuhiko Arase, MIT. [Opphav](https://github.com/kazuhikoarase/qrcode-generator) | Uendra, redigerbar JavaScript i `_libs/qrcode-arase/qrcode.js`. Sjå `_libs/CREDITS.md` og `source/QR-MIT.txt`. |
+| Lichess-nøtter | [Lichess Open Database](https://database.lichess.org/#puzzles), CC0 | Utdrag frå `lichess_db_puzzle.csv.zst`, henta 28. desember 2026. `source/puzzles.csv` bevarer dei 300 grunnradene med ID, FEN, innleiande trekk, løysing, rating, uvisse, popularitet, tal på forsøk og tema. Parti-ID, nettadresser og dagsdato er fjerna. |
 | Sjakkbrettet 1.7 | Arkiv lagra 15. desember 2026. SHA-256 `30149f981080259bd89c95c99218378e4cbae8d8435048a2e2f8d518434e5ff1`. | Berre dei stadfesta komponentane over er førte vidare. Den gamle Windows-appen, eigen programkode, opningstekstar, historienotisar og partipersondata er haldne utanfor. |
 
-Sjekksummar per fil ligg i [source/SHA256SUMS](source/SHA256SUMS). Dei fyrste 45 000 CSV-linjene i nøtteutdraget (med hovudraden) hadde SHA-256 `a38af3c72b6b5924d9b2ef83f6a1a5935aafcd9959cbfc7ab516e8185e610f3d`. Utvalet har 75 nøtter per kombinasjon av side og matt i eitt/to. Ved matt i to går løysingstreet gjennom kvart lovleg forsvar og kvar alternativ løysing innan fristen.
+Sjekksummar per fil ligg i [source/SHA256SUMS](source/SHA256SUMS). Dei fyrste 45 000 CSV-linjene i nøtteutdraget (med hovudraden) hadde SHA-256 `a38af3c72b6b5924d9b2ef83f6a1a5935aafcd9959cbfc7ab516e8185e610f3d`. Grunnutvalet har 75 nøtter per kombinasjon av side og matt i eitt/to. Den utvida pakka har 675 fleire per kombinasjon med same reint lokale format. `source/puzzles-extra.csv` inneheld rågrunnlaget for utvidinga. Ved matt i to går løysingstreet gjennom kvart lovleg forsvar og kvar alternativ løysing innan fristen.
 
 ## Korresponderande kjelde
 
 [Last ned kjeldearkivet](source/sjakkstien-kjelde.tar.gz). Det inneheld den redigerbare nettlesarkoden, oppdraga, data, grafikkoriginalar, testane, skripta og tredjepartskjeldene for dei distribuerte filene. Dei ferdige regel- og motorfilene følgjer med så pakken kan prøvast utan kompilator. Felles designressursar som er med i arkivet, ligg som eigne filer under dei opphavlege vilkåra.
 
-Pakk ut i ei ny mappe. Frå rota, køyr desse stega for å regenerere nettstaddataa og samanlikne sjekksummane:
+Pakk ut i ei ny mappe. Bruk adressa `http://127.0.0.1:8173/sjakk/` når du køyrer frå kjeldearkivet. Frå rota, køyr desse stega for å regenerere nettstaddataa og samanlikne sjekksummane:
 
 ```sh
 node sjakk/source/build-data.mjs
+node sjakk/source/build-extra-pack.mjs
 node sjakk/source/build-cache.mjs
 sha256sum -c sjakk/source/SHA256SUMS
 node --test sjakk/tests/*.test.mjs

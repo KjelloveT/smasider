@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,7 +14,7 @@ const paths = new Set([
   './', './css/style.css', './data/notter.json', './data/opningar.json',
   '../css/vyrdepil-design.css', '../json/apps.json', '../json/vyrdepil-design.json?v=3',
   ...['storage','icons','util','design','app-shell','menu','footer'].map(name => '../js/vyrdepil-' + name + '.js'),
-  '../_libs/chess-js-1.4.0/chess.mjs',
+  '../_libs/chess-js-1.4.0/chess.mjs', '../_libs/qrcode-arase/qrcode.js',
   ...['js','wasm'].map(ext => './vendor/stockfish-19.0.2/stockfish-19-lite-single.' + ext),
   './pieces/logo.png', '../' + background.file,
   ...['vyrde.png','wood-contours.png','landscapes/sommar-dag.jpg',
@@ -39,7 +39,14 @@ for (const path of paths) {
   hash.update(data);
   bytes += data.length;
 }
+const extra = './data/notter-ekstra.json';
+const optional = {};
+if (existsSync(resolve(app, extra))) {
+  const payload = readFileSync(resolve(app, extra));
+  optional[extra] = createHash('sha256').update(payload).digest('hex');
+  hash.update(payload);
+}
 const name = 'vyrdepil-sjakk-' + hash.digest('hex').slice(0, 16);
 writeFileSync(resolve(app, 'pakke.js'), '// SPDX-License-Identifier: GPL-3.0-only\nself.SJAKK_PACK = ' +
-  JSON.stringify({ name, bytes, paths: [...paths], digests }, null, 2) + ';\n');
+  JSON.stringify({ name, bytes, paths: [...paths], digests, optional }, null, 2) + ';\n');
 console.log(name, paths.size, 'filer,', bytes, 'byte');

@@ -30,5 +30,5 @@ Sjakkreglane skil krav ved tre stillingsrepetisjonar eller 50 trekk frå automat
 
 - Etappe 0 er prøvd i lokal Chromium med eige brett, ekte motor, opningsoppslag og fråkopla omstart. Faktisk skjermlesar og skulen sitt svakaste utstyr står att.
 - Etappe 1 har 40 oppdrag og 300 nøtter, lokal tospeling og Lite, klokke, angre, enkelt partioppslag, lærartavle og fråkopla grunnpakke. Skuletime med elevar, pedagogisk faglesing og sjeldne dommartilfelle står att.
-- Etappe 2 har fyrste lokale framgang, opningsoppslag og lærarsekvens. Vidare arbeid er stillingseditor, QR, utskriftsfasit, repetisjonspåminning og 3 000 nøtter.
+- Etappe 2 har lokal framgang, opningsoppslag, lærarsekvens med to prøvegreiner og utskrift med eiga fasit, stillingseditor, repetisjon, deling med lokal QR og ei valfri utvida pakke med 3 000 graderte mattnøtter totalt. Prøving med elevar og lærarar står att.
 - Djupare varianttre, fleire motorvurderte vendepunkt, 30 000 nøtter og valfri fullmotor høyrer til etappe 3. Etappe 4 er framleis eit pilotstyrt utvidingssteg.

@@ -74,6 +74,7 @@ with sync_playwright() as playwright:
     status(page, "Ved forvandling")
     page.get_by_role("button", name="Innstillingar").click()
     page.get_by_label("Hugs framgang på denne eininga").check()
+    page.get_by_label("Hugs siste anonyme parti").check()
     page.keyboard.press("Escape")
     expect(page.get_by_role("dialog", name="Innstillingar")).not_to_be_visible()
     expect(page.get_by_role("button", name="Innstillingar")).to_be_focused()
@@ -109,6 +110,24 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Motorvurdering").click()
     expect(page.locator("#extra")).to_contain_text("Stockfish 19 Lite", timeout=20000)
     back(page)
+    expect(page.get_by_role("button", name="Undersøk siste parti")).to_be_visible()
+    page.get_by_role("button", name="Undersøk siste parti").click()
+    expect(square(page, "e4")).to_have_attribute("aria-label", "e4, kvit bonde")
+    back(page)
+
+    enter(page, "play")
+    page.get_by_label("Motspelar").select_option("local")
+    page.get_by_role("button", name="Start partiet").click()
+    page.locator("#more-moves summary").focus()
+    page.keyboard.press("Enter")
+    for notation in ["f2f3","e7e5","g2g4","d8h4"]:
+        field = page.get_by_label("Trekk, til dømes e2e4")
+        field.focus()
+        page.keyboard.press("Control+a")
+        page.keyboard.type(notation)
+        page.keyboard.press("Enter")
+    status(page, "Sjakk matt. Svart vinn.")
+    back(page)
 
     enter(page, "teacher")
     assert not page.locator("#board .marked").count()
@@ -116,9 +135,25 @@ with sync_playwright() as playwright:
     assert page.locator("#board .marked").count() == 8
     page.get_by_role("button", name="Skjul svar").click()
     assert not page.locator("#board .marked").count()
+    page.get_by_role("button", name="Teikn pil").click()
+    square(page, "d4").click()
+    square(page, "d6").click()
+    assert page.locator("#board .board-arrows path").count() == 1
+    page.get_by_role("button", name="Lagre forslag A").click()
+    page.get_by_role("button", name="Prøv forslag A").click()
+    assert page.locator("#board .board-arrows path").count() == 1
+    page.evaluate("window.print = () => { window.printCalled = true; }")
+    page.get_by_role("button", name="Skriv ut med eiga fasit").click()
+    page.wait_for_function("window.printCalled === true")
+    assert page.locator(".print-material .print-task").count() == 3
+    assert page.locator(".print-material .print-answer h3").count() == 3
     page.get_by_role("button", name="Del oppdraget").click()
+    page.get_by_role("button", name="Kopier lenkja").click()
+    page.get_by_role("button", name="Vis QR-kode").click()
+    expect(page.get_by_role("img", name="QR-kode for lenkja ovanfor")).to_be_visible()
     link = page.evaluate("navigator.clipboard.readText()")
     assert link.endswith("#tavle=1:springar-midten"), link
+    page.get_by_role("button", name="Lukk", exact=True).click()
     back(page)
 
     enter(page, "import")
@@ -132,6 +167,28 @@ with sync_playwright() as playwright:
     assert "e4 e5 2. Nf3" in contents and "Testnamn" not in contents and "Tekst" not in contents
     back(page)
 
+    enter(page, "import")
+    page.get_by_role("button", name="Bygg ei stilling").click()
+    page.get_by_role("button", name="Bruk stillinga").click()
+    status(page, "Sjekk dei seks FEN-felta")
+    square(page, "a1").click()
+    page.get_by_label("Brikke som skal setjast ut").select_option("bk")
+    square(page, "h8").click()
+    page.get_by_label("Brikke som skal setjast ut").select_option("wr")
+    square(page, "a2").click()
+    page.get_by_role("button", name="Bruk stillinga").click()
+    expect(square(page, "a2")).to_have_attribute("aria-label", "a2, kvit tårn")
+    page.get_by_role("button", name="Del stillinga").click()
+    url = page.get_by_role("textbox", name="Delingslenkje").input_value()
+    assert "#stilling=1:" in url and "?" not in url
+    shared = context.new_page()
+    watch(shared, context)
+    shared.goto(url)
+    expect(square(shared, "a2")).to_have_attribute("aria-label", "a2, kvit tårn")
+    shared.close()
+    page.get_by_role("button", name="Lukk", exact=True).click()
+    back(page)
+
     enter(page, "openings")
     page.get_by_role("button", name="Italiensk", exact=True).click()
     expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit løpar")
@@ -141,6 +198,9 @@ with sync_playwright() as playwright:
     back(page)
 
     enter(page, "puzzles")
+    if os.environ.get("SJAKK_EXTRA") == "1":
+        page.get_by_role("button", name="Hent utvida mattpakke").click()
+        expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
     page.get_by_label("Vel nøttepakke").select_option("1")
     page.get_by_role("button", name="Start fem nøtter").click()
     for _ in range(4):
@@ -171,6 +231,9 @@ with sync_playwright() as playwright:
     back(page)
     enter(page, "puzzles")
     expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
+    if os.environ.get("SJAKK_EXTRA") == "1":
+        page.get_by_role("button", name="Hent utvida mattpakke").click()
+        expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
     back(page)
     enter(page, "teacher")
     expect(page.get_by_role("button", name="Vis svar")).to_be_visible()
@@ -178,6 +241,24 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Innstillingar").click()
     page.get_by_role("button", name="Gløym meg på denne eininga").click()
     assert page.evaluate("VyrdepilStorage.getGameState('sjakk')") is None
+
+    page.evaluate("""async () => {
+      for (const name of await caches.keys()) {
+        if (!name.startsWith('vyrdepil-sjakk-')) continue;
+        const cache = await caches.open(name);
+        for (const item of await cache.keys()) if (item.url.endsWith('.wasm')) await cache.delete(item);
+      }
+    }""")
+    page.close()
+    partial = context.new_page()
+    watch(partial, context)
+    partial.goto(base + "sjakk/")
+    expect(partial.locator("#offline")).to_contain_text("Motoren manglar")
+    enter(partial, "play")
+    partial.get_by_label("Motspelar").select_option("local")
+    partial.get_by_role("button", name="Start partiet").click()
+    make(partial, "d2", "d4")
+    expect(square(partial, "d4")).to_have_attribute("aria-label", "d4, kvit bonde")
 
     for width in [320, 390, 768, 1280]:
         mobile = chromium.new_context(viewport={"width": width, "height": 900}, has_touch=True, reduced_motion="reduce")

@@ -1,32 +1,37 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Board } from './board.mjs';
-import { Game, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
+import { Game, importGame, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
 import { Engine, ENGINE } from './engine.mjs';
+import { PositionEditor } from './editor.mjs';
 import { Exercise, makeRound } from './exercises.mjs';
 import { groups, lessons } from './lessons.mjs';
 import { openingIndex, openingMatch, loadData, previewOpening } from './study.mjs';
 import { importForm, openingForm, playForm, showSetup } from './forms.mjs';
 import { preferences } from './preferences.mjs';
 import { Play } from './play.mjs';
+import { recordResult } from './progress.mjs';
+import { positionFragment, readShared, share } from './sharing.mjs';
 import { startOffline } from './offline.mjs';
+import { printChapters } from './teacher-print.mjs';
 import { byId, button, clockText, closeDialog, element, readMoves, resultText, selectField, setOptions, showDialog } from './ui.mjs';
 
 const local = preferences();
 const studyEngine = new Engine();
 const modes = {
   learn: 'Lær sjakk', play: 'Spel', puzzles: 'Løys ei nøtt',
-  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti'
+  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling'
 };
 const teacherIds = ['springar-midten', 'matt-eller-patt', 'gaffel'];
 const byLesson = new Map(lessons.map((lesson, index) => [lesson.id, index]));
 const board = new Board(byId('board'), pick, cancelSelection, drag);
 
 let mode = 'home', view = 0;
-let session, exercise, review, round, cursor = 0;
+let session, exercise, review, editor, round, cursor = 0;
 let flipped = false, selected = null, status = '';
 let openingRows, openings;
 let teacherPreview;
 let teacherMarks = [];
+let teacherBranches = {};
 let teacherMarking = false, teacherFrom = '';
 let showOpeningPlan = false;
 let legalKey = '', historyKey = '';
@@ -45,6 +50,15 @@ const note = (message, move) => {
 
 document.querySelectorAll('[data-open]').forEach(control => {
   control.addEventListener('click', () => open(control.dataset.open));
+});
+byId('last-game').addEventListener('click', () => {
+  try {
+    startReview(importGame(local.state.lastGame).game);
+  } catch {
+    local.state.lastGame = null;
+    local.save();
+    render();
+  }
 });
 byId('continue').addEventListener('click', () => open('learn', byLesson.get(local.state.last) || 0));
 byId('settings').addEventListener('click', () => local.show(render));
@@ -66,7 +80,7 @@ function externalLink(label, href) {
 function open(next, lessonIndex = 0) {
   session?.stop();
   studyEngine.cancel();
-  session = exercise = review = round = teacherPreview = null;
+  session = exercise = review = editor = round = teacherPreview = null;
   teacherMarks = [];
   teacherMarking = false;
   teacherFrom = '';
@@ -86,13 +100,22 @@ function open(next, lessonIndex = 0) {
   byId(next === 'home' ? 'home-title' : 'activity-title').focus();
   if (next === 'home') {
     byId('continue').hidden = !local.state.remember || !byLesson.has(local.state.last);
+    byId('last-game').hidden = !local.state.rememberGame || !local.state.lastGame;
   }
   if (next === 'play') showSetup(playForm(beginPlay));
   if (next === 'learn') openLesson(lessonIndex);
   if (next === 'puzzles') openPuzzles();
   if (next === 'teacher') openTeacher(0);
-  if (next === 'import') showSetup(importForm(game => startReview(game)));
+  if (next === 'import') showSetup(importForm(game => startReview(game)),
+    button('Bygg ei stilling', openEditor, 'tool'));
   if (next === 'openings') openOpenings();
+}
+
+function openEditor() {
+  open('editor');
+  editor = new PositionEditor(note, game => startReview(game));
+  showSetup(editor.form);
+  activate();
 }
 
 function activate() {
@@ -107,7 +130,16 @@ function beginPlay(config) {
   session?.stop();
   if (mode !== 'play') open('play');
   showSetup();
-  const current = new Play(config, note, () => note(''));
+  const current = new Play(config, (message, move) => {
+    if (local.state.rememberGame && current.game.line.length && current.game.line.length <= 600) {
+      const pgn = current.game.exportPgn();
+      if (pgn !== local.state.lastGame) {
+        local.state.lastGame = pgn;
+        local.save();
+      }
+    }
+    note(message, move);
+  }, () => note(''));
   session = current;
   flipped = config.machine && config.human === 'b';
   activate();
@@ -143,12 +175,28 @@ async function openPuzzles() {
     if (request !== view) return;
     const goal = selectField('Vel nøttepakke', [['0', 'Fem blanda'], ['1', 'Matt i eitt'], ['2', 'Matt i to']]);
     const side = selectField('Side', [['', 'Begge fargar'], ['w', 'Kvit'], ['b', 'Svart']]);
+    let bank = puzzles;
     const controls = element('div', '', 'chess-actions');
     const start = () => {
-      round = makeRound(puzzles, Number(goal.select.value), side.select.value);
+      round = makeRound(bank, Number(goal.select.value), side.select.value, local.state.completed);
       openPuzzle(0);
     };
-    controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', start, 'primary'));
+    const extra = button('Hent utvida mattpakke', async () => {
+      extra.disabled = true;
+      try {
+        const pack = await loadData('notter-ekstra.json');
+        if (view !== request) return;
+        if (pack.version !== 1 || pack.puzzles.length !== 2700) throw new Error('Pakka er ufullstendig.');
+        bank = [...puzzles, ...pack.puzzles];
+        extra.textContent = '3 000 nøtter klare';
+        note('Den utvida pakka er klar. Vel «Start fem nøtter» for å trekkje frå heile samlinga.');
+      } catch {
+        if (view !== request) return;
+        extra.disabled = false;
+        note('Den utvida pakka manglar. Grunnpakka har 300 nøtter. Opne sida med nett for å hente resten.');
+      }
+    }, 'tool');
+    controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', start, 'primary'), extra);
     showSetup(controls);
     start();
   } catch (error) {
@@ -168,6 +216,7 @@ function openTeacher(index) {
   exercise = new Exercise(lessons[byLesson.get(teacherIds[index])], true);
   teacherPreview = null;
   teacherMarks = [];
+  teacherBranches = {};
   teacherFrom = '';
   teacherMarking = false;
   const chapters = setup.querySelector('select') ? null
@@ -179,7 +228,7 @@ function openTeacher(index) {
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (structure.requestFullscreen) await structure.requestFullscreen().catch(() => note('Fullskjerm er utilgjengeleg på denne eininga.'));
       else note('Fullskjerm er utilgjengeleg på denne eininga.');
-    }));
+    }), button('Skriv ut med eiga fasit', () => printChapters(teacherIds.map(id => lessons[byLesson.get(id)]))));
     showSetup(tools);
   } else {
     setup.querySelector('select').value = String(index);
@@ -238,12 +287,13 @@ function showPromotion(moves) {
 }
 
 function pick(square) {
+  if (editor) { editor.put(square); return; }
   if (mode === 'teacher' && teacherMarking) {
-    if (!teacherFrom) { teacherFrom = square; note('Vel den andre ruta.'); return; }
+    if (!teacherFrom) { teacherFrom = square; note('Vel ruta pila skal peike mot.'); return; }
     teacherMarks = [teacherFrom, square];
     teacherMarking = false;
     teacherFrom = '';
-    note('Rutene er markerte.');
+    note('Pil frå ' + teacherMarks[0] + ' til ' + teacherMarks[1] + '.');
     return;
   }
   if (exercise?.diagram && !teacherPreview) {
@@ -284,7 +334,7 @@ function drag(from, to) {
 function complete(message) {
   if (exercise.done && mode !== 'teacher') {
     const key = exercise.item.id;
-    local.state.completed[key] = Math.max(local.state.completed[key] || 0, exercise.usedHint ? 1 : 2);
+    recordResult(local.state.completed, key, Boolean(exercise.usedHint));
     local.save();
   }
   note(message);
@@ -393,34 +443,42 @@ function teacherActions() {
       note(exercise.item.reason);
     }, 'primary'],
     ['Til startstillinga', resetTeacher, 'tool'],
-    [teacherMarking ? 'Avbryt merking' : 'Merk to ruter', () => {
+    [teacherMarking ? 'Avbryt merking' : 'Teikn pil', () => {
       teacherMarking = !teacherMarking;
       teacherFrom = '';
       note(teacherMarking ? 'Vel fyrste rute.' : 'Merking avbroten.');
     }],
     ['Fjern merking', () => { teacherMarks = []; note('Merkinga er fjerna.'); }],
-    ['Del oppdraget', shareTeacher]
+    ['Del oppdraget', shareTeacher],
+    ...['A', 'B'].map(label => [teacherBranches[label] ? 'Prøv forslag ' + label : 'Lagre forslag ' + label, () => {
+      if (teacherBranches[label]) {
+        const saved = teacherBranches[label];
+        teacherPreview = saved.game?.at(saved.game.line.length) || null;
+        exercise.found = new Set(saved.squares);
+        teacherMarks = [...saved.marks];
+        showOpeningPlan = false;
+        exercise.marks = [];
+        note('Forslag ' + label + ' på brettet.');
+        return;
+      }
+      if (!teacherPreview?.line.length && !exercise.found.size && !teacherMarks.length) {
+        note('Legg inn eit forslag på brettet før du lagrar det.');
+        return;
+      }
+      teacherBranches[label] = {
+        game: teacherPreview?.at(teacherPreview.line.length),
+        squares: [...exercise.found], marks: [...teacherMarks]
+      };
+      resetTeacher();
+      teacherMarks = [];
+      note('Forslag ' + label + ' er lagra. Brettet er attende ved start.');
+    }])
   ];
 }
 
-function teacherFragment() {
-  return '#tavle=1:' + exercise.item.id;
-}
-
-async function shareTeacher() {
-  const url = new URL(location.href);
-  url.hash = teacherFragment();
-  try {
-    await navigator.clipboard.writeText(url.href);
-    note('Lenkja er kopiert. Mottakaren får oppdraget utan fasit.');
-  } catch {
-    const field = element('input', '', 'vp-input');
-    field.readOnly = true;
-    field.value = url.href;
-    field.setAttribute('aria-label', 'Lenkje til oppdraget');
-    showDialog('Del oppdraget', [field]);
-    field.select();
-  }
+function shareTeacher() {
+  share('tavle=1:' + exercise.item.id,
+    'Del oppdraget', 'Mottakaren opnar det same tavleoppdraget med fasiten skjult.');
 }
 
 function exportText(text, name) {
@@ -498,7 +556,9 @@ function reviewActions() {
     ...(review.branch ? [['Attende til partiet', () => { review.branch = false; reviewAt(review.ply); }]] : []),
     ['Motorvurdering', runReview, 'tool'],
     ['Last ned PGN', () => exportText(getGame().exportPgn(), 'sjakkparti.pgn')],
-    ['Last ned FEN', () => exportText(getGame().chess.fen() + '\n', 'stilling.fen')]
+    ['Last ned FEN', () => exportText(getGame().chess.fen() + '\n', 'stilling.fen')],
+    ['Del stillinga', () => share(positionFragment(getGame()), 'Del stillinga',
+      'Lenkja inneheld brikkene, sida i trekket, rettane og teljarane.') ]
   ];
 }
 
@@ -600,22 +660,23 @@ function renderExtra(game) {
 function render() {
   if (mode === 'home') {
     byId('continue').hidden = !local.state.remember || !byLesson.has(local.state.last);
+    byId('last-game').hidden = !local.state.rememberGame || !local.state.lastGame;
     return;
   }
   if (work.hidden) return;
   const game = getGame();
-  const diagram = exercise?.diagram;
+  const diagram = editor?.diagram || exercise?.diagram;
   const last = game?.line.at(-1);
   const selection = game && getPlayable() && selected ? readMoves(game, selected) : [];
   const coordinates = local.state.coordinates;
   const marks = [...(exercise?.marks || []), ...(exercise?.found || []), ...teacherMarks];
   board.root.classList.toggle('high-contrast', local.state.contrast);
   board.render({ game, diagram, selected, targets: local.state.marks ? selection.map(move => move.to) : [],
-    marks, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates });
+    marks, arrow: mode === 'teacher' ? teacherMarks : exercise?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates });
   board.root.style.visibility = session?.handoff ? 'hidden' : '';
   board.root.inert = Boolean(session?.handoff);
   const result = !exercise && game?.result;
-  byId('task-text').textContent = exercise?.prompt || (session ? session.config.machine
+  byId('task-text').textContent = (editor ? 'Vel ei brikke frå lista og set henne på ei rute.' : exercise?.prompt) || (session ? session.config.machine
     ? (session.config.practice ? 'Øving mot Stockfish Lite' : 'Parti mot Stockfish Lite') : 'To ved same brett' : '');
   byId('turn-text').textContent = result ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
   byId('progress').textContent = mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
@@ -643,7 +704,7 @@ function render() {
   renderHistory(game);
   renderClock();
   renderExtra(game);
-  actionList(mainActions, session ? playActions() : mode === 'teacher' ? teacherActions() : exercise ? exerciseActions() : reviewActions());
+  actionList(mainActions, session ? playActions() : mode === 'teacher' ? teacherActions() : exercise ? exerciseActions() : review ? reviewActions() : []);
   const extra = [['Snu brettet', () => {
     flipped = !flipped;
     if (exercise) exercise.flipped = flipped;
@@ -686,7 +747,15 @@ setInterval(() => {
   lastTick = now;
 }, 200);
 
-const fragment = /^#tavle=1:([a-z0-9-]{1,40})$/.exec(location.hash);
-open(fragment && teacherIds.includes(fragment[1]) ? 'teacher' : 'home');
-if (fragment && teacherIds.includes(fragment[1])) openTeacher(teacherIds.indexOf(fragment[1]));
+const shared = readShared(location.hash);
+open('home');
+if (shared?.teacher && teacherIds.includes(shared.teacher)) {
+  open('teacher');
+  openTeacher(teacherIds.indexOf(shared.teacher));
+} else if (shared?.game) {
+  startReview(shared.game);
+} else if (shared?.error) {
+  open('import');
+  showSetup(element('p', 'Stillinga i lenkja er ugyldig.'), importForm(game => startReview(game)));
+}
 startOffline(() => !session || Boolean(session.game.result));

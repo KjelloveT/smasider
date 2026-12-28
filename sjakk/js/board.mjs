@@ -2,6 +2,7 @@
 import { files, pieceNames, sideName } from './game.mjs';
 
 const asset = piece => new URL('../pieces/' + piece.color + piece.type.toUpperCase() + '.svg', import.meta.url);
+const svgNS = 'http://www.w3.org/2000/svg';
 const steps = {
   ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0]
 };
@@ -50,6 +51,11 @@ export class Board {
         });
       }
     }
+    this.arrows = document.createElementNS(svgNS, 'svg');
+    this.arrows.setAttribute('viewBox', '0 0 8 8');
+    this.arrows.setAttribute('aria-hidden', 'true');
+    this.arrows.classList.add('board-arrows');
+    root.append(this.arrows);
     root.addEventListener('keydown', event => {
       const delta = steps[event.key];
       if (delta) {
@@ -76,7 +82,7 @@ export class Board {
 
   focus(square = this.active) { this.cells.get(square)?.cell.focus(); }
 
-  render({ game, diagram, selected, targets = [], marks = [], last, flipped, coordinates }) {
+  render({ game, diagram, selected, targets = [], marks = [], arrow = [], last, flipped, coordinates }) {
     const focused = this.root.contains(document.activeElement);
     const previous = this.active;
     const reversed = this.flipped !== flipped;
@@ -115,7 +121,31 @@ export class Board {
       rank.textContent = coordinates && col === 0 ? square[1] : '';
       file.textContent = coordinates && row === 7 ? square[0] : '';
     });
+    this.renderArrow(arrow);
     this.setActive(previous);
     if (focused && reversed) this.focus();
   }
+
+  renderArrow([from, to]) {
+    this.arrows.replaceChildren();
+    if (!from || !to || from === to) return;
+    const point = square => {
+      const index = this.order.findIndex(({ cell }) => cell.dataset.square === square);
+      return [index % 8 + .5, Math.floor(index / 8) + .5];
+    };
+    const [x, y] = point(from);
+    const [tx, ty] = point(to);
+    const length = Math.hypot(tx - x, ty - y);
+    const [dx, dy] = [(tx - x) / length, (ty - y) / length];
+    const [tipX, tipY] = [tx - dx * .15, ty - dy * .15];
+    const [baseX, baseY] = [tipX - dx * .42, tipY - dy * .42];
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', 'M ' + x + ' ' + y + ' L ' + baseX + ' ' + baseY);
+    this.arrows.append(path);
+    const tip = document.createElementNS(svgNS, 'polygon');
+    tip.setAttribute('points', [[tipX, tipY], [baseX - dy * .25, baseY + dx * .25],
+      [baseX + dy * .25, baseY - dx * .25]].map(pair => pair.join(',')).join(' '));
+    this.arrows.append(tip);
+  }
+
 }

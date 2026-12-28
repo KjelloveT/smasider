@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Game, nameMove, sideName, uci } from './game.mjs';
-import { lessons, lessonFen, lessonMoveCorrect } from './lessons.mjs';
+import { lessonFen, lessonMoveCorrect } from './lessons.mjs';
+import { orderPuzzles } from './progress.mjs';
 
 export class Exercise {
   constructor(item, teacher = false) {
@@ -11,6 +12,7 @@ export class Exercise {
     this.tree = item.tree;
     this.hint = 0;
     this.marks = [];
+    this.arrow = [];
     this.done = false;
     this.teacher = teacher;
     this.reply = '';
@@ -29,8 +31,15 @@ export class Exercise {
   choose(square) {
     if (this.done) return '';
     if (this.item.id === 'snu' && !this.flipped) return 'Snu brettet fyrst. Finn så ' + this.item.squares[0] + '.';
-    if (!this.item.squares.includes(square)) return square + ' passar ikkje her. ' + this.item.hint;
+    if (!this.item.squares.includes(square)) {
+      if (this.item.id === 'springar-midten' && square === 'e5') {
+        this.arrow = ['d4', 'e5'];
+        return 'Frå d4 til e5 er det eitt steg bort og eitt opp. Springaren treng to steg den eine vegen. Prøv ei anna rute.';
+      }
+      return square + ' passar ikkje her. ' + this.item.hint;
+    }
     if (this.found.has(square)) return square + ' er alt merkt.';
+    this.arrow = [];
     this.found.add(square);
     this.done = this.found.size === this.item.squares.length;
     return this.done ? this.item.reason : square + ' passar. ' + this.found.size + ' av ' + this.item.squares.length + ' funne.';
@@ -55,7 +64,8 @@ export class Exercise {
     this.hint = 0;
     if (!this.tree) {
       this.done = true;
-      return this.item.reason;
+      return this.item.id === 'matt-eller-patt' && notation === 'f7g7'
+        ? this.item.reason + ' Kongen på g6 vernar dronninga på g7.' : this.item.reason;
     }
     this.tree = this.tree[notation];
     if (this.game.chess.isCheckmate()) {
@@ -79,6 +89,18 @@ export class Exercise {
     const target = squares?.[0] || answer?.slice(2, 4);
     if (!target) return '';
     if (!answer) {
+      if (this.item.id === 'springar-midten' && this.hint === 2) {
+        this.arrow = ['d4', 'd6'];
+        return 'Følg pila frå d4 til d6. Ho viser to steg opp. Kvar kjem du om du går eitt steg til sida?';
+      }
+      if (this.item.id === 'springar-midten' && this.hint === 3) {
+        this.marks = ['c6', 'e6'];
+        return 'Eitt steg til sida frå d6 gjev c6 eller e6. Du kan òg starte hoppet i andre retningar.';
+      }
+      if (this.hint === 2 && this.item.origin) {
+        this.marks = [this.item.origin];
+        return 'Start på den markerte ruta, ' + this.item.origin + '. ' + this.item.hint;
+      }
       if (this.hint === 2) {
         this.marks = [target[0] + (Number(target[1]) === 8 ? 7 : Number(target[1]) + 1)];
         return 'Sjå i lina med bokstaven ' + target[0] + '.';
@@ -98,9 +120,10 @@ export class Exercise {
   }
 }
 
-export function makeRound(puzzles, mate, side) {
+export function makeRound(puzzles, mate, side, completed = {}) {
   const available = puzzles.filter(item => (!mate || item.mate === mate) &&
     (!side || item.fen.split(' ')[1] === side));
+  const { due, new: fresh } = orderPuzzles(available, completed);
   const groups = [available.filter(item => item.mate === 1), available.filter(item => item.mate === 2)];
   const seen = new Set();
   const sample = list => {
@@ -110,5 +133,9 @@ export function makeRound(puzzles, mate, side) {
     seen.add(item.id);
     return item;
   };
-  return [groups[0], groups[0], groups[1], groups[0], groups[1]].map(list => sample(list) || sample(available)).filter(Boolean);
+  const revision = due.slice(0, 3);
+  for (const item of revision) seen.add(item.id);
+  const newItems = [groups[0], groups[0], groups[1], groups[0], groups[1]].slice(0, 5 - revision.length)
+    .map(list => sample(fresh.filter(item => list.includes(item))) || sample(fresh) || sample(list) || sample(available));
+  return [...revision, ...newItems].filter(Boolean);
 }

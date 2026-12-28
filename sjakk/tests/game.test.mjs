@@ -95,3 +95,26 @@ test('monoton klokke, bonus, pause og tidsfall', () => {
   assert.equal(clock.move('b'), false);
   assert.equal(clock.times.b, 0);
 });
+
+test('rokade skil angripne konge- og tårnruter, en passant fell bort', () => {
+  const throughCheck = new Game('1k3r2/8/8/8/8/8/8/R3K2R w KQ - 0 1');
+  assert.equal(throughCheck.move('e1g1'), null);
+  assert.ok(throughCheck.move('e1c1'));
+  const rookLine = new Game('1r2k3/8/8/8/8/8/8/R3K2R w KQ - 0 1');
+  assert.ok(rookLine.move('e1c1'));
+  const moved = new Game('4k3/8/8/8/8/8/8/4K2R w K - 0 1');
+  for (const move of ['h1h2','e8d8','h2h1','d8e8']) assert.ok(moved.move(move));
+  assert.equal(moved.move('e1g1'), null);
+  const expired = new Game('7k/8/8/3pP3/8/8/8/K7 w - d6 0 1');
+  assert.ok(expired.move('a1a2'));
+  assert.ok(expired.move('h8h7'));
+  assert.equal(expired.move('e5d6'), null);
+});
+
+test('tidsfall: skil lone materialrestar frå mogleg hjelpmatt', () => {
+  const lone = new Game('7k/8/8/8/8/8/8/K1N5 w - - 0 1');
+  assert.equal(lone.canPossiblyMate('w'), false);
+  const help = new Game('7k/7p/8/8/8/8/8/K1N5 w - - 0 1');
+  assert.equal(help.canPossiblyMate('w'), true);
+  assert.equal(help.canPossiblyMate('b'), true);
+});

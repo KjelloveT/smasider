@@ -95,6 +95,7 @@ export class Play {
   }
 
   finish(reason, side) {
+    if (this.game.result) return;
     this.stop();
     const winner = side && this.game.canPossiblyMate(side) ? side : undefined;
     this.game.end(reason + (side && !winner ? ' · matt er umogleg for ' + sideName(side).toLowerCase() : ''), winner);
