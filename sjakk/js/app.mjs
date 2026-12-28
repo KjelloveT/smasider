@@ -672,7 +672,7 @@ function render() {
   const marks = [...(exercise?.marks || []), ...(exercise?.found || []), ...teacherMarks];
   board.root.classList.toggle('high-contrast', local.state.contrast);
   board.render({ game, diagram, selected, targets: local.state.marks ? selection.map(move => move.to) : [],
-    marks, arrow: mode === 'teacher' ? teacherMarks : exercise?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates });
+    marks, arrow: mode === 'teacher' ? teacherMarks : exercise?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates, outerCoordinates: mode === 'teacher' });
   board.root.style.visibility = session?.handoff ? 'hidden' : '';
   board.root.inert = Boolean(session?.handoff);
   const result = !exercise && game?.result;

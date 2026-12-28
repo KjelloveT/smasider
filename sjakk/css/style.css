@@ -91,3 +91,22 @@
   .print-grid [hidden] { display: none !important; }
   .print-answer { break-before: page; }
 }
+
+
+.board-frame--outer {
+  --coordinate-rail: clamp(1.5rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: var(--coordinate-rail) minmax(0, 1fr);
+  grid-template-rows: auto var(--coordinate-rail);
+}
+.board-frame--outer #board { grid-area: 1 / 2; min-width: 0; }
+.board-ranks, .board-files {
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  line-height: 1;
+  font-weight: 750;
+  color: #142820;
+}
+.board-ranks { grid-area: 1 / 1; grid-template-rows: repeat(8, minmax(0, 1fr)); padding-block: 3px; }
+.board-files { grid-area: 2 / 2; grid-template-columns: repeat(8, minmax(0, 1fr)); padding-inline: 3px; }

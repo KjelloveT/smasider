@@ -62,7 +62,11 @@
       </div>
       <div class="board-column">
         <div id="top-clock" class="chess-clock" hidden></div>
-        <div id="board" role="grid" aria-label="Sjakkbrett" aria-describedby="board-guide"></div>
+        <div id="board-frame" class="board-frame">
+          <div class="board-ranks" aria-hidden="true" hidden></div>
+          <div id="board" role="grid" aria-label="Sjakkbrett" aria-describedby="board-guide"></div>
+          <div class="board-files" aria-hidden="true" hidden></div>
+        </div>
         <div id="bottom-clock" class="chess-clock" hidden></div>
       </div>
       <div class="controls-column">

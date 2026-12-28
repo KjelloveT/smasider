@@ -19,6 +19,18 @@ async function digestMatches(response, expected) {
   return hex === expected;
 }
 
+function validContent(response, url) {
+  const mime = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  const pathname = new URL(url).pathname;
+  if (pathname.endsWith('/')) return mime === 'text/html';
+  if (/\.m?js$/.test(pathname)) return /^(?:text|application)\/(?:x-)?(?:java|ecma)script$/.test(mime);
+  if (pathname.endsWith('.wasm')) return mime === 'application/wasm';
+  if (pathname.endsWith('.json')) return mime === 'application/json';
+  if (pathname.endsWith('.css')) return mime === 'text/css';
+  if (pathname.endsWith('.svg')) return mime === 'image/svg+xml';
+  return mime !== 'text/html' && Boolean(mime);
+}
+
 async function checkCache() {
   const cache = await caches.open(name);
   const entries = await Promise.all(paths.map(async path => [path, Boolean(await cache.match(new URL(path, homepage).href))]));
@@ -38,9 +50,7 @@ self.addEventListener('install', event => {
         if (!response.ok || response.type === 'opaque' || new URL(response.url).origin !== scope.origin) {
           throw new Error('Manglar ' + url.pathname);
         }
-        const type = response.headers.get('Content-Type') || '';
-        if (url.pathname.endsWith('.wasm') && !type.includes('application/wasm')) throw new Error('Feil WASM-type');
-        if (!url.pathname.endsWith('/') && type.includes('text/html')) throw new Error('Feil filtype for ' + url.pathname);
+        if (!validContent(response, url)) throw new Error('Feil filtype for ' + url.pathname);
         if (!(await digestMatches(response, digests[path]))) throw new Error('Feil pakkeversjon for ' + url.pathname);
         await cache.put(url.href, response);
       };
@@ -50,7 +60,12 @@ self.addEventListener('install', event => {
         const failure = results.find(result => result.status === 'rejected');
         if (failure) throw failure.reason;
       }
-      await Promise.allSettled(paths.filter(enginePath).map(available));
+      const engine = await Promise.allSettled(paths.filter(enginePath).map(available));
+      // Browsers also activate waiting workers automatically when all tabs close.
+      // A partial installation can serve a new device, never replace an active version.
+      if (self.registration.active && engine.some(result => result.status === 'rejected')) {
+        throw new Error('Motoren manglar i oppdateringa.');
+      }
     } catch (error) {
       await caches.delete(name);
       throw error;
@@ -80,7 +95,7 @@ self.addEventListener('fetch', event => {
     const response = await fetch(event.request);
     if (!extra) return response;
     if (!response.ok) return response;
-    if (!(await digestMatches(response, extra))) return new Response('Feil pakkeversjon.', { status: 503 });
+    if (!validContent(response, url) || !(await digestMatches(response, extra))) return new Response('Feil pakkeversjon.', { status: 503 });
     try { await cache.put(url.href, response.clone()); } catch { /* Pakka kan framleis brukast i økta. */ }
     return response;
   })());

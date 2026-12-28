@@ -26,6 +26,8 @@ export function mateTree(chess, depth, solvingSide = chess.turn()) {
 export async function loadData(name) {
   const response = await fetch(new URL('../data/' + name, import.meta.url));
   if (!response.ok) throw new Error('Innhaldet manglar. Prøv ei ny innlasting.');
+  const mime = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (mime !== 'application/json') throw new Error('Nøtte- eller opningsfila kom i feil format.');
   return response.json();
 }
 

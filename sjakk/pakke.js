@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-def887a00e2736ce",
-  "bytes": 5715411,
+  "name": "vyrdepil-sjakk-10ddb0f7f2329ca0",
+  "bytes": 5717353,
   "paths": [
     "./",
     "./css/style.css",
@@ -116,8 +116,8 @@ self.SJAKK_PACK = {
     "./pieces/wR.svg"
   ],
   "digests": {
-    "./": "d65d191d0072c6d77c6843594afca541378d99c2b143e4d30795e9b66f5af6fd",
-    "./css/style.css": "f61a6cec5d600072f893d901cef1d85421dafbec82e95fa554238ecc40d2d2bf",
+    "./": "053860ce2ba35e03247360385a93d16695de023fdbe10823819a85e63bbfacbb",
+    "./css/style.css": "e48f906a08ac178589c119e47413ff3603989d1a6a5cc52a2de10f739148550b",
     "./data/notter.json": "23700c5227acfb9cff41fc7416054eccb3263faa54f616a3568c345c6ecf7dfe",
     "./data/opningar.json": "91cfdfb3b253b6263e63e9f8998be7591d1823d7681146e1b6a8e2624bb0da5b",
     "../css/vyrdepil-design.css": "e3b071a6ceaccd8b996dfcf593eda993606682de263344735d76dc7ce3c00221",
@@ -198,8 +198,8 @@ self.SJAKK_PACK = {
     "../_resources/vyrdepil-design/logos/vegamot-mala.png": "5f69cbbade88e2baedbc888e462f662c878fd174e339255329d6dcb3cfef0646",
     "../livslina/assets/brand/livslina-logo.png": "29dae4ce0ae4ac9ccd98cc45031639f67f97049c5f36c0a8b50116bbbf852bb9",
     "../_resources/vyrdepil-design/logos/tevlingstreet-mala.png": "72c274647be50e61b8c9d1701cfd0c4bac2258c33cf5dbbf8e899a4a743cee7e",
-    "./js/app.mjs": "521d73fe386f2ea1aa7be1182e6f114d748b544b36d4459305493e7d98f8444a",
-    "./js/board.mjs": "f72a4c6710a4812ff18efee695f397e0d735d5c0dde3c7e2aebe97630dd6bf5e",
+    "./js/app.mjs": "e9af00b521fd0421041bd40b035eab4caea9fbd26025cdbd562cf782e4d887d8",
+    "./js/board.mjs": "68ec81a38cad31eacc35a4c0583e24b4c103c4ecc6acada322c0c9be2e6c7376",
     "./js/clock.mjs": "2135d2544a1659dd0729ebd38805f1a4108c08bf788d2f861fef30dec2874252",
     "./js/editor.mjs": "09e2579cd2dbfca3a4feaee772c91869472d266625919604308b8b487f86a0d7",
     "./js/engine.mjs": "ba43235eaed22b90c6be3bea188f9fd768db8c7169ac5630a7f58df14fbe8667",
@@ -212,7 +212,7 @@ self.SJAKK_PACK = {
     "./js/preferences.mjs": "59017e6fb0483288aeaf68c66621dda2fa6ae6ddb8782dee7a099770d33a6151",
     "./js/progress.mjs": "bf457eda8be16bfbd7bb2a4919c7685c15b606a7fe660846e0b82f5888f9b7e1",
     "./js/sharing.mjs": "5ed27ab4a33a4f4e8ae6fbe9d35c59a8043c13d37db451be2dd6dc3add372a49",
-    "./js/study.mjs": "b4a2647d910d1e62b80e884b863df2508761d93529bb43de67dce139f460748b",
+    "./js/study.mjs": "82c0b9678a256820a4878b75a922f20672c3bf78d8f914a32430f11d57e46c9a",
     "./js/teacher-print.mjs": "d00b8eba707b565a3a8877eefa5ab239ae94274917ec29f9ed62016395d96933",
     "./js/ui.mjs": "8250e44007f82aac187aa88f6e09a35712ce0b62d4e7ab91624fe49854187114",
     "./pieces/bB.svg": "48ff9dba84dae861b1a81ac58f4647e05cee8a827acad1618bf11beaedcce60d",

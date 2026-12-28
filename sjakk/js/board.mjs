@@ -82,11 +82,14 @@ export class Board {
 
   focus(square = this.active) { this.cells.get(square)?.cell.focus(); }
 
-  render({ game, diagram, selected, targets = [], marks = [], arrow = [], last, flipped, coordinates }) {
+  render({ game, diagram, selected, targets = [], marks = [], arrow = [], last, flipped, coordinates, outerCoordinates = false }) {
     const focused = this.root.contains(document.activeElement);
     const previous = this.active;
     const reversed = this.flipped !== flipped;
     this.flipped = flipped;
+    if (this.root.parentElement?.classList.contains('board-frame')) {
+      this.renderCoordinates(flipped, outerCoordinates);
+    }
     this.cells.clear();
     this.order.forEach(({ cell, piece, rank, file }, index) => {
       const row = Math.floor(index / 8), col = index % 8;
@@ -118,12 +121,31 @@ export class Board {
       if (check) label.push('i sjakk');
       cell.setAttribute('aria-label', label.join(', '));
       cell.tabIndex = -1;
-      rank.textContent = coordinates && col === 0 ? square[1] : '';
-      file.textContent = coordinates && row === 7 ? square[0] : '';
+      rank.textContent = coordinates && !outerCoordinates && col === 0 ? square[1] : '';
+      file.textContent = coordinates && !outerCoordinates && row === 7 ? square[0] : '';
     });
     this.renderArrow(arrow);
     this.setActive(previous);
     if (focused && reversed) this.focus();
+  }
+
+  renderCoordinates(flipped, visible) {
+    const frame = this.root.parentElement;
+    frame.classList.toggle('board-frame--outer', visible);
+    for (const [className, symbols] of [
+      ['board-ranks', flipped ? '12345678' : '87654321'],
+      ['board-files', flipped ? 'hgfedcba' : 'abcdefgh']
+    ]) {
+      const rail = frame.querySelector('.' + className);
+      rail.hidden = !visible;
+      if (visible && rail.textContent !== symbols) {
+        rail.replaceChildren(...Array.from(symbols, symbol => {
+          const label = document.createElement('span');
+          label.textContent = symbol;
+          return label;
+        }));
+      }
+    }
   }
 
   renderArrow([from, to]) {
