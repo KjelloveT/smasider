@@ -1,0 +1,1024 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Filmåret 2026",
+    "categories": [
+      {
+        "name": "Kinofavorittar",
+        "questions": [
+          {
+            "question": "Kven regisserte storfilmen The Odyssey, som hadde premiere i juli?",
+            "answer": "Christopher Nolan",
+            "options": [
+              "Christopher Nolan",
+              "Peter Jackson",
+              "Denis Villeneuve",
+              "Steven Spielberg"
+            ],
+            "source": {
+              "title": "The Odyssey på kino",
+              "publisher": "Universal",
+              "url": "https://universalpictures.ca/movie/the-odyssey/",
+              "published": "2026-07-17",
+              "eventDate": "2026-07-17",
+              "story": "odyssey",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kor mange år gjekk det frå den opphavlege filmen The Devil Wears Prada til oppfølgjaren kom i 2026?",
+            "answer": "20",
+            "options": [
+              "25",
+              "15",
+              "20",
+              "10"
+            ],
+            "source": {
+              "title": "Oppfølgjaren til The Devil Wears Prada",
+              "publisher": "20th Century Studios",
+              "url": "https://www.20thcenturystudios.com/movies/the-devil-wears-prada-2?v=1",
+              "published": "2026-05-01",
+              "eventDate": "2026-05-01",
+              "story": "prada",
+              "importance": "major"
+            },
+            "image": "json/annual-media/09470be13cb5f7580ec83004.jpg",
+            "imageAlt": "Skodespelarane på verdspremieren i New York",
+            "imageCredit": {
+              "title": "Skodespelarane på verdspremieren i New York",
+              "author": "Michael Stewart / Getty Images for 20th Century Studios",
+              "source": "https://www.disneyplus.com/explore/articles/the-devil-wears-prada-2-premiere-livestream",
+              "imageUrl": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/BCE6AEB64011EB584444BCD38F4B6BED5A2A9027D7A38FA272A3589B3F0D3F24/scale?format=webp&width=1200",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "disneyplus.com"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kven regisserte Avengers: Doomsday?",
+            "answer": "Anthony og Joe Russo",
+            "options": [
+              "Anthony og Joe Russo",
+              "Matt og Ross Duffer",
+              "James Gunn og Peter Safran",
+              "Phil Lord og Christopher Miller"
+            ],
+            "source": {
+              "title": "Avengers: Doomsday – arrangement i London",
+              "publisher": "Marvel Studios / Disney",
+              "url": "https://press.disney.co.uk/news/the-all-star-cast-of-marvel-studios-avengers-doomsday-unite-in-london-for-uk-photocall",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "avengers",
+              "importance": "major"
+            },
+            "image": "json/annual-media/90870139cf9d177c1d9c9ee8.jpg",
+            "imageAlt": "Fotografering med ein av skodespelarane i London",
+            "imageCredit": {
+              "title": "Fotografering med ein av skodespelarane i London",
+              "author": "Marvel Studios / Disney (fotograf ikkje oppgitt)",
+              "source": "https://press.disney.co.uk/news/the-all-star-cast-of-marvel-studios-avengers-doomsday-unite-in-london-for-uk-photocall",
+              "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/rob_5f94941f.jpeg?region=200%2C0%2C701%2C701",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "press.disney.co.uk"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva musikalsk gruppe starta Michael Jackson karrieren sin i, slik vi fekk sjå i filmen Michael?",
+            "answer": "The Jackson Five",
+            "options": [
+              "Queen",
+              "The Jackson Five",
+              "The Beatles",
+              "The Beach Boys"
+            ],
+            "source": {
+              "title": "Filmen om Michael Jackson",
+              "publisher": "Lionsgate",
+              "url": "https://tickets.michael.movie/synopsis/",
+              "published": "2026-04-24",
+              "eventDate": "2026-04-24",
+              "story": "michael",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7d35479296add173f515c448.jpg",
+            "imageAlt": "Jaafar Jackson ved verdspremieren på Michael i Berlin 10. april 2026",
+            "imageCredit": {
+              "title": "Jaafar Jackson ved verdspremieren på Michael i Berlin 10. april 2026",
+              "author": "John Macdougall / AFP via Getty Images",
+              "source": "https://www.yahoo.com/news/slideshows/michael-premiere-see-jaafar-prince-212921892.html",
+              "imageUrl": "https://s.yimg.com/lo/mysterio/api/a06871e58c40c99dc3d9e11ae0fe157e4b7c57970048ecbe78ac8021a75d1bfb/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_slideshows_242%2F91a9c0d83e8ee39c1feeeeec2ae89032",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Yahoo / AFP"
+            },
+            "points": 400
+          },
+          {
+            "question": "Om lag kor mykje tente Spider-Man: Brand New Day globalt den første kinohelga i 2026?",
+            "answer": "932 millionar dollar",
+            "options": [
+              "360 millionar dollar",
+              "480 millionar dollar",
+              "1,2 milliardar dollar",
+              "932 millionar dollar"
+            ],
+            "source": {
+              "title": "Rekordopning for Spider-Man",
+              "publisher": "Sony",
+              "url": "https://www.sony.com/en/SonyInfo/blog/2026/08/04/",
+              "published": "2026-08-04",
+              "eventDate": "2026-08-02",
+              "story": "spider",
+              "importance": "major",
+              "dateNote": "Opningshelga 31. juli–2. august; Sony rapporterte 4. august.",
+              "reviewedSources": [
+                "https://www.sony.com/en/SonyInfo/blog/2026/08/04/",
+                "https://www.screendaily.com/news/spider-man-brand-new-day-swings-to-stunning-927m-debut-at-global-box-office/5219050.article"
+              ]
+            },
+            "image": "json/annual-media/c71065a2b4622a22ec7a71f3.jpg",
+            "imageAlt": "Frå filmpremieren i Hollywood",
+            "imageCredit": {
+              "title": "Frå filmpremieren i Hollywood",
+              "author": "Chris Delmas / AFP via Getty Images",
+              "source": "https://abcnews.com/GMA/Culture/zendaya-tom-holland-spider-man-brand-new-day-premiere/story?id=135150382",
+              "imageUrl": "https://i.abcnewsfe.com/a/6b756312-f79d-427d-91cb-abf1972ea537/gma-spiderman-premiere-getty-260728_1785242791474_hpMain_16x9.jpg?w=1600",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "abcnews.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kven skreiv romanen frå 2021 som Project Hail Mary er basert på?",
+            "answer": "Andy Weir",
+            "options": [
+              "Suzanne Collins",
+              "Andy Weir",
+              "Ernest Cline",
+              "Blake Crouch"
+            ],
+            "source": {
+              "title": "Science fiction-filmen Project Hail Mary",
+              "publisher": "Amazon MGM",
+              "url": "https://www.aboutamazon.com/news/entertainment/project-hail-mary-ryan-gosling-amazon-mgm-studios",
+              "published": "2026-03-20",
+              "eventDate": "2026-03-20",
+              "story": "hail",
+              "importance": "major"
+            },
+            "image": "json/annual-media/d7ede485de139483b3d55215.jpg",
+            "imageAlt": "På den raude løparen i London",
+            "imageCredit": {
+              "title": "På den raude løparen i London",
+              "author": "Kate Green / Getty Images for Sony Pictures Entertainment",
+              "source": "https://www.vsnewsnetwork.com/newsroom/photos-project-hail-mary-london-world-premiere-red-carpet",
+              "imageUrl": "https://images.squarespace-cdn.com/content/v1/63a37ec5092f636b81bbe817/d62a6bea-b853-48bd-9307-e75e2a001a6d/project-hail-mary-london-red-carpet-premiere-screening-2026-19.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "vsnewsnetwork.com"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Animasjon og familie",
+        "questions": [
+          {
+            "question": "Kva slags elektronisk dings utfordrar dei gamle leikene i Toy Story 5?",
+            "answer": "Nettbrett",
+            "options": [
+              "Robotstøvsugar",
+              "Nettbrett",
+              "Smartklokke",
+              "Drone"
+            ],
+            "source": {
+              "title": "Toy Story 5",
+              "publisher": "Disney Pixar",
+              "url": "https://press.disney.co.uk/news/tom-hanks-tim-allen-joan-cusack-conan-obrien%2C-greta-lee-and-more-celebrate-world-premiere-of-disney-and-pixars-toy-story-5-in-los-angeles",
+              "published": "2026-06-19",
+              "eventDate": "2026-06-19",
+              "story": "toy",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva grøn dinosaur frå Mario-spela dukka opp i The Super Mario Galaxy Movie?",
+            "answer": "Yoshi",
+            "options": [
+              "Yoshi",
+              "Bowser",
+              "Luigi",
+              "Toad"
+            ],
+            "source": {
+              "title": "The Super Mario Galaxy Movie",
+              "publisher": "Nintendo",
+              "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260125.html",
+              "published": "2026-04-01",
+              "eventDate": "2026-04-01",
+              "story": "mario",
+              "importance": "major"
+            },
+            "image": "json/annual-media/8f238eaf053e0229df160bed.jpg",
+            "imageAlt": "Filmstill med Mario og Peach",
+            "imageCredit": {
+              "title": "Filmstill med Mario og Peach",
+              "author": "Nintendo / Illumination / Universal via AP",
+              "source": "https://www.ksat.com/gallery/news/2026/04/12/the-super-mario-galaxy-movie-rockets-to-629-million-worldwide-at-the-box-office/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/LWJJ2NLMR5BD3DK73HQ25BREOM.jpg?api_key=ksat_9a37fc89631abedf",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "KSAT"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva heiter den nye kvalpen som kjenner dinosaurøya i PAW Patrol: The Dino Movie?",
+            "answer": "Rex",
+            "options": [
+              "Everest",
+              "Rex",
+              "Rocky",
+              "Tracker"
+            ],
+            "source": {
+              "title": "PAW Patrol: The Dino Movie",
+              "publisher": "Paramount",
+              "url": "https://www.paramount.com/movies/paw-patrol-the-dino-movie-2026",
+              "published": "2026-08-14",
+              "eventDate": "2026-08-14",
+              "story": "paw",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kven må Billie samarbeide med for å utforske hekseverda i animasjonsfilmen Hexed?",
+            "answer": "Mor si",
+            "options": [
+              "Bestefar sin",
+              "Far sin",
+              "Bror sin",
+              "Mor si"
+            ],
+            "source": {
+              "title": "Hexed – ei mor-dotter-forteljing",
+              "publisher": "Walt Disney Company",
+              "url": "https://thewaltdisneycompany.com/news/disneys-hexed-billie-alice/",
+              "published": "2026-11-25",
+              "eventDate": "2026-11-25",
+              "story": "hexed",
+              "importance": "major"
+            },
+            "image": "json/annual-media/0973aa3e2e6395374f168952.jpg",
+            "imageAlt": "Skodespelarar under verdspremieren",
+            "imageCredit": {
+              "title": "Skodespelarar under verdspremieren",
+              "author": "Walt Disney Company (fotograf ikkje oppgitt)",
+              "source": "https://thewaltdisneycompany.com/news/hexed-hailee-steinfeld-rashida-jones-jodie-foster/",
+              "imageUrl": "https://thewaltdisneycompany.com/app/uploads/2026/11/HX1H0561-scaled.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "thewaltdisneycompany.com"
+            },
+            "points": 400
+          },
+          {
+            "question": "I kva tiår kjem minionane til Hollywood i Minions & Monsters?",
+            "answer": "1920-talet",
+            "options": [
+              "1980-talet",
+              "1920-talet",
+              "1950-talet",
+              "2000-talet"
+            ],
+            "source": {
+              "title": "Minions & Monsters",
+              "publisher": "Illumination",
+              "url": "https://www.illumination.com/movie/minions-monsters/",
+              "published": "2026-07-01",
+              "eventDate": "2026-07-01",
+              "story": "minions",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mange born har Red og Silver i den tredje Angry Birds-filmen?",
+            "answer": "Tre",
+            "options": [
+              "Fire",
+              "To",
+              "Tre",
+              "Eitt"
+            ],
+            "source": {
+              "title": "The Angry Birds Movie 3",
+              "publisher": "Paramount",
+              "url": "https://www.paramountplus.com/sneak-peak/the-angry-birds-movie-3-everything-you-need-to-know/",
+              "published": "2026-12-23",
+              "eventDate": "2026-12-23",
+              "story": "angry",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Noreg på film",
+        "questions": [
+          {
+            "question": "Kva Oscar-kategori vann Affeksjonsverdi i mars, ein historisk siger for norsk spelefilm?",
+            "answer": "Beste internasjonale film",
+            "options": [
+              "Beste originalmanus",
+              "Beste film",
+              "Beste regi",
+              "Beste internasjonale film"
+            ],
+            "source": {
+              "title": "Historisk Oscar til norsk film",
+              "publisher": "NFI",
+              "url": "https://www.nfi.no/nyheter/historisk-oscar-pris-til-affeksjonsverdi-2",
+              "published": "2026-03-15",
+              "eventDate": "2026-03-15",
+              "story": "affeksjon",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2a4b89d3eaf94457d134d6f9.jpg",
+            "imageAlt": "Joachim Trier med Oscar-statuetten",
+            "imageCredit": {
+              "title": "Joachim Trier med Oscar-statuetten",
+              "author": "Jordan Strauss / Invision / AP",
+              "source": "https://www.news4jax.com/entertainment/2026/03/16/norwegian-family-drama-sentimental-value-wins-oscar-for-best-international-film/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/V6TD3GVNTVAVROKPNC44J3FHWA.jpg?api_key=news4jax_3f10b25586458189",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "News4Jax"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva norsk regissør stod bak The Drama med Zendaya og Robert Pattinson i hovudrollene?",
+            "answer": "Kristoffer Borgli",
+            "options": [
+              "Roar Uthaug",
+              "Joachim Trier",
+              "Kristoffer Borgli",
+              "Erik Poppe"
+            ],
+            "source": {
+              "title": "Norsk regissør i Hollywood",
+              "publisher": "A24",
+              "url": "https://a24films.com/films/the-drama",
+              "published": "2026-04-03",
+              "eventDate": "2026-04-03",
+              "story": "drama",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva finn Mari som ho bruker som spor for å finne julenissen i Julenissens verksted?",
+            "answer": "Ein nissevott",
+            "options": [
+              "Ein nissevott",
+              "Ei nisselue",
+              "Ei julebjelle",
+              "Ein pakke"
+            ],
+            "source": {
+              "title": "Norsk julefilm",
+              "publisher": "NFI",
+              "url": "https://www.nfi.no/filmer-og-serier/julenissens-verksted",
+              "published": "2026-11-06",
+              "eventDate": "2026-11-06",
+              "story": "jul",
+              "importance": "major"
+            },
+            "image": "json/annual-media/dcffd202fd4a48a3d7d79a75.jpg",
+            "imageAlt": "Illustrasjon frå nisseverkstaden",
+            "imageCredit": {
+              "title": "Illustrasjon frå nisseverkstaden",
+              "author": "Qvisten Animation AS",
+              "source": "https://www.nfi.no/filmer-og-serier/julenissens-verksted",
+              "imageUrl": "https://cdn.craft.cloud/0df8a7fe-ef75-40cb-9e44-53aac4ffeac2/assets/uploads/images/Bilder/Filmer-og-serier/Julenissens-verksted-Illustrasjon-Qvisten-Animation-AS.jpg?fit=cover&quality=82&height=630&width=1200&s=gSZpAT-thcqnby6lU4GAY2mCN8IOI-aeKM_kqX9m6Bk",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "nfi.no"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva norsk musikar debuterte i ei filmrolle i Lave forventninger, som kom på kino i september?",
+            "answer": "Marie Ulven (girl in red)",
+            "options": [
+              "Marie Ulven (girl in red)",
+              "Astrid S",
+              "Aurora",
+              "Sigrid"
+            ],
+            "source": {
+              "title": "Girl in Red filmdebuterer i Lave forventninger",
+              "publisher": "Filmweb",
+              "url": "https://www.filmweb.no/filmnytt/lave-forventninger-intervju",
+              "published": "2026-09-11",
+              "eventDate": "2026-09-11",
+              "story": "lave",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor mange Amanda-prisar vann Affeksjonsverdi i august 2026?",
+            "answer": "Åtte",
+            "options": [
+              "Seks",
+              "Åtte",
+              "Fire",
+              "Ti"
+            ],
+            "source": {
+              "title": "Amanda-prisane 2026",
+              "publisher": "Den norske filmfestivalen",
+              "url": "https://www.filmfestivalen.no/article/her-er-amanda-vinnerne-2026",
+              "published": "2026-08-22",
+              "eventDate": "2026-08-22",
+              "story": "amanda",
+              "importance": "major"
+            },
+            "image": "json/annual-media/689c614a11891e0a48f12380.jpg",
+            "imageAlt": "Prisvinnarar under Amanda-utdelinga",
+            "imageCredit": {
+              "title": "Prisvinnarar under Amanda-utdelinga",
+              "author": "Eduard Dahl",
+              "source": "https://www.filmfestivalen.no/article/her-er-amanda-vinnerne-2026",
+              "imageUrl": "https://images.filmgrail.com/1787429431786-Amandavinner-10.jpg?optimizer=image&width=1200",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "filmfestivalen.no"
+            },
+            "points": 500
+          },
+          {
+            "question": "I prosjektomtalen frå 2026 for den nye filmatiseringa av Markens grøde, kva heiter garden Isak og Inger byggjer opp?",
+            "answer": "Sellanraa",
+            "options": [
+              "Bjørnstad",
+              "Bjørndal",
+              "Bakken",
+              "Sellanraa"
+            ],
+            "source": {
+              "title": "Ny filmatisering av Markens grøde",
+              "publisher": "NFI",
+              "url": "https://www.nfi.no/filmer-og-serier/markens-grode",
+              "published": "2026-10-30",
+              "eventDate": "2026-10-30",
+              "story": "marken",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.nfi.no/filmer-og-serier/markens-grode",
+                "https://montages.no/film/markens-grode/"
+              ]
+            },
+            "image": "json/annual-media/afeb198b74b21f60aec3a3d3.jpg",
+            "imageAlt": "Filmstill frå landskapet i Markens grøde",
+            "imageCredit": {
+              "title": "Filmstill frå landskapet i Markens grøde",
+              "author": "Oskar Dahlsbakken / Ymer Media",
+              "source": "https://www.nfi.no/filmer-og-serier/markens-grode",
+              "imageUrl": "https://cdn.craft.cloud/0df8a7fe-ef75-40cb-9e44-53aac4ffeac2/assets/uploads/images/Bilder/Filmer-og-serier/Markens_Grode_Still_01_Copyright_fourandahalf_2026.jpg?fit=cover&quality=82&height=630&width=1200&s=mfkBhdUjLoOR679s9Ubth0_c4YIu_1EM5wOHMHPqVrM",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "nfi.no"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Festivalar og prisar",
+        "questions": [
+          {
+            "question": "Kva animasjonsfilm vann Golden Globe for beste animasjonsfilm i januar?",
+            "answer": "KPop Demon Hunters",
+            "options": [
+              "The Bad Guys 2",
+              "Elio",
+              "KPop Demon Hunters",
+              "Zootopia 2"
+            ],
+            "source": {
+              "title": "Golden Globe for beste animasjonsfilm",
+              "publisher": "Golden Globes",
+              "url": "https://goldenglobes.com/articles/one-battle-after-another-and-hamnet-take-best-picture-prizes-at-golden-globes/",
+              "published": "2026-01-11",
+              "eventDate": "2026-01-11",
+              "story": "golden",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva film med norsk medverknad vann Gullpalmen i Cannes i 2026?",
+            "answer": "Fjord",
+            "options": [
+              "Fjord",
+              "Lave forventninger",
+              "Julenissens verksted",
+              "Markens grøde"
+            ],
+            "source": {
+              "title": "Gullpalmen i Cannes",
+              "publisher": "Festival de Cannes",
+              "url": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+              "published": "2026-05-23",
+              "eventDate": "2026-05-23",
+              "story": "cannes",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b9d2ea8c1c4172c6ed07f2d8.jpg",
+            "imageAlt": "Prisutdelinga i Cannes",
+            "imageCredit": {
+              "title": "Prisutdelinga i Cannes",
+              "author": "Sameer Al-Doumy / AFP",
+              "source": "https://www.festival-cannes.com/en/medialibrary/palme-d-or-given-by-tilda-swinton-to-fjord-by-cristian-mungiu/",
+              "imageUrl": "https://img.festival-cannes.com/eyJidWNrZXQiOiJtZWRpYSIsImtleSI6InVwbG9hZHNcLzIwMjZcLzA1XC9hZnBfXzIwMjYwNTIzX19iM3V5NGJoX192MV9fbWlkcmVzX19mcmFuY2VmaWxtZmVzdGl2YWxjYW5uZXMyMDI2LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTYwMCwiZml0IjoiY292ZXIifX19",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "festival-cannes.com"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva film vann BAFTA for beste film i februar?",
+            "answer": "One Battle After Another",
+            "options": [
+              "One Battle After Another",
+              "Marty Supreme",
+              "Sinners",
+              "Hamnet"
+            ],
+            "source": {
+              "title": "BAFTA si utdeling",
+              "publisher": "BAFTA",
+              "url": "https://www.bafta.org/awards/film/",
+              "published": "2026-02-22",
+              "eventDate": "2026-02-22",
+              "story": "bafta",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "I kva amerikansk delstat vart den store Sundance-filmfestivalen arrangert i januar 2026?",
+            "answer": "Utah",
+            "options": [
+              "Nevada",
+              "Colorado",
+              "Utah",
+              "California"
+            ],
+            "source": {
+              "title": "Sundance 2026",
+              "publisher": "Sundance Institute",
+              "url": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/",
+              "published": "2026-01-30",
+              "eventDate": "2026-01-30",
+              "story": "sundance",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva nordisk film vann Gulløva på filmfestivalen i Venezia i september?",
+            "answer": "Woman Unknown",
+            "options": [
+              "Yellow Letters",
+              "Fjord",
+              "Hamnet",
+              "Woman Unknown"
+            ],
+            "source": {
+              "title": "Gulløva i Venezia",
+              "publisher": "La Biennale",
+              "url": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+              "published": "2026-09-12",
+              "eventDate": "2026-09-12",
+              "story": "venice",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b6a32296444ee2f47e568577.jpg",
+            "imageAlt": "Filmskaparar på festivalen i Venezia",
+            "imageCredit": {
+              "title": "Filmskaparar på festivalen i Venezia",
+              "author": "La Biennale di Venezia (fotograf ikkje oppgitt)",
+              "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+              "imageUrl": "https://static.labiennale.org/cdn/ff/so2QgnUk9h-M6SePBwDriKZQyKikUHscUE9MozqoKiI/1797440657/public/styles/seo_thumbnail/public/cinema/2026/750x500/may-el-toukhy-cast.jpg?itok=hHsEVVRA",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "labiennale.org"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva film vann Gullbjørnen for beste film på Berlinalen i februar?",
+            "answer": "Yellow Letters",
+            "options": [
+              "Rose",
+              "Woman Unknown",
+              "Yellow Letters",
+              "Salvation"
+            ],
+            "source": {
+              "title": "Gullbjørnen 2026",
+              "publisher": "Berlinale",
+              "url": "https://www.berlinale.de/en/2026/programme/202615786.html",
+              "published": "2026-02-21",
+              "eventDate": "2026-02-21",
+              "story": "berlin",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Kjende filmunivers",
+        "questions": [
+          {
+            "question": "Kva heiter den grøne lærlingen som følgjer Din Djarin i Star Wars-filmen frå 2026?",
+            "answer": "Grogu",
+            "options": [
+              "R2-D2",
+              "Grogu",
+              "Yoda",
+              "Chewbacca"
+            ],
+            "source": {
+              "title": "Star Wars på kino",
+              "publisher": "Lucasfilm",
+              "url": "https://www.starwars.com/films/Star-Wars-The-Mandalorian-and-Grogu",
+              "published": "2026-05-22",
+              "eventDate": "2026-05-22",
+              "story": "grogu",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva figur spelar Dwayne Johnson i 2026-utgåva av Moana, kjend som Vaiana på norsk?",
+            "answer": "Maui",
+            "options": [
+              "Maui",
+              "Tui",
+              "Tamatoa",
+              "Sina"
+            ],
+            "source": {
+              "title": "Vaiana med ekte skodespelarar",
+              "publisher": "Disney",
+              "url": "https://movies.disney.com/moana-2026",
+              "published": "2026-07-10",
+              "eventDate": "2026-07-10",
+              "story": "moana",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7adedde0946a503283497b5c.jpg",
+            "imageAlt": "Frå lanseringa ved Tower Bridge (videostill)",
+            "imageCredit": {
+              "title": "Frå lanseringa ved Tower Bridge (videostill)",
+              "author": "Disney UK Press (fotograf ikkje oppgitt)",
+              "source": "https://press.disney.co.uk/news/stars-of-disneys-moana-liveaction-dwayne-johnson-and-catherine-lagaaia-surprise-fans-in-london",
+              "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/screenshot_2026-07-02_at_17_a4189f99.png?region=123%2C0%2C989%2C989",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "press.disney.co.uk"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kven spelar Supergirl i den nye kinofilmen frå DC Studios?",
+            "answer": "Milly Alcock",
+            "options": [
+              "Milly Alcock",
+              "Brie Larson",
+              "Florence Pugh",
+              "Margot Robbie"
+            ],
+            "source": {
+              "title": "Supergirl",
+              "publisher": "DC",
+              "url": "https://www.dc.com/movies/supergirl-2026",
+              "published": "2026-06-26",
+              "eventDate": "2026-06-26",
+              "story": "supergirl",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva skjer med jungelen frå spelet i Jumanji: Open World?",
+            "answer": "Han breier seg ut i den verkelege verda.",
+            "options": [
+              "Han blir flytta til ein romstasjon.",
+              "Han breier seg ut i den verkelege verda.",
+              "Han finst berre i ei ny VR-utgåve.",
+              "Han blir gjord om til eit kortspel."
+            ],
+            "source": {
+              "title": "Jumanji: Open World",
+              "publisher": "Sony Pictures",
+              "url": "https://www.sonypictures.com/movies/jumanjiopenworld",
+              "published": "2026-12-25",
+              "eventDate": "2026-12-25",
+              "story": "jumanji",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.sonypictures.com/movies/jumanjiopenworld",
+                "https://www.sonypictures.com/movies/jumanji",
+                "https://boardgamegeek.com/boardgame/1751/jumanji",
+                "https://www.youtube.com/watch?v=QeQb-rnV71Y"
+              ]
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva regissør avslutta Dune-trilogien med Dune: Part Three?",
+            "answer": "Denis Villeneuve",
+            "options": [
+              "Denis Villeneuve",
+              "Ridley Scott",
+              "James Cameron",
+              "Christopher Nolan"
+            ],
+            "source": {
+              "title": "Dune: Part Three avsluttar trilogien",
+              "publisher": "Warner Bros.",
+              "url": "https://www.dunemovie.com/trailer/",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "dune",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mange år før den første Hunger Games-forteljinga finn handlinga i Sunrise on the Reaping stad?",
+            "answer": "24 år",
+            "options": [
+              "24 år",
+              "12 år",
+              "18 år",
+              "30 år"
+            ],
+            "source": {
+              "title": "Ny film i Hunger Games-serien",
+              "publisher": "Lionsgate",
+              "url": "https://tickets.hungergames.movie/synopsis/",
+              "published": "2026-11-20",
+              "eventDate": "2026-11-20",
+              "story": "hunger",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Andre kinoeventyr",
+        "questions": [
+          {
+            "question": "Kva robotdyr brukar Mabel for å kommunisere med dyr i Hoppers?",
+            "answer": "Ein bever",
+            "options": [
+              "Ein rev",
+              "Ein oter",
+              "Ein bever",
+              "Ein bjørn"
+            ],
+            "source": {
+              "title": "Ny Pixar-film",
+              "publisher": "Pixar",
+              "url": "https://press.disney.co.uk/press-kit/hoppers",
+              "published": "2026-03-06",
+              "eventDate": "2026-03-06",
+              "story": "hoppers",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva slags dyr opptrer som detektivar i den nye familiefilmen med Hugh Jackman?",
+            "answer": "Sauer",
+            "options": [
+              "Sauer",
+              "Kyr",
+              "Høner",
+              "Geiter"
+            ],
+            "source": {
+              "title": "The Sheep Detectives",
+              "publisher": "Working Title Films",
+              "url": "https://www.workingtitlefilms.com/film/the-sheep-detectives/",
+              "published": "2026-05-08",
+              "eventDate": "2026-05-08",
+              "story": "sheep",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva heiter oppfølgjaren til Godzilla Minus One, som kom på japansk kino i november?",
+            "answer": "Godzilla Minus Zero",
+            "options": [
+              "Godzilla Minus Zero",
+              "Godzilla Infinity",
+              "Godzilla Plus One",
+              "Godzilla Returns"
+            ],
+            "source": {
+              "title": "Ny japansk Godzilla-film",
+              "publisher": "Toho",
+              "url": "https://godzilla.com/pages/godzilla-minus-zero",
+              "published": "2026-11-03",
+              "eventDate": "2026-11-03",
+              "story": "godzilla",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva to skodespelarar har hovudrollene i Wuthering Heights frå 2026?",
+            "answer": "Margot Robbie og Jacob Elordi",
+            "options": [
+              "Zendaya og Robert Pattinson",
+              "Anne Hathaway og Tom Holland",
+              "Margot Robbie og Jacob Elordi",
+              "Emma Stone og Ryan Gosling"
+            ],
+            "source": {
+              "title": "Ny filmatisering av Wuthering Heights",
+              "publisher": "Warner Bros.",
+              "url": "https://www.wutheringheightsfilm.com/synopsis/",
+              "published": "2026-02-13",
+              "eventDate": "2026-02-13",
+              "story": "wuthering",
+              "importance": "major"
+            },
+            "image": "json/annual-media/c9262a39c273a88ae3226917.jpg",
+            "imageAlt": "Regissøren under ein filmsamtale",
+            "imageCredit": {
+              "title": "Regissøren under ein filmsamtale",
+              "author": "Directors Guild of America (fotograf ikkje oppgitt)",
+              "source": "https://www.dga.org/events/2026/april2026/wutheringheights_qna_0226",
+              "imageUrl": "https://edge.sitecorecloud.io/directorsguf4d4-dga2c79-dgaprod1615-f6e3/media/Images/Landscape-Images/Events-Images/2026/004-April2026/REPix/WutheringHeights-001aLA.jpg?h=450&iar=0&w=800",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "dga.org"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva barnebokforfattar skreiv bøkene som The Magic Faraway Tree er basert på?",
+            "answer": "Enid Blyton",
+            "options": [
+              "Astrid Lindgren",
+              "Enid Blyton",
+              "J.K. Rowling",
+              "Roald Dahl"
+            ],
+            "source": {
+              "title": "The Magic Faraway Tree",
+              "publisher": "Palisades Park Pictures",
+              "url": "https://palisadesparkpictures.com/film/the-magic-faraway-tree/",
+              "published": "2026-03-27",
+              "eventDate": "2026-03-27",
+              "story": "tree",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva sport handlar den kinesiske komedien Pegasus 3 om?",
+            "answer": "Bilsport",
+            "options": [
+              "Bilsport",
+              "Skihopping",
+              "Fotball",
+              "Basketball"
+            ],
+            "source": {
+              "title": "Kinesisk kinohitt under vårfestivalen",
+              "publisher": "Xinhua",
+              "url": "https://english.scio.gov.cn/m/chinavoices/2026-02/24/content_118343920.html",
+              "published": "2026-02-24",
+              "eventDate": "2026-02-24",
+              "story": "pegasus",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Kva filmstudio hadde passert seks milliardar dollar i globale billettinntekter i 2026 innan 27. desember, som det første og einaste studioet det året?",
+      "answer": "Walt Disney Studios",
+      "options": [
+        "Universal Pictures",
+        "Sony Pictures",
+        "Walt Disney Studios",
+        "Paramount Pictures"
+      ],
+      "source": {
+        "title": "Filminntekter i 2026",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/7b9788518b04a9642e8fc959bfa364e9",
+        "published": "2026-12-27",
+        "eventDate": "2026-12-27",
+        "story": "studio",
+        "importance": "major"
+      },
+      "category": "Filmåret 2026",
+      "hint": "Studioet står bak både store animasjonsfilmar og Marvel-filmar."
+    }
+  },
+  "sources": [
+    "https://a24films.com/films/the-drama",
+    "https://apnews.com/article/7b9788518b04a9642e8fc959bfa364e9",
+    "https://boardgamegeek.com/boardgame/1751/jumanji",
+    "https://english.scio.gov.cn/m/chinavoices/2026-02/24/content_118343920.html",
+    "https://godzilla.com/pages/godzilla-minus-zero",
+    "https://goldenglobes.com/articles/one-battle-after-another-and-hamnet-take-best-picture-prizes-at-golden-globes/",
+    "https://montages.no/film/markens-grode/",
+    "https://movies.disney.com/moana-2026",
+    "https://palisadesparkpictures.com/film/the-magic-faraway-tree/",
+    "https://press.disney.co.uk/news/the-all-star-cast-of-marvel-studios-avengers-doomsday-unite-in-london-for-uk-photocall",
+    "https://press.disney.co.uk/news/tom-hanks-tim-allen-joan-cusack-conan-obrien%2C-greta-lee-and-more-celebrate-world-premiere-of-disney-and-pixars-toy-story-5-in-los-angeles",
+    "https://press.disney.co.uk/press-kit/hoppers",
+    "https://thewaltdisneycompany.com/news/disneys-hexed-billie-alice/",
+    "https://tickets.hungergames.movie/synopsis/",
+    "https://tickets.michael.movie/synopsis/",
+    "https://universalpictures.ca/movie/the-odyssey/",
+    "https://www.20thcenturystudios.com/movies/the-devil-wears-prada-2?v=1",
+    "https://www.aboutamazon.com/news/entertainment/project-hail-mary-ryan-gosling-amazon-mgm-studios",
+    "https://www.bafta.org/awards/film/",
+    "https://www.berlinale.de/en/2026/programme/202615786.html",
+    "https://www.dc.com/movies/supergirl-2026",
+    "https://www.dunemovie.com/trailer/",
+    "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+    "https://www.filmfestivalen.no/article/her-er-amanda-vinnerne-2026",
+    "https://www.filmweb.no/filmnytt/lave-forventninger-intervju",
+    "https://www.illumination.com/movie/minions-monsters/",
+    "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+    "https://www.nfi.no/filmer-og-serier/julenissens-verksted",
+    "https://www.nfi.no/filmer-og-serier/markens-grode",
+    "https://www.nfi.no/nyheter/historisk-oscar-pris-til-affeksjonsverdi-2",
+    "https://www.nintendo.co.jp/corporate/release/en/2026/260125.html",
+    "https://www.paramount.com/movies/paw-patrol-the-dino-movie-2026",
+    "https://www.paramountplus.com/sneak-peak/the-angry-birds-movie-3-everything-you-need-to-know/",
+    "https://www.screendaily.com/news/spider-man-brand-new-day-swings-to-stunning-927m-debut-at-global-box-office/5219050.article",
+    "https://www.sony.com/en/SonyInfo/blog/2026/08/04/",
+    "https://www.sonypictures.com/movies/jumanji",
+    "https://www.sonypictures.com/movies/jumanjiopenworld",
+    "https://www.starwars.com/films/Star-Wars-The-Mandalorian-and-Grogu",
+    "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/",
+    "https://www.workingtitlefilms.com/film/the-sheep-detectives/",
+    "https://www.wutheringheightsfilm.com/synopsis/",
+    "https://www.youtube.com/watch?v=QeQb-rnV71Y"
+  ]
+}

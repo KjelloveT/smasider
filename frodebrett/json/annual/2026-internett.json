@@ -1,0 +1,1010 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Internettåret 2026",
+    "categories": [
+      {
+        "name": "Memeåret",
+        "questions": [
+          {
+            "question": "Kva slags kosedyr bar den vesle apen Punch med seg då han vart verdskjend på nettet?",
+            "answer": "Ein orangutang",
+            "options": [
+              "Ein orangutang",
+              "Ein panda",
+              "Ein teddybjørn",
+              "Ein koala"
+            ],
+            "source": {
+              "title": "Apen Punch vart ein nettsensasjon",
+              "publisher": "Associated Press",
+              "url": "https://baynews9.com/fl/tampa/ap-top-news/2026/03/05/punch-the-orphan-macaque-is-outgrowing-his-plushie-and-making-friends",
+              "published": "2026-03-05",
+              "eventDate": "2026-03-05",
+              "story": "punch",
+              "importance": "major"
+            },
+            "image": "json/annual-media/65f6c6b73737c5b40275a65e.jpg",
+            "imageAlt": "Punch saman med andre apar i dyrehagen",
+            "imageCredit": {
+              "title": "Punch saman med andre apar i dyrehagen",
+              "author": "Hiro Komae / AP",
+              "source": "https://baynews9.com/fl/tampa/ap-top-news/2026/03/05/punch-the-orphan-macaque-is-outgrowing-his-plushie-and-making-friends",
+              "imageUrl": "https://s7d2.scene7.com/is/image/TWCNews/Japan_Baby_Monkey_35165",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "baynews9.com"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva årstal vart samanlikna med 2026 i den store nostalgitrenden som byrja på nyåret?",
+            "answer": "2016",
+            "options": [
+              "2012",
+              "2016",
+              "2006",
+              "2020"
+            ],
+            "source": {
+              "title": "Årets globale nostalgitrend",
+              "publisher": "TikTok Noreg",
+              "url": "https://newsroom.tiktok.com/fra-midnattssol-og-braut-summer-til-booktok-og-gamle-hitlter-dette-preget-tiktok-ret-2026?lang=nb",
+              "published": "2026-12-11",
+              "eventDate": "2026-12-11",
+              "story": "nostalgi",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva kjenneteiknar leiketøyet squishies, som vart ein stor julegåvetrend på nett i 2026?",
+            "answer": "Det kan klemast saman og fjørar ut att",
+            "options": [
+              "Det hoppar automatisk",
+              "Det har ein innebygd skjerm",
+              "Det lyser når det blir kaldt",
+              "Det kan klemast saman og fjørar ut att"
+            ],
+            "source": {
+              "title": "Squishies tek over",
+              "publisher": "Bloomberg",
+              "url": "https://news.bloomberglaw.com/new-york-brief/squishy-toys-are-the-latest-craze-leaving-toy-giants-behind",
+              "published": "2026-12-23",
+              "eventDate": "2026-12-23",
+              "story": "squishy",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva språk er låta Gut genug på, som vart ein global meme i 2026?",
+            "answer": "Tysk",
+            "options": [
+              "Fransk",
+              "Tysk",
+              "Nederlandsk",
+              "Svensk"
+            ],
+            "source": {
+              "title": "Eit overraskande internettfenomen",
+              "publisher": "Deutsche Welle",
+              "url": "https://amp.dw.com/en/how-a-feel-good-german-song-is-taking-over-social-media/a-77592590",
+              "published": "2026-06-18",
+              "eventDate": "2026-06-18",
+              "story": "tysk",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "I kva amerikansk by vart vaskebjørnen Jimothy så kjend på nett at han fekk ein eigen maskot under ein baseballkamp?",
+            "answer": "Seattle",
+            "options": [
+              "Seattle",
+              "Chicago",
+              "Miami",
+              "Boston"
+            ],
+            "source": {
+              "title": "Jimothy vart ein maskot",
+              "publisher": "MLB",
+              "url": "https://www.mlb.com/news/jimothy-the-raccoon-wins-mariners-salmon-race",
+              "published": "2026-07-18",
+              "eventDate": "2026-07-18",
+              "story": "jimothy",
+              "importance": "major"
+            },
+            "image": "json/annual-media/bfe2477c814d2e3021799472.jpg",
+            "imageAlt": "Maskoten i løp på baseballbana",
+            "imageCredit": {
+              "title": "Maskoten i løp på baseballbana",
+              "author": "MLB / Seattle Mariners (fotograf ikkje oppgitt)",
+              "source": "https://www.mlb.com/news/jimothy-the-raccoon-wins-mariners-salmon-race",
+              "imageUrl": "https://img.mlbstatic.com/mlb-images/image/upload/t_2x1/t_w1536/mlb/lui3wozvshy6zfi9tyqn.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "mlb.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva animasjonsfilm frå 2006 er kjelda til Concerned Turtle-memen, som fekk ny popularitet i 2026?",
+            "answer": "Over hekken",
+            "options": [
+              "Biler",
+              "Over hekken",
+              "Oppdrag Nemo",
+              "Madagaskar"
+            ],
+            "source": {
+              "title": "Den urolege skilpadda",
+              "publisher": "Boston University",
+              "url": "https://www.bu.edu/articles/2026/26-defining-memes-of-2026/",
+              "published": "2026-12-16",
+              "eventDate": "2026-12-16",
+              "story": "skilpadde",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Nett på norsk",
+        "questions": [
+          {
+            "question": "Kva bakverk gjorde Mathea Bjørndalen og Oskar Westerlin til eit stort arrangement i Oslo i april?",
+            "answer": "Bollar",
+            "options": [
+              "Bollar",
+              "Lefser",
+              "Smultringar",
+              "Vaflar"
+            ],
+            "source": {
+              "title": "Bollefesten i Østbanehallen",
+              "publisher": "VårtOslo",
+              "url": "https://www.vartoslo.no/anbefalt-mathea-bjorndalen-oskar-westerlin/ungdommer-ventet-gjennom-kalde-natten-koen-strakk-seg-gjennom-hele-ostbanehallen/508060",
+              "published": "2026-04-11",
+              "eventDate": "2026-04-11",
+              "story": "bolle",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2cacafa74b49943628a3077d.jpg",
+            "imageAlt": "Frå opninga av arrangementet",
+            "imageCredit": {
+              "title": "Frå opninga av arrangementet",
+              "author": "Johannes Hellstrand Frøshaug / VårtOslo",
+              "source": "https://www.vartoslo.no/anbefalt-mathea-bjorndalen-oskar-westerlin/ungdommer-ventet-gjennom-kalde-natten-koen-strakk-seg-gjennom-hele-ostbanehallen/508060",
+              "imageUrl": "https://image.vartoslo.no/1149204.webp?croph=85.63&cropw=100.00&format=jpg&height=548&imageId=1149204&width=960&x=0.00&y=14.37",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "vartoslo.no"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva naturfenomen inspirerte trenden Midnight Sun Summer?",
+            "answer": "Midnattssol",
+            "options": [
+              "Midnattssol",
+              "Solformørking",
+              "Nordlys",
+              "Fjøre sjø"
+            ],
+            "source": {
+              "title": "Norsk sommar på TikTok",
+              "publisher": "TikTok Noreg",
+              "url": "https://newsroom.tiktok.com/fra-midnattssol-og-braut-summer-til-booktok-og-gamle-hitlter-dette-preget-tiktok-ret-2026?lang=nb",
+              "published": "2026-12-11",
+              "eventDate": "2026-12-11",
+              "story": "midnatt",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva oppmoda fem kjende nordmenn folk til å gjere i prosjektet Boktober?",
+            "answer": "Lese eller lytte til ei bok på ein månad",
+            "options": [
+              "Sjå ein film kvar dag",
+              "Lære eit framandspråk på ein månad",
+              "Lese eller lytte til ei bok på ein månad",
+              "Skrive ei bok på ei veke"
+            ],
+            "source": {
+              "title": "Boktober",
+              "publisher": "NRK",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/19068798/bli-med-pa-boktober?publisherId=89389",
+              "published": "2026-10-01",
+              "eventDate": "2026-10-01",
+              "story": "boktober",
+              "importance": "major"
+            },
+            "image": "json/annual-media/76c5c45ee25288e366a31f12.jpg",
+            "imageAlt": "Portrettmontasje med dei fem deltakarane",
+            "imageCredit": {
+              "title": "Portrettmontasje med dei fem deltakarane",
+              "author": "Signe Fuglesteg Luksengard / Xin Li / NRK",
+              "source": "https://kommunikasjon.ntb.no/pressemelding/19068798/bli-med-pa-boktober?publisherId=89389",
+              "imageUrl": "https://kommunikasjon.ntb.no/data/images/public/89389/19068798/bda6bcf6-f235-4e4a-9200-c0332da19ce7-w_960.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "NTB"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva norsk krimserie toppa film- og TV-lista i Google sine norske søketrendar?",
+            "answer": "Harry Hole",
+            "options": [
+              "Rinnan",
+              "Harry Hole",
+              "Flukten fra Bolivia",
+              "Mord i Sogn"
+            ],
+            "source": {
+              "title": "Norske søketrendar",
+              "publisher": "Google Noreg",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/19169331/haaland-harald-og-harry-hole-dette-er-arets-soketrender-pa-google?lang=no&publisherId=8930805",
+              "published": "2026-12-09",
+              "eventDate": "2026-12-09",
+              "story": "harry",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva matprodukt fekk matprofilen Warunee Bolstad stor merksemd for i 2026?",
+            "answer": "Chili crisp",
+            "options": [
+              "Pestodressing",
+              "Sjokoladepålegg",
+              "Karamellsaus",
+              "Chili crisp"
+            ],
+            "source": {
+              "title": "Viral mattrend",
+              "publisher": "Finansavisen",
+              "url": "https://www.finansavisen.no/handel/2026/10/25/8387451/matprofilen-warunee-bolstad-sikter-mot-tre-millioner-pa-topping",
+              "published": "2026-10-25",
+              "eventDate": "2026-10-25",
+              "story": "chili",
+              "importance": "major"
+            },
+            "image": "json/annual-media/aff6fa378efec4bf35c11e79.jpg",
+            "imageAlt": "Portrett av matprofilen Warunee Bolstad",
+            "imageCredit": {
+              "title": "Portrett av matprofilen Warunee Bolstad",
+              "author": "Eivind Yggeseth / Finansavisen",
+              "source": "https://www.finansavisen.no/handel/2026/10/25/8387451/matprofilen-warunee-bolstad-sikter-mot-tre-millioner-pa-topping",
+              "imageUrl": "https://imaginary.finansavisen.no/resize?width=980&interlace=true&url=https%3A%2F%2Fsmooth-storage.aptoma.no%2Fusers%2Fhegnar%2Fimages%2F153217712.jpg%3F%26accessToken%3D6635db10346b4ee743a8fb940baf23fd31846ff82c61e5b997530fee41a9b887",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Finansavisen"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva organ kåra fotballfeiringa «Ro!» til årets norske ord i 2026?",
+            "answer": "Språkrådet",
+            "options": [
+              "Norsk kulturråd",
+              "Noregs Fotballforbund",
+              "Språkrådet",
+              "Norsk Tipping"
+            ],
+            "source": {
+              "title": "Årets norske ord",
+              "publisher": "Språkrådet",
+              "url": "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-15",
+              "story": "ro",
+              "importance": "major"
+            },
+            "image": "json/annual-media/76f41f7d5e091fe7f9884a47.jpg",
+            "imageAlt": "Frå norsk VM-feiring",
+            "imageCredit": {
+              "title": "Frå norsk VM-feiring",
+              "author": "Fredrik Varfjell / NTB",
+              "source": "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+              "imageUrl": "https://sprakradet.no/wp-content/uploads/NTB_WUi5V5h4nJc-scaled.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "sprakradet.no"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Spel og fandom",
+        "questions": [
+          {
+            "question": "Kva slags leikeprodukt kom for første gong i Pokémon-utgåve på Pokémon Day 2026?",
+            "answer": "LEGO-sett",
+            "options": [
+              "Kosedyr",
+              "Samlekort",
+              "LEGO-sett",
+              "Brettspel"
+            ],
+            "source": {
+              "title": "Pokémon feira jubileum",
+              "publisher": "The Pokémon Company",
+              "url": "https://press.pokemon.com/en-CA/The-Pokemon-Company-Group-Reveals-2026-Pokemon-Day-Plans-Including-Pok",
+              "published": "2026-02-27",
+              "eventDate": "2026-02-27",
+              "story": "pokemon30",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva pokémon spelar ein som i det nye spelet Pokémon Pokopia?",
+            "answer": "Ditto",
+            "options": [
+              "Pikachu",
+              "Eevee",
+              "Ditto",
+              "Snorlax"
+            ],
+            "source": {
+              "title": "Pokémon Pokopia kom ut",
+              "publisher": "The Pokémon Company",
+              "url": "https://pokemon.gamespress.com/Create-Your-Own-Pokemon-Paradise-with-Pokemon-Pokopia-Available-Now",
+              "published": "2026-03-05",
+              "eventDate": "2026-03-05",
+              "story": "pokopia",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva klassisk Zelda-spel kom tilbake i ny utgåve til Nintendo Switch 2 i november?",
+            "answer": "Ocarina of Time",
+            "options": [
+              "The Wind Waker",
+              "Ocarina of Time",
+              "Majora's Mask",
+              "Twilight Princess"
+            ],
+            "source": {
+              "title": "Zelda-suksess på Switch 2",
+              "publisher": "Nintendo",
+              "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261111.html",
+              "published": "2026-11-11",
+              "eventDate": "2026-11-11",
+              "story": "zelda",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva slags miljø viste Mojang fram for Minecraft-oppdateringa Deep Freeze i 2026?",
+            "answer": "Isgrotter",
+            "options": [
+              "Ørkenruinar",
+              "Undervassbyar",
+              "Bambusskog",
+              "Isgrotter"
+            ],
+            "source": {
+              "title": "Minecraft Live i september",
+              "publisher": "Mojang",
+              "url": "https://www.minecraft.net/nb-no/live",
+              "published": "2026-09-26",
+              "eventDate": "2026-09-26",
+              "story": "minecraft",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.minecraft.net/da-dk/article/deep-freeze-official-release-date",
+                "https://www.minecraft.net/nb-no/live",
+                "https://www.youtube.com/watch?v=YabFtogn8AU"
+              ]
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva fiktiv by kan ein utforske i LEGO Batman: Legacy of the Dark Knight?",
+            "answer": "Gotham City",
+            "options": [
+              "Star City",
+              "Metropolis",
+              "Gotham City",
+              "Central City"
+            ],
+            "source": {
+              "title": "Nytt LEGO Batman-spel",
+              "publisher": "LEGO",
+              "url": "https://www.lego.com/en-us/aboutus/news/2026/may/lego-batman-legacy-of-the-dark-knight-launch",
+              "published": "2026-05-19",
+              "eventDate": "2026-05-19",
+              "story": "lego",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b695e33022cc4970f57c21df.jpg",
+            "imageAlt": "Promomotiv frå det nye spelet",
+            "imageCredit": {
+              "title": "Promomotiv frå det nye spelet",
+              "author": "LEGO / Warner Bros. Games",
+              "source": "https://www.lego.com/en-us/aboutus/news/2026/may/lego-batman-legacy-of-the-dark-knight-launch",
+              "imageUrl": "https://www.lego.com/cdn/cs/aboutus/assets/blt9361e695599eed49/LEGO_Batman_Legacy_of_the_Dark_Knight_Combat_Key_Art_16x9.jpg?width=1200",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "LEGO Group"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva heitte den store avslutninga av Fortnite-kapittel 7 i desember?",
+            "answer": "Out of Time",
+            "options": [
+              "The End",
+              "Big Bang",
+              "Out of Time",
+              "Collision"
+            ],
+            "source": {
+              "title": "Slutten på Fortnite-kapittel 7",
+              "publisher": "Epic Games",
+              "url": "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5?lang=en-US",
+              "published": "2026-12-05",
+              "eventDate": "2026-12-05",
+              "story": "fortnite",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Skaparar og video",
+        "questions": [
+          {
+            "question": "Kva lag vann den første YouTube FIFA Creator Cup, som spelte fotball i Central Park?",
+            "answer": "Team Speed",
+            "options": [
+              "Team Rober",
+              "Team Beast",
+              "Team Speed",
+              "Team Celine"
+            ],
+            "source": {
+              "title": "YouTube FIFA Creator Cup",
+              "publisher": "FIFA",
+              "url": "https://www.youtube.com/watch?v=bO-xCeYQc5Q",
+              "published": "2026-07-12",
+              "eventDate": "2026-07-12",
+              "story": "creatorcup",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva YouTube-stjerne skapte TV-konkurransen Beast Games, som fekk andre sesong i januar?",
+            "answer": "MrBeast",
+            "options": [
+              "MrBeast",
+              "PewDiePie",
+              "Mark Rober",
+              "Dude Perfect"
+            ],
+            "source": {
+              "title": "Ny sesong av Beast Games",
+              "publisher": "Amazon",
+              "url": "https://www.aboutamazon.com/news/entertainment/mr-beast-prime-video-season-2-beast-games",
+              "published": "2026-01-07",
+              "eventDate": "2026-01-07",
+              "story": "beast",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva nummer hadde den siste episoden av den animerte nettserien The Amazing Digital Circus?",
+            "answer": "Ni",
+            "options": [
+              "Tolv",
+              "Femten",
+              "Ni",
+              "Seks"
+            ],
+            "source": {
+              "title": "The Amazing Digital Circus vart avslutta",
+              "publisher": "GLITCH",
+              "url": "https://www.youtube.com/watch?v=PVy-bcTsO8A",
+              "published": "2026-06-19",
+              "eventDate": "2026-06-19",
+              "story": "circus",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a374563213ee664851795a4e.jpg",
+            "imageAlt": "Bilete frå animasjonsserien",
+            "imageCredit": {
+              "title": "Bilete frå animasjonsserien",
+              "author": "Glitch Productions / Fathom Entertainment",
+              "source": "https://www.fathomentertainment.com/news/tadc-the-last-act-announcement-release/",
+              "imageUrl": "https://www.fathomentertainment.com/wp-content/uploads/dc9-trailer-yt-v10300.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "fathomentertainment.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva nettfenomen med mystiske tomme rom vart til ein kinofilm frå A24 i 2026?",
+            "answer": "The Backrooms",
+            "options": [
+              "MrBeast Lab",
+              "Animator vs. Animation",
+              "The Amazing Digital Circus",
+              "The Backrooms"
+            ],
+            "source": {
+              "title": "Frå YouTube til kino",
+              "publisher": "YouTube",
+              "url": "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "backrooms",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "I kva nederlandsk by vart TwitchCon Europe arrangert i mai?",
+            "answer": "Rotterdam",
+            "options": [
+              "Rotterdam",
+              "Eindhoven",
+              "Amsterdam",
+              "Utrecht"
+            ],
+            "source": {
+              "title": "TwitchCon i Europa",
+              "publisher": "Twitch",
+              "url": "https://www.twitchcon.com/archive/rotterdam-2026/",
+              "published": "2026-05-31",
+              "eventDate": "2026-05-31",
+              "story": "twitchcon",
+              "importance": "major"
+            },
+            "image": "json/annual-media/77ccae8cfc2d3c8003a5a67f.jpg",
+            "imageAlt": "Innhaldsskaparar under TwitchCon",
+            "imageCredit": {
+              "title": "Innhaldsskaparar under TwitchCon",
+              "author": "Darkwood (fotograf ikkje oppgitt)",
+              "source": "https://blog.darkwood.com/article/twitchcon-rotterdam-2026-what-twitch-is-announcing-for-creators",
+              "imageUrl": "https://blog.darkwood.com/media/articles/6a1d67915d7d8479508140.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "blog.darkwood.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva amerikansk delstat var vertskap for VidCon i Anaheim i juni?",
+            "answer": "California",
+            "options": [
+              "Florida",
+              "New York",
+              "Texas",
+              "California"
+            ],
+            "source": {
+              "title": "VidCon 2026",
+              "publisher": "Forbes",
+              "url": "https://www.forbes.com/sites/zoesoon/2026/07/01/inside-vidcon-2026-creators-are-the-new-media-companies/?ss=creatoreconomy",
+              "published": "2026-06-25",
+              "eventDate": "2026-06-25",
+              "story": "vidcon",
+              "importance": "major"
+            },
+            "image": "json/annual-media/f2a95d91e7a159687c48673c.jpg",
+            "imageAlt": "Frå VidCon i Anaheim",
+            "imageCredit": {
+              "title": "Frå VidCon i Anaheim",
+              "author": "Rodin Eckenroth / Getty Images",
+              "source": "https://www.forbes.com/sites/zoesoon/2026/07/01/inside-vidcon-2026-creators-are-the-new-media-companies/?ss=creatoreconomy",
+              "imageUrl": "https://imageio.forbes.com/specials-images/imageserve/6a453fd9b5ee45bb9e51d1a2/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "forbes.com"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "E-sport",
+        "questions": [
+          {
+            "question": "Kor mange gonger på rad hadde Magnus Carlsen vunne sjakkturneringa i Esports World Cup etter sigeren i 2026?",
+            "answer": "To",
+            "options": [
+              "Fem",
+              "Fire",
+              "Tre",
+              "To"
+            ],
+            "source": {
+              "title": "Sjakk på Esports World Cup",
+              "publisher": "Chess.com",
+              "url": "https://www.chess.com/news/view/2026-esports-world-cup-7-conclusions",
+              "published": "2026-08-17",
+              "eventDate": "2026-08-17",
+              "story": "chess",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b8b5bd8bfa4347c435b57300.jpg",
+            "imageAlt": "Magnus Carlsen med troféet",
+            "imageCredit": {
+              "title": "Magnus Carlsen med troféet",
+              "author": "Esports World Cup",
+              "source": "https://www.chess.com/news/view/2026-esports-world-cup-7-conclusions",
+              "imageUrl": "https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Colin_McGourty/phptlucl9efb8pn4nM0yxI.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "chess.com"
+            },
+            "points": 100
+          },
+          {
+            "question": "I kva europeisk storby vart verdsmeisterskapen i GeoGuessr arrangert i september?",
+            "answer": "Berlin",
+            "options": [
+              "Paris",
+              "Stockholm",
+              "København",
+              "Berlin"
+            ],
+            "source": {
+              "title": "GeoGuessr-VM",
+              "publisher": "Black Molly Entertainment",
+              "url": "https://www.bme.nu/projects/geoguessr-world-championship-2026",
+              "published": "2026-09-05",
+              "eventDate": "2026-09-05",
+              "story": "geoguessr",
+              "importance": "major"
+            },
+            "image": "json/annual-media/86dbe1f4f8feacebbd5b0f5b.jpg",
+            "imageAlt": "Arenaen under GeoGuessr-VM",
+            "imageCredit": {
+              "title": "Arenaen under GeoGuessr-VM",
+              "author": "Black Molly Entertainment (fotograf ikkje oppgitt)",
+              "source": "https://www.bme.nu/projects/geoguessr-world-championship-2026",
+              "imageUrl": "https://cdn.prod.website-files.com/61701ea50c186ca53f723d73/6b293aac48871b6d92d04ed8_GeoGuessr_2026_06_arena.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "bme.nu"
+            },
+            "points": 200
+          },
+          {
+            "question": "I kva land vart Fortnite Global Championship arrangert i september?",
+            "answer": "Belgia",
+            "options": [
+              "Belgia",
+              "Nederland",
+              "Sverige",
+              "Frankrike"
+            ],
+            "source": {
+              "title": "Fortnite Global Championship",
+              "publisher": "Epic Games",
+              "url": "https://www.fortnite.com/competitive/fncs-2026-global-championship?region=EU",
+              "published": "2026-09-27",
+              "eventDate": "2026-09-27",
+              "story": "fncs",
+              "importance": "major"
+            },
+            "image": "json/annual-media/1816eb1f93c5ad9a718c2a6f.jpg",
+            "imageAlt": "Publikum i arenaen under meisterskapen",
+            "imageCredit": {
+              "title": "Publikum i arenaen under meisterskapen",
+              "author": "AFAS Dome / Lotto Arena (fotograf ikkje oppgitt)",
+              "source": "https://www.afas-dome.be/en/news/how-lotto-arena-became-the-global-stage-for-the-fortnite-global-championship",
+              "imageUrl": "https://images.ctfassets.net/gxeut4f3d77x/YzescQpkoT3iXbDGxkQCu/bd8a20280e02f259f9701cd4b7a43d33/hoe-de-lotto-arena-het-wereldpodium-werd-voor-het-fortnite-fortnite-global-championship-1920x1080.jpg?fm=jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "afas-dome.be"
+            },
+            "points": 300
+          },
+          {
+            "question": "I kva land vart Rocket League-VM arrangert då Team Falcons vann tittelen i september?",
+            "answer": "USA",
+            "options": [
+              "USA",
+              "Storbritannia",
+              "Tyskland",
+              "Canada"
+            ],
+            "source": {
+              "title": "Rocket League-VM",
+              "publisher": "Rocket League",
+              "url": "https://www.rocketleague.com/competitive/rlcs-2026-world-championship",
+              "published": "2026-09-20",
+              "eventDate": "2026-09-20",
+              "story": "rocket",
+              "importance": "major"
+            },
+            "image": "json/annual-media/baa8fb5878ab4c4fbdd3d0cf.jpg",
+            "imageAlt": "Troféfeiring etter verdsmeisterskapen",
+            "imageCredit": {
+              "title": "Troféfeiring etter verdsmeisterskapen",
+              "author": "Psyonix / Rocket League (fotograf ikkje oppgitt)",
+              "source": "https://www.rocketleague.com/competitive/rlcs-2026-world-championship",
+              "imageUrl": "https://cms-assets.unrealengine.com/cmkr1i7c9047e07n0es5291ez/output=format:webp/cmuflz69o027s07ok41olnr5j",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "rocketleague.com"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva land representerte dei to øvste spelarane i meisterklassen i Pokémon VGC?",
+            "answer": "Japan",
+            "options": [
+              "Sør-Korea",
+              "Italia",
+              "USA",
+              "Japan"
+            ],
+            "source": {
+              "title": "Pokémon-VM i San Francisco",
+              "publisher": "The Pokémon Company",
+              "url": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco",
+              "published": "2026-08-30",
+              "eventDate": "2026-08-30",
+              "story": "pokeworld",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva lag vann League of Legends-verdsmeisterskapen i november?",
+            "answer": "Bilibili Gaming (BLG)",
+            "options": [
+              "Gen.G",
+              "Bilibili Gaming (BLG)",
+              "G2 Esports",
+              "T1"
+            ],
+            "source": {
+              "title": "League of Legends Worlds",
+              "publisher": "LoL Esports",
+              "url": "https://www.youtube.com/watch?v=MiUAC8ukAFQ",
+              "published": "2026-11-14",
+              "eventDate": "2026-11-14",
+              "story": "lol",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Nettet i kvardagen",
+        "questions": [
+          {
+            "question": "Kva slags informasjon får du samla i YouTube Recap, som kom tilbake i desember?",
+            "answer": "Kva du har sett på gjennom året",
+            "options": [
+              "Kva du har kjøpt i matbutikken",
+              "Kva meldingar du har sendt på telefonen",
+              "Kor mykje du har gått på tur",
+              "Kva du har sett på gjennom året"
+            ],
+            "source": {
+              "title": "YouTube Recap",
+              "publisher": "YouTube",
+              "url": "https://blog.youtube/news-and-events/youtube-recap-2026/",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "recap",
+              "importance": "major"
+            },
+            "image": "json/annual-media/321b837af5149812aa65d121.jpg",
+            "imageAlt": "Illustrasjon av Recap-funksjonen",
+            "imageCredit": {
+              "title": "Illustrasjon av Recap-funksjonen",
+              "author": "YouTube",
+              "source": "https://blog.youtube/news-and-events/youtube-recap-2026/",
+              "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/YT_Recap26_Product-Highlight_stack_1440x108.max-1440x810.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "blog.youtube"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva overraskande matord vart søkt etter over 56 millionar gonger i Roblox i 2026?",
+            "answer": "Shawarma",
+            "options": [
+              "Sushi",
+              "Pizza",
+              "Taco",
+              "Shawarma"
+            ],
+            "source": {
+              "title": "Roblox Replay 2026",
+              "publisher": "Roblox",
+              "url": "https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-15",
+              "story": "roblox",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva aldersgrense for tilgang til sosiale medium vedtok det franske parlamentet i juli?",
+            "answer": "15 år",
+            "options": [
+              "15 år",
+              "13 år",
+              "18 år",
+              "16 år"
+            ],
+            "source": {
+              "title": "Aldersgrense i Frankrike",
+              "publisher": "Reuters",
+              "url": "https://www.reuters.com/legal/litigation/french-lawmakers-vote-social-media-ban-children-2026-07-21/",
+              "published": "2026-07-21",
+              "eventDate": "2026-07-21",
+              "story": "sosiale",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva tryggleiksområde sa Discord i februar at dei ville endre for ungdomsbrukarar?",
+            "answer": "Meldingar og innhaldsfilter",
+            "options": [
+              "Prisen på PC-utstyr",
+              "Talet på tastatur i bruk",
+              "Meldingar og innhaldsfilter",
+              "Biletkvalitet i spel"
+            ],
+            "source": {
+              "title": "Discord sitt framlegg om tryggare standardinnstillingar",
+              "publisher": "Discord",
+              "url": "https://discord.com/press-releases/discord-launches-teen-by-default-settings-globally",
+              "published": "2026-02-09",
+              "eventDate": "2026-02-09",
+              "story": "discord",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva ord valde Oxford til årets ord i 2026, om store mengder KI-laga innhald brukt til påverknad?",
+            "answer": "Slopaganda",
+            "options": [
+              "Doomscrolling",
+              "Rage bait",
+              "Slopaganda",
+              "Brain rot"
+            ],
+            "source": {
+              "title": "Årets engelske ord",
+              "publisher": "Oxford University Press",
+              "url": "https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "oxford",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Korleis endra delen under 16 år med konto på sosiale medium seg i den første evalueringa av den australske aldersgrensa?",
+            "answer": "Han gjekk ned",
+            "options": [
+              "Alle fekk ein ny konto",
+              "Han var heilt uendra",
+              "Han gjekk ned",
+              "Han dobla seg"
+            ],
+            "source": {
+              "title": "Effekten av aldersgrensa i Australia",
+              "publisher": "eSafety Commissioner",
+              "url": "https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project",
+              "published": "2026-07-31",
+              "eventDate": "2026-07-31",
+              "story": "australia",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Kva spel fekk prisen Game of the Year under The Game Awards i desember?",
+      "answer": "Grand Theft Auto VI",
+      "options": [
+        "Grand Theft Auto VI",
+        "The Legend of Zelda: Ocarina of Time",
+        "LEGO Batman: Legacy of the Dark Knight",
+        "Pokémon Pokopia"
+      ],
+      "source": {
+        "title": "Årets spel",
+        "publisher": "The Game Awards",
+        "url": "https://thegameawards.com/winners/game-of-the-year",
+        "published": "2026-12-10",
+        "eventDate": "2026-12-10",
+        "story": "awards",
+        "importance": "major"
+      },
+      "category": "Internettåret 2026",
+      "hint": "Spelet er frå Rockstar Games, ikkje Nintendo."
+    }
+  },
+  "sources": [
+    "https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next",
+    "https://amp.dw.com/en/how-a-feel-good-german-song-is-taking-over-social-media/a-77592590",
+    "https://baynews9.com/fl/tampa/ap-top-news/2026/03/05/punch-the-orphan-macaque-is-outgrowing-his-plushie-and-making-friends",
+    "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/",
+    "https://blog.youtube/news-and-events/youtube-recap-2026/",
+    "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco",
+    "https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/",
+    "https://discord.com/press-releases/discord-launches-teen-by-default-settings-globally",
+    "https://kommunikasjon.ntb.no/pressemelding/19068798/bli-med-pa-boktober?publisherId=89389",
+    "https://kommunikasjon.ntb.no/pressemelding/19169331/haaland-harald-og-harry-hole-dette-er-arets-soketrender-pa-google?lang=no&publisherId=8930805",
+    "https://news.bloomberglaw.com/new-york-brief/squishy-toys-are-the-latest-craze-leaving-toy-giants-behind",
+    "https://newsroom.tiktok.com/fra-midnattssol-og-braut-summer-til-booktok-og-gamle-hitlter-dette-preget-tiktok-ret-2026?lang=nb",
+    "https://pokemon.gamespress.com/Create-Your-Own-Pokemon-Paradise-with-Pokemon-Pokopia-Available-Now",
+    "https://press.pokemon.com/en-CA/The-Pokemon-Company-Group-Reveals-2026-Pokemon-Day-Plans-Including-Pok",
+    "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+    "https://thegameawards.com/winners/game-of-the-year",
+    "https://www.aboutamazon.com/news/entertainment/mr-beast-prime-video-season-2-beast-games",
+    "https://www.bme.nu/projects/geoguessr-world-championship-2026",
+    "https://www.bu.edu/articles/2026/26-defining-memes-of-2026/",
+    "https://www.chess.com/news/view/2026-esports-world-cup-7-conclusions",
+    "https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project",
+    "https://www.finansavisen.no/handel/2026/10/25/8387451/matprofilen-warunee-bolstad-sikter-mot-tre-millioner-pa-topping",
+    "https://www.forbes.com/sites/zoesoon/2026/07/01/inside-vidcon-2026-creators-are-the-new-media-companies/?ss=creatoreconomy",
+    "https://www.fortnite.com/competitive/fncs-2026-global-championship?region=EU",
+    "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5?lang=en-US",
+    "https://www.lego.com/en-us/aboutus/news/2026/may/lego-batman-legacy-of-the-dark-knight-launch",
+    "https://www.minecraft.net/da-dk/article/deep-freeze-official-release-date",
+    "https://www.minecraft.net/nb-no/live",
+    "https://www.mlb.com/news/jimothy-the-raccoon-wins-mariners-salmon-race",
+    "https://www.nintendo.co.jp/corporate/release/en/2026/261111.html",
+    "https://www.reuters.com/legal/litigation/french-lawmakers-vote-social-media-ban-children-2026-07-21/",
+    "https://www.rocketleague.com/competitive/rlcs-2026-world-championship",
+    "https://www.twitchcon.com/archive/rotterdam-2026/",
+    "https://www.vartoslo.no/anbefalt-mathea-bjorndalen-oskar-westerlin/ungdommer-ventet-gjennom-kalde-natten-koen-strakk-seg-gjennom-hele-ostbanehallen/508060",
+    "https://www.youtube.com/watch?v=MiUAC8ukAFQ",
+    "https://www.youtube.com/watch?v=PVy-bcTsO8A",
+    "https://www.youtube.com/watch?v=YabFtogn8AU",
+    "https://www.youtube.com/watch?v=bO-xCeYQc5Q"
+  ]
+}

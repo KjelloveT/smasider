@@ -1,0 +1,1035 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Teknologiåret 2026",
+    "categories": [
+      {
+        "name": "KI-året",
+        "questions": [
+          {
+            "question": "Kva selskap lanserte KI-modellen GPT-6.3 Astra i desember?",
+            "answer": "OpenAI",
+            "options": [
+              "Meta",
+              "Google",
+              "OpenAI",
+              "Anthropic"
+            ],
+            "source": {
+              "title": "Introducing GPT-6.3 Astra",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+              "published": "2026-12-11",
+              "eventDate": "2026-12-11",
+              "story": "astra",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva KI-teneste fekk nye modellar med namna Fable 5.2 og Mythos 5.2 i november?",
+            "answer": "Claude",
+            "options": [
+              "Claude",
+              "Gemini",
+              "Grok",
+              "Copilot"
+            ],
+            "source": {
+              "title": "Claude Fable 5.2 and Mythos 5.2",
+              "publisher": "Anthropic",
+              "url": "https://www.anthropic.com/news/models",
+              "published": "2026-11-09",
+              "eventDate": "2026-11-09",
+              "story": "claude",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Google lanserte ein ny KI-modell i Gemini-serien i oktober. Kva namn hadde modellen?",
+            "answer": "Gemini 4 Argon",
+            "options": [
+              "Gemini 5 Carbon",
+              "Gemini 3 Neon",
+              "Gemini 4 Argon",
+              "Gemini 4 Helium"
+            ],
+            "source": {
+              "title": "Gemini 4 Argon",
+              "publisher": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+              "published": "2026-10-13",
+              "eventDate": "2026-10-13",
+              "story": "gemini",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "NVIDIA presenterte Rubin på teknologimessa CES. Kva er Rubin-plattforma utvikla for?",
+            "answer": "Kraftige datamaskiner til KI",
+            "options": [
+              "3D-skrivarar til skulen",
+              "Kraftige datamaskiner til KI",
+              "Elektriske syklar",
+              "Samanleggbare mobiltelefonar"
+            ],
+            "source": {
+              "title": "Rubin AI supercomputer",
+              "publisher": "NVIDIA",
+              "url": "https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer",
+              "published": "2026-01-05",
+              "eventDate": "2026-01-05",
+              "story": "rubin",
+              "importance": "major"
+            },
+            "image": "json/annual-media/855ab5802bd36a5151fe2a3d.jpg",
+            "imageAlt": "Jensen Huang på scena på CES",
+            "imageCredit": {
+              "title": "Jensen Huang på scena på CES",
+              "author": "NVIDIA (fotograf ikkje oppgitt)",
+              "source": "https://blogs.nvidia.com/blog/2026-ces-special-presentation/",
+              "imageUrl": "https://blogs.nvidia.com/wp-content/uploads/2026/01/ces26-nvidialive-JL3_1386-3-1280x680-1.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "blogs.nvidia.com"
+            },
+            "points": 400
+          },
+          {
+            "question": "På KI-toppmøtet i New Delhi bad ein generalsekretær om eit fond som kunne hjelpe fattigare land med KI. Kva organisasjon representerte han?",
+            "answer": "FN",
+            "options": [
+              "EU",
+              "FN",
+              "FIFA",
+              "NATO"
+            ],
+            "source": {
+              "title": "AI Impact Summit in New Delhi",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/67c2b5a37f98e0a6ebb81136e0287969",
+              "published": "2026-02-19",
+              "eventDate": "2026-02-19",
+              "story": "summit",
+              "importance": "major"
+            },
+            "image": "json/annual-media/07db4daf428348a79ba546fc.jpg",
+            "imageAlt": "Deltakarar på KI-toppmøtet",
+            "imageCredit": {
+              "title": "Deltakarar på KI-toppmøtet",
+              "author": "Indian Prime Minister’s Office via AP",
+              "source": "https://apnews.com/article/67c2b5a37f98e0a6ebb81136e0287969",
+              "imageUrl": "https://dims.apnews.com/dims4/default/10c7109/2147483647/strip/true/crop/5776x3446+0+0/resize/1200x716!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4d%2Fec%2F6c978fd5235f5126a535d51cea84%2Fe2ab1992e07a47aa9cd2efce5ffa96ff",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "AP"
+            },
+            "points": 500
+          },
+          {
+            "question": "DeepSeek lanserte to modellar i V4-serien i april. Kva heitte dei?",
+            "answer": "V4-Pro og V4-Flash",
+            "options": [
+              "V4-Neo og V4-Mini",
+              "V4-Core og V4-Plus",
+              "V4-Pro og V4-Flash",
+              "V4-Base og V4-Max"
+            ],
+            "source": {
+              "title": "DeepSeek V4 change log",
+              "publisher": "DeepSeek",
+              "url": "https://api-docs.deepseek.com/updates/",
+              "published": "2026-04-24",
+              "eventDate": "2026-04-24",
+              "story": "deepseek",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Dingsar og skjermar",
+        "questions": [
+          {
+            "question": "Apple viste fram sin første brettbare iPhone i september. Kva heiter modellen?",
+            "answer": "iPhone Duo",
+            "options": [
+              "iPhone Flip",
+              "iPhone Flex",
+              "iPhone Fold",
+              "iPhone Duo"
+            ],
+            "source": {
+              "title": "Apple presenterer iPhone Duo",
+              "publisher": "Apple",
+              "url": "https://www.apple.com/no/newsroom/2026/09/apple-unveils-iphone-duo/",
+              "published": "2026-09-09",
+              "eventDate": "2026-09-09",
+              "story": "duo",
+              "importance": "major"
+            },
+            "image": "json/annual-media/5d462596eef55bf0a4e067bd.jpg",
+            "imageAlt": "Den nye telefonen under produktlanseringa",
+            "imageCredit": {
+              "title": "Den nye telefonen under produktlanseringa",
+              "author": "Jeff Chiu / AP",
+              "source": "https://www.ksat.com/gallery/news/2026/09/10/one-tech-tip-new-iphones-arrive-but-you-can-keep-your-old-phone-longer-by-caring-for-it/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/4GVVD4KDMNDGNLM4MV6XCVIUDA.jpg?api_key=ksat_9a37fc89631abedf",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "KSAT"
+            },
+            "points": 100
+          },
+          {
+            "question": "Oura lanserte Ring 5 i 2026. Kva kan ein slik smart ring mellom anna registrere?",
+            "answer": "Søvn og aktivitet",
+            "options": [
+              "Køyretid for bussen",
+              "Avstanden til månen",
+              "Mål i fotballkampar",
+              "Søvn og aktivitet"
+            ],
+            "source": {
+              "title": "Introducing Oura Ring 5",
+              "publisher": "Oura",
+              "url": "https://ouraring.com/blog/introducing-oura-ring-5/",
+              "published": "2026-05-28",
+              "eventDate": "2026-05-28",
+              "story": "oura",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Galaxy S26 Ultra fekk ein Privacy Display. Kva skal den nye skjermfunksjonen gjere?",
+            "answer": "Hindre at andre ser skjermen frå sida",
+            "options": [
+              "Hindre at andre ser skjermen frå sida",
+              "Gjere skjermen større fysisk",
+              "Setje om alle meldingar",
+              "Lade telefonen med sollys"
+            ],
+            "source": {
+              "title": "Samsung lanserer Galaxy S26",
+              "publisher": "Samsung",
+              "url": "https://news.samsung.com/no/samsung-lanserer-galaxy-s26-serien-samsungs-mest-intuitive-ai-telefon-noensinne",
+              "published": "2026-02-25",
+              "eventDate": "2026-02-25",
+              "story": "s26",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a35bab3023ab35541892ea12.jpg",
+            "imageAlt": "Presentasjonen av Galaxy S26-serien",
+            "imageCredit": {
+              "title": "Presentasjonen av Galaxy S26-serien",
+              "author": "Samsung (fotograf ikkje oppgitt)",
+              "source": "https://news.samsung.com/no/samsung-lanserer-galaxy-s26-serien-samsungs-mest-intuitive-ai-telefon-noensinne",
+              "imageUrl": "https://img.global.news.samsung.com/no/wp-content/uploads/2026/02/Samsung-Mobile-Galaxy-Unpacked-2026-Galaxy-S26-Series-Launch_thumb932.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "news.samsung.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Google viste fram KI-briller på Google I/O. Kva kan brillene hjelpe brukaren med utan å ta fram mobilen?",
+            "answer": "Finne vegen og sende meldingar",
+            "options": [
+              "Måle vekta på maten",
+              "Lage straum til huset",
+              "Finne vegen og sende meldingar",
+              "Lade ein elbil"
+            ],
+            "source": {
+              "title": "Intelligent eyewear with Gemini",
+              "publisher": "Google",
+              "url": "https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/",
+              "published": "2026-05-19",
+              "eventDate": "2026-05-19",
+              "story": "glasses",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7ce11b08efbc585ceb1241ec.jpg",
+            "imageAlt": "Produktillustrasjon frå Google I/O",
+            "imageCredit": {
+              "title": "Produktillustrasjon frå Google I/O",
+              "author": "Google (illustratør ikkje oppgitt)",
+              "source": "https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/",
+              "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Social_Share_ggl_xr_io.width-1300.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "blog.google"
+            },
+            "points": 400
+          },
+          {
+            "question": "MacBook Neo kom i mars. Kor stor er skjermen på den nye modellen ifølgje Apple?",
+            "answer": "13 tommar",
+            "options": [
+              "10 tommar",
+              "13 tommar",
+              "17 tommar",
+              "15 tommar"
+            ],
+            "source": {
+              "title": "Say hello to MacBook Neo",
+              "publisher": "Apple",
+              "url": "https://www.apple.com/newsroom/2026/03/say-hello-to-macbook-neo/",
+              "published": "2026-03-04",
+              "eventDate": "2026-03-04",
+              "story": "neo",
+              "importance": "major"
+            },
+            "image": "json/annual-media/9ce1658460ba037e5982cc24.jpg",
+            "imageAlt": "Produktbilete frå pressemeldinga",
+            "imageCredit": {
+              "title": "Produktbilete frå pressemeldinga",
+              "author": "Apple (fotograf ikkje oppgitt)",
+              "source": "https://www.apple.com/newsroom/2026/03/say-hello-to-macbook-neo/",
+              "imageUrl": "https://www.apple.com/newsroom/images/2026/03/say-hello-to-macbook-neo/tile/Apple-MacBook-Neo-hero-260304-lp.jpg.og.jpg?202612181101",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "apple.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Fairphone lanserte Gen. 6+ i august. Kva er eit sentralt mål med mobiltelefonane til selskapet?",
+            "answer": "At dei kan reparerast og brukast lenge",
+            "options": [
+              "At dei kan reparerast og brukast lenge",
+              "At dei skal vere utan kamera",
+              "At dei ikkje kan koplast til internett",
+              "At dei berre skal kunne ladast trådlaust"
+            ],
+            "source": {
+              "title": "Fairphone Gen. 6+ launch",
+              "publisher": "Fairphone",
+              "url": "https://support.fairphone.com/hc/en-us/articles/38143804162578-Release-date-model-comparison-and-availability-for-The-Fairphone-Gen-6",
+              "published": "2026-08-18",
+              "eventDate": "2026-08-18",
+              "story": "fairphone",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Digital kvardag",
+        "questions": [
+          {
+            "question": "Frå april omfatta EU-regelen om felles ladar også berbare datamaskiner. Kva kontakt er standarden?",
+            "answer": "USB-C",
+            "options": [
+              "Micro-USB",
+              "HDMI",
+              "Lightning",
+              "USB-C"
+            ],
+            "source": {
+              "title": "EU common charger",
+              "publisher": "EU-kommisjonen",
+              "url": "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en",
+              "published": "2026-04-28",
+              "eventDate": "2026-04-28",
+              "story": "usb",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Microsoft gjorde klar versjon 26H2 av Windows 11 i august. Kva slags programvare er Windows?",
+            "answer": "Eit operativsystem",
+            "options": [
+              "Ein nettlesar",
+              "Eit operativsystem",
+              "Eit musikkprogram",
+              "Eit rekneark"
+            ],
+            "source": {
+              "title": "Windows 11 26H2 release preview",
+              "publisher": "Microsoft",
+              "url": "https://blogs.windows.com/windows-insider/2026/08/27/releasing-windows-11-version-26h2-to-the-release-preview-channel/",
+              "published": "2026-08-27",
+              "eventDate": "2026-08-27",
+              "story": "windows",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva skal ein brukar få vite ved direkte kontakt med ein KI-chatbot etter dei nye EU-krava frå 2. august 2026, dersom det ikkje allereie er openbert?",
+            "answer": "At ein snakkar med KI",
+            "options": [
+              "Kva skjermstorleik som er best",
+              "Kva andre brukarar skriv",
+              "At ein snakkar med KI",
+              "Kva passord KI-systemet har"
+            ],
+            "source": {
+              "title": "Safer and more transparent AI",
+              "publisher": "EU-kommisjonen",
+              "url": "https://commission.europa.eu/news-and-media/news/safer-and-more-transparent-ai-2026-08-02_en",
+              "published": "2026-08-02",
+              "eventDate": "2026-08-02",
+              "story": "ai-act",
+              "importance": "major",
+              "reviewedSources": [
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?qid=1789425764105&uri=CELEX%3A02024R1689-20260727#page=59",
+                "https://ki.norge.no/artikler/nye-transperanskrav-fra-eu"
+              ]
+            },
+            "points": 300
+          },
+          {
+            "question": "Regjeringa ville i 2026 ha meir kontroll over bygginga av datasenter. Kva ressurs er store datasenter avhengige av mykje av?",
+            "answer": "Elektrisk kraft",
+            "options": [
+              "Jordbruksjord",
+              "Elektrisk kraft",
+              "Havsalt",
+              "Bensin"
+            ],
+            "source": {
+              "title": "Controlled growth of data centres in Norway",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/en/whats-new/government-seeks-controlled-growth-of-data-centres-in-norway/id3192054/",
+              "published": "2026-11-10",
+              "eventDate": "2026-11-10",
+              "story": "datacenter",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "EU vedtok nye tekniske reglar for digitale førarkort i oktober. Kva skal dei nye løysingane gjere lettare?",
+            "answer": "Å bruke digitale førarkort på tvers av landegrensene",
+            "options": [
+              "Å sleppe trafikkreglane",
+              "Å få førarkort utan aldersgrense",
+              "Å bruke digitale førarkort på tvers av landegrensene",
+              "Å køyre utan førarprøve"
+            ],
+            "source": {
+              "title": "Gjennomføringsforordning om digitale førarkort",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/okt/gjennomforingsforordning-om-digitale-forerkort/id3196967/",
+              "published": "2026-10-13",
+              "eventDate": "2026-10-13",
+              "story": "eid",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "I desember sende regjeringa eit lovforslag om aldersgrense på skadelege sosiale medium til Stortinget. Frå 1. januar i året ein fyller kva alder, skal ein kunne bruke dei?",
+            "answer": "16 år",
+            "options": [
+              "12 år",
+              "14 år",
+              "16 år",
+              "18 år"
+            ],
+            "source": {
+              "title": "Regjeringa sender lov om aldersgrense",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/regjeringa-sender-lov-om-aldersgrense-for-sosiale-medium-til-stortinget/id3197762/",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "social",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Spel og grafikk",
+        "questions": [
+          {
+            "question": "Valve byrja å sende ut Steam Machine i juni. Kva er Steam Machine?",
+            "answer": "Ein liten spel-PC til TV-en",
+            "options": [
+              "Ein VR-brille utan spel",
+              "Ein liten spel-PC til TV-en",
+              "Ein smarttelefon",
+              "Ein ny type kaffimaskin"
+            ],
+            "source": {
+              "title": "Steam Machine shipping update",
+              "publisher": "Valve",
+              "url": "https://store.steampowered.com/news/collection/steam?emclan=103582791475000432&emgid=685257114654870245&l=english",
+              "published": "2026-06-29",
+              "eventDate": "2026-06-29",
+              "story": "steam",
+              "importance": "major",
+              "dateNote": "Lanseringsdato, etterfølgjande kjeldestatus i juli."
+            },
+            "points": 100
+          },
+          {
+            "question": "The Legend of Zelda feira 40 år i 2026. Kva eldre spel kom i ny utgåve på Switch 2?",
+            "answer": "Ocarina of Time",
+            "options": [
+              "Super Mario 64",
+              "Wind Waker",
+              "Ocarina of Time",
+              "Twilight Princess"
+            ],
+            "source": {
+              "title": "Zelda 40-årsjubileum",
+              "publisher": "Nintendo Noreg",
+              "url": "https://www.nintendo.no/nyheter/feiringen-av-the-legend-of-zelda-seriens-40-arsjubileum-avslort-i-ny-nintendo-direct-presentasjon",
+              "published": "2026-11-05",
+              "eventDate": "2026-11-05",
+              "story": "zelda",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Xbox kunngjorde endringar i skyspeling. Kva betyr skyspeling?",
+            "answer": "Spelet køyrer på ein annan datamaskin og blir strøymt til deg",
+            "options": [
+              "Spelet køyrer på ein annan datamaskin og blir strøymt til deg",
+              "Du kan berre spele om det er overskya",
+              "Spelet blir skrive ut på papir",
+              "Spelet krev ein fysisk CD"
+            ],
+            "source": {
+              "title": "Upcoming Changes to Xbox Cloud Gaming",
+              "publisher": "Xbox Wire",
+              "url": "https://news.xbox.com/en-us/2026/09/03/xbox-cloud-gaming-changes/",
+              "published": "2026-09-03",
+              "eventDate": "2026-09-03",
+              "story": "xbox",
+              "importance": "major"
+            },
+            "image": "json/annual-media/3698af174ba2872cb444b056.jpg",
+            "imageAlt": "Illustrasjon av skyspelingstenesta",
+            "imageCredit": {
+              "title": "Illustrasjon av skyspelingstenesta",
+              "author": "Xbox Wire",
+              "source": "https://news.xbox.com/en-us/2026/09/03/xbox-cloud-gaming-changes/",
+              "imageUrl": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/09/XBOX-Cloud-Playtime-Hours-c381b1adcea2de6c3def.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "news.xbox.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "PlayStation 5 Pro fekk ei oppgradering av PSSR i mars. Kva forbetrar denne teknologien?",
+            "answer": "Biletkvaliteten i spel",
+            "options": [
+              "Lyd frå mikrofonen",
+              "Biletkvaliteten i spel",
+              "Storleiken på konsollen",
+              "Batteriet til fjernkontrollen"
+            ],
+            "source": {
+              "title": "Upgraded PSSR",
+              "publisher": "PlayStation Blog",
+              "url": "https://blog.playstation.com/2026/03/16/upgraded-pssr-rolling-out-to-silent-hill-f-monster-hunter-wilds-final-fantasy-vii-rebirth-crimson-desert-and-more",
+              "published": "2026-03-16",
+              "eventDate": "2026-03-16",
+              "story": "pssr",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Spelutviklarar frå heile verda møttest på GDC Festival of Gaming i mars. Kva by arrangerte konferansen?",
+            "answer": "San Francisco",
+            "options": [
+              "New York",
+              "Los Angeles",
+              "Seattle",
+              "San Francisco"
+            ],
+            "source": {
+              "title": "GDC Festival of Gaming 2026",
+              "publisher": "Game Developer",
+              "url": "https://www.gamedeveloper.com/business/rebranded-gdc-festival-of-gaming-attracts-20-000-attendees",
+              "published": "2026-03-13",
+              "eventDate": "2026-03-13",
+              "story": "gdc",
+              "importance": "major"
+            },
+            "image": "json/annual-media/5cbb365941c92e5e01888eb4.jpg",
+            "imageAlt": "Konferansesenteret under GDC",
+            "imageCredit": {
+              "title": "Konferansesenteret under GDC",
+              "author": "GDC / Game Developer (fotograf ikkje oppgitt)",
+              "source": "https://www.gamedeveloper.com/business/rebranded-gdc-festival-of-gaming-attracts-20-000-attendees",
+              "imageUrl": "https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt3539823935b5ebc4/69b4995c127c165a0bcfc825/GDC_Header.png?disable=upscale&width=1200&height=630&fit=crop",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "gamedeveloper.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "I november fortalde Nintendo at Switch 2 hadde passert ein stor milepåle i sal til forbrukarar globalt. Kva tal hadde dei passert?",
+            "answer": "25 millionar",
+            "options": [
+              "5 millionar",
+              "25 millionar",
+              "100 millionar",
+              "50 millionar"
+            ],
+            "source": {
+              "title": "Nintendo financial briefing November",
+              "publisher": "Nintendo",
+              "url": "https://www.nintendo.co.jp/ir/pdf/2026/261106e.pdf",
+              "published": "2026-11-06",
+              "eventDate": "2026-11-06",
+              "story": "switch",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Rom og forsking",
+        "questions": [
+          {
+            "question": "Romkapselen Orion kom tilbake til jorda etter Artemis II-ferda i april. Kvar hadde astronautane reist?",
+            "answer": "Rundt månen",
+            "options": [
+              "Rundt månen",
+              "Til Jupiter",
+              "Til Mars",
+              "Til Venus"
+            ],
+            "source": {
+              "title": "NASA welcomes Artemis II moonfarers",
+              "publisher": "NASA",
+              "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+              "published": "2026-04-10",
+              "eventDate": "2026-04-10",
+              "story": "artemis",
+              "importance": "major"
+            },
+            "image": "json/annual-media/42d7b62451868fd44a3c54b6.jpg",
+            "imageAlt": "Romkapselen under landinga i havet",
+            "imageCredit": {
+              "title": "Romkapselen under landinga i havet",
+              "author": "Joel Kowsky / NASA",
+              "source": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+              "imageUrl": "https://www.nasa.gov/wp-content/uploads/2026/04/55199878669-257ddff58b-o-1.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "NASA"
+            },
+            "points": 100
+          },
+          {
+            "question": "Noreg fekk ei vellukka satellittoppskyting i september. Kvar skjedde det?",
+            "answer": "Andøya",
+            "options": [
+              "Gardermoen",
+              "Bergen",
+              "Andøya",
+              "Svalbard"
+            ],
+            "source": {
+              "title": "Successful satellite launch from Andøya",
+              "publisher": "Andøya Space",
+              "url": "https://andoyaspace.no/news-articles/we-are-proud-to-have-helped-make-history/",
+              "published": "2026-09-05",
+              "eventDate": "2026-09-05",
+              "story": "andoya",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a2d3544466cda2c0491d17a1.jpg",
+            "imageAlt": "Frå satellittoppskytinga",
+            "imageCredit": {
+              "title": "Frå satellittoppskytinga",
+              "author": "Andøya Space (fotograf ikkje oppgitt)",
+              "source": "https://andoyaspace.no/news-articles/we-are-proud-to-have-helped-make-history/",
+              "imageUrl": "https://andoyaspace.no/wp-content/uploads/2026/09/asx-m2-d6-drone-sh-scaled.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "andoyaspace.no"
+            },
+            "points": 200
+          },
+          {
+            "question": "NASA sende opp Nancy Grace Roman i august. Kva slags vitskapleg instrument er det?",
+            "answer": "Eit romteleskop",
+            "options": [
+              "Eit romteleskop",
+              "Ein månarover",
+              "Eit jordskjelvmåleinstrument",
+              "Ein undervassrobot"
+            ],
+            "source": {
+              "title": "Nancy Grace Roman Space Telescope launches",
+              "publisher": "NASA",
+              "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/",
+              "published": "2026-08-30",
+              "eventDate": "2026-08-30",
+              "story": "roman",
+              "importance": "major"
+            },
+            "image": "json/annual-media/f804279cf13145aca2db5b23.jpg",
+            "imageAlt": "Oppskytinga fotografert mot sola",
+            "imageCredit": {
+              "title": "Oppskytinga fotografert mot sola",
+              "author": "John Kraus / NASA",
+              "source": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/",
+              "imageUrl": "https://images-assets.nasa.gov/image/NHQ20260830_admin_0002/NHQ20260830_admin_0002~large.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "NASA"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva dobbelt asteroidesystem fotograferte romsonden Hera under innflyginga i oktober 2026?",
+            "answer": "Didymos og Dimorphos",
+            "options": [
+              "Phobos og Deimos",
+              "Titan og Enceladus",
+              "Didymos og Dimorphos",
+              "Io og Europa"
+            ],
+            "source": {
+              "title": "Observation plan for Hera",
+              "publisher": "JAXA",
+              "url": "https://hera.isas.jaxa.jp/wp-hera/en/4827/",
+              "published": "2026-10-18",
+              "eventDate": "2026-10-18",
+              "story": "hera",
+              "importance": "major",
+              "reviewedSources": [
+                "https://hera.isas.jaxa.jp/wp-hera/en/4827/",
+                "https://www.esa.int/nl/media/about-us/directorates/operations/space-safety/hera/hera-s-approach-to-target-asteroids"
+              ],
+              "dateNote": "Fotografering under innflyginga 18. oktober; endeleg framkomst i november."
+            },
+            "points": 400
+          },
+          {
+            "question": "Francis Halzen fekk Nobelprisen i fysikk for arbeid knytt til IceCube. Kvar ligg det store detektoranlegget?",
+            "answer": "Ved Sørpolen",
+            "options": [
+              "Ved Sørpolen",
+              "På månen",
+              "På Island",
+              "På toppen av Mount Everest"
+            ],
+            "source": {
+              "title": "Nobel Prize in physics for IceCube discoveries",
+              "publisher": "NSF",
+              "url": "https://www.nsf.gov/mps/updates/2026-nobel-prize-physics-awarded-nsf-icecube-neutrino",
+              "published": "2026-10-06",
+              "eventDate": "2026-10-06",
+              "story": "nobel",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "IBM opna ei ny avansert kvantedatamaskin i Chicago. Kva heiter kvanteprosessoren i maskina?",
+            "answer": "Nighthawk",
+            "options": [
+              "Ryzen",
+              "Blackwell",
+              "Astra",
+              "Nighthawk"
+            ],
+            "source": {
+              "title": "IBM unveils quantum computer in Chicago",
+              "publisher": "IBM",
+              "url": "https://newsroom.ibm.com/2026-11-06-ibm-unveils-its-most-advanced-quantum-computer-in-chicago%2C-marking-a-milestone-for-illinoiss-quantum-future",
+              "published": "2026-11-06",
+              "eventDate": "2026-11-06",
+              "story": "ibm",
+              "importance": "major"
+            },
+            "image": "json/annual-media/8343b9a43f6cb2739d884808.jpg",
+            "imageAlt": "Opninga av kvantedatamaskina",
+            "imageCredit": {
+              "title": "Opninga av kvantedatamaskina",
+              "author": "Jason Smith / University of Chicago",
+              "source": "https://news.uchicago.edu/story/ibms-most-advanced-quantum-computer-unveiled-uchicagos-hyde-park-labs",
+              "imageUrl": "https://news.uchicago.edu/sites/default/files/styles/gallery/public/images/2026-11/Quantum%20System%20Two1380.jpg?h=944f5cba&itok=QU-QTVle",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "news.uchicago.edu"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Robotar og grøn teknologi",
+        "questions": [
+          {
+            "question": "I Beijing deltok robotar i eit løp i april. Kor langt skulle dei springe?",
+            "answer": "Ein halvmaraton",
+            "options": [
+              "100 meter",
+              "Ein halvmaraton",
+              "Ein heil maraton",
+              "Ein kilometer"
+            ],
+            "source": {
+              "title": "Humanoid robot beats half-marathon world record",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/302d0c4781bab20100d6a0bb4e77b629",
+              "published": "2026-04-19",
+              "eventDate": "2026-04-19",
+              "story": "marathon",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7a74227292342b977e1ca4c0.jpg",
+            "imageAlt": "Robot under løpet i Beijing",
+            "imageCredit": {
+              "title": "Robot under løpet i Beijing",
+              "author": "Ng Han Guan / AP",
+              "source": "https://apnews.com/article/302d0c4781bab20100d6a0bb4e77b629",
+              "imageUrl": "https://dims.apnews.com/dims4/default/d7fd35b/2147483647/strip/true/crop/7855x5237+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fb4%2Fe0%2F276dcfe0a75158a61f77e91c1223%2F15552117cb8f4b208ef2ef153b0ae879",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "AP"
+            },
+            "points": 100
+          },
+          {
+            "question": "Boston Dynamics viste fram ein ny Atlas-robot på CES. Kva slags industriarbeid er han i første omgang utvikla for å hjelpe med?",
+            "answer": "Montering av bilar",
+            "options": [
+              "Baking av brød",
+              "Fiske i havet",
+              "Montering av bilar",
+              "Klipping av fotballbaner"
+            ],
+            "source": {
+              "title": "Atlas robot unveiled",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/8de7b2470c23f5f22441ad1ad7555136",
+              "published": "2026-01-05",
+              "eventDate": "2026-01-05",
+              "story": "atlas",
+              "importance": "major"
+            },
+            "image": "json/annual-media/41353a7b82350a846fd4b7b6.jpg",
+            "imageAlt": "Demonstrasjon av roboten på CES",
+            "imageCredit": {
+              "title": "Demonstrasjon av roboten på CES",
+              "author": "Abbie Parr / AP",
+              "source": "https://apnews.com/article/8de7b2470c23f5f22441ad1ad7555136",
+              "imageUrl": "https://dims.apnews.com/dims4/default/e2d6ed1/2147483647/strip/true/crop/6592x4394+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F15%2Fcd%2Fca9a1572240ef6d62c298edee6c2%2F57351eda4ab94522b83f6cb9063aed0c",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "AP"
+            },
+            "points": 200
+          },
+          {
+            "question": "Den elektriske passasjerbåten Candela P-12 segla frå Göteborg til ein norsk by. Kva by?",
+            "answer": "Oslo",
+            "options": [
+              "Kristiansand",
+              "Stavanger",
+              "Bergen",
+              "Oslo"
+            ],
+            "source": {
+              "title": "Longest electric sea journey",
+              "publisher": "Candela",
+              "url": "https://candela.com/newsroom/candela-p-12-completes-worlds-longest-electric-sea-journey/",
+              "published": "2026-02-02",
+              "eventDate": "2026-02-02",
+              "story": "candela",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2a6042bfafe0e4f5bc0f2c52.jpg",
+            "imageAlt": "Den elektriske passasjerbåten på ferda",
+            "imageCredit": {
+              "title": "Den elektriske passasjerbåten på ferda",
+              "author": "Candela (fotograf ikkje oppgitt)",
+              "source": "https://candela.com/newsroom/candela-p-12-completes-worlds-longest-electric-sea-journey/",
+              "imageUrl": "https://candela.com/wp-content/uploads/2026/02/Candela-P-12-completes-worlds-longest-electric-journey-16x9-1.webp",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "candela.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "BYD presenterte ei ny hurtiglading for elbilar i mars. Kor lang tid oppgav selskapet at det tok å lade frå 10 til 70 prosent?",
+            "answer": "Fem minutt",
+            "options": [
+              "Éin time",
+              "Fem minutt",
+              "Tre timar",
+              "20 minutt"
+            ],
+            "source": {
+              "title": "BYD FLASH charging",
+              "publisher": "BYD",
+              "url": "https://euevents.byd.com/us/news-list/BYD-Unveils-2nd-Generation-Blade-Battery-and-FLASH-Charging-Technology",
+              "published": "2026-03-05",
+              "eventDate": "2026-03-05",
+              "story": "byd",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor stor del av dei nye personbilane registrerte i Noreg frå januar til og med november 2026 var elektriske?",
+            "answer": "98 prosent",
+            "options": [
+              "98 prosent",
+              "50 prosent",
+              "25 prosent",
+              "75 prosent"
+            ],
+            "source": {
+              "title": "Nye personbilar i november",
+              "publisher": "OFV",
+              "url": "https://ofv.no/aktuelt/historisk-sterk-november-desember-blir-avgjorende-for-om-2026-blir-et-nytt-rekordar",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "ev",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Enova gav støtte til to prosjekt med flytande havvind i 2026. Utanfor kva øy i Rogaland skal dei etter planen testast?",
+            "answer": "Karmøy",
+            "options": [
+              "Sotra",
+              "Hitra",
+              "Bømlo",
+              "Karmøy"
+            ],
+            "source": {
+              "title": "Funding for two floating offshore wind projects",
+              "publisher": "Enova",
+              "url": "https://api.kommunikasjon.ntb.no/pressemelding/19123310/nok-39-billion-for-two-floating-offshore-wind-projects?publisherId=17848299",
+              "published": "2026-10-30",
+              "eventDate": "2026-10-30",
+              "story": "wind",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "UKAEA og General Fusion rapporterte eit fusjonsforsøk i oktober 2026. Kor høg elektrontemperatur målte dei rett før maksimal kompresjon?",
+      "answer": "Om lag 12,6 millionar gradar Celsius",
+      "options": [
+        "Om lag 120 000 gradar Celsius",
+        "Om lag 1,2 millionar gradar Celsius",
+        "Om lag 12 000 gradar Celsius",
+        "Om lag 12,6 millionar gradar Celsius"
+      ],
+      "source": {
+        "title": "Fusion milestone",
+        "publisher": "UK Government",
+        "url": "https://www.gov.uk/government/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone",
+        "published": "2026-10-08",
+        "eventDate": "2026-10-08",
+        "story": "fusion",
+        "importance": "major",
+        "reviewedSources": [
+          "https://www.gov.uk/government/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone",
+          "https://www.ukaea.org/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone/"
+        ],
+        "dateNote": "Dato for kunngjeringa, ikkje nødvendigvis forsøksdato."
+      },
+      "image": "json/annual-media/0310cb0f2a5ba3309440bd0f.jpg",
+      "imageAlt": "Måleutstyret brukt i forskingsprosjektet",
+      "imageCredit": {
+        "title": "Måleutstyret brukt i forskingsprosjektet",
+        "author": "United Kingdom Atomic Energy Authority",
+        "source": "https://www.gov.uk/government/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone",
+        "imageUrl": "https://assets.publishing.service.gov.uk/media/6ac770b3e8ef5609e7c93378/s960_news-ukaea-general-fusion-polychromator-960.jpg",
+        "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+        "illustration": false,
+        "cleared": true,
+        "publisher": "gov.uk"
+      },
+      "category": "Teknologiåret 2026",
+      "hint": "Tenk millionar av gradar, ikkje berre tusen."
+    }
+  },
+  "sources": [
+    "https://andoyaspace.no/news-articles/we-are-proud-to-have-helped-make-history/",
+    "https://api-docs.deepseek.com/updates/",
+    "https://api.kommunikasjon.ntb.no/pressemelding/19123310/nok-39-billion-for-two-floating-offshore-wind-projects?publisherId=17848299",
+    "https://apnews.com/article/302d0c4781bab20100d6a0bb4e77b629",
+    "https://apnews.com/article/67c2b5a37f98e0a6ebb81136e0287969",
+    "https://apnews.com/article/8de7b2470c23f5f22441ad1ad7555136",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+    "https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/",
+    "https://blog.playstation.com/2026/03/16/upgraded-pssr-rolling-out-to-silent-hill-f-monster-hunter-wilds-final-fantasy-vii-rebirth-crimson-desert-and-more",
+    "https://blogs.windows.com/windows-insider/2026/08/27/releasing-windows-11-version-26h2-to-the-release-preview-channel/",
+    "https://candela.com/newsroom/candela-p-12-completes-worlds-longest-electric-sea-journey/",
+    "https://commission.europa.eu/news-and-media/news/safer-and-more-transparent-ai-2026-08-02_en",
+    "https://euevents.byd.com/us/news-list/BYD-Unveils-2nd-Generation-Blade-Battery-and-FLASH-Charging-Technology",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?qid=1789425764105&uri=CELEX%3A02024R1689-20260727#page=59",
+    "https://hera.isas.jaxa.jp/wp-hera/en/4827/",
+    "https://ki.norge.no/artikler/nye-transperanskrav-fra-eu",
+    "https://news.samsung.com/no/samsung-lanserer-galaxy-s26-serien-samsungs-mest-intuitive-ai-telefon-noensinne",
+    "https://news.xbox.com/en-us/2026/09/03/xbox-cloud-gaming-changes/",
+    "https://newsroom.ibm.com/2026-11-06-ibm-unveils-its-most-advanced-quantum-computer-in-chicago%2C-marking-a-milestone-for-illinoiss-quantum-future",
+    "https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer",
+    "https://ofv.no/aktuelt/historisk-sterk-november-desember-blir-avgjorende-for-om-2026-blir-et-nytt-rekordar",
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://ouraring.com/blog/introducing-oura-ring-5/",
+    "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en",
+    "https://store.steampowered.com/news/collection/steam?emclan=103582791475000432&emgid=685257114654870245&l=english",
+    "https://support.fairphone.com/hc/en-us/articles/38143804162578-Release-date-model-comparison-and-availability-for-The-Fairphone-Gen-6",
+    "https://www.anthropic.com/news/models",
+    "https://www.apple.com/newsroom/2026/03/say-hello-to-macbook-neo/",
+    "https://www.apple.com/no/newsroom/2026/09/apple-unveils-iphone-duo/",
+    "https://www.esa.int/nl/media/about-us/directorates/operations/space-safety/hera/hera-s-approach-to-target-asteroids",
+    "https://www.gamedeveloper.com/business/rebranded-gdc-festival-of-gaming-attracts-20-000-attendees",
+    "https://www.gov.uk/government/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone",
+    "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+    "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/",
+    "https://www.nintendo.co.jp/ir/pdf/2026/261106e.pdf",
+    "https://www.nintendo.no/nyheter/feiringen-av-the-legend-of-zelda-seriens-40-arsjubileum-avslort-i-ny-nintendo-direct-presentasjon",
+    "https://www.nsf.gov/mps/updates/2026-nobel-prize-physics-awarded-nsf-icecube-neutrino",
+    "https://www.regjeringen.no/en/whats-new/government-seeks-controlled-growth-of-data-centres-in-norway/id3192054/",
+    "https://www.regjeringen.no/no/aktuelt/regjeringa-sender-lov-om-aldersgrense-for-sosiale-medium-til-stortinget/id3197762/",
+    "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/okt/gjennomforingsforordning-om-digitale-forerkort/id3196967/",
+    "https://www.ukaea.org/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone/"
+  ]
+}

@@ -1,0 +1,1043 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Årsfrø 2026 – Sunnmøre",
+    "categories": [
+      {
+        "name": "Samfunn og politikk",
+        "questions": [
+          {
+            "question": "På Vigra var det stort byggjearbeid i 2026. Kva skal elevane få nytt av i 2027?",
+            "answer": "Ein skule",
+            "options": [
+              "Ein flyplass",
+              "Ein skule",
+              "Ei ferjekai",
+              "Ein brannstasjon"
+            ],
+            "source": {
+              "title": "Nye Vigra skule",
+              "publisher": "Giske kommune",
+              "url": "https://www.giske.kommune.no/vigra-skule/aktuelt/nye-vigra-skule.24628.aspx",
+              "published": "2026-03-06",
+              "eventDate": "2026-03-06",
+              "story": "vigra",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Folk på Harøya protesterte mot eit foreslått kutt i desember. Kva var dei redde for å miste?",
+            "answer": "Ambulansen",
+            "options": [
+              "Idrettshallen",
+              "Ferjekaia",
+              "Biblioteket",
+              "Ambulansen"
+            ],
+            "source": {
+              "title": "Tida er heilt avgjerande",
+              "publisher": "Haramsnytt",
+              "url": "https://haramsnytt.no/tida-er-heilt-avgjerande/19.15763",
+              "published": "2026-12-17",
+              "eventDate": "2026-12-14",
+              "story": "ambulanse",
+              "importance": "major"
+            },
+            "image": "json/annual-media/fb5298a0e91fe30c703bdd72.jpg",
+            "imageAlt": "Folkemøte på Harøya",
+            "imageCredit": {
+              "title": "Folkemøte på Harøya",
+              "author": "Janne Kristin Rosvoll Falch / Haramsnytt",
+              "source": "https://haramsnytt.no/tida-er-heilt-avgjerande/19.15763",
+              "imageUrl": "https://haramsnytt.no/bilder/web/1da632cd9aedf.jpg?v=1797468454",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Haramsnytt"
+            },
+            "points": 200
+          },
+          {
+            "question": "Ørsta og Volda vedtok i november å undersøkje om dei bør bli kva?",
+            "answer": "Éin kommune",
+            "options": [
+              "Éin kommune",
+              "Eit eige land",
+              "Éitt fylke",
+              "Ein felles storby"
+            ],
+            "source": {
+              "title": "Ørsta og Volda går vidare",
+              "publisher": "Volda kommune",
+              "url": "https://www.volda.kommune.no/aktuelt/orsta-og-volda-gar-vidare-i-arbeidet-med-framtidig-kommunestruktur.206024.aspx",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-12",
+              "story": "kommunar",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b69b6052ae2fa3f75e5a57d1.jpg",
+            "imageAlt": "Felles kommunestyremøte i november",
+            "imageCredit": {
+              "title": "Felles kommunestyremøte i november",
+              "author": "Bente Engeseth / Volda kommune",
+              "source": "https://www.volda.kommune.no/aktuelt/orsta-og-volda-gar-vidare-i-arbeidet-med-framtidig-kommunestruktur.206024.aspx",
+              "imageUrl": "https://www.volda.kommune.no/handlers/bv.ashx/e1/icff419ad-24b0-4c27-bb50-953caaf71f00/w1200/h630/k61f97c141791/image.jpeg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Volda kommune"
+            },
+            "points": 300
+          },
+          {
+            "question": "Herøy og Ulstein vurderte samanslåing med ein tredje kommune på Søre Sunnmøre. Kva kommune?",
+            "answer": "Sande",
+            "options": [
+              "Stranda",
+              "Molde",
+              "Sande",
+              "Giske"
+            ],
+            "source": {
+              "title": "Vidare inn i fase 2",
+              "publisher": "Ulstein kommune",
+              "url": "https://www.ulstein.kommune.no/aktuelt/vidare-inn-i-fase-2.205876.aspx",
+              "published": "2026-11-16",
+              "eventDate": "2026-11-16",
+              "story": "trekommunar",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a23a232b19b7caec4977d010.jpg",
+            "imageAlt": "Landskap på Søre Sunnmøre",
+            "imageCredit": {
+              "title": "Landskap på Søre Sunnmøre",
+              "author": "Martin Hauge-Nilsen",
+              "source": "https://www.ulstein.kommune.no/aktuelt/vidare-inn-i-fase-2.205876.aspx",
+              "imageUrl": "https://www.ulstein.kommune.no/handlers/bv.ashx/e1/i34d25fc1-e24e-49b8-bed9-54a59ae55bcc/w1200/h630/q70621/kf433917b8ef7/55533399477_4bc58284e6_o.jpg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "Ulstein kommune"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor mange år feira NTNU i Ålesund i 2026, då dei òg sette søkjarrekord?",
+            "answer": "10 år",
+            "options": [
+              "25 år",
+              "10 år",
+              "15 år",
+              "50 år"
+            ],
+            "source": {
+              "title": "NTNU i Ålesund feirer jubileumsåret med ny søkerrekord",
+              "publisher": "NTNU",
+              "url": "https://www.ntnu.no/aktuelt/ntnu-i-alesund-feirer-jubileumsaret-med-ny-sokerrekord",
+              "published": "2026-04-23",
+              "eventDate": "2026-04-23",
+              "story": "ntnu",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b621c16c37e8778c66b09ae1.jpg",
+            "imageAlt": "Studentmiljøet i Ålesund",
+            "imageCredit": {
+              "title": "Studentmiljøet i Ålesund",
+              "author": "Carine Namasaro / NTNU",
+              "source": "https://www.ntnu.no/aktuelt/ntnu-i-alesund-feirer-jubileumsaret-med-ny-sokerrekord",
+              "imageUrl": "https://cdn.sanity.io/images/9u0b0lmx/ntnu-eksternweb-prod/c2be7b23bb5f19a9771f64ba252bab962af2af3f-1024x683.jpg?rect=0,73,1024,538&w=1200&h=630&fit=crop&auto=format",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "NTNU"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva to vidaregåande skular vart det i 2026 arbeidd med å samle til éin skule frå august 2027?",
+            "answer": "Stranda og Sykkylven",
+            "options": [
+              "Volda og Ørsta",
+              "Stranda og Sykkylven",
+              "Herøy og Ulstein",
+              "Haram og Giske"
+            ],
+            "source": {
+              "title": "Éin skule, to lokasjonar",
+              "publisher": "Møre og Romsdal fylkeskommune",
+              "url": "https://mrfylke.no/nyheiter/ein-skule-to-lokasjonar-det-blir-ein-ny-kvardag.40370.aspx",
+              "published": "2026-06-16",
+              "eventDate": "2026-06-16",
+              "story": "skule",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Veg, sjø og samband",
+        "questions": [
+          {
+            "question": "I mars var dei siste store sprengingssalvene ferdige på Lerstad. Kva blir bygd der?",
+            "answer": "Ein vegtunnel",
+            "options": [
+              "Ein ny flyplass",
+              "Eit nytt sjukehus",
+              "Ein vegtunnel",
+              "Eit kjøpesenter"
+            ],
+            "source": {
+              "title": "E136 Breivika-Lerstad",
+              "publisher": "Statens vegvesen",
+              "url": "https://www.vegvesen.no/vegprosjekter/europaveg/e136breivika/",
+              "published": "2026-03-06",
+              "eventDate": "2026-03-06",
+              "story": "lerstad",
+              "importance": "major"
+            },
+            "image": "json/annual-media/ffaf1c67aab38275516baa52.jpg",
+            "imageAlt": "Anleggsområdet i januar 2026",
+            "imageCredit": {
+              "title": "Anleggsområdet i januar 2026",
+              "author": "Amy Elise Floen Alnes / Statens vegvesen",
+              "source": "https://www.vegvesen.no/vegprosjekter/europaveg/e136breivika/",
+              "imageUrl": "https://www.vegvesen.no/globalassets/vegprosjekter/europavei/e136breivika/bilder/drone-lerstad-jan2026-nett2.jpg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Statens vegvesen"
+            },
+            "points": 100
+          },
+          {
+            "question": "Sjøholt fekk ein ny møteplass langs fjorden i juni. Kva slags anlegg vart opna?",
+            "answer": "Ei sjøtrapp",
+            "options": [
+              "Ei skøytebane",
+              "Ein klatrepark",
+              "Eit utkikkstårn",
+              "Ei sjøtrapp"
+            ],
+            "source": {
+              "title": "Opna ny møtestad ved fjorden på Sjøholt",
+              "publisher": "Ålesund kommune",
+              "url": "https://alesund.kommune.no/aktuelt/siste-nytt/opna-ny-motestad-ved-fjorden-pa-sjoholt.72250.aspx",
+              "published": "2026-06-19",
+              "eventDate": "2026-06-19",
+              "story": "sjoholt",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "I Kvalsund hamn på Nerlandsøya vart noko nytt opna i mai. Kva får fiskebåtane no betre plass ved?",
+            "answer": "Ei kai",
+            "options": [
+              "Ein tunnel",
+              "Ei bru",
+              "Ei kai",
+              "Eit hotell"
+            ],
+            "source": {
+              "title": "Opna ny kai i Kvalsund hamn",
+              "publisher": "Herøy kommune",
+              "url": "https://www.heroy.kommune.no/aktuelt/opna-ny-kai-i-kvalsund-hamn.200396.aspx",
+              "published": "2026-05-20",
+              "eventDate": "2026-05-20",
+              "story": "kvalsund",
+              "importance": "major"
+            },
+            "image": "json/annual-media/e6f1d7470677499a01429c02.jpg",
+            "imageAlt": "Snorklipping ved ny kai",
+            "imageCredit": {
+              "title": "Snorklipping ved ny kai",
+              "author": "Olav Helge Matvik / Kystverket",
+              "source": "https://www.heroy.kommune.no/aktuelt/opna-ny-kai-i-kvalsund-hamn.200396.aspx",
+              "imageUrl": "https://www.heroy.kommune.no/handlers/bv.ashx/e1/ib9fa8444-bf13-42a3-af49-8518b75a1b50/w1200/h630/kf3814cdbdcc2/img_3141.JPG",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Herøy kommune"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva to ferjekaier handla avtalen mellom fylket og Stranda hamnevesen om?",
+            "answer": "Hellesylt og Geiranger",
+            "options": [
+              "Hellesylt og Geiranger",
+              "Eidsdal og Linge",
+              "Liabygda og Stranda",
+              "Solavågen og Festøya"
+            ],
+            "source": {
+              "title": "Stranda hamnevesen KF tek over ferjekaiene",
+              "publisher": "Stranda hamnevesen",
+              "url": "https://www.stranda-hamnevesen.no/no/stranda-hamnevesen-kf-tek-over-ferjekaiene-pa-hellesylt-og-i-geiranger/",
+              "published": "2026-03-30",
+              "eventDate": "2026-03-30",
+              "story": "kaier",
+              "importance": "major"
+            },
+            "image": "json/annual-media/37bcf035e7a79bf7f551120a.jpg",
+            "imageAlt": "Folk ved ferjekaia",
+            "imageCredit": {
+              "title": "Folk ved ferjekaia",
+              "author": "Stranda hamnevesen (kjeldebilete)",
+              "source": "https://www.stranda-hamnevesen.no/no/stranda-hamnevesen-kf-tek-over-ferjekaiene-pa-hellesylt-og-i-geiranger/",
+              "imageUrl": "https://www.stranda-hamnevesen.no/wp-content/uploads/2026/04/IMG_3740-scaled.jpeg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Stranda hamnevesen"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kvifor vart det opna ein mellombels omkøyringsveg i Ålesund sentrum i desember?",
+            "answer": "Sjøgata var i dårleg stand",
+            "options": [
+              "Sjøgata var i dårleg stand",
+              "Flyplassen var stengd",
+              "Det skulle arrangerast skirenn",
+              "Det skulle byggjast ein kunstisbane"
+            ],
+            "source": {
+              "title": "Slik blir trafikken gjennom sentrum framover",
+              "publisher": "Ålesund kommune",
+              "url": "https://alesund.kommune.no/aktuelt/siste-nytt/slik-blir-trafikken-gjennom-sentrum-fremover.77053.aspx",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-17",
+              "story": "sjogata",
+              "importance": "major",
+              "additionalSources": [
+                {
+                  "publisher": "Sunnmørsposten",
+                  "url": "https://www.smp.no/nyheter/n/j3zLGn/naa-er-vegen-aapna",
+                  "published": "2026-12-17",
+                  "title": "Nå er vegen åpna"
+                }
+              ]
+            },
+            "points": 500
+          },
+          {
+            "question": "I august vart kontrakten om Stad skipstunnel signert i Ålesund. Kor lang skal sjølve tunnelen bli?",
+            "answer": "1,7 km",
+            "options": [
+              "17 km",
+              "7,1 km",
+              "0,7 km",
+              "1,7 km"
+            ],
+            "source": {
+              "title": "Signerte kontrakten for byggingen av Stad skipstunnel",
+              "publisher": "Kystverket",
+              "url": "https://www.kystverket.no/nyheter/signerte-kontrakten-for-byggingen-av-stad-skipstunnel/",
+              "published": "2026-08-17",
+              "eventDate": "2026-08-17",
+              "story": "stad",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2740847bbd87878bdd55b601.jpg",
+            "imageAlt": "Kontraktsignering i Ålesund",
+            "imageCredit": {
+              "title": "Kontraktsignering i Ålesund",
+              "author": "Sveinung Nedregotten / Kystverket",
+              "source": "https://www.kystverket.no/nyheter/signerte-kontrakten-for-byggingen-av-stad-skipstunnel/",
+              "imageUrl": "https://www.kystverket.no/globalassets/bildervedleggfaktabokser/sjovegen/stad-skipstunnel/handshake-kystverket-og-af-foto-nedregotten.jpg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Kystverket"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Arbeidsliv og teknologi",
+        "questions": [
+          {
+            "question": "Formfin i Hundeidvik gjekk konkurs i juli etter rundt 80 år. Kva produserte bedrifta?",
+            "answer": "Møblar",
+            "options": [
+              "Møblar",
+              "Sko",
+              "Sjokolade",
+              "Båtar"
+            ],
+            "source": {
+              "title": "Møbelprodusent konkurs etter 80 år",
+              "publisher": "E24",
+              "url": "https://e24.no/naeringsliv/i/q6mqBw/moebelprodusent-konkurs-etter-80-aar",
+              "published": "2026-07-04",
+              "eventDate": "2026-07-04",
+              "story": "formfin",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Møbelbransjen samla seg til bransjetreff i desember 2026. I kva kjend møbelbygd var treffet?",
+            "answer": "Sykkylven",
+            "options": [
+              "Valldal",
+              "Hareid",
+              "Fiskå",
+              "Sykkylven"
+            ],
+            "source": {
+              "title": "Designarv og nye muligheter",
+              "publisher": "Norsk Industri",
+              "url": "https://www.norskindustri.no/bransjer/mobelinterior/aktuelt/designarv-og-nye-muligheter-samlet-mobelbransjen-i-sykkylven/",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "design",
+              "importance": "major"
+            },
+            "image": "json/annual-media/66d6bb37b1628ac07ae4b502.jpg",
+            "imageAlt": "Bransjetreff i Sykkylven",
+            "imageCredit": {
+              "title": "Bransjetreff i Sykkylven",
+              "author": "Nicolai Karlsen / Norsk Industri",
+              "source": "https://www.norskindustri.no/bransjer/mobelinterior/aktuelt/designarv-og-nye-muligheter-samlet-mobelbransjen-i-sykkylven/",
+              "imageUrl": "https://www.norskindustri.no/globalassets/fotoware/2026/12/designindustrien.jpg?width=1200&height=630&mode=crop",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Norsk Industri"
+            },
+            "points": 200
+          },
+          {
+            "question": "Nexans Electra vart døypt ved Ulstein Verft i april. Kva er dette store skipet bygd for å gjere?",
+            "answer": "Leggje kablar på havbotnen",
+            "options": [
+              "Frakte bilar",
+              "Frakte cruiseturistar",
+              "Fiske etter torsk",
+              "Leggje kablar på havbotnen"
+            ],
+            "source": {
+              "title": "Official handover of CLV Nexans Electra",
+              "publisher": "Nexans",
+              "url": "https://www.nexans.com/press-releases/official-handover-of-clv-nexans-electra/",
+              "published": "2026-05-18",
+              "eventDate": "2026-04-28",
+              "story": "electra",
+              "importance": "major"
+            },
+            "image": "json/annual-media/92548f5445c6fa65e538023f.jpg",
+            "imageAlt": "Nytt fartøy frå Ulstein Verft",
+            "imageCredit": {
+              "title": "Nytt fartøy frå Ulstein Verft",
+              "author": "Nexans (kjeldebilete)",
+              "source": "https://www.nexans.com/press-releases/official-handover-of-clv-nexans-electra/",
+              "imageUrl": "https://www.nexans.com/app/uploads/2026/05/clv-nexans-electra-banner.jpg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Nexans"
+            },
+            "points": 300
+          },
+          {
+            "question": "Ein sjøkabel vart lagd ned til om lag 700 meters djup i ein fjord. Kvifor gjorde Hofseth dette?",
+            "answer": "For å gi eit oppdrettsanlegg landstraum",
+            "options": [
+              "For å frakte ferskvatn",
+              "For å sende internett til ein skule",
+              "For å gi eit oppdrettsanlegg landstraum",
+              "For å måle straumar i fjorden"
+            ],
+            "source": {
+              "title": "La kabel på 700 meters dyp",
+              "publisher": "iÅlesund",
+              "url": "https://www.ialesund.no/samfunn/la-kabel-pa-700-meters-dyp/180828",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "hofseth",
+              "importance": "major"
+            },
+            "image": "json/annual-media/d78cbc2e924a58ffd66a9a46.jpg",
+            "imageAlt": "Lokalitetsleiar ved fjorden",
+            "imageCredit": {
+              "title": "Lokalitetsleiar ved fjorden",
+              "author": "Pål Mugaas Jensen",
+              "source": "https://www.ialesund.no/samfunn/la-kabel-pa-700-meters-dyp/180828",
+              "imageUrl": "https://image.ialesund.no/180831.jpg?imageId=180831&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "iÅlesund"
+            },
+            "points": 400
+          },
+          {
+            "question": "Ein kontrakt gav arbeid i Brattvåg, på Harøya og i Ålesund i januar. Kva land kom kontrakten frå?",
+            "answer": "Sør-Korea",
+            "options": [
+              "Japan",
+              "Canada",
+              "Sør-Korea",
+              "Australia"
+            ],
+            "source": {
+              "title": "Kongsberg Maritime-kontrakt i Korea",
+              "publisher": "NETT NO",
+              "url": "https://nett.no/nyheter/kongsberg-maritime-kontrakt-i-korea",
+              "published": "2026-01-26",
+              "eventDate": "2026-01-26",
+              "story": "kongsberg",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva profilutdanning ved Høgskulen i Volda fekk ifølgje Kampanje færre søkjarar i 2026 enn i 2025?",
+            "answer": "Journalistikk",
+            "options": [
+              "Veterinærmedisin",
+              "Journalistikk",
+              "Nautikk",
+              "Sjukepleie"
+            ],
+            "source": {
+              "title": "Skulle gjerne sett at enda flere søkte seg til disse utdanningene",
+              "publisher": "Kampanje",
+              "url": "https://www.kampanje.com/premium/skulle-gjerne-sett-at-enda-flere-sokte-seg-til-disse-utdanningene/997327",
+              "published": "2026-04-23",
+              "eventDate": "2026-04-23",
+              "story": "journalist",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Sport",
+        "questions": [
+          {
+            "question": "AaFK-herrane spelte i Eliteserien i 2026. Kva vart resultatet då sesongen var slutt?",
+            "answer": "Dei rykte ned",
+            "options": [
+              "Dei tok seriegull",
+              "Dei vann cupfinalen",
+              "Dei kvalifiserte seg til Europa",
+              "Dei rykte ned"
+            ],
+            "source": {
+              "title": "Aalesund og Start rykker ned",
+              "publisher": "VG",
+              "url": "https://www.vg.no/sport/i/xJ3zQX/kristiansund-lillestroem-40-aalesund-og-start-rykker-ned",
+              "published": "2026-12-06",
+              "eventDate": "2026-12-06",
+              "story": "aafkmen",
+              "importance": "major"
+            },
+            "image": "json/annual-media/f7db5d7229de9068e4209e35.jpg",
+            "imageAlt": "Trenar for AaFK",
+            "imageCredit": {
+              "title": "Trenar for AaFK",
+              "author": "Thomas Andersen / NTB",
+              "source": "https://www.vg.no/sport/i/xJ3zQX/kristiansund-lillestroem-40-aalesund-og-start-rykker-ned",
+              "imageUrl": "https://akamai.vgc.no/v2/images/dad7e29c-18d5-3012-8e62-332c395718d7?format=auto&w=1080&s=0fdca9c209690db5c258b96f312055c2b4aa3738",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "VG"
+            },
+            "points": 100
+          },
+          {
+            "question": "AaFK-kvinnene overraska stort i Toppserien i 2026. Kva medalje tok dei i serien?",
+            "answer": "Sølv",
+            "options": [
+              "Gull",
+              "Bronse",
+              "Sølv",
+              "Ingen medalje"
+            ],
+            "source": {
+              "title": "Årets spiller Toppserien",
+              "publisher": "NISO",
+              "url": "https://www.niso.no/aaretsspillertoppserien26",
+              "published": "2026-11-18",
+              "eventDate": "2026-11-18",
+              "story": "aafkw",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Volda Handball fekk ein pris på klubbsamlinga i juni. Kva var Volda spesielt flinke til?",
+            "answer": "Å arrangere handballkampar",
+            "options": [
+              "Å utdanne landslagsmålvakter",
+              "Å vinne europacupen",
+              "Å arrangere handballkampar",
+              "Å byggje ein ny idrettshall"
+            ],
+            "source": {
+              "title": "Volda Handball kåret til årets arrangør",
+              "publisher": "Norsk Topphandball",
+              "url": "https://topphandball.nth2025.webcore.no/artikkel/volda-handball-karet-til-arets-arrangor-1-div-kvinner-25-26/",
+              "published": "2026-06-24",
+              "eventDate": "2026-06-19",
+              "story": "handball",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Hødd-herrane enda på tiandeplass i 2026. Kva norsk serie spelte dei i?",
+            "answer": "OBOS-ligaen",
+            "options": [
+              "Eliteserien",
+              "OBOS-ligaen",
+              "Toppserien",
+              "Champions League"
+            ],
+            "source": {
+              "title": "OBOS-ligaen 2026",
+              "publisher": "Norges Fotballforbund",
+              "url": "https://www.fotball.no/fotballdata/turnering/hjem/?fiksId=206093&underside=tabellen",
+              "published": "2026-11-08",
+              "eventDate": "2026-11-08",
+              "story": "hodd",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva sport hadde senior-NM i Volda i september, med mål på Melshornet?",
+            "answer": "Motbakkeløp",
+            "options": [
+              "Terrengsykling",
+              "Skihopping",
+              "Orientering",
+              "Motbakkeløp"
+            ],
+            "source": {
+              "title": "NM i motbakkeløp i Volda",
+              "publisher": "Kondis",
+              "url": "https://www.kondis.no/idrett/per-christian-faerovik-grieg-og-mari-fosse-vaksdal-vant-nm-i-motbakkelop-i-volda/1589124",
+              "published": "2026-09-05",
+              "eventDate": "2026-09-05",
+              "story": "motbakke",
+              "importance": "major"
+            },
+            "image": "json/annual-media/f2c4cbbd2c240de98e71d27f.jpg",
+            "imageAlt": "Premieutdeling etter meisterskap",
+            "imageCredit": {
+              "title": "Premieutdeling etter meisterskap",
+              "author": "Martin Hauge-Nilsen",
+              "source": "https://www.kondis.no/idrett/per-christian-faerovik-grieg-og-mari-fosse-vaksdal-vant-nm-i-motbakkelop-i-volda/1589124",
+              "imageUrl": "https://image.kondis.no/1589158.jpg?imageId=1589158&x=0&y=2.06&cropw=100&croph=75.88&panox=0&panoy=2.06&panow=100&panoh=75.88&width=1200&height=683",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Kondis"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor lenge hadde den gamle løyperekorden i Blodslitet stått då han vart slått i Ålesund i september?",
+            "answer": "41 år",
+            "options": [
+              "31 år",
+              "21 år",
+              "11 år",
+              "41 år"
+            ],
+            "source": {
+              "title": "Arne Kalland-Olsen slettet 41 år gammel løyperekord",
+              "publisher": "Kondis",
+              "url": "https://www.kondis.no/idrett/arne-kalland-olsen-slettet-41-ar-gammel-loyperekord-i-blodslitet/1590175",
+              "published": "2026-09-10",
+              "eventDate": "2026-09-09",
+              "story": "blodslitet",
+              "importance": "major"
+            },
+            "image": "json/annual-media/96af1966d126785d3dec6f7b.jpg",
+            "imageAlt": "Løpar i Blodslitet",
+            "imageCredit": {
+              "title": "Løpar i Blodslitet",
+              "author": "Sigbjørn Lerstad",
+              "source": "https://www.kondis.no/idrett/arne-kalland-olsen-slettet-41-ar-gammel-loyperekord-i-blodslitet/1590175",
+              "imageUrl": "https://image.kondis.no/1590202.jpg?imageId=1590202&x=0&y=17.53&cropw=100&croph=74.14&panox=0&panoy=17.53&panow=100&panoh=74.14&width=1200&height=683",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Kondis"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Kultur og folkefest",
+        "questions": [
+          {
+            "question": "Tusentals folk samla seg på Aksla under Jugend i august. Kva slags arrangement er Jugend?",
+            "answer": "Ein musikkfestival",
+            "options": [
+              "Ein fotballturnering",
+              "Ein matmesse",
+              "Ein filmfestival",
+              "Ein musikkfestival"
+            ],
+            "source": {
+              "title": "Jugend nådde maks kapasitet",
+              "publisher": "iÅlesund",
+              "url": "https://www.ialesund.no/kultur/jugend-nadde-maks-kapasitet-1/165382",
+              "published": "2026-08-25",
+              "eventDate": "2026-08-22",
+              "story": "jugend",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva sunnmørsband feira 30 år i oktober 2026, med stor jubileumsfest?",
+            "answer": "Vassendgutane",
+            "options": [
+              "Vassendgutane",
+              "Kaizers Orchestra",
+              "DDE",
+              "Hellbillies"
+            ],
+            "source": {
+              "title": "9000 mennesker vil se disse",
+              "publisher": "iÅlesund",
+              "url": "https://www.ialesund.no/aktuelt/9000-mennesker-vil-se-disse/173217",
+              "published": "2026-10-15",
+              "eventDate": "2026-10-15",
+              "story": "vassend",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "DNT Sunnmøre vart samarbeidspartnar med X2-festivalen i 2026. Kva aktivitet passar best til denne festivalen?",
+            "answer": "Fjellsport og ekstremsport",
+            "options": [
+              "Sjakk og brettspel",
+              "Fjellsport og ekstremsport",
+              "Matlaging og baking",
+              "Kor og dans"
+            ],
+            "source": {
+              "title": "X2-festivalen",
+              "publisher": "DNT Sunnmøre",
+              "url": "https://www.dnt.no/dnt-der-du-er/dnt-sunnmore/aktuelt/x2-festivalen/",
+              "published": "2026-03-19",
+              "eventDate": "2026-03-19",
+              "story": "x2",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Bandet GISKE lanserte ei ny plate i desember. Kva fysisk format vart plata også gitt ut i?",
+            "answer": "Vinylplate",
+            "options": [
+              "Vinylplate",
+              "VHS-kassett",
+              "Lydband på spole",
+              "DVD-film"
+            ],
+            "source": {
+              "title": "Nyutgivinga lansert",
+              "publisher": "ØyBlikk",
+              "url": "https://oyblikk.no/kultur/nyutgivinga-lansert-eg-blei-varm-i-hjartet-heilt-oppriktig/",
+              "published": "2026-12-16",
+              "eventDate": "2026-12-16",
+              "story": "giskeplate",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Vanylven sin kulturpris gjekk til Atle Midtbø. Kva idrettslag har han vore leiar i gjennom mange år?",
+            "answer": "Syvde IL",
+            "options": [
+              "Valder IL",
+              "Larsnes IL",
+              "Hareid IL",
+              "Syvde IL"
+            ],
+            "source": {
+              "title": "Kulturprisvinnar 2026 - Atle Midtbø",
+              "publisher": "Vanylven kommune",
+              "url": "https://www.vanylven.kommune.no/fokusnyhet/kulturprisvinnar-2026-atle-midtbo.171626.aspx",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-14",
+              "story": "vanylven",
+              "importance": "major"
+            },
+            "image": "json/annual-media/1e882c9aa5ade04ed1331ecf.jpg",
+            "imageAlt": "Kulturprisutdelinga 14. desember",
+            "imageCredit": {
+              "title": "Kulturprisutdelinga 14. desember",
+              "author": "Vanylven kommune (kjeldebilete)",
+              "source": "https://www.vanylven.kommune.no/fokusnyhet/kulturprisvinnar-2026-atle-midtbo.171626.aspx",
+              "imageUrl": "https://www.vanylven.kommune.no/handlers/bv.ashx/e1/i8867ddbe-1d60-4272-ad58-2874ac617336/w1200/h630/q39899/k6b92e94f414c/955572f8-20b3-4594-a9d6-f6ac57b9a7c6.jpg",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Vanylven kommune"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mykje fekk Aalesund Folk Festival i fylkeskommunal støtte i juni?",
+            "answer": "250 000 kroner",
+            "options": [
+              "250 000 kroner",
+              "25 000 kroner",
+              "100 000 kroner",
+              "1 000 000 kroner"
+            ],
+            "source": {
+              "title": "Aalesund Folk Festival får 250 000 kroner",
+              "publisher": "Folkemusikk",
+              "url": "https://www.folkemusikk.no/nyheter/2026-06-30-aalesund-folk-festival-far-250-000-kroner",
+              "published": "2026-06-30",
+              "eventDate": "2026-06-30",
+              "story": "folk",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Natur og nærmiljø",
+        "questions": [
+          {
+            "question": "Brannvesenet og frivillige rykte ut til Vikefjellet i Herøy i mai. Kva hadde byrja å brenne?",
+            "answer": "Gras og lyng",
+            "options": [
+              "Ei ferje",
+              "Ein skule",
+              "Eit kjøpesenter",
+              "Gras og lyng"
+            ],
+            "source": {
+              "title": "Takk til alle som bidrog under gras- og lyngbrannen på Vikefjellet",
+              "publisher": "Herøy kommune",
+              "url": "https://www.heroy.kommune.no/aktuelt/takk-til-alle-som-bidrog-under-gras-og-lyngbrannen-pa-vikefjellet.200448.aspx",
+              "published": "2026-05-20",
+              "eventDate": "2026-05-20",
+              "story": "vikefjell",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Runde Miljøsenter fann uvanleg mange døde fuglar om vinteren. Kva fargerik sjøfugl er Runde særleg kjend for?",
+            "answer": "Lundefugl",
+            "options": [
+              "Måse",
+              "Lundefugl",
+              "Svane",
+              "Havørn"
+            ],
+            "source": {
+              "title": "Døde lundefuglar observert på kysten",
+              "publisher": "Runde Forsking",
+              "url": "https://www.rundeforsking.no/prosjekt-og-nyheiter/dode-lundefuglar-observert-pa-kysten",
+              "published": "2026-02-11",
+              "eventDate": "2026-02-11",
+              "story": "lunde",
+              "importance": "major",
+              "additionalSources": [
+                {
+                  "publisher": "Nærnett",
+                  "url": "https://www.nernett.no/har-sendt-inn-prover-av-de-dode-lundefuglene/252810",
+                  "title": "Har sendt inn prøver av de døde lundefuglene"
+                }
+              ]
+            },
+            "points": 200
+          },
+          {
+            "question": "Hareid toppa Stikk UT!-statistikken på Sunnmøre i 2026. Kva registrerer folk med Stikk UT!?",
+            "answer": "Turar dei går",
+            "options": [
+              "Fotballmål dei skårar",
+              "Fisk dei fangar",
+              "Turar dei går",
+              "Bøker dei les"
+            ],
+            "source": {
+              "title": "Hareid toppar Stikk Ut!",
+              "publisher": "Hareid kommune",
+              "url": "https://www.hareid.kommune.no/aktuelt/hareid-toppar-stikk-ut.205723.aspx",
+              "published": "2026-11-11",
+              "eventDate": "2026-11-11",
+              "story": "hareid",
+              "importance": "major"
+            },
+            "image": "json/annual-media/59273d7992a53cc76d44e9d3.jpg",
+            "imageAlt": "Torvløa ved eit lokalt turmål",
+            "imageCredit": {
+              "title": "Torvløa ved eit lokalt turmål",
+              "author": "Erlend Friestad / Hareid kommune",
+              "source": "https://www.hareid.kommune.no/aktuelt/hareid-toppar-stikk-ut.205723.aspx",
+              "imageUrl": "https://www.hareid.kommune.no/handlers/bv.ashx/e1/i0d11991a-dcb7-45ed-b9c3-c0b258804993/w1200/h630/q70469/k9ddbfc8e524a/rotary-haust-regnboge-4.JPG",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "Hareid kommune"
+            },
+            "points": 300
+          },
+          {
+            "question": "Ørsta og Volda arrangerte Naturfestivalen i august. Kva slags aktivitetar kunne folk mellom anna vere med på?",
+            "answer": "Fjellturar og padling",
+            "options": [
+              "Frimerkesamling",
+              "Dataspelturneringar",
+              "Fjellturar og padling",
+              "Bilracing"
+            ],
+            "source": {
+              "title": "Naturfestivalen oppsummering",
+              "publisher": "DNT Sunnmøre",
+              "url": "https://www.dnt.no/dnt-der-du-er/dnt-sunnmore/aktuelt/naturfestivalen-oppsummering/",
+              "published": "2026-08-18",
+              "eventDate": "2026-08-18",
+              "story": "naturfestival",
+              "importance": "major"
+            },
+            "image": "json/annual-media/3c71794c109344197b48c34b.jpg",
+            "imageAlt": "Tur under sommarfestivalen",
+            "imageCredit": {
+              "title": "Tur under sommarfestivalen",
+              "author": "Kenneth Håskjold",
+              "source": "https://www.dnt.no/dnt-der-du-er/dnt-sunnmore/aktuelt/naturfestivalen-oppsummering/",
+              "imageUrl": "https://www.dnt.no/contentassets/20487d0b7b0c47dc96f6a60f0db0f29b/1-1.jpg?width=1280&height=630&format=webp",
+              "license": "Bruk godkjend av oppdragsgivaren; kjelde og kreditt bevart.",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "DNT Sunnmøre"
+            },
+            "points": 400
+          },
+          {
+            "question": "Sula og Ålesund byggjer eit stort anlegg på Kongshaugen for reinare fjordar. Kva slags vatn skal reinsast?",
+            "answer": "Avløpsvatn",
+            "options": [
+              "Avløpsvatn",
+              "Regnvatn",
+              "Drikkevatn",
+              "Badevatn"
+            ],
+            "source": {
+              "title": "Endra køyremønster ved Kongshaugen",
+              "publisher": "BLÅ – fjordar for framtida",
+              "url": "https://blafjordar.no/nytt/april-2026-endra-koyremonster-og-lysregulering-ved-kongshaugen-reinseanlegg.70911.aspx",
+              "published": "2026-06-02",
+              "eventDate": "2026-06-02",
+              "story": "sula",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "NVE sa nei til eit minikraftverk i Fjord kommune i desember. Kvifor?",
+            "answer": "For å ta vare på naturen i eit verna vassdrag",
+            "options": [
+              "For å byggje ein flyplass der",
+              "For å ta vare på naturen i eit verna vassdrag",
+              "For å auke fisket i havet",
+              "For å leggje ned alle kraftverk"
+            ],
+            "source": {
+              "title": "Stavåna minikraftverk",
+              "publisher": "NVE",
+              "url": "https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak/?id=9087&type=V-1",
+              "published": "2026-12-21",
+              "eventDate": "2026-12-21",
+              "story": "stavana",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Ein rapport omtalt i april 2026 rekna på cruiseinntektene i 2024. Om lag kor mykje fekk Stranda per anløp?",
+      "answer": "1,1 million kroner",
+      "options": [
+        "11 000 kroner",
+        "11 millionar kroner",
+        "110 000 kroner",
+        "1,1 million kroner"
+      ],
+      "source": {
+        "title": "Stranda tenar 1,1 million per cruiseanløp",
+        "publisher": "Stranda hamnevesen",
+        "url": "https://www.stranda-hamnevesen.no/pressemelding-fra-stranda-hamnevesen-kf-stranda-tenar-11-million-per-cruiseanlop/",
+        "published": "2026-04-22",
+        "eventDate": "2026-04-22",
+        "story": "cruise",
+        "importance": "major"
+      },
+      "category": "Årsfrø 2026 – Sunnmøre",
+      "hint": "Cruiseturisme i Stranda kommune: inntekter per skip."
+    }
+  },
+  "sources": [
+    "https://alesund.kommune.no/aktuelt/siste-nytt/opna-ny-motestad-ved-fjorden-pa-sjoholt.72250.aspx",
+    "https://alesund.kommune.no/aktuelt/siste-nytt/slik-blir-trafikken-gjennom-sentrum-fremover.77053.aspx",
+    "https://blafjordar.no/nytt/april-2026-endra-koyremonster-og-lysregulering-ved-kongshaugen-reinseanlegg.70911.aspx",
+    "https://e24.no/naeringsliv/i/q6mqBw/moebelprodusent-konkurs-etter-80-aar",
+    "https://haramsnytt.no/tida-er-heilt-avgjerande/19.15763",
+    "https://mrfylke.no/nyheiter/ein-skule-to-lokasjonar-det-blir-ein-ny-kvardag.40370.aspx",
+    "https://nett.no/nyheter/kongsberg-maritime-kontrakt-i-korea",
+    "https://oyblikk.no/kultur/nyutgivinga-lansert-eg-blei-varm-i-hjartet-heilt-oppriktig/",
+    "https://topphandball.nth2025.webcore.no/artikkel/volda-handball-karet-til-arets-arrangor-1-div-kvinner-25-26/",
+    "https://www.dnt.no/dnt-der-du-er/dnt-sunnmore/aktuelt/naturfestivalen-oppsummering/",
+    "https://www.dnt.no/dnt-der-du-er/dnt-sunnmore/aktuelt/x2-festivalen/",
+    "https://www.folkemusikk.no/nyheter/2026-06-30-aalesund-folk-festival-far-250-000-kroner",
+    "https://www.fotball.no/fotballdata/turnering/hjem/?fiksId=206093&underside=tabellen",
+    "https://www.giske.kommune.no/vigra-skule/aktuelt/nye-vigra-skule.24628.aspx",
+    "https://www.hareid.kommune.no/aktuelt/hareid-toppar-stikk-ut.205723.aspx",
+    "https://www.heroy.kommune.no/aktuelt/opna-ny-kai-i-kvalsund-hamn.200396.aspx",
+    "https://www.heroy.kommune.no/aktuelt/takk-til-alle-som-bidrog-under-gras-og-lyngbrannen-pa-vikefjellet.200448.aspx",
+    "https://www.ialesund.no/aktuelt/9000-mennesker-vil-se-disse/173217",
+    "https://www.ialesund.no/kultur/jugend-nadde-maks-kapasitet-1/165382",
+    "https://www.ialesund.no/samfunn/la-kabel-pa-700-meters-dyp/180828",
+    "https://www.kampanje.com/premium/skulle-gjerne-sett-at-enda-flere-sokte-seg-til-disse-utdanningene/997327",
+    "https://www.kondis.no/idrett/arne-kalland-olsen-slettet-41-ar-gammel-loyperekord-i-blodslitet/1590175",
+    "https://www.kondis.no/idrett/per-christian-faerovik-grieg-og-mari-fosse-vaksdal-vant-nm-i-motbakkelop-i-volda/1589124",
+    "https://www.kystverket.no/nyheter/signerte-kontrakten-for-byggingen-av-stad-skipstunnel/",
+    "https://www.nexans.com/press-releases/official-handover-of-clv-nexans-electra/",
+    "https://www.niso.no/aaretsspillertoppserien26",
+    "https://www.norskindustri.no/bransjer/mobelinterior/aktuelt/designarv-og-nye-muligheter-samlet-mobelbransjen-i-sykkylven/",
+    "https://www.ntnu.no/aktuelt/ntnu-i-alesund-feirer-jubileumsaret-med-ny-sokerrekord",
+    "https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak/?id=9087&type=V-1",
+    "https://www.rundeforsking.no/prosjekt-og-nyheiter/dode-lundefuglar-observert-pa-kysten",
+    "https://www.stranda-hamnevesen.no/no/stranda-hamnevesen-kf-tek-over-ferjekaiene-pa-hellesylt-og-i-geiranger/",
+    "https://www.stranda-hamnevesen.no/pressemelding-fra-stranda-hamnevesen-kf-stranda-tenar-11-million-per-cruiseanlop/",
+    "https://www.ulstein.kommune.no/aktuelt/vidare-inn-i-fase-2.205876.aspx",
+    "https://www.vanylven.kommune.no/fokusnyhet/kulturprisvinnar-2026-atle-midtbo.171626.aspx",
+    "https://www.vegvesen.no/vegprosjekter/europaveg/e136breivika/",
+    "https://www.vg.no/sport/i/xJ3zQX/kristiansund-lillestroem-40-aalesund-og-start-rykker-ned",
+    "https://www.volda.kommune.no/aktuelt/orsta-og-volda-gar-vidare-i-arbeidet-med-framtidig-kommunestruktur.206024.aspx"
+  ]
+}

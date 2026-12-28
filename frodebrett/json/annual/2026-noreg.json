@@ -1,0 +1,1064 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Noreg i 2026",
+    "categories": [
+      {
+        "name": "Storting og samfunn",
+        "questions": [
+          {
+            "question": "Kva kongenamn valde den nye kongen då han tok over etter Harald V?",
+            "answer": "Haakon VIII",
+            "options": [
+              "Haakon VIII",
+              "Haakon VII",
+              "Harald VI",
+              "Olav VI"
+            ],
+            "source": {
+              "title": "Tronskiftet i Noreg",
+              "publisher": "Kongehuset",
+              "url": "https://www.kongehuset.no/nyheter/meddelelse-i-ekstraordinaert-statsrad",
+              "published": "2026-08-28",
+              "eventDate": "2026-08-28",
+              "story": "kong",
+              "importance": "major"
+            },
+            "image": "json/annual-media/fb6c6080c746bb72822dbc90.jpg",
+            "imageAlt": "Offisielt portrett av kongen",
+            "imageCredit": {
+              "title": "Offisielt portrett av kongen",
+              "author": "Ola Vatn / Det kongelege hoff",
+              "source": "https://www.minerva.no/det-norske-kongehuset-kong-haakon-viii-kong-harald-v/kongen-er-dod-leve-kongen/515528",
+              "imageUrl": "https://image.minerva.no/515532.jpg?imageId=515532&x=0&y=18.27&cropw=100&croph=31.85&panox=0&panoy=18.27&panow=100&panoh=31.85&width=1200&height=683",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Minerva / Det kongelege hoff"
+            },
+            "points": 100
+          },
+          {
+            "question": "Regjeringa la fram eit lovforslag om skadelege sosiale medium. Frå januar i kva aldersår skulle ungdom få tilgang?",
+            "answer": "Året dei fyller 16",
+            "options": [
+              "Året dei fyller 18",
+              "Året dei fyller 15",
+              "Året dei fyller 13",
+              "Året dei fyller 16"
+            ],
+            "source": {
+              "title": "Framlegg om ny aldersgrense",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/en/whats-new/government-submits-bill-on-an-age-limit-on-social-media-to-parliament/id3197762/",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "sosiale",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva viste PISA-resultata som vart offentlege i september om norske elevar i lesing og matematikk?",
+            "answer": "Resultata gjekk ned",
+            "options": [
+              "Resultata gjekk kraftig opp",
+              "Resultata gjekk ned",
+              "Berre lesing vart undersøkt",
+              "Resultata var heilt uendra"
+            ],
+            "source": {
+              "title": "Nye resultat frå PISA",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/fortsatt-kraftig-nedgang-for-norske-elever-i-lesing-og-matematikk/id3172084/",
+              "published": "2026-09-08",
+              "eventDate": "2026-09-08",
+              "story": "pisa",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva ministerpost fekk Sigrun Aasland i regjeringsendringa 11. september?",
+            "answer": "Klima- og miljøminister",
+            "options": [
+              "Finansminister",
+              "Klima- og miljøminister",
+              "Justisminister",
+              "Kunnskapsminister"
+            ],
+            "source": {
+              "title": "Regjeringsendringa i september",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/endringar-i-regjeringa/id3172378/",
+              "published": "2026-09-11",
+              "eventDate": "2026-09-11",
+              "story": "statsraad",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor mange år hadde Erna Solberg vore partileiar i Høgre då ho gjekk av i februar?",
+            "answer": "22 år",
+            "options": [
+              "16 år",
+              "12 år",
+              "22 år",
+              "30 år"
+            ],
+            "source": {
+              "title": "Ny leiar i Høgre",
+              "publisher": "Høgre",
+              "url": "https://hoyre.no/2026/02/14/enstemmig-valgt/",
+              "published": "2026-02-14",
+              "eventDate": "2026-02-14",
+              "story": "hoyre",
+              "importance": "major"
+            },
+            "image": "json/annual-media/ff8224c47f82d414b018575c.jpg",
+            "imageAlt": "Frå landsmøtet i februar",
+            "imageCredit": {
+              "title": "Frå landsmøtet i februar",
+              "author": "Maiken Brennås / Høgre",
+              "source": "https://hoyre.no/2026/02/14/enstemmig-valgt/",
+              "imageUrl": "https://res.cloudinary.com/hoyre/images/w_1024,h_683,c_scale/f_auto,q_auto/v1771075808/Nye%20hoyre.no/Hovedside/HLM-2026-foto-Hans-Kristian-Thorbjornsen-1403-1/HLM-2026-foto-Hans-Kristian-Thorbjornsen-1403-1.jpg?_i=AA",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "hoyre.no"
+            },
+            "points": 500
+          },
+          {
+            "question": "Fem parti vart samde om statsbudsjettet for 2027. Kva parti, som avviste det første framlegget, vart med på semja til slutt?",
+            "answer": "Miljøpartiet Dei Grøne",
+            "options": [
+              "Kristeleg Folkeparti",
+              "Høgre",
+              "Miljøpartiet Dei Grøne",
+              "Venstre"
+            ],
+            "source": {
+              "title": "Budsjettsemje for 2027",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/innlegg-i-stortingets-debatt-om-statsbudsjettet/id3196002/",
+              "published": "2026-12-07",
+              "eventDate": "2026-12-07",
+              "story": "budsjett",
+              "importance": "major"
+            },
+            "image": "json/annual-media/d3214fbb592752d2ba879aea.jpg",
+            "imageAlt": "Statsminister Jonas Gahr Støre med sjokolade før pressekonferansen om budsjettforhandlingane 7. desember",
+            "imageCredit": {
+              "title": "Statsminister Jonas Gahr Støre med sjokolade før pressekonferansen om budsjettforhandlingane 7. desember",
+              "author": "Ole Berg-Rusten / NTB",
+              "source": "https://www.dagsavisen.no/nyheter/seiersrus-sorg-og-skandaler-dette-var-det-norske-nyhetsaret-2026/10687158",
+              "imageUrl": "https://image.dagsavisen.no/10700602.webp?format=jpg&height=548&imageId=10700602&width=960",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Dagsavisen / NTB"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Pengar og kvardag",
+        "questions": [
+          {
+            "question": "Kva avgifter vart mellombels sette ned frå 1. april etter vedtaket i Stortinget?",
+            "answer": "Avgiftene på bensin og diesel",
+            "options": [
+              "Avgiftene på straum",
+              "Avgiftene på flybillettar",
+              "Avgiftene på mjølk",
+              "Avgiftene på bensin og diesel"
+            ],
+            "source": {
+              "title": "Mellombels avgiftskutt",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/oppfolging-av-stortingets-vedtak-om-reduksjon-i-avgifter-pa-drivstoff/id3155277/",
+              "published": "2026-04-01",
+              "eventDate": "2026-04-01",
+              "story": "drivstoff",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva type rekning gjeld ordninga Noregspris, som fekk ein utvida påmeldingsfrist i desember?",
+            "answer": "Straumrekninga",
+            "options": [
+              "Mobilrekninga",
+              "Busskortet",
+              "Vassrekninga",
+              "Straumrekninga"
+            ],
+            "source": {
+              "title": "Ny frist for Noregspris",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-15",
+              "story": "norgespris",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Om lag kor stor del av dei nye personbilane registrerte i Noreg frå januar til og med november 2026 var heilelektriske?",
+            "answer": "98 prosent",
+            "options": [
+              "78 prosent",
+              "88 prosent",
+              "62 prosent",
+              "98 prosent"
+            ],
+            "source": {
+              "title": "Rekordsterk bilsal i november",
+              "publisher": "OFV",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/19160113/historisk-sterk-november-desember-blir-avgjorende-for-om-2026-blir-et-nytt-rekordar?lang=no&publisherId=17848801",
+              "published": "2026-12-01",
+              "eventDate": "2026-12-01",
+              "story": "elbil",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva varegruppe hadde høge bruttomarginar i den nye daglegvarerapporten i desember?",
+            "answer": "Sjokolade og snacks",
+            "options": [
+              "Sjokolade og snacks",
+              "Fersk fisk",
+              "Kylling",
+              "Kjøt"
+            ],
+            "source": {
+              "title": "Undersøking av matvaremarginar",
+              "publisher": "Konkurransetilsynet",
+              "url": "https://konkurransetilsynet.no/store-forskjeller-i-marginer-pa-ulike-dagligvareprodukter/",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "matvare",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b5b4c4696d20a9b09db6435e.jpg",
+            "imageAlt": "Illustrasjonsfoto av daglegvarehandel",
+            "imageCredit": {
+              "title": "Illustrasjonsfoto av daglegvarehandel",
+              "author": "Konkurransetilsynet (fotograf ikkje oppgitt)",
+              "source": "https://konkurransetilsynet.no/store-forskjeller-i-marginer-pa-ulike-dagligvareprodukter/",
+              "imageUrl": "https://konkurransetilsynet.no/wp-content/uploads/2024/04/iStock-1451277246-1-1024x683.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "konkurransetilsynet.no"
+            },
+            "points": 400
+          },
+          {
+            "question": "Etter fire veker med streik byrja toga til Vy å gå att 17. oktober. Kva vart partane samde om?",
+            "answer": "Lik grunnløn i Vy og Flytoget",
+            "options": [
+              "Kortare opningstid på stasjonane",
+              "Ny uniform for lokførarane",
+              "Lik grunnløn i Vy og Flytoget",
+              "Gratis togbillettar for alle"
+            ],
+            "source": {
+              "title": "Lokførarstreiken avslutta",
+              "publisher": "Aftenposten",
+              "url": "https://www.aftenposten.no/okonomi/i/b8dvQe/togstreiken-over-trolig-normal-trafikk-fra-loerdag-ettermiddag",
+              "published": "2026-10-17",
+              "eventDate": "2026-10-17",
+              "story": "tog",
+              "importance": "major"
+            },
+            "image": "json/annual-media/4e576294e1002167df7c0e51.jpg",
+            "imageAlt": "Streikevakter på Oslo S i september",
+            "imageCredit": {
+              "title": "Streikevakter på Oslo S i september",
+              "author": "Fredrik Varfjell / NTB",
+              "source": "https://www.document.no/2026/10/17/togstreiken-er-over",
+              "imageUrl": "https://media.document.no/web-no/2026/10/NTB_OZeYUlFVvaw.jpg?size=social",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "document.no"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva vart styringsrenta då Noregs Bank heva henne i mai?",
+            "answer": "4,25 prosent",
+            "options": [
+              "5,50 prosent",
+              "4,25 prosent",
+              "3,00 prosent",
+              "2,25 prosent"
+            ],
+            "source": {
+              "title": "Styringsrenta vart heva",
+              "publisher": "Noregs Bank",
+              "url": "https://www.norges-bank.no/aktuelt/nyheter/Foredrag-og-taler/2026/2026-05-07-pk/",
+              "published": "2026-05-07",
+              "eventDate": "2026-05-07",
+              "story": "rente",
+              "importance": "major"
+            },
+            "image": "json/annual-media/736fa7e0e284081da6b5233b.jpg",
+            "imageAlt": "Sentralbanksjefen ved renteavgjerda",
+            "imageCredit": {
+              "title": "Sentralbanksjefen ved renteavgjerda",
+              "author": "Heiko Junge / NTB",
+              "source": "https://www.bt.no/innenriks/i/Rj6RMO/renten-heves-til-4-25-prosent",
+              "imageUrl": "https://akamai.vgc.no/v2/images/fb1cf9ff-1426-3c97-835b-e8decb713c83?fit=crop&h=675&upscale=true&w=1200&s=4b3e84fbe482753151d6205eac6b0cad31fb6e9a",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "bt.no"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Natur og klima",
+        "questions": [
+          {
+            "question": "Kva aktivitet vart det innført forbod mot i tre større område i Oslofjorden frå 1. januar?",
+            "answer": "Fiske med stong",
+            "options": [
+              "Fiske med stong",
+              "Padling",
+              "Segling",
+              "Symjing"
+            ],
+            "source": {
+              "title": "Nye fiskereglar i Oslofjorden",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/farder/id3144852/",
+              "published": "2026-01-01",
+              "eventDate": "2026-01-01",
+              "story": "oslofjord",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Ekstremvêret Dave råka Sør-Noreg i påska. Kva var hovudfaren i det raude farevarselet?",
+            "answer": "Kraftige vindkast",
+            "options": [
+              "Hetebølgje",
+              "Tett tåke",
+              "Kraftige vindkast",
+              "Lynnedslag"
+            ],
+            "source": {
+              "title": "Ekstremvêret Dave",
+              "publisher": "Meteorologisk institutt",
+              "url": "https://www.met.no/nyhetsarkiv/dave-kommer-med-ekstremt-kraftige-vindkast-i-rogaland-og-agder-5.april-2026",
+              "published": "2026-04-05",
+              "eventDate": "2026-04-05",
+              "story": "dave",
+              "importance": "major"
+            },
+            "image": "json/annual-media/9348133da7a69850a9d498de.jpg",
+            "imageAlt": "Uveret ved Langenes i Kristiansand",
+            "imageCredit": {
+              "title": "Uveret ved Langenes i Kristiansand",
+              "author": "Tor Erik Schrøder / NTB",
+              "source": "https://www.dagsavisen.no/nyheter/uvaeret-dave-de-kraftigste-vindkastene-er-over/10282850",
+              "imageUrl": "https://image.dagsavisen.no/10283020.jpg?imageId=10283020&x=0&y=3.06&cropw=100&croph=71.67&panox=0&panoy=3.06&panow=100&panoh=71.67&width=1200&height=683",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Dagsavisen"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva slags materiale dreidde den mykje omtalte Førdefjord-saka i Høgsterett seg om?",
+            "answer": "Gruveavfall",
+            "options": [
+              "Plastflasker frå strender",
+              "Olje frå bilverkstader",
+              "Gruveavfall",
+              "Matavfall frå hushald"
+            ],
+            "source": {
+              "title": "Førdefjord-dommen",
+              "publisher": "Miljødirektoratet",
+              "url": "https://www.miljodirektoratet.no/ansvarsomrader/forurensning/industri/industri-og-gruver/nordic-mining/",
+              "published": "2026-06-17",
+              "eventDate": "2026-06-17",
+              "story": "fjord",
+              "importance": "major"
+            },
+            "image": "json/annual-media/0ea6ca68587d28dcc0274926.jpg",
+            "imageAlt": "Miljøorganisasjonar utanfor Høgsterett",
+            "imageCredit": {
+              "title": "Miljøorganisasjonar utanfor Høgsterett",
+              "author": "Tor Bjarne Christensen / Naturvernforbundet",
+              "source": "https://kommunikasjon.ntb.no/pressemelding/18957200/jubel-etter-seier-for-fordefjorden-krever-umiddelbar-stans-i-dumpingen?lang=no&publisherId=17848172",
+              "imageUrl": "https://kommunikasjon.ntb.no/data/images/public/17848172/18957200/ba2a7a34-962c-4f60-bae1-36d9b438611c-w_960.heic",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "NTB"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva styrke vart jordskjelvet nær Jessheim 26. april justert opp til?",
+            "answer": "3,6",
+            "options": [
+              "1,2",
+              "3,6",
+              "5,8",
+              "7,0"
+            ],
+            "source": {
+              "title": "Merkbart jordskjelv på Austlandet",
+              "publisher": "NORSAR",
+              "url": "https://www.norsar.no/news/jjordskjelvet-i-oslo-omradet",
+              "published": "2026-04-26",
+              "eventDate": "2026-04-26",
+              "story": "jordskjelv",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Regjeringa vedtok å verne nye skogområde 18. desember. Kor mange nye område vart verna denne dagen?",
+            "answer": "41",
+            "options": [
+              "81",
+              "41",
+              "11",
+              "21"
+            ],
+            "source": {
+              "title": "Nye verna skogområde",
+              "publisher": "Regjeringa",
+              "url": "https://www.regjeringen.no/no/aktuelt/ny-side3/id3197979/",
+              "published": "2026-12-18",
+              "eventDate": "2026-12-18",
+              "story": "skog",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva meinte Høgsterett måtte konsekvensutgreiast før godkjenning av dei aktuelle oljefelta?",
+            "answer": "Utslepp når oljen og gassen blir brend",
+            "options": [
+              "Utslepp når oljen og gassen blir brend",
+              "Berre utslepp frå bygging av plattformene",
+              "Berre utslepp ved sjølve boringa",
+              "Berre utslepp frå transporten til plattformene"
+            ],
+            "source": {
+              "title": "Klimasøksmålet",
+              "publisher": "Høgsterett",
+              "url": "https://www.domstol.no/no/hoyesterett/avgjorelser/avgjorelser-2026/hoyesterett---sivil/HR-2026-2428-S/",
+              "published": "2026-11-13",
+              "eventDate": "2026-11-13",
+              "story": "klimadom",
+              "importance": "major"
+            },
+            "image": "json/annual-media/5aef3b11fd7d8c2ece365231.jpg",
+            "imageAlt": "Etter dommen i klimasaka",
+            "imageCredit": {
+              "title": "Etter dommen i klimasaka",
+              "author": "Terje Pedersen / NTB",
+              "source": "https://www.dagsavisen.no/nyheter/seiersrus-sorg-og-skandaler-dette-var-det-norske-nyhetsaret-2026/10687158",
+              "imageUrl": "https://image.dagsavisen.no/10700600.webp?format=jpg&height=548&imageId=10700600&width=960",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Dagsavisen"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Kulturåret",
+        "questions": [
+          {
+            "question": "Kva artist kom på andreplass då JONAS LOVV vann Melodi Grand Prix i februar?",
+            "answer": "Alexander Rybak",
+            "options": [
+              "Tobias Sten",
+              "Alexander Rybak",
+              "TIX",
+              "Kyle Alessandro"
+            ],
+            "source": {
+              "title": "Noreg sitt MGP-bidrag",
+              "publisher": "Eurovision",
+              "url": "https://www.eurovision.com/stories/jonas-lovv-ya-ya-ya-norway-2026/",
+              "published": "2026-02-28",
+              "eventDate": "2026-02-28",
+              "story": "mgp",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a94c4a358eb02a0cafad88f1.jpg",
+            "imageAlt": "Frå Melodi Grand Prix-finalen",
+            "imageCredit": {
+              "title": "Frå Melodi Grand Prix-finalen",
+              "author": "Geir Olsen / NTB",
+              "source": "https://www.dagsavisen.no/kultur/jonas-lovv-vant-melodi-grand-prix-slo-alexander-rybak-pa-malstreken/10228127",
+              "imageUrl": "https://image.dagsavisen.no/10228125.jpg?imageId=10228125&x=0&y=14.17&cropw=100&croph=71.67&panox=0&panoy=14.17&panow=100&panoh=71.67&width=1200&height=683",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Dagsavisen"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva artist vart kåra til årets spellemann under utdelinga i mars?",
+            "answer": "Tobias Sten",
+            "options": [
+              "Synne Vo",
+              "Sigrid",
+              "Tobias Sten",
+              "Finn Kalvik"
+            ],
+            "source": {
+              "title": "Spellemann 2026",
+              "publisher": "Kontekst",
+              "url": "https://www.kontekst.no/spellemann-arets-vinnere/",
+              "published": "2026-03-22",
+              "eventDate": "2026-03-22",
+              "story": "spellemann",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva ord, knytt til ei feiring frå fotball-VM, kåra Språkrådet til årets ord?",
+            "answer": "Ro!",
+            "options": [
+              "Heia!",
+              "Spring!",
+              "Ro!",
+              "Hopp!"
+            ],
+            "source": {
+              "title": "Årets ord",
+              "publisher": "Språkrådet",
+              "url": "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+              "published": "2026-12-15",
+              "eventDate": "2026-12-15",
+              "story": "ro",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva norsk film vart kåra til Folkets Amanda i august?",
+            "answer": "Blücher",
+            "options": [
+              "Hvis ingen går i fella",
+              "Affeksjonsverdi",
+              "Stargate – En julefortelling",
+              "Blücher"
+            ],
+            "source": {
+              "title": "Folkets Amanda",
+              "publisher": "Den norske filmfestivalen",
+              "url": "https://www.filmfestivalen.no/article/her-er-amanda-vinnerne-2026",
+              "published": "2026-08-22",
+              "eventDate": "2026-08-22",
+              "story": "amanda",
+              "importance": "major"
+            },
+            "image": "json/annual-media/689c614a11891e0a48f12380.jpg",
+            "imageAlt": "Prisvinnarar under Amanda-utdelinga",
+            "imageCredit": {
+              "title": "Prisvinnarar under Amanda-utdelinga",
+              "author": "Eduard Dahl",
+              "source": "https://www.filmfestivalen.no/article/her-er-amanda-vinnerne-2026",
+              "imageUrl": "https://images.filmgrail.com/1787429431786-Amandavinner-10.jpg?optimizer=image&width=1200",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "filmfestivalen.no"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva land er fredsprisvinnaren Navi Pillay fødd i?",
+            "answer": "Sør-Afrika",
+            "options": [
+              "India",
+              "Sør-Afrika",
+              "Canada",
+              "Kenya"
+            ],
+            "source": {
+              "title": "Nobels fredspris 2026",
+              "publisher": "Den norske Nobelkomiteen",
+              "url": "https://www.nobelpeaceprize.org/presse/pressemeldinger/nobel-peace-prize-for-2026-1",
+              "published": "2026-10-09",
+              "eventDate": "2026-10-09",
+              "story": "nobel",
+              "importance": "major"
+            },
+            "image": "json/annual-media/018d30ff53a227669adc8607.jpg",
+            "imageAlt": "Fredsprisvinnaren ved Nobels Fredssenter",
+            "imageCredit": {
+              "title": "Fredsprisvinnaren ved Nobels Fredssenter",
+              "author": "Terje Pedersen / NTB",
+              "source": "https://www.dagsavisen.no/nyheter/seiersrus-sorg-og-skandaler-dette-var-det-norske-nyhetsaret-2026/10687158",
+              "imageUrl": "https://image.dagsavisen.no/10692236.webp?croph=97.45&cropw=100.00&format=jpg&height=624&imageId=10692236&width=960&x=0.00&y=2.55",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Dagsavisen"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kor mange Oscar-nominasjonar fekk Affeksjonsverdi før den historiske sigeren i mars?",
+            "answer": "Ni",
+            "options": [
+              "Tolv",
+              "Tre",
+              "Ni",
+              "Fem"
+            ],
+            "source": {
+              "title": "Oscar til Affeksjonsverdi",
+              "publisher": "Associated Press",
+              "url": "https://www.news4jax.com/entertainment/2026/03/16/norwegian-family-drama-sentimental-value-wins-oscar-for-best-international-film/",
+              "published": "2026-03-16",
+              "eventDate": "2026-03-16",
+              "story": "affeksjon",
+              "importance": "major"
+            },
+            "image": "json/annual-media/2a4b89d3eaf94457d134d6f9.jpg",
+            "imageAlt": "Joachim Trier med Oscar-statuetten i presserommet 15. mars 2026",
+            "imageCredit": {
+              "title": "Joachim Trier med Oscar-statuetten i presserommet 15. mars 2026",
+              "author": "Jordan Strauss / Invision / AP",
+              "source": "https://www.news4jax.com/entertainment/2026/03/16/norwegian-family-drama-sentimental-value-wins-oscar-for-best-international-film/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/V6TD3GVNTVAVROKPNC44J3FHWA.jpg?api_key=news4jax_3f10b25586458189",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "News4Jax / AP"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Idrett i Noreg",
+        "questions": [
+          {
+            "question": "Kor langt kom det norske herrelandslaget i fotball-VM 2026?",
+            "answer": "Kvartfinalen",
+            "options": [
+              "Kvartfinalen",
+              "Semifinalen",
+              "Finalen",
+              "Gruppespelet"
+            ],
+            "source": {
+              "title": "Noreg i fotball-VM",
+              "publisher": "FIFA",
+              "url": "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+              "published": "2026-07-11",
+              "eventDate": "2026-07-11",
+              "story": "vm",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva engelsk storklubb slo Bodø/Glimt 3–1 i meisterligaen i januar?",
+            "answer": "Manchester City",
+            "options": [
+              "Manchester City",
+              "Chelsea",
+              "Arsenal",
+              "Liverpool"
+            ],
+            "source": {
+              "title": "Historisk kveld på Aspmyra",
+              "publisher": "Bodø/Glimt",
+              "url": "https://www.glimt.no/resultater/kamp?id=2701098",
+              "published": "2026-01-20",
+              "eventDate": "2026-01-20",
+              "story": "glimt",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Johannes Høsflot Klæbo vann seks gull i vinter-OL. I kva land vart leikane arrangerte?",
+            "answer": "Italia",
+            "options": [
+              "Frankrike",
+              "Sveits",
+              "Austerrike",
+              "Italia"
+            ],
+            "source": {
+              "title": "Historisk OL i langrenn",
+              "publisher": "FIS",
+              "url": "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+              "published": "2026-02-21",
+              "eventDate": "2026-02-21",
+              "story": "klaebo",
+              "importance": "major"
+            },
+            "image": "json/annual-media/54bfdf72fe8eb1c411d46f5c.jpg",
+            "imageAlt": "Skiløpar løftar armane ved mål",
+            "imageCredit": {
+              "title": "Skiløpar løftar armane ved mål",
+              "author": "Julia Piatkowska / FIS",
+              "source": "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+              "imageUrl": "https://assets.fis-ski.com/f/252177/4974x2938/fc4dc40b02/klaebo-six.JPG",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "fis-ski.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva medalje vann det norske ishockeylandslaget for menn i verdsmeisterskapen i mai?",
+            "answer": "Bronse",
+            "options": [
+              "Bronse",
+              "Ingen medalje",
+              "Gull",
+              "Sølv"
+            ],
+            "source": {
+              "title": "Første norsk VM-medalje i ishockey",
+              "publisher": "IIHF",
+              "url": "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+              "published": "2026-05-31",
+              "eventDate": "2026-05-31",
+              "story": "hockey",
+              "importance": "major"
+            },
+            "image": "json/annual-media/42b146556512ae88a057457b.jpg",
+            "imageAlt": "Ishockeyspelarar under bronsekampen",
+            "imageCredit": {
+              "title": "Ishockeyspelarar under bronsekampen",
+              "author": "Matt Zambonin / IIHF",
+              "source": "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+              "imageUrl": "https://images.iihf.com/-/archive/b4350c58affa4a709107c175c863b184/assets/b35fda5d373d050f7a0a024e8e690767.jpg?format=webp&hmac=092b73aeff93395b21527ac5a1ce46a41db2384e7d502ab73b6837adf17abf57&quality=80&rmode=max&width=2000",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "iihf.com"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kor langt kom Noreg i handball-EM for kvinner i desember, då Henny Reistad sette målrekord?",
+            "answer": "Fjerdeplass",
+            "options": [
+              "Fjerdeplass",
+              "Utslått i gruppespelet",
+              "Sølv",
+              "Gull"
+            ],
+            "source": {
+              "title": "EM-rekord i handball",
+              "publisher": "EHF",
+              "url": "https://ehfec.eurohandball.com/news/en/hungary-take-bronze-despite-reistad-s-goal-record-for-norway/",
+              "published": "2026-12-20",
+              "eventDate": "2026-12-20",
+              "story": "reistad",
+              "importance": "major"
+            },
+            "image": "json/annual-media/cbcb5689a65e913ff1e1588a.jpg",
+            "imageAlt": "Spelarar under bronsekampen i handball",
+            "imageCredit": {
+              "title": "Spelarar under bronsekampen i handball",
+              "author": "EHF / kolektiff",
+              "source": "https://ehfec.eurohandball.com/news/en/hungary-take-bronze-despite-reistad-s-goal-record-for-norway/",
+              "imageUrl": "https://ehfec.eurohandball.com/media/vi3j03ij/exc26_norway-vs-hungary-placement-3-4-__er11611_je.jpg?rxy=0.528,0.33499742183471615&format=webp&quality=80&v=1dd9093bb43fc10",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ehfec.eurohandball.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva tid sette Henriette Jæger norsk rekord med då ho vann 400 meter i EM?",
+            "answer": "49,04 sekund",
+            "options": [
+              "53,04 sekund",
+              "40,94 sekund",
+              "49,04 sekund",
+              "59,04 sekund"
+            ],
+            "source": {
+              "title": "EM-gull til Henriette Jæger",
+              "publisher": "European Athletics",
+              "url": "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
+              "published": "2026-08-15",
+              "eventDate": "2026-08-15",
+              "story": "jaeger",
+              "importance": "major"
+            },
+            "image": "json/annual-media/528fc2f0be4b1a13b7427cab.jpg",
+            "imageAlt": "Friidrettsutøvar feirar ved mål",
+            "imageCredit": {
+              "title": "Friidrettsutøvar feirar ved mål",
+              "author": "Sona Maleterova / Getty Images",
+              "source": "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
+              "imageUrl": "https://res.cloudinary.com/european-athletics/image/upload/q_auto:good/w_1200,h_630,c_fill,f_jpg/v1786821504/Website/GettyImages-2290621605.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "birmingham26.com"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Teknologi og tenester",
+        "questions": [
+          {
+            "question": "Kva vart plassert i bane rundt jorda ved den vellukka oppskytinga frå Andøya i september?",
+            "answer": "Satellittar",
+            "options": [
+              "Navigasjonsbøyer",
+              "Vêrballongar",
+              "Ubemanna båtar",
+              "Satellittar"
+            ],
+            "source": {
+              "title": "Ein milepåle frå Andøya",
+              "publisher": "Luftfartstilsynet",
+              "url": "https://prod.luftfartstilsynet.no/om-oss/nyheter/nyheter-2026/vellykket-rakettoppskyting-fra-andoya-spaceport/",
+              "published": "2026-09-05",
+              "eventDate": "2026-09-05",
+              "story": "andoya",
+              "importance": "major"
+            },
+            "image": "json/annual-media/7d2f8731c31e53d8e8f67fb7.jpg",
+            "imageAlt": "Oppskytinga 5. september",
+            "imageCredit": {
+              "title": "Oppskytinga 5. september",
+              "author": "Isar Aerospace",
+              "source": "https://prod.luftfartstilsynet.no/om-oss/nyheter/nyheter-2026/vellykket-rakettoppskyting-fra-andoya-spaceport/",
+              "imageUrl": "https://www.luftfartstilsynet.no/globalassets/bilder/romfart/isar050926.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "prod.luftfartstilsynet.no"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva teneste vart særleg råka av nettproblema som førte til at Nkom varsla tilsyn mot Telenor i oktober?",
+            "answer": "Mobilsamtalar",
+            "options": [
+              "Mobilsamtalar",
+              "Postlevering",
+              "Fjernvarme",
+              "TV via satellitt"
+            ],
+            "source": {
+              "title": "Store mobilproblem",
+              "publisher": "Nkom",
+              "url": "https://nkom.no/aktuelt/nkom-hever-beredskapen-og-varsler-tilsyn-mot-telenor",
+              "published": "2026-10-08",
+              "eventDate": "2026-10-08",
+              "story": "telenor",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva offentleg innloggingsteneste hadde store driftsproblem i starten av august?",
+            "answer": "ID-porten",
+            "options": [
+              "Snapchat",
+              "ID-porten",
+              "Vipps",
+              "Google Maps"
+            ],
+            "source": {
+              "title": "Digitale tenester nede",
+              "publisher": "Statsforvaltaren",
+              "url": "https://prosjekt.statsforvalteren.no/gravferd/for-fagfolk/nyheter/2026/08/driftsproblemer-hos-digdir-er-na-lost/",
+              "published": "2026-08-03",
+              "eventDate": "2026-08-03",
+              "story": "idport",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva ny teknologi kom regjeringa med nye råd om bruk av i skulen i juni?",
+            "answer": "Generativ kunstig intelligens",
+            "options": [
+              "3D-printing",
+              "Bølgjekraft",
+              "Digital kartteknologi",
+              "Generativ kunstig intelligens"
+            ],
+            "source": {
+              "title": "Nye KI-råd for skulen",
+              "publisher": "Utdanningsdirektoratet",
+              "url": "https://www.udir.no/kvalitet-og-kompetanse/digitalisering-skole/kunstig-intelligens-i-skolen/Utvikle_elevenes_kompetanse/",
+              "published": "2026-06-19",
+              "eventDate": "2026-06-19",
+              "story": "ki",
+              "importance": "major"
+            },
+            "image": "json/annual-media/8b5ae5aea7702e35488ea6e7.jpg",
+            "imageAlt": "Illustrasjon av ulike læringssituasjonar",
+            "imageCredit": {
+              "title": "Illustrasjon av ulike læringssituasjonar",
+              "author": "Utdanningsdirektoratet (illustratør ikkje oppgitt)",
+              "source": "https://www.udir.no/kvalitet-og-kompetanse/digitalisering-skole/kunstig-intelligens-i-skolen/Utvikle_elevenes_kompetanse/",
+              "imageUrl": "https://www.udir.no/contentassets/669d7f3a554445f8a8970f4168f65f78/bilde-lenke.png",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "udir.no"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva europaveg går over den nye Storslettbrua i Nordreisa, opna i september?",
+            "answer": "E6",
+            "options": [
+              "E134",
+              "E39",
+              "E6",
+              "E18"
+            ],
+            "source": {
+              "title": "Ny Storslett bru",
+              "publisher": "Statens vegvesen",
+              "url": "https://www.vegvesen.no/nn/vegprosjekt/europaveg/e6storslettbru/nyhetsarkiv/na-apner-nye-storslett-bru/",
+              "published": "2026-09-03",
+              "eventDate": "2026-09-03",
+              "story": "bru",
+              "importance": "major"
+            },
+            "image": "json/annual-media/bd949f49a3262799b0d84c90.jpg",
+            "imageAlt": "Dronefoto av den nye Storslettbrua før opninga 3. september 2026",
+            "imageCredit": {
+              "title": "Dronefoto av den nye Storslettbrua før opninga 3. september 2026",
+              "author": "Ole Morten Pedersen / Statens vegvesen",
+              "source": "https://www.vegvesen.no/nn/vegprosjekt/europaveg/e6storslettbru/nyhetsarkiv/na-apner-nye-storslett-bru/",
+              "imageUrl": "https://www.vegvesen.no/contentassets/ded85adcb4324504a9f7f1bf235e802a/e6-storslett-bru-flytting-dji_0081.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "Statens vegvesen"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva er målet med den første nasjonale naturrekneskapen, publisert i november?",
+            "answer": "Å vise tilstanden i naturen og korleis han endrar seg",
+            "options": [
+              "Å måle prisane på turklede",
+              "Å telje kor mange som går på tur",
+              "Å bestemme kor mykje som skal fiskast kvar dag",
+              "Å vise tilstanden i naturen og korleis han endrar seg"
+            ],
+            "source": {
+              "title": "Første nasjonale naturrekneskap",
+              "publisher": "Miljødirektoratet",
+              "url": "https://www.miljodirektoratet.no/naturregnskap",
+              "published": "2026-11-25",
+              "eventDate": "2026-11-25",
+              "story": "naturregnskap",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "Kva søkjeord toppa lista over det som hadde størst auke i Google-søk i Noreg i 2026?",
+      "answer": "VM",
+      "options": [
+        "Harry Hole",
+        "Kong Harald",
+        "Erling Braut Haaland",
+        "VM"
+      ],
+      "source": {
+        "title": "Årets norske søketrendar",
+        "publisher": "Google Noreg",
+        "url": "https://kommunikasjon.ntb.no/pressemelding/19169331/haaland-harald-og-harry-hole-dette-er-arets-soketrender-pa-google?lang=no&publisherId=8930805",
+        "published": "2026-12-09",
+        "eventDate": "2026-12-09",
+        "story": "google",
+        "importance": "major"
+      },
+      "category": "Noreg i 2026",
+      "hint": "Søket er på berre to bokstavar og knytt til sommarens fotballfeber."
+    }
+  },
+  "sources": [
+    "https://ehfec.eurohandball.com/news/en/hungary-take-bronze-despite-reistad-s-goal-record-for-norway/",
+    "https://hoyre.no/2026/02/14/enstemmig-valgt/",
+    "https://kommunikasjon.ntb.no/pressemelding/19160113/historisk-sterk-november-desember-blir-avgjorende-for-om-2026-blir-et-nytt-rekordar?lang=no&publisherId=17848801",
+    "https://kommunikasjon.ntb.no/pressemelding/19169331/haaland-harald-og-harry-hole-dette-er-arets-soketrender-pa-google?lang=no&publisherId=8930805",
+    "https://konkurransetilsynet.no/store-forskjeller-i-marginer-pa-ulike-dagligvareprodukter/",
+    "https://nkom.no/aktuelt/nkom-hever-beredskapen-og-varsler-tilsyn-mot-telenor",
+    "https://prod.luftfartstilsynet.no/om-oss/nyheter/nyheter-2026/vellykket-rakettoppskyting-fra-andoya-spaceport/",
+    "https://prosjekt.statsforvalteren.no/gravferd/for-fagfolk/nyheter/2026/08/driftsproblemer-hos-digdir-er-na-lost/",
+    "https://sprakradet.no/aktuelt/ro-er-arets-ord/",
+    "https://www.aftenposten.no/okonomi/i/b8dvQe/togstreiken-over-trolig-normal-trafikk-fra-loerdag-ettermiddag",
+    "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
+    "https://www.domstol.no/no/hoyesterett/avgjorelser/avgjorelser-2026/hoyesterett---sivil/HR-2026-2428-S/",
+    "https://www.eurovision.com/stories/jonas-lovv-ya-ya-ya-norway-2026/",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+    "https://www.filmfestivalen.no/article/her-er-amanda-vinnerne-2026",
+    "https://www.fis-ski.com/cross-country/news/2025-26/greatest-of-all-time-klaebo-wins-sixth-olympic-gold-at-milano-cortina",
+    "https://www.glimt.no/resultater/kamp?id=2701098",
+    "https://www.iihf.com/archive/en/events/2026/wm/news/74776/can-nor-bmg",
+    "https://www.kongehuset.no/nyheter/meddelelse-i-ekstraordinaert-statsrad",
+    "https://www.kontekst.no/spellemann-arets-vinnere/",
+    "https://www.met.no/nyhetsarkiv/dave-kommer-med-ekstremt-kraftige-vindkast-i-rogaland-og-agder-5.april-2026",
+    "https://www.miljodirektoratet.no/ansvarsomrader/forurensning/industri/industri-og-gruver/nordic-mining/",
+    "https://www.miljodirektoratet.no/naturregnskap",
+    "https://www.news4jax.com/entertainment/2026/03/16/norwegian-family-drama-sentimental-value-wins-oscar-for-best-international-film/",
+    "https://www.nobelpeaceprize.org/presse/pressemeldinger/nobel-peace-prize-for-2026-1",
+    "https://www.norges-bank.no/aktuelt/nyheter/Foredrag-og-taler/2026/2026-05-07-pk/",
+    "https://www.norsar.no/news/jjordskjelvet-i-oslo-omradet",
+    "https://www.regjeringen.no/en/whats-new/government-submits-bill-on-an-age-limit-on-social-media-to-parliament/id3197762/",
+    "https://www.regjeringen.no/no/aktuelt/endringar-i-regjeringa/id3172378/",
+    "https://www.regjeringen.no/no/aktuelt/farder/id3144852/",
+    "https://www.regjeringen.no/no/aktuelt/fortsatt-kraftig-nedgang-for-norske-elever-i-lesing-og-matematikk/id3172084/",
+    "https://www.regjeringen.no/no/aktuelt/innlegg-i-stortingets-debatt-om-statsbudsjettet/id3196002/",
+    "https://www.regjeringen.no/no/aktuelt/ny-side3/id3197979/",
+    "https://www.regjeringen.no/no/aktuelt/oppfolging-av-stortingets-vedtak-om-reduksjon-i-avgifter-pa-drivstoff/id3155277/",
+    "https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/",
+    "https://www.udir.no/kvalitet-og-kompetanse/digitalisering-skole/kunstig-intelligens-i-skolen/Utvikle_elevenes_kompetanse/",
+    "https://www.vegvesen.no/nn/vegprosjekt/europaveg/e6storslettbru/nyhetsarkiv/na-apner-nye-storslett-bru/"
+  ]
+}

@@ -1,0 +1,1064 @@
+{
+  "app": "frodebrett",
+  "version": 1,
+  "period": {
+    "from": "2026-01-01",
+    "through": "2026-12-27",
+    "edition": "2026-12-27"
+  },
+  "quiz": {
+    "title": "Musikkåret 2026",
+    "categories": [
+      {
+        "name": "Norsk musikk",
+        "questions": [
+          {
+            "question": "JONAS LOVV vann Melodi Grand Prix i februar. Kven kom på andreplass med Rise?",
+            "answer": "Alexander Rybak",
+            "options": [
+              "Stig Brenner",
+              "Alexander Rybak",
+              "Sigrid",
+              "TIX"
+            ],
+            "source": {
+              "title": "JONAS LOVV wins Melodi Grand Prix",
+              "publisher": "Eurovision",
+              "url": "https://www.eurovision.com/stories/jonas-lovv-ya-ya-ya-norway-2026/",
+              "published": "2026-02-28",
+              "eventDate": "2026-02-28",
+              "story": "mgp",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a94c4a358eb02a0cafad88f1.jpg",
+            "imageAlt": "Frå Melodi Grand Prix-finalen",
+            "imageCredit": {
+              "title": "Frå Melodi Grand Prix-finalen",
+              "author": "Geir Olsen / NTB",
+              "source": "https://www.dagsavisen.no/kultur/jonas-lovv-vant-melodi-grand-prix-slo-alexander-rybak-pa-malstreken/10228127",
+              "imageUrl": "https://image.dagsavisen.no/10228125.jpg?imageId=10228125&x=0&y=14.17&cropw=100&croph=71.67&panox=0&panoy=14.17&panow=100&panoh=71.67&width=1200&height=683",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Dagsavisen"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva artist gav ut albumet Sjelen, som gjekk til topps på den norske albumlista i mai?",
+            "answer": "Delara",
+            "options": [
+              "Astrid S",
+              "Delara",
+              "Sigrid",
+              "Dagny"
+            ],
+            "source": {
+              "title": "Sjelen når fyrsteplass",
+              "publisher": "Eaves Music Group",
+              "url": "https://www.eavesmusicgroup.com/news",
+              "published": "2026-05-18",
+              "eventDate": "2026-05-18",
+              "story": "delara",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Tobias Sten toppa Spotify i Noreg i 2026. Kva heiter albumet hans som låg øvst?",
+            "answer": "Heimakjær",
+            "options": [
+              "Hjarteslag",
+              "Sjelen",
+              "Heimakjær",
+              "Nostalgi"
+            ],
+            "source": {
+              "title": "Tobias Sten dominerer Spotify Wrapped",
+              "publisher": "Universal Music Norge",
+              "url": "https://kommunikasjon.ntb.no/pressemelding/19162284/tobias-sten-dominerer-arets-spotify-wrapped?lang=no&publisherId=6987388",
+              "published": "2026-12-02",
+              "eventDate": "2026-12-02",
+              "story": "wrapped",
+              "importance": "major"
+            },
+            "image": "json/annual-media/cef14e279511d89c420c14d2.jpg",
+            "imageAlt": "Artistportrett til årsoppsummeringa",
+            "imageCredit": {
+              "title": "Artistportrett til årsoppsummeringa",
+              "author": "Marius Sørgjerd / Universal Music Norge",
+              "source": "https://kommunikasjon.ntb.no/pressemelding/19162284/tobias-sten-dominerer-arets-spotify-wrapped?lang=no&publisherId=6987388",
+              "imageUrl": "https://kommunikasjon.ntb.no/data/images/public/6987388/19162284/b24d2e2d-d7c9-43ab-afab-01b8ecca7eba-w_960.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "NTB"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva norsk musikkfestival i august hadde mellom andre Dagny, The Cure og Nick Cave and the Bad Seeds på programmet?",
+            "answer": "Øyafestivalen",
+            "options": [
+              "Øyafestivalen",
+              "Slottsfjell",
+              "Palmesus",
+              "Moldejazz"
+            ],
+            "source": {
+              "title": "Takk for i år",
+              "publisher": "Øyafestivalen",
+              "url": "https://www.oyafestivalen.no/nyheter/takk-for-i-ar-2026",
+              "published": "2026-08-15",
+              "eventDate": "2026-08-15",
+              "story": "oya",
+              "importance": "major"
+            },
+            "image": "json/annual-media/0c1a1089ea0e2a03c5b37b62.jpg",
+            "imageAlt": "Scenelys frå festivalen",
+            "imageCredit": {
+              "title": "Scenelys frå festivalen",
+              "author": "Helge Brekke / Øyafestivalen",
+              "source": "https://www.oyafestivalen.no/nyheter/takk-for-i-ar-2026",
+              "imageUrl": "https://cdn.sanity.io/images/sehba7v8/production/c3a4b35d55e4ac36cc84b77fe1ed55565dbbcf74-1536x2048.jpg?rect=0,592,1536,864&w=1200&h=675",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "oyafestivalen.no"
+            },
+            "points": 400
+          },
+          {
+            "question": "Karpe fortalde i september at dei skal avslutte karrieren. Kva arena skal dei etter planen avslutte på i 2028?",
+            "answer": "Oslo Spektrum",
+            "options": [
+              "Oslo Spektrum",
+              "Ullevaal stadion",
+              "Grieghallen",
+              "Vikingskipet"
+            ],
+            "source": {
+              "title": "Karpe avslører siste turné",
+              "publisher": "GAFFA",
+              "url": "https://gaffa.no/nyheter/2026/september/karpe-avslorer-aller-siste-konsertertturne/",
+              "published": "2026-09-14",
+              "eventDate": "2026-09-14",
+              "story": "karpe",
+              "importance": "major"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kven fekk heidersprisen under Spellemann i Operaen i mars?",
+            "answer": "Finn Kalvik",
+            "options": [
+              "Åge Aleksandersen",
+              "Finn Kalvik",
+              "Jan Eggum",
+              "Bjørn Eidsvåg"
+            ],
+            "source": {
+              "title": "Her er vinnarane av årets Spellemann",
+              "publisher": "Kontekst",
+              "url": "https://www.kontekst.no/spellemann-arets-vinnere/",
+              "published": "2026-03-22",
+              "eventDate": "2026-03-22",
+              "story": "spellemann",
+              "importance": "major"
+            },
+            "image": "json/annual-media/21e1635fd19e1a4cf38fe042.jpg",
+            "imageAlt": "Portrett av visesongaren som fekk heidersprisen; arkivfoto",
+            "imageCredit": {
+              "title": "Portrett av visesongaren som fekk heidersprisen; arkivfoto",
+              "author": "Vegard Wivestad Grøtt / NTB",
+              "publisher": "Dagsavisen / NTB",
+              "source": "https://www.dagsavisen.no/kultur/hedret-av-spellemannprisen-endelig/10263458",
+              "imageUrl": "https://image.dagsavisen.no/10263501.webp?format=jpg&height=624&imageId=10263501&width=960",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Prisfest",
+        "questions": [
+          {
+            "question": "Bad Bunny vann årets album under Grammy-utdelinga. Kva språk er albumet hovudsakleg på?",
+            "answer": "Spansk",
+            "options": [
+              "Spansk",
+              "Fransk",
+              "Portugisisk",
+              "Engelsk"
+            ],
+            "source": {
+              "title": "2026 Grammys winners",
+              "publisher": "Recording Academy",
+              "url": "https://www.grammy.com/news/2026-grammys-nominations-full-winners-nominees-list/",
+              "published": "2026-02-01",
+              "eventDate": "2026-02-01",
+              "story": "grammy",
+              "importance": "major"
+            },
+            "image": "json/annual-media/fb67772fdaa11cfc83ff568f.jpg",
+            "imageAlt": "Bad Bunny på scena under Grammy-utdelinga i 2026",
+            "imageCredit": {
+              "title": "Bad Bunny på scena under Grammy-utdelinga i 2026",
+              "author": "Chris Pizzello / AP",
+              "source": "https://apnews.com/article/4d631de5d968b51276a8f06b76580e20",
+              "imageUrl": "https://dims.apnews.com/dims4/default/f05545a/2147483647/strip/true/crop/4827x3218+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fba%2Fce%2F1b209ed9201914b21721a0f4b455%2F9158ff22334a43b690c8d5b7e92f9aa2",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "AP"
+            },
+            "points": 100
+          },
+          {
+            "question": "Ella Langley vann mellom anna Entertainer of the Year under CMA Awards. Kva musikksjanger er denne prisutdelinga særleg knytt til?",
+            "answer": "Country",
+            "options": [
+              "Jazz",
+              "Reggae",
+              "Opera",
+              "Country"
+            ],
+            "source": {
+              "title": "60th Annual CMA Awards",
+              "publisher": "CMA Awards",
+              "url": "https://cmaawards.com/news/winners-announced-at-the-60th-annual-cma-awards/",
+              "published": "2026-11-18",
+              "eventDate": "2026-11-18",
+              "story": "cma",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "BTS vann Artist of the Year under American Music Awards. I kva by vart utdelinga halden?",
+            "answer": "Las Vegas",
+            "options": [
+              "Las Vegas",
+              "Chicago",
+              "New York",
+              "Los Angeles"
+            ],
+            "source": {
+              "title": "52nd American Music Awards",
+              "publisher": "American Music Awards",
+              "url": "https://www.theamas.com/2026/05/winners-announced-for-the-52nd-american-music-awards/",
+              "published": "2026-05-25",
+              "eventDate": "2026-05-25",
+              "story": "ama",
+              "importance": "major"
+            },
+            "image": "json/annual-media/18a2ac2d5fc5ca71e8affbcb.jpg",
+            "imageAlt": "Prisvinnaren på scena i mai",
+            "imageCredit": {
+              "title": "Prisvinnaren på scena i mai",
+              "author": "American Music Awards (fotograf ikkje oppgitt)",
+              "source": "https://www.theamas.com/2026/05/winners-announced-for-the-52nd-american-music-awards/",
+              "imageUrl": "https://www.theamas.com/wp-content/uploads/2026/05/winners_2026.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "theamas.com"
+            },
+            "points": 300
+          },
+          {
+            "question": "P3 Gull innførte ein ny pris i 2026. Kva fekk musikkduoen Tomora pris for?",
+            "answer": "Årets album",
+            "options": [
+              "Årets nykomar",
+              "Årets konsert",
+              "Årets musikkvideo",
+              "Årets album"
+            ],
+            "source": {
+              "title": "P3 Gull 2026",
+              "publisher": "VG",
+              "url": "https://www.vg.no/rampelys/i/3BkJze/p3-gull-karpe-ble-aarets-artist",
+              "published": "2026-11-06",
+              "eventDate": "2026-11-06",
+              "story": "p3",
+              "importance": "major"
+            },
+            "image": "json/annual-media/332d0262af5f4b1310c776fd.jpg",
+            "imageAlt": "Aurora, eine halvdelen av Tomora, på Øyafestivalen i 2026",
+            "imageCredit": {
+              "title": "Aurora, eine halvdelen av Tomora, på Øyafestivalen i 2026",
+              "author": "Aslaug Olette Klausen",
+              "publisher": "Blikk",
+              "source": "https://www.blikk.no/aurora-musikk-nrk/vant-pris-for-beste-album/308829",
+              "imageUrl": "https://image.blikk.no/302668.webp?format=jpg&height=548&imageId=302668&width=960",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true
+            },
+            "points": 400
+          },
+          {
+            "question": "BRIT Awards vart arrangert i ein ny by i 2026. Kvar vart prisane delte ut?",
+            "answer": "Manchester",
+            "options": [
+              "Birmingham",
+              "Manchester",
+              "London",
+              "Liverpool"
+            ],
+            "source": {
+              "title": "The BRIT Awards 2026 Winners",
+              "publisher": "BRIT Awards",
+              "url": "https://www.brits.co.uk/news/2026/the-brit-awards-2026-winners",
+              "published": "2026-02-28",
+              "eventDate": "2026-02-28",
+              "story": "brits",
+              "importance": "major"
+            },
+            "image": "json/annual-media/566598efd829dddf27fcd622.jpg",
+            "imageAlt": "Rosalía på scena under prisutdelinga",
+            "imageCredit": {
+              "title": "Rosalía på scena under prisutdelinga",
+              "author": "BRIT Awards (fotograf ikkje oppgitt)",
+              "source": "https://www.brits.co.uk/news/2026/the-brit-awards-2026-winners",
+              "imageUrl": "https://www.brits.co.uk/media/ysopv2ca/rosalia-winner.jpeg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "brits.co.uk"
+            },
+            "points": 500
+          },
+          {
+            "question": "Kva britisk artist vann Mercury Prize for albumet THIS MUSIC MAY CONTAIN HOPE.?",
+            "answer": "RAYE",
+            "options": [
+              "Lily Allen",
+              "Adele",
+              "RAYE",
+              "Dua Lipa"
+            ],
+            "source": {
+              "title": "RAYE wins Mercury Prize",
+              "publisher": "Mercury Prize",
+              "url": "https://www.mercuryprize.com/news/2026/raye-announced-as-overall-winner-of-the-2026-mercury-prize-album-of-the-year",
+              "published": "2026-10-22",
+              "eventDate": "2026-10-22",
+              "story": "mercury",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Nye plater",
+        "questions": [
+          {
+            "question": "Kva blomeinspirert namn gav Ariana Grande det åttande studioalbumet sitt?",
+            "answer": "petal",
+            "options": [
+              "Bloom",
+              "petal",
+              "Wildflower",
+              "Rose"
+            ],
+            "source": {
+              "title": "Ariana Grande releases petal",
+              "publisher": "Universal Music Canada",
+              "url": "https://www.universalmusic.ca/2026/07/31/ariana-grande-releases-her-eighth-studio-album-petal-out-now/",
+              "published": "2026-07-31",
+              "eventDate": "2026-07-31",
+              "story": "ariana",
+              "importance": "major"
+            },
+            "image": "json/annual-media/ae43c1bd1a42d85bfb9cf636.jpg",
+            "imageAlt": "Omslagsmotiv til det nye albumet",
+            "imageCredit": {
+              "title": "Omslagsmotiv til det nye albumet",
+              "author": "Universal Music Canada / Republic Records (fotograf ikkje oppgitt)",
+              "source": "https://www.universalmusic.ca/2026/07/31/ariana-grande-releases-her-eighth-studio-album-petal-out-now/",
+              "imageUrl": "https://www.universalmusic.ca/wp-content/uploads/sites/1843/2026/07/petal-album-artwork-scaled.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "universalmusic.ca"
+            },
+            "points": 100
+          },
+          {
+            "question": "Bruno Mars gav ut sitt første soloalbum på ti år i februar. Kva heiter det?",
+            "answer": "The Romantic",
+            "options": [
+              "Moon Music",
+              "The Romantic",
+              "24K Magic",
+              "Unorthodox Jukebox"
+            ],
+            "source": {
+              "title": "The Romantic album",
+              "publisher": "Atlantic Records",
+              "url": "https://press.atlanticrecords.com/sites/g/files/g2000014001/files/2026-03/Bruno%20Mars%20-%20The%20Romantic%20Album%20-%202.27.26.pdf",
+              "published": "2026-02-27",
+              "eventDate": "2026-02-27",
+              "story": "bruno",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Madonna gav ut eit album som er ei slags vidareføring av Confessions on a Dance Floor. Kva heiter det nye albumet?",
+            "answer": "Confessions II",
+            "options": [
+              "Ray of Light II",
+              "Confessions II",
+              "Music II",
+              "Like a Prayer II"
+            ],
+            "source": {
+              "title": "Confessions II – Madonna",
+              "publisher": "Official Charts",
+              "url": "https://www.officialcharts.com/albums/madonna-confessions-ii/",
+              "published": "2026-07-03",
+              "eventDate": "2026-07-03",
+              "story": "madonna",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Olivia Rodrigo gav ut albumet you seem pretty sad for a girl so in love i juni. Kor mange studioalbum hadde ho gitt ut med dette?",
+            "answer": "Tre",
+            "options": [
+              "Fem",
+              "To",
+              "Fire",
+              "Tre"
+            ],
+            "source": {
+              "title": "Olivia Rodrigo releases third studio album",
+              "publisher": "Universal Music Canada",
+              "url": "https://www.universalmusic.ca/2026/06/12/olivia-rodrigo-releases-third-studio-album-you-seem-pretty-sad-for-a-girl-so-in-love/",
+              "published": "2026-06-12",
+              "eventDate": "2026-06-12",
+              "story": "olivia",
+              "importance": "major"
+            },
+            "image": "json/annual-media/3d15c70ef5e928ee7aced1d4.jpg",
+            "imageAlt": "Omslagsmotiv til det nye albumet",
+            "imageCredit": {
+              "title": "Omslagsmotiv til det nye albumet",
+              "author": "Universal Music Canada / Geffen Records (fotograf ikkje oppgitt)",
+              "source": "https://www.universalmusic.ca/2026/06/12/olivia-rodrigo-releases-third-studio-album-you-seem-pretty-sad-for-a-girl-so-in-love/",
+              "imageUrl": "https://www.universalmusic.ca/wp-content/uploads/sites/1843/2026/06/OR3_COVER-ART-scaled-1.jpeg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": true,
+              "cleared": true,
+              "publisher": "universalmusic.ca"
+            },
+            "points": 400
+          },
+          {
+            "question": "Kva artist gav ut tre album samtidig i mai 2026 og tok dei øvste plassane på Billboard 200?",
+            "answer": "Drake",
+            "options": [
+              "Kendrick Lamar",
+              "The Weeknd",
+              "Drake",
+              "Post Malone"
+            ],
+            "source": {
+              "title": "Drake makes history on Billboard 200",
+              "publisher": "Billboard",
+              "url": "https://ca.billboard.com/music/chart-beat/drake-iceman-habibti-maid-of-honour-top-billboard-200-chart",
+              "published": "2026-05-24",
+              "eventDate": "2026-05-15",
+              "story": "drake",
+              "importance": "major",
+              "dateNote": "Albumutgjeving 15. mai; listeomtale 24. mai."
+            },
+            "points": 500
+          },
+          {
+            "question": "Zara Larsson gav ut Girls Trip, ei ny utgåve av Midnight Sun. Kva slags album var det?",
+            "answer": "Eit remiksalbum med samarbeid",
+            "options": [
+              "Eit instrumentalalbum",
+              "Eit julealbum",
+              "Eit akustisk livealbum",
+              "Eit remiksalbum med samarbeid"
+            ],
+            "source": {
+              "title": "Midnight Sun: Girls Trip",
+              "publisher": "Sony Music Canada",
+              "url": "https://www.sonymusic.ca/press_release/zara-larsson-releases-midnight-sun-girls-trip-remix-album",
+              "published": "2026-05-01",
+              "eventDate": "2026-05-01",
+              "story": "zara",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "På scena",
+        "questions": [
+          {
+            "question": "I mars kunngjorde Céline Dion at ho skulle tilbake på konsertscena. Kva by valde ho?",
+            "answer": "Paris",
+            "options": [
+              "Toronto",
+              "Roma",
+              "New York",
+              "Paris"
+            ],
+            "source": {
+              "title": "Celine Dion announces her return",
+              "publisher": "Céline Dion",
+              "url": "https://www.celinedion.com/news/celine-dion-announces-her-return/",
+              "published": "2026-03-30",
+              "eventDate": "2026-03-30",
+              "story": "celine",
+              "importance": "major"
+            },
+            "points": 100
+          },
+          {
+            "question": "Justin Bieber var ein av hovudartistane på Coachella i april. I kva amerikansk delstat ligg festivalen?",
+            "answer": "California",
+            "options": [
+              "California",
+              "Nevada",
+              "Texas",
+              "Florida"
+            ],
+            "source": {
+              "title": "Coachella highlights",
+              "publisher": "The Guardian",
+              "url": "https://www.theguardian.com/music/2026/apr/14/coachella-highlights-best-moments-performances",
+              "published": "2026-04-14",
+              "eventDate": "2026-04-14",
+              "story": "coachella",
+              "importance": "major"
+            },
+            "image": "json/annual-media/b88f443e27f9ef686965c586.jpg",
+            "imageAlt": "Scenelys og publikum på Coachella sin andre festivalhelg i 2026",
+            "imageCredit": {
+              "title": "Scenelys og publikum på Coachella sin andre festivalhelg i 2026",
+              "author": "Coachella / Goldenvoice (fotograf ikkje oppgitt)",
+              "publisher": "Coachella",
+              "source": "https://coachella.com/photo-gallery",
+              "imageUrl": "https://media.coachella.com/content/tile_images/830/w8nX3qZVXjQXU0ZpyQta272IfiBI3EKCqmAc3heH.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true
+            },
+            "points": 200
+          },
+          {
+            "question": "Kva skotsk artist med songen Someone You Loved var hovudartist i Bergen 10. juni?",
+            "answer": "Lewis Capaldi",
+            "options": [
+              "Ed Sheeran",
+              "James Arthur",
+              "Lewis Capaldi",
+              "Sam Smith"
+            ],
+            "source": {
+              "title": "Lewis Capaldi at Bergenfest",
+              "publisher": "Bergenfest",
+              "url": "https://www.bergenfest.no/en/artists/lewis-capaldi-1/",
+              "published": "2026-06-10",
+              "eventDate": "2026-06-10",
+              "story": "bergenfest",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "400 000 festivalgjester besøkte Tomorrowland i juli. I kva land gjekk festivalen føre seg?",
+            "answer": "Belgia",
+            "options": [
+              "Tyskland",
+              "Nederland",
+              "Belgia",
+              "Danmark"
+            ],
+            "source": {
+              "title": "Tomorrowland Belgium 2026",
+              "publisher": "Tomorrowland",
+              "url": "https://press.belgium.tomorrowland.com/millions-of-beats-and-millions-of-views-tomorrowland-closes-the-gates-of-the-belgian-consciencia-chapter",
+              "published": "2026-07-28",
+              "eventDate": "2026-07-28",
+              "story": "tomorrowland",
+              "importance": "major"
+            },
+            "image": "json/annual-media/4024cabaef0e9d893cdfef66.jpg",
+            "imageAlt": "Hovudscena og lysa på festivalen",
+            "imageCredit": {
+              "title": "Hovudscena og lysa på festivalen",
+              "author": "Tomorrowland (fotograf ikkje oppgitt)",
+              "source": "https://press.belgium.tomorrowland.com/millions-of-beats-and-millions-of-views-tomorrowland-closes-the-gates-of-the-belgian-consciencia-chapter",
+              "imageUrl": "https://cdn.uc.assets.prezly.com/5fbf26cb-5baa-4455-b547-ebc7a9908735/-/preview/600x600/",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "press.belgium.tomorrowland.com"
+            },
+            "points": 400
+          },
+          {
+            "question": "Harry Styles sette rekord for flest konsertar i éi samanhengande konsertrekkje på Wembley stadion. Kor mange heldt han?",
+            "answer": "12",
+            "options": [
+              "12",
+              "6",
+              "8",
+              "20"
+            ],
+            "source": {
+              "title": "Harry Styles sets Wembley record",
+              "publisher": "Guinness World Records",
+              "url": "https://www.guinnessworldrecords.com/news/2026/7/harry-styles-makes-music-history-with-record-breaking-12-date-wembley-stadium-residency",
+              "published": "2026-07-04",
+              "eventDate": "2026-07-04",
+              "story": "harry",
+              "importance": "major"
+            },
+            "image": "json/annual-media/5ebc72378a4d9d86b87b9262.jpg",
+            "imageAlt": "Harry Styles og turnéteamet etter siste konsert på Wembley",
+            "imageCredit": {
+              "title": "Harry Styles og turnéteamet etter siste konsert på Wembley",
+              "author": "Guinness World Records (fotograf ikkje oppgitt)",
+              "source": "https://www.guinnessworldrecords.com/news/2026/7/harry-styles-makes-music-history-with-record-breaking-12-date-wembley-stadium-residency",
+              "imageUrl": "https://www.guinnessworldrecords.com/news/2026/7/images/harry-styles-header-thumbnail.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "guinnessworldrecords.com"
+            },
+            "points": 500
+          },
+          {
+            "question": "Rock in Rio samla over 700 000 besøkande i 2026. Kor mange festivaldagar var det?",
+            "answer": "Sju",
+            "options": [
+              "Ti",
+              "Tre",
+              "Fjorten",
+              "Sju"
+            ],
+            "source": {
+              "title": "7 dias gigantes na Cidade do Rock",
+              "publisher": "Rock in Rio",
+              "url": "https://www.rockinrio.com/rio/pt-br/novidade/7-dias-gigantes-na-cidade-do-rock/",
+              "published": "2026-09-13",
+              "eventDate": "2026-09-13",
+              "story": "rockinrio",
+              "importance": "major"
+            },
+            "image": "json/annual-media/f15f1047206c73f6c3f842ce.jpg",
+            "imageAlt": "Scena under festivalavslutninga",
+            "imageCredit": {
+              "title": "Scena under festivalavslutninga",
+              "author": "Rock in Rio (fotograf ikkje oppgitt)",
+              "source": "https://www.rockinrio.com/rio/pt-br/novidade/7-dias-gigantes-na-cidade-do-rock/",
+              "imageUrl": "https://rockinrio.com/_uploads/2026/09/91254b2b.webp",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "rockinrio.com"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Verdsmusikk",
+        "questions": [
+          {
+            "question": "BTS kom tilbake etter fleire års pause. Kvar heldt dei den store gratiskonserten i mars?",
+            "answer": "Seoul",
+            "options": [
+              "Seoul",
+              "Taipei",
+              "Bangkok",
+              "Tokyo"
+            ],
+            "source": {
+              "title": "BTS comeback concert in Seoul",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/9fb788ea4a1916681d09710a3c696dec",
+              "published": "2026-03-21",
+              "eventDate": "2026-03-21",
+              "story": "bts",
+              "importance": "major"
+            },
+            "image": "json/annual-media/00d0b571d06fa4ed012de135.jpg",
+            "imageAlt": "Gruppa på scena under comeback-konserten",
+            "imageCredit": {
+              "title": "Gruppa på scena under comeback-konserten",
+              "author": "Kim Hong-Ji / Pool Photo via AP",
+              "source": "https://www.ksat.com/entertainment/2026/03/21/bts-returns-with-comeback-concert-in-seoul-after-four-year-hiatus/",
+              "imageUrl": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/N62XDHE7OVANZFXSTOGEVX37TY.jpg?api_key=ksat_9a37fc89631abedf",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "KSAT"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva heiter minialbumet BLACKPINK gav ut i februar etter fleire år utan ei ny felles albumutgiving?",
+            "answer": "DEADLINE",
+            "options": [
+              "DEADLINE",
+              "BORN PINK",
+              "PINK VENOM",
+              "THE ALBUM"
+            ],
+            "source": {
+              "title": "BLACKPINK DEADLINE",
+              "publisher": "YG Entertainment",
+              "url": "https://ygfamily.com/en/artists/blackpink/discography/1651",
+              "published": "2026-02-27",
+              "eventDate": "2026-02-27",
+              "story": "blackpink",
+              "importance": "major"
+            },
+            "points": 200
+          },
+          {
+            "question": "Karol G starta den store stadionturneen Tropitour i juli. Kva land kjem artisten frå?",
+            "answer": "Colombia",
+            "options": [
+              "Mexico",
+              "Spania",
+              "Argentina",
+              "Colombia"
+            ],
+            "source": {
+              "title": "Karol G Tropitour",
+              "publisher": "Ticketmaster",
+              "url": "https://www.ticketmaster.com/karol-g-tickets/artist/2412593?os=icxa75gdubczx&tt_scene=anchor_view",
+              "published": "2026-07-24",
+              "eventDate": "2026-07-24",
+              "story": "karolg",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "K-pop-gruppa BIGBANG markerte eit stort jubileum med ny verdsturné. Kor mange år hadde det gått sidan debuten?",
+            "answer": "20 år",
+            "options": [
+              "10 år",
+              "20 år",
+              "30 år",
+              "15 år"
+            ],
+            "source": {
+              "title": "BIGBANG XX : COSMOS",
+              "publisher": "YG Entertainment",
+              "url": "https://ygfamily.com/en/news/report/7553",
+              "published": "2026-08-21",
+              "eventDate": "2026-08-21",
+              "story": "bigbang",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Rosalía vann årets album på Latin Grammy-utdelinga. Kva heiter albumet?",
+            "answer": "LUX (Complete Works)",
+            "options": [
+              "LUX (Complete Works)",
+              "Tropicoqueta",
+              "DeBÍ TiRAR MáS FOToS",
+              "MOTOMAMI"
+            ],
+            "source": {
+              "title": "27th Latin Grammy Awards",
+              "publisher": "Latin Recording Academy",
+              "url": "https://www.latingrammy.com/en/awards/27th-annual-latin-grammy-awards/",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-12",
+              "story": "latin",
+              "importance": "major"
+            },
+            "image": "json/annual-media/a6d83697a4f32abd8e1826a8.jpg",
+            "imageAlt": "Rosalía med prisane sine",
+            "imageCredit": {
+              "title": "Rosalía med prisane sine",
+              "author": "JJxFile / Wikimedia Commons",
+              "source": "https://commons.wikimedia.org/wiki/File:27th_Annual_Latin_GRAMMY_Awards_-_Press_room_-_Rosal%C3%ADa_-_JJxFile_0019.jpg",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/27th_Annual_Latin_GRAMMY_Awards_-_Press_room_-_Rosal%C3%ADa_-_JJxFile_0019.jpg/960px-27th_Annual_Latin_GRAMMY_Awards_-_Press_room_-_Rosal%C3%ADa_-_JJxFile_0019.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "Wikimedia Commons"
+            },
+            "points": 500
+          },
+          {
+            "question": "Stray Kids gav ut THIS & THAT i august. Kor mange albumutgivingar på rad hadde dei då fått til topps på Billboard 200 ifølgje selskapet?",
+            "answer": "Ni",
+            "options": [
+              "Seks",
+              "Tolv",
+              "Ni",
+              "Fire"
+            ],
+            "source": {
+              "title": "JYP tredje kvartal 2026",
+              "publisher": "JYP Entertainment",
+              "url": "https://www.jype.com/ko/board/ir-data/sgr8cwc8",
+              "published": "2026-11-11",
+              "eventDate": "2026-11-11",
+              "story": "straykids",
+              "importance": "major"
+            },
+            "points": 1000
+          }
+        ]
+      },
+      {
+        "name": "Musikk overalt",
+        "questions": [
+          {
+            "question": "Kva musikkfilm stod bak songen Golden, som vann Oscar for beste originale song?",
+            "answer": "KPop Demon Hunters",
+            "options": [
+              "Sing 2",
+              "KPop Demon Hunters",
+              "Wicked: For Good",
+              "Moana 2"
+            ],
+            "source": {
+              "title": "Golden wins best original song",
+              "publisher": "BMG",
+              "url": "https://www.bmg.com/news/kpop-demon-hunters-golden-wins-best-original-song-at-2026-oscars",
+              "published": "2026-03-15",
+              "eventDate": "2026-03-15",
+              "story": "golden",
+              "importance": "major"
+            },
+            "image": "json/annual-media/289b5bc826071817838d39b8.jpg",
+            "imageAlt": "Dei tre songarane etter Oscar-utdelinga",
+            "imageCredit": {
+              "title": "Dei tre songarane etter Oscar-utdelinga",
+              "author": "Yonhap News / Korea.net",
+              "source": "https://www.korea.net/NewsFocus/Culture/view?articleId=288951",
+              "imageUrl": "https://www.korea.net/upload/fileShare/2026/03/usr_1773636174768.jpg",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "korea.net"
+            },
+            "points": 100
+          },
+          {
+            "question": "Kva gjesteartist framførte Die With a Smile under Bad Bunny sitt pauseshow ved Super Bowl i februar 2026?",
+            "answer": "Lady Gaga",
+            "options": [
+              "Lady Gaga",
+              "Adele",
+              "Rihanna",
+              "Sia"
+            ],
+            "source": {
+              "title": "Super Bowl 60 halftime photos",
+              "publisher": "Associated Press",
+              "url": "https://www.ap.org/news-highlights/spotlights/2026/photos-of-halftime-highlights-at-super-bowl-60/",
+              "published": "2026-02-08",
+              "eventDate": "2026-02-08",
+              "story": "superbowl",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.ap.org/news-highlights/spotlights/2026/photos-of-halftime-highlights-at-super-bowl-60/",
+                "https://apnews.com/article/2c3e605f21ffc2dd15d71a8322c167b6"
+              ]
+            },
+            "image": "json/annual-media/7a2765668f64c0d75fa22a73.jpg",
+            "imageAlt": "Frå pausekonserten",
+            "imageCredit": {
+              "title": "Frå pausekonserten",
+              "author": "Mark J. Terrill / AP",
+              "source": "https://www.ap.org/news-highlights/spotlights/2026/photos-of-halftime-highlights-at-super-bowl-60/",
+              "imageUrl": "https://www.ap.org/wp-content/uploads/2026/02/AP26040061031572.jpg?crop=39px%2C0px%2C947px%2C683px&resize=416%2C300",
+              "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+              "illustration": false,
+              "cleared": true,
+              "publisher": "ap.org"
+            },
+            "points": 200
+          },
+          {
+            "question": "Shakira og Burna Boy laga den offisielle VM-songen i fotball. Kva heiter han?",
+            "answer": "Dai Dai",
+            "options": [
+              "Hayya Hayya",
+              "Wavin' Flag",
+              "Waka Waka",
+              "Dai Dai"
+            ],
+            "source": {
+              "title": "Dai Dai official World Cup song",
+              "publisher": "FIFA",
+              "url": "https://inside.fifa.com/organisation/media-releases/shakira-burna-boy-dai-dai-official-world-cup-2026",
+              "published": "2026-05-15",
+              "eventDate": "2026-05-15",
+              "story": "fifa",
+              "importance": "major"
+            },
+            "points": 300
+          },
+          {
+            "question": "Kva type musikk kunne Deezer-brukarar velje bort med eit nytt filter i desember?",
+            "answer": "Musikk laga heilt av KI",
+            "options": [
+              "Musikk med gitar",
+              "Songar på andre språk",
+              "Musikk laga heilt av KI",
+              "Musikk frå 1980-talet"
+            ],
+            "source": {
+              "title": "Deezer activates AI music filter",
+              "publisher": "Deezer",
+              "url": "https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/",
+              "published": "2026-12-21",
+              "eventDate": "2026-12-21",
+              "story": "deezer",
+              "importance": "major"
+            },
+            "points": 400
+          },
+          {
+            "question": "Ifølgje Sony, til om lag kor mange gonger nivået før premieren steig strøyminga av Michael Jackson sin musikk etter kinofilmen Michael?",
+            "answer": "Fire gonger",
+            "options": [
+              "Ein halv gong",
+              "Fire gonger",
+              "Ti gonger",
+              "To gonger"
+            ],
+            "source": {
+              "title": "Michael Jackson catalog reaches new heights",
+              "publisher": "Sony",
+              "url": "https://www.sony.com/en/SonyInfo/blog/2026/08/19/",
+              "published": "2026-08-19",
+              "eventDate": "2026-08-19",
+              "story": "michael",
+              "importance": "major",
+              "reviewedSources": [
+                "https://www.sony.com/en/SonyInfo/blog/2026/08/19/",
+                "https://www.sony.com/en/SonyInfo/IR/library/er/pdf/26q1_sonyspeech.pdf#page=14"
+              ]
+            },
+            "points": 500
+          },
+          {
+            "question": "IFPI la fram 2026-rapporten om musikkbransjen i mars. Om lag kor stor del av den globale inntekta frå innspelt musikk i 2025 kom frå strøyming?",
+            "answer": "70 prosent",
+            "options": [
+              "95 prosent",
+              "70 prosent",
+              "20 prosent",
+              "40 prosent"
+            ],
+            "source": {
+              "title": "Global Music Report 2026",
+              "publisher": "IFPI",
+              "url": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6.4-as-record-companies-drive-innovation/",
+              "published": "2026-03-18",
+              "eventDate": "2026-03-18",
+              "story": "ifpi",
+              "importance": "major",
+              "dateNote": "Rapportdato 18. mars 2026; inntektene gjeld 2025."
+            },
+            "points": 1000
+          }
+        ]
+      }
+    ],
+    "final": {
+      "question": "DARA gav Bulgaria den første Eurovision-sigeren deira. Kor mange poeng var sigersmarginen, ein ny Eurovision-rekord?",
+      "answer": "173 poeng",
+      "options": [
+        "173 poeng",
+        "75 poeng",
+        "28 poeng",
+        "108 poeng"
+      ],
+      "source": {
+        "title": "DARA wins Eurovision 2026",
+        "publisher": "Eurovision",
+        "url": "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+        "published": "2026-05-16",
+        "eventDate": "2026-05-16",
+        "story": "eurovision",
+        "importance": "major"
+      },
+      "image": "json/annual-media/386b2c3d62fcfa7ab801c41d.jpg",
+      "imageAlt": "Eurovision-vinnaren DARA løftar trofeet på scena i Wien",
+      "imageCredit": {
+        "title": "Eurovision-vinnaren DARA løftar trofeet på scena i Wien",
+        "author": "Corinne Cumming / EBU",
+        "source": "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+        "imageUrl": "https://media.eurovision.com/renditions/public/cms/260516_corinne-cumming_ebu04434jpg/260516_Corinne%20Cumming_EBU04434-fill_size=1600x900-focal_point=1433x833-focal_size=228x236.jpg",
+        "license": "Publiseringsløyve stadfesta av nettstadeigaren",
+        "illustration": false,
+        "cleared": true,
+        "publisher": "EBU"
+      },
+      "category": "Musikkåret 2026",
+      "hint": "Marginen var over hundre poeng."
+    }
+  },
+  "sources": [
+    "https://apnews.com/article/2c3e605f21ffc2dd15d71a8322c167b6",
+    "https://apnews.com/article/9fb788ea4a1916681d09710a3c696dec",
+    "https://ca.billboard.com/music/chart-beat/drake-iceman-habibti-maid-of-honour-top-billboard-200-chart",
+    "https://cmaawards.com/news/winners-announced-at-the-60th-annual-cma-awards/",
+    "https://gaffa.no/nyheter/2026/september/karpe-avslorer-aller-siste-konsertertturne/",
+    "https://inside.fifa.com/organisation/media-releases/shakira-burna-boy-dai-dai-official-world-cup-2026",
+    "https://kommunikasjon.ntb.no/pressemelding/19162284/tobias-sten-dominerer-arets-spotify-wrapped?lang=no&publisherId=6987388",
+    "https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/",
+    "https://press.atlanticrecords.com/sites/g/files/g2000014001/files/2026-03/Bruno%20Mars%20-%20The%20Romantic%20Album%20-%202.27.26.pdf",
+    "https://press.belgium.tomorrowland.com/millions-of-beats-and-millions-of-views-tomorrowland-closes-the-gates-of-the-belgian-consciencia-chapter",
+    "https://www.ap.org/news-highlights/spotlights/2026/photos-of-halftime-highlights-at-super-bowl-60/",
+    "https://www.bergenfest.no/en/artists/lewis-capaldi-1/",
+    "https://www.bmg.com/news/kpop-demon-hunters-golden-wins-best-original-song-at-2026-oscars",
+    "https://www.brits.co.uk/news/2026/the-brit-awards-2026-winners",
+    "https://www.celinedion.com/news/celine-dion-announces-her-return/",
+    "https://www.eavesmusicgroup.com/news",
+    "https://www.eurovision.com/stories/dara-wins-the-eurovision-song-contest-2026-for-bulgaria/",
+    "https://www.eurovision.com/stories/jonas-lovv-ya-ya-ya-norway-2026/",
+    "https://www.grammy.com/news/2026-grammys-nominations-full-winners-nominees-list/",
+    "https://www.guinnessworldrecords.com/news/2026/7/harry-styles-makes-music-history-with-record-breaking-12-date-wembley-stadium-residency",
+    "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6.4-as-record-companies-drive-innovation/",
+    "https://www.jype.com/ko/board/ir-data/sgr8cwc8",
+    "https://www.kontekst.no/spellemann-arets-vinnere/",
+    "https://www.latingrammy.com/en/awards/27th-annual-latin-grammy-awards/",
+    "https://www.mercuryprize.com/news/2026/raye-announced-as-overall-winner-of-the-2026-mercury-prize-album-of-the-year",
+    "https://www.officialcharts.com/albums/madonna-confessions-ii/",
+    "https://www.oyafestivalen.no/nyheter/takk-for-i-ar-2026",
+    "https://www.rockinrio.com/rio/pt-br/novidade/7-dias-gigantes-na-cidade-do-rock/",
+    "https://www.sony.com/en/SonyInfo/IR/library/er/pdf/26q1_sonyspeech.pdf#page=14",
+    "https://www.sony.com/en/SonyInfo/blog/2026/08/19/",
+    "https://www.sonymusic.ca/press_release/zara-larsson-releases-midnight-sun-girls-trip-remix-album",
+    "https://www.theamas.com/2026/05/winners-announced-for-the-52nd-american-music-awards/",
+    "https://www.theguardian.com/music/2026/apr/14/coachella-highlights-best-moments-performances",
+    "https://www.ticketmaster.com/karol-g-tickets/artist/2412593?os=icxa75gdubczx&tt_scene=anchor_view",
+    "https://www.universalmusic.ca/2026/06/12/olivia-rodrigo-releases-third-studio-album-you-seem-pretty-sad-for-a-girl-so-in-love/",
+    "https://www.universalmusic.ca/2026/07/31/ariana-grande-releases-her-eighth-studio-album-petal-out-now/",
+    "https://www.vg.no/rampelys/i/3BkJze/p3-gull-karpe-ble-aarets-artist",
+    "https://ygfamily.com/en/artists/blackpink/discography/1651",
+    "https://ygfamily.com/en/news/report/7553"
+  ]
+}
