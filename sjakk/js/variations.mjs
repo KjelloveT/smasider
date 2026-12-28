@@ -30,13 +30,16 @@ export class Variations {
 
   exportPgn() {
     const fenHeader = this.source.exportPgn().split('\n').filter(line => /^\[(SetUp|FEN) /.test(line));
-    const end = this.gameAt(this.main.at(-1)).result;
+    let terminal = this.root;
+    while (terminal.children.length) terminal = terminal.children[0];
+    const end = this.gameAt(terminal).result;
     const result = end ? resultToken(end.winner) : '*';
     const tokens = [];
-    const write = (node, siblings) => {
+    const write = (node, siblings, numbered = true) => {
       if (!node) return;
       const [,,, , , turnNumber] = node.move.before.split(' ');
-      tokens.push(turnNumber + (node.move.color === 'w' ? '.' : '...'), node.move.san);
+      if (node.move.color === 'w' || numbered) tokens.push(turnNumber + (node.move.color === 'w' ? '.' : '...'));
+      tokens.push(node.move.san);
       if (siblings) {
         for (const alt of node.parent.children) {
           if (alt === node) continue;
@@ -45,7 +48,7 @@ export class Variations {
           tokens.push(')');
         }
       }
-      write(node.children[0], true);
+      write(node.children[0], true, siblings && node.parent.children.length > 1);
     };
     write(this.root.children[0], true);
     tokens.push(result);

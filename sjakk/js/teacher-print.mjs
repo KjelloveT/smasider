@@ -4,9 +4,9 @@ import { Exercise } from './exercises.mjs';
 import { nameMove, uci } from './game.mjs';
 import { element } from './ui.mjs';
 
-export async function printChapters(chapters) {
+export async function printChapters(chapters, title = 'Sjakkstien · tavleoppdrag') {
   const sheet = element('section', '', 'print-material');
-  sheet.append(element('h1', 'Sjakkstien · tavleoppdrag'));
+  sheet.append(element('h1', title));
   const tasks = element('div', '', 'print-tasks');
   const answer = element('section', '', 'print-answer');
   answer.append(element('h2', 'Fasit for læraren'));
@@ -18,7 +18,8 @@ export async function printChapters(chapters) {
     grid.setAttribute('aria-label', lesson.title);
     const board = new Board(grid, () => {}, () => {}, () => {});
     board.render({ game: exercise.game, diagram: exercise.diagram, flipped: false, coordinates: true });
-    task.append(element('h2', lesson.title), element('p', exercise.prompt), grid);
+    task.append(element('h2', lesson.title), element('p', exercise.prompt), grid,
+      element('p', 'Trekket mitt: ___________________'), element('p', 'Eg valde det fordi: ___________________'));
     tasks.append(task);
     const answers = exercise.answers();
     const targets = lesson.squares?.join(', ') || exercise.game.legal

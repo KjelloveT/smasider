@@ -38,11 +38,21 @@ export async function startOffline(canUpdate) {
     checkUpdate();
     const controller = await new Promise((resolve, reject) => {
       if (navigator.serviceWorker.controller) { resolve(navigator.serviceWorker.controller); return; }
-      const timer = setTimeout(() => reject(new Error('Fråkopla pakke er ikkje ferdig. Last sida på nytt for å prøve att.')), 30000);
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const finish = (error) => {
         clearTimeout(timer);
-        resolve(navigator.serviceWorker.controller);
-      }, { once: true });
+        navigator.serviceWorker.removeEventListener('controllerchange', adopted);
+        if (error) reject(error);
+        else resolve(navigator.serviceWorker.controller);
+      };
+      const adopted = () => finish();
+      const timer = setTimeout(() => finish(new Error('Fråkopla pakke er ikkje ferdig. Last sida på nytt for å prøve att.')), 30000);
+      navigator.serviceWorker.addEventListener('controllerchange', adopted, { once: true });
+      const installing = registration.installing;
+      installing?.addEventListener('statechange', () => {
+        if (installing.state === 'redundant' && !navigator.serviceWorker.controller) {
+          finish(new Error('Fråkopla pakke manglar filer eller har feil filtype. Last sida på nytt for å prøve att.'));
+        }
+      });
     });
     if (!controller || controller.scriptURL !== new URL('../sw.js', import.meta.url).href) {
       throw new Error('Fråkopla pakke ventar på å ta over sida. Last henne på nytt.');

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Variations } from './variations.mjs';
 import { findTurningPoints } from './turning-points.mjs';
+import { openingCourses, deeperPositions, OpeningExercise } from './training.mjs';
 import { Board } from './board.mjs';
 import { Game, importGame, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
 import { Engine, ENGINE } from './engine.mjs';
@@ -21,7 +22,7 @@ const local = preferences();
 const studyEngine = new Engine();
 const modes = {
   learn: 'Lær sjakk', play: 'Spel', puzzles: 'Løys ei nøtt',
-  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling'
+  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Opning, sluttspel og strategi'
 };
 const teacherIds = ['springar-midten', 'matt-eller-patt', 'gaffel'];
 const byLesson = new Map(lessons.map((lesson, index) => [lesson.id, index]));
@@ -107,6 +108,7 @@ function open(next, lessonIndex = 0) {
   }
   if (next === 'play') showSetup(playForm(beginPlay));
   if (next === 'learn') openLesson(lessonIndex);
+  if (next === 'training') openTraining(0);
   if (next === 'puzzles') openPuzzles();
   if (next === 'teacher') openTeacher(0);
   if (next === 'import') showSetup(importForm((game, tree) => startReview(game, { tree })),
@@ -166,6 +168,26 @@ function openLesson(index, focus = false) {
   else setup.querySelector('select').value = String(cursor);
   activate();
   if (focus) board.focus();
+}
+
+function openTraining(index) {
+  const choices = [...openingCourses, ...deeperPositions];
+  const item = choices[index];
+  if (!item) return;
+  cursor = index;
+  exercise = item.turns ? new OpeningExercise(item) : new Exercise(item);
+  flipped = exercise.game.turn === 'b';
+  const picker = selectField('Øving', choices.map((choice, i) => [String(i), choice.theme
+    ? choice.theme + ' · ' + choice.title : 'Opning · ' + choice.title]), String(index));
+  picker.select.addEventListener('change', () => openTraining(Number(picker.select.value)));
+  const teaching = element('div', '', 'chess-actions');
+  for (const theme of ['Sluttspel','Strategi']) {
+    teaching.append(button('Skriv ut lærarhefte · ' + theme.toLowerCase(),
+      () => printChapters(deeperPositions.filter(position => position.theme === theme), 'Sjakkstien · ' + theme.toLowerCase()), 'tool'));
+  }
+  showSetup(picker.wrapper, teaching);
+  activate();
+  picker.select.focus();
 }
 
 async function openPuzzles() {
@@ -422,6 +444,8 @@ function exerciseActions() {
   if (exercise.done) {
     if (mode === 'learn' && cursor < lessons.length - 1) {
       actions.push(['Neste oppdrag', () => openLesson(cursor + 1, true), 'positive']);
+    } else if (mode === 'training' && cursor < openingCourses.length + deeperPositions.length - 1) {
+      actions.push(['Neste øving', () => openTraining(cursor + 1), 'positive']);
     } else if (mode === 'puzzles' && cursor < round.length - 1) {
       actions.push(['Neste nøtt', () => { openPuzzle(cursor + 1); board.focus(); }, 'positive']);
     } else {
@@ -432,7 +456,8 @@ function exerciseActions() {
 }
 
 function resetExercise() {
-  if (mode === 'learn') openLesson(cursor, true);
+  if (mode === 'training') openTraining(cursor);
+  else if (mode === 'learn') openLesson(cursor, true);
   else if (mode === 'puzzles') openPuzzle(cursor);
   else resetTeacher();
 }
