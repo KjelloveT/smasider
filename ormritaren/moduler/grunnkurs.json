@@ -193,7 +193,7 @@
         {
           "type": "punkt",
           "punkt": [
-            "Namnet må byrje med ein bokstav, og kan ikkje ha mellomrom.",
+            "Namnet kan byrje med ein bokstav eller understrek. _tal og tal2 går fint. 2tal, namn med mellomrom og reserverte ord som del går ikkje.",
             "Store og små bokstavar er ulike: `Alder` og `alder` er **to** variablar.",
             "Vel namn som seier kva verdien er. `talet` er betre enn `t`."
           ]
@@ -370,7 +370,7 @@
         },
         {
           "type": "avsnitt",
-          "tekst": "Skal du ha eit desimaltal, bruker du `float` i staden for `int`."
+          "tekst": "Skal du lese eit desimaltal, bruk float. float(\"3.5\") går fint, medan float(\"3,5\") gjev ValueError. int(\"3.5\") gjev òg ValueError."
         }
       ],
       "doeme": {
@@ -1538,8 +1538,9 @@
       "id": "feilmeldingar",
       "tittel": "Når noko går gale",
       "kompetansemaal": [
-        "Lokalt læringsmål: lese og forklare tekstbasert programkode i Python",
-        "8. trinn: utforske korleis algoritmar kan skapast, testast og forbetrast ved hjelp av programmering"
+        "10. trinn: lese og forklare tekstbasert programkode i Python",
+        "8. trinn: utforske korleis algoritmar kan skapast, testast og forbetrast ved hjelp av programmering",
+        "Lokalt øvingsmål: Finn lina som stoppar, rett éin feil og forklar endringa."
       ],
       "tekst": [
         {
