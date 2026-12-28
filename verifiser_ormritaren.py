@@ -64,7 +64,7 @@ class Rapport:
     def __init__(self):
         self.feil = []
         self.tal = dict.fromkeys(("loeysing", "startkode", "les", "loype", "doeme",
-                                 "steg", "alternativ", "variant", "avvist"), 0)
+                                 "steg", "alternativ", "variant", "avvist", "oving", "kodeoving", "alternativ_kode", "motdoeme"), 0)
 
     def klag(self, modul, leksjon, oppgave, kva, detalj=""):
         self.feil.append((modul, leksjon, oppgave, kva, detalj))
@@ -99,6 +99,45 @@ def køyr_med_grense(fn):
     return resultat["verdi"]
 
 
+ALTERNATIVE_PROGRAMS = {
+    "input-1": 'n = int(input("Kroner? "))\nprint(n + n)',
+    "loekke-1": "def sum_til(n): return n * (n + 1) // 2",
+    "val-1": "def storst(a, b): return max(a, b)",
+    "tilf-1": "from random import choice as vel\ndef kast(): return vel(range(1, 7))",
+    "tilf-3": "from random import randrange as kast_tal\ndef kast(): return kast_tal(1, 7)",
+    "hundre-3": "from random import randrange as kast\n"
+                "def tel_seksarar(n): return sum(kast(1, 7) == 6 for _ in range(n))",
+    "utan-3": "from random import randrange as trekk\n"
+              "def to_raude(n):\n    treff = 0\n    for _ in range(n):\n"
+              "        plassar = ['raud'] * 3 + ['blaa'] * 2\n"
+              "        fyrste = plassar.pop(trekk(len(plassar)))\n"
+              "        andre = plassar.pop(trekk(len(plassar)))\n"
+              "        treff += fyrste == andre == 'raud'\n    return treff / n",
+    "bilete-3": "from matplotlib import pyplot as p\n"
+                "f, ax = p.subplots()\nax.bar([1, 2, 3], [80, 81, 83])\n"
+                "ax.set_ylim( 0, 100 )\np.show()",
+    "koord-3": "from turtle import Turtle as Penn\n"
+               "penn = Penn()\npenn.up()\npenn.goto(-200, 0)\npenn.down()\npenn.forward(400)",
+    "saml-f-3": "import matplotlib.pyplot as p\n"
+                "x = list(range( 1, 11 ))\np.plot(x, [10 / v for v in x])\np.show()",
+}
+INCORRECT_PROGRAMS = {
+    "var-1": "sider = 12\nbokstavar = 300\nprint(3600)",
+    "input-1": 'print("Kor mange kroner? 12\\n24")',
+    "mat-1": "def er_partal(tal): return 1 - tal % 2",
+    "lik6-1": "def loys(maal): return (maal+3)//5 if (maal+3)%5 == 0 else None",
+    "reg-1": "def pris(ordinaer, tal): return str(0.8 * ordinaer * tal)",
+    "snitt-1": "from statistics import mean as snitt",
+    "type-1": "from statistics import mode as finn_typetal",
+    "saml-3": "def billegast(tilbod): return 'A'",
+    "diag-3": "# plt.show()",
+    "bilete-3": "# plt.show() plt.ylim(0",
+    "koord-3": "# penup pendown",
+    "graf-3": "print([-9, -7, -5, -3, -1, 1, 3, 5, 7, 9, 11])",
+    "saml-f-3": "import matplotlib.pyplot as p\nx = list(range( 1, 11 ))\np.plot(x, x)\np.show()",
+}
+
+
 def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
     """skriv og rett: løysinga skal passere, startkoden skal feile."""
     testar_json = json.dumps(o["testar"])
@@ -129,11 +168,35 @@ def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
                 lambda: motor.koyr_testar(variant, testar_json)))):
             rapport.klag(m_id, l_id, o["id"], "FORMATVARIANT AVVIST")
 
+    for exercise in o.get("kodeoving", []):
+        rapport.tel("kodeoving")
+        reference = exercise.get("referanse", o.get("loeysing"))
+        outcome = json.loads(køyr_med_grense(
+            lambda: motor.koyr_testar(reference, json.dumps([exercise]))))
+        if not outcome[0]["ok"]:
+            rapport.klag(m_id, l_id, o["id"], "KODEØVING FEILAR", outcome[0].get("melding"))
+
     for invalid in ("", "if : # plt.show()"):
         rapport.tel("avvist")
         if all(r["ok"] for r in json.loads(køyr_med_grense(
                 lambda: motor.koyr_testar(invalid, testar_json)))):
             rapport.klag(m_id, l_id, o["id"], "UGYLDIG PROGRAM GODTEKE")
+
+    alternative = ALTERNATIVE_PROGRAMS.get(o["id"])
+    if alternative:
+        rapport.tel("alternativ_kode")
+        result = json.loads(køyr_med_grense(lambda: motor.koyr_testar(alternative, testar_json)))
+        if not result or not all(item["ok"] for item in result):
+            rapport.klag(m_id, l_id, o["id"], "ALTERNATIV KODE AVVIST", str(result))
+    incorrect = INCORRECT_PROGRAMS.get(o["id"])
+    if m_id == "sannsyn":
+        first = o["testar"][0]
+        incorrect = f"def {first['fn']}(*args): return {first['vent']!r}"
+    if incorrect:
+        rapport.tel("motdoeme")
+        result = json.loads(køyr_med_grense(lambda: motor.koyr_testar(incorrect, testar_json)))
+        if not result or all(item["ok"] for item in result):
+            rapport.klag(m_id, l_id, o["id"], "MOTDØMET VART GODKJENT", str(result))
 
     if "startkode" in o:
         rapport.tel("startkode")
@@ -198,6 +261,11 @@ def sjekk_les_oppgave(o, rapport, m_id, l_id):
                      f"markert «{fasit}», men koden gav "
                      f"«{normaliser(utskrift) or feiltype}»")
         return
+
+    for exercise in o.get("oving", []):
+        rapport.tel("oving")
+        if not passar(exercise["kode"], exercise["vent"], exercise.get("stdin")):
+            rapport.klag(m_id, l_id, o["id"], "ØVINGSFASIT STEMMER IKKJE")
 
     # Ein distraktor som òg er rett gjer oppgåva umogleg å svare rett på.
     for i, alt in enumerate(o["alternativ"]):
@@ -283,6 +351,8 @@ def main():
           f"{t['les']} les-oppgåver ({t['alternativ']} alternativ)")
     print(f"  {t['doeme']} døme, {t['loype']} løyper, {t['steg']} løypesteg")
     print(f"  {t['variant']} formatvariantar og {t['avvist']} tomme eller ugyldige program")
+    print(" ", t["oving"], "nye leseøvingar og", t["kodeoving"], "nye kodeøvingar")
+    print(" ", t["alternativ_kode"], "alternative program og", t["motdoeme"], "negative motdøme")
     print()
 
     if rapport.feil:
