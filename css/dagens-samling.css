@@ -10,15 +10,19 @@
   border: 3px solid var(--daily-ink);
   border-radius: .8rem;
   box-shadow: 0 4px var(--daily-ink);
+  min-width: 0;
   padding: clamp(.6rem, 1.7vw, 1.15rem);
   margin-block: 0 1.4rem;
 }
-.daily-presenter { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(.5rem, 1.4vw, 1rem); align-items: center; margin-bottom: .65rem; }
-.daily-presenter > img { width: clamp(56px, 8vw, 96px); height: auto; }
+.daily-presenter { display: flex; flex-wrap: wrap; align-items: center; column-gap: .7rem; row-gap: .2rem; margin-bottom: .55rem; }
+.daily-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(.4rem, 1vw, .75rem); flex: 1 1 13rem; min-width: 0; }
+.daily-intro > img { width: clamp(48px, 6vw, 68px); height: auto; }
+.daily-meta { display: flex; flex-wrap: wrap; column-gap: .65rem; }
 .daily-title { font-size: clamp(1.32rem, 3vw, 2.2rem); line-height: 1.08; }
 .daily-presenter :is(p,h1), .daily-card :is(h3,p) { margin: 0; }
 .daily-date, .daily-week { font-size: .86rem; }
-.daily-medals { display: flex; align-items: center; gap: .32rem; overflow-x: auto; width: fit-content; max-width: 100%; padding: .15rem .2rem; margin: 0 0 .6rem; border-radius: .4rem; }
+.daily-medals { display: flex; align-items: center; gap: .25rem; flex: 0 1 auto; overflow-x: auto; max-width: min(45%, 29rem); padding: .12rem .2rem; margin-inline-start: auto; border-radius: .4rem; }
+.daily-medals .daily-medal { --daily-medal-width: clamp(38px, 4vw, 52px); }
 .daily-medals:focus-visible { outline: 2px solid #6b3f24; outline-offset: 1px; }
 .daily-medals[hidden], .daily-card-status[hidden] { display: none; }
 .daily-medal { --daily-medal-width: clamp(44px, 5vw, 62px); display: inline-grid; position: relative; flex: none; width: var(--daily-medal-width); line-height: 1; }
@@ -32,21 +36,23 @@
 .daily-celebration p { margin: 0 0 .85rem; }
 .daily-celebration button { min-height: 44px; }
 .daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .55rem; }
-.daily-card { display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; padding: 0 .35rem .35rem; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
+.daily-card { --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
 .daily-card--peach { --daily-card-color: var(--daily-peach); }
 .daily-card--green { --daily-card-color: var(--daily-green); }
 .daily-card--blue { --daily-card-color: var(--daily-blue); }
 .daily-card--lilac { --daily-card-color: #e6dcef; }
 .daily-card--yellow { --daily-card-color: var(--daily-yellow); }
-.daily-card-art { position: relative; display: flex; flex-direction: column-reverse; align-items: center; gap: .1rem; padding: .22rem .25rem; background: color-mix(in srgb, var(--daily-card-color), #142820 5%); margin: 0 -.35rem .3rem; }
-.daily-card-art img { object-fit: contain; }
-.daily-card-plus { position: absolute; bottom: .2rem; left: calc(50% + 15px); line-height: 1; background: var(--daily-card-color); padding: 0 .13rem; }
-.daily-tag { background: #fffdf4; font-size: .67rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .35rem; }
-.daily-card h3 { font-size: clamp(.91rem, 1.25vw, 1.05rem); line-height: 1.2; }
-.daily-card-status { font-size: .76rem; padding: .2rem 0; }
-.daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .45rem; font-weight: 800; font-size: .85rem; color: #142820; background: color-mix(in srgb, var(--daily-card-color), #142820 4%); margin-top: .2rem; border-radius: .35rem; text-decoration: none; }
+.daily-card-art { display: flex; align-items: center; justify-content: flex-start; gap: .2rem; padding: .25rem .3rem .55rem; background: var(--daily-card-band); }
+.daily-card-logo { position: relative; display: block; flex: none; width: 46px; }
+.daily-card-logo img { display: block; width: 100%; height: auto; object-fit: contain; }
+.daily-card-plus { position: absolute; bottom: 0; right: 0; line-height: 1; background: var(--daily-card-band); padding: 0 .12rem; }
+.daily-tag { background: #fffdf4; font-size: .61rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .16rem; white-space: nowrap; }
+.daily-card h3 { font-size: clamp(.91rem, 1.25vw, 1.05rem); line-height: 1.2; padding: .23rem .45rem 0; }
+.daily-card-status { font-size: .76rem; padding: .2rem .45rem 0; }
+.daily-card .daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .5rem; font-weight: 800; font-size: .85rem; color: #142820; background: var(--daily-card-band); margin-top: .3rem; text-decoration: none; }
 .daily-action::after { content: '›' / ''; font-size: 1.1em; }
-.daily-action:focus-visible, .daily-action:hover { outline-offset: -3px; outline: 2px solid #6b3f24; text-decoration: underline; }
+.daily-card .daily-action:hover { text-decoration: underline; }
+.daily-card .daily-action:focus-visible { background: var(--daily-card-band); outline-offset: -3px; outline: 2px solid #6b3f24; text-decoration: underline; }
 .daily-return { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 .8rem; }
 .daily-return p, .daily-return h2 { flex-basis: 100%; margin: 0; }
 .daily-return [hidden], .daily-empty[hidden] { display: none; }
@@ -58,10 +64,7 @@
 @media (max-width: 580px) {
   .daily-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .daily-card { text-align: left; }
-  .daily-card-art { flex-direction: row; justify-content: space-between; align-items: flex-start; }
-  .daily-card-plus { left: 42px; }
-  .daily-card h3, .daily-card p { padding-inline: .15rem; }
-  .daily-presenter { grid-template-columns: auto minmax(0, 1fr); padding-inline: .4rem; }
+  .daily-medals { max-width: 100%; }
 }
 
 .daily-game { margin-block: 1rem; }

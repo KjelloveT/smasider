@@ -121,6 +121,27 @@ class CollectionTest(unittest.TestCase):
             self.assertEqual(page.locator('.daily-cards').evaluate(
                 'el => getComputedStyle(el).gridTemplateColumns.split(" ").length'), columns)
             self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+            for card in page.locator('.daily-card').all():
+                layout = card.evaluate("""card => {
+                  const band = card.querySelector('.daily-card-art');
+                  const action = card.querySelector('.daily-action');
+                  const tag = band.querySelector('.daily-tag').getBoundingClientRect();
+                  const logo = band.querySelector('.daily-card-logo').getBoundingClientRect();
+                  const name = card.querySelector('h3').getBoundingClientRect();
+                  const frame = card.getBoundingClientRect();
+                  const target = action.getBoundingClientRect();
+                  return {
+                    order: tag.right <= logo.left && tag.top < logo.bottom && tag.bottom > logo.top,
+                    fits: logo.right <= frame.right && tag.left >= frame.left,
+                    gap: name.top - logo.bottom,
+                    fullWidth: target.left === frame.left && target.right === frame.right,
+                    sameColour: getComputedStyle(band).backgroundColor === getComputedStyle(action).backgroundColor,
+                    radius: getComputedStyle(action).borderRadius,
+                  };
+                }""")
+                self.assertTrue(layout['order'] and layout['fits'] and layout['fullWidth'] and layout['sameColour'])
+                self.assertGreaterEqual(layout['gap'], 8)
+                self.assertEqual(layout['radius'], '0px')
             self.assertGreaterEqual(page.locator('.daily-action').first.bounding_box()['height'], 44)
             for link in page.locator('.daily-card a').all():
                 link.focus()
@@ -130,6 +151,24 @@ class CollectionTest(unittest.TestCase):
             expect(page.locator('progress, .daily-count, .daily-next')).to_have_count(0)
             if width == 1280:
                 self.capture(page, 'PC – Dagens utfordringar.png')
+
+            page.clock.set_fixed_time(datetime.fromisoformat('2027-01-04T12:00:00+01:00'))
+            page.evaluate("""() => {
+              const date = Date.parse('2026-12-28');
+              for (let offset = 0; offset < 8; offset++) {
+                const day = new Date(date + offset * 86400000).toISOString().slice(0, 10);
+                VyrdepilStorage.recordDailyChallenge(day, 'vyrderunden', 2);
+              }
+            }""")
+            page.reload(wait_until='domcontentloaded')
+            expect(page.locator('.daily-medals img')).to_have_count(8)
+            self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+            if width >= 900:
+                self.assertTrue(page.locator('.daily-medals').evaluate("""medals => {
+                  const intro = medals.previousElementSibling.getBoundingClientRect();
+                  const row = medals.getBoundingClientRect();
+                  return row.left >= intro.right && row.top < intro.bottom;
+                }"""))
 
     def test_cached_game_and_live_status_in_two_tabs(self):
         page = self.player()

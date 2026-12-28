@@ -45,13 +45,14 @@
   if (hub) for (const [id, name, , logo, color] of daily.games) {
     const card = make('li', 'daily-card daily-card--' + color);
     const top = make('div', 'daily-card-art');
+    const emblem = make('span', 'daily-card-logo');
     const img = make('img');
     img.src = '_resources/' + logo;
     img.alt = '';
     img.width = img.height = 54;
-    top.append(img);
-    if (id === 'mathdoku') top.append(make('b', 'daily-card-plus', '+'));
-    top.append(make('span', 'daily-tag', 'Dagens'));
+    emblem.append(img);
+    if (id === 'mathdoku') emblem.append(make('b', 'daily-card-plus', '+'));
+    top.append(make('span', 'daily-tag', 'Dagens'), emblem);
     const title = make('h3', '', name);
     const status = make('p', 'daily-card-status');
     const action = make('a', 'daily-action');
