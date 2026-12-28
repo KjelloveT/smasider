@@ -165,6 +165,7 @@
         if(!teacher)work.append(button('Endre gissinga',()=>go({stage:0,guess:null}),'quiet'));
       }else if(s.solved){
         work.append(label,bold('Rett! Du svarte «'+s.submitted+'».'),p(task.why));
+        if(r.key==='galton'&&num===2)work.append(nav('Utforsk eit større Galtonbrett','galton','compass'));
         if(num<r.count)work.append(nav(r.practice?'Neste øving':'Neste oppdrag',
           (teacher?'vis-':'tur-')+r.key+'-'+(num+1),'arrowRight','primary'));
         work.append(nav('Til hovudstien','verd-'+(r.w+1),'arrowLeft'),button('Prøv på nytt',reset,'quiet'));

@@ -11,11 +11,12 @@
     cards: ['Korttrekking','Kor mange hjarter er det att?'],
     monty: ['Dørmysteriet','Vil du byte dør eller bli ståande?'],
     shuffle: ['Stokk kort','Kan alle korta hamne på same plass?'],
-    numbers: ['Trekkjemaskina','Kor sjeldan er alle rette?']
+    numbers: ['Trekkjemaskina','Kor sjeldan er alle rette?'],
+    walk: ['Tilfeldig vandring','Kor mange vegar fører til same stad?']
   };
   const defaults = {
     bowl:[3,7,1,1], coin:[50], die:[6], dice:[6,7], wheel:[5,3,2],
-    bag:[], cards:[1,0], monty:[3], shuffle:[3], numbers:[5,2]
+    bag:[], cards:[1,0], monty:[3], shuffle:[3], numbers:[5,2], walk:[4,2,0]
   };
   const valid = (id,v) => {
     if (!Object.hasOwn(defaults,id) || !Array.isArray(v) ||
@@ -23,6 +24,7 @@
     const [a,b,c,d]=v;
     switch(id){
       case 'bowl': return a+b>=1 && a+b<=20 && [1,2].includes(c) && d<=1 && (d===1 || c<=a+b);
+      case 'walk': return a>=2 && a<=10 && b<=a && c<=1;
       case 'coin': return a<=100;
       case 'die': return a>=1 && a<=6;
       case 'dice': return [6,8].includes(a) && b>=2 && b<=6+a;
@@ -63,6 +65,7 @@
     if(id==='numbers') return ratio(1,choose(a,b));
     if(id==='shuffle') return ratio(1,factorial(a));
     if(id==='monty') return ratio(a-1,a);
+    if(id==='walk') return ratio(choose(a,b),2**a);
     if(id==='coin') return ratio(a,100);
     if(id==='wheel') return ratio(a,a+b+c);
     if(id==='die') return ratio(1,6);
@@ -88,6 +91,11 @@
   const range=n=>Array.from({length:n},(_,i)=>i);
   function trial(id,v,rnd=randomInt){
     const [a,b,c]=v;
+    if(id==='walk'){
+      const turns=range(a).map(()=>rnd(2));
+      const bin=turns.reduce((sum,x)=>sum+x,0);
+      return {turns,bin,hit:bin===b};
+    }
     if(id==='monty')return doors(a,rnd(a),rnd);
     if(id==='coin'||id==='wheel'){
       const x=rnd(id==='coin'?100:a+b+c);

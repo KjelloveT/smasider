@@ -35,7 +35,7 @@
       for(const [id,[name,question]] of Object.entries(names)){
         const b=button('',()=>open(id,defaults[id]));
         b.className='vp-panel vp-panel--plain sample';
-        b.append(art(id),bold(name),el('span','',question));
+        b.append(id==='walk'?L.walkIcon():art(id),bold(name),el('span','',question));
         list.append(b);
       }
     }else if(title==='Undervisning')list.append(...L.sessions.map((_,i)=>session(i)));
@@ -151,12 +151,13 @@
   }
   function description(){
     const [a,b,c]=s.v;
-    return {bowl:c===1?'eitt trekk':'to trekk',bag:'eitt trekk med tilbakelegging',cards:a===1?'eitt trekk':'to trekk',
+    return {walk:'ein tur på '+a+' steg',bowl:c===1?'eitt trekk':'to trekk',bag:'eitt trekk med tilbakelegging',cards:a===1?'eitt trekk':'to trekk',
       dice:'eit kast med begge terningane',die:'eitt kast',coin:'eitt kast',wheel:'éin snurr',numbers:'eit utval utan tilbakelegging',
       shuffle:'éi stokking',monty:'éin runde med begge strategiane'}[s.id];
   }
   function event(){
     const [a,b,c]=s.v;
+    if(s.id==='walk')return L.walkGoal(s.v);
     return {bowl:c===1?'Trekk ei raud kule':'Trekk to raude kuler',bag:'Trekk ei raud kule',coin:'Få kron',wheel:'Land på raudt',
       die:'Få '+a,dice:'Få summen '+b,cards:a===1?'Trekk hjarter':'Trekk to hjarter',monty:'Finn premien ved å byte',
       shuffle:'Få same rekkjefølgje',numbers:'Få alle '+b+' rette'}[s.id];
@@ -180,6 +181,8 @@
     const toolbar=row(button('Alle forsøk',()=>home('Utforsk')),button('Ny serie',reset),
       button('Del forsøket',()=>share(id,v,s.task,s.lesson,s.seed),'tool'));
     const work=panel(row(title,toolbar));
+    if(id==='walk')toolbar.append(L.navButton('Til Kastetind','verd-2','arrowLeft'),
+      L.navButton('Vis på tavla','tavle-'+encodeURIComponent(JSON.stringify([1,[[id,v,show]],100])),'presentation'));
     if(s.task)work.append(taskPanel());
     if(s.lesson!==null){
       work.append(session(s.lesson));
@@ -207,11 +210,13 @@
     tools.append(button('Frys som A',()=>{s.frozen=snapshot();render();note('A er frosen. Endre oppsettet og prøv B.');}));
     work.append(tools);
     if(s.step>=0){const guide=L.guide(s);guide.classList.add('guide');work.append(guide);}
+    if(id==='walk')work.append(L.walkChart(s),L.walkPractice(s));
     work.append(L.results(s));
     work.append(fold('Kva skjer om …?',p({
       bowl:'… du doblar talet på kuler av begge fargar og trekkjer to utan tilbakelegging?',
       coin:'… du endrar sjansen for kron frå 50 % til 60 %? Kor mange kast treng du for å sjå skilnad?',
       die:'… åtte grupper kastar ti gonger kvar? Får alle ein seksar?',
+      walk:'… du vel fem steg? Kan du ende på null etter eit oddetal steg? Prøv så seks steg.',
       dice:'… terning B får åtte sider? Finn alle summane med like mange par som sju.',
       bag:'… du ventar med å opne posen til du har trekt 100 gonger? Endrar du forslaget ditt?',
       wheel:'… du doblar alle tre vektene? Samanlikn vinklane.',
@@ -244,6 +249,10 @@
     board=false;
     main.classList.remove('board');
     if(L.trailRoute(location.hash.slice(1)))return;
+    if(['#vandring','#galton'].includes(location.hash)){
+      page='Utforsk';
+      return open('walk',location.hash==='#galton'?[6,3,1]:defaults.walk);
+    }
     const legacy=['utforsk','laer','oppdrag','undervisning'].indexOf(location.hash.slice(1));
     if(legacy>=0)return home(['Utforsk','Lær','Utfordringar','Undervisning'][legacy]);
     try{

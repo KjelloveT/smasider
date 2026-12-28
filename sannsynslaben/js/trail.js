@@ -107,6 +107,7 @@
         nav('Fordjuping – meir krevjande','veg-'+(w+1),'compass'));
       links.classList.add('fork-links');
       host.append(links,view,dock(id,done,false));
+      if(w===1)host.append(row(nav('Utforsk tilfeldig vandring','vandring','footprints')));
       if(previous?.page==='reise'&&!L.reduced.matches)view.animate([{opacity:.45,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:500});
     }else if(page==='steg'){
       const activity=missions[w].world===0?L.forest:L.worldLessons[w]??L.activity;
