@@ -14,6 +14,8 @@ from urllib.parse import urlencode
 
 from playwright.sync_api import expect, sync_playwright
 
+from verifiser_ormritaren import probability_regressions
+
 ROOT = Path(__file__).resolve().parent
 MODULES = ROOT / "ormritaren" / "moduler"
 WIDTHS = (320, 375, 390, 437, 768, 1440)
@@ -96,6 +98,78 @@ def check_programs(page, base, modules):
     return result
 
 
+def check_review_regressions(page, base, modules):
+    page.goto(base + "kode.html")
+    expect(page.locator("#pythonVersjon")).to_contain_text("3.14.2", timeout=40_000)
+    support = read(MODULES / "bruer.json")
+    cases = [
+        (task["id"] + "/" + label, source, task["testar"], expected)
+        for module in modules for lesson in module["leksjonar"] for task in lesson["oppgaver"]
+        for label, source, expected in probability_regressions(task)
+    ]
+    for id_, task in support["apply"].items():
+        cases.extend([
+            (id_ + "/løysing", task["loeysing"], task["testar"], True),
+            (id_ + "/startkode", task["startkode"], task["testar"], False),
+        ])
+    failures = page.evaluate("""async cases => {
+        const failures = [];
+        for (const [id, source, tests, expected] of cases) {
+            const result = await OrmRunner.test(source, tests);
+            if (!result.length || result.every(test => test.ok) !== expected) failures.push([id, result]);
+        }
+        return failures;
+    }""", cases)
+    assert not failures, failures
+    print(f"{len(cases)} Astra- og bruksvariantar gjennom faktisk Pyodide-worker.", flush=True)
+
+
+def check_teacher_preview(page, base, modules):
+    page.goto(base)
+    teacher = page.locator("#orm-laerarlenkjer")
+    page.get_by_text("Førehandsvis leksjonane utan elevdata", exact=True).click()
+    expect(teacher.get_by_role("link")).to_have_count(6)
+    teacher.get_by_role("link", name="Fyrste stega", exact=True).click()
+    expect(page.get_by_text("Lærarførehandsvising.", exact=False)).to_be_visible()
+    read_tasks = page.locator('details[data-bolk="oppgaver"]')
+    read_tasks.locator(":scope > summary").click()
+    expect(page.get_by_role("button", name="Merk som gjennomgått")).to_have_count(0)
+    expect(page.locator(".orm-loeyste")).to_have_count(0)
+    before = page.evaluate("() => JSON.stringify(OrmFramgang.alle())")
+    card = page.locator('[data-task-id="print-2"]')
+    card.get_by_role("radio").nth(1).check()
+    card.get_by_role("button", name="Svar", exact=True).click()
+    expect(card.locator(".orm-svartittel")).to_have_text("Rett!")
+    assert page.evaluate("() => JSON.stringify(OrmFramgang.alle())") == before
+    next_link = page.get_by_role("link", name="Neste →")
+    assert "laerar=1" in next_link.get_attribute("href")
+    next_link.click()
+    expect(page.get_by_text("Lærarførehandsvising.", exact=False)).to_be_visible()
+    assert page.evaluate("() => JSON.stringify(OrmFramgang.alle())") == before
+
+    # Bruk same parent→iframe-melding som redigeringsverktøyet sender.
+    page.goto(base)
+    page.evaluate("""() => {
+        const frame = document.createElement('iframe');
+        frame.id = 'orm-test-frame';
+        frame.src = 'kode.html?forhandsvis=1';
+        document.body.appendChild(frame);
+    }""")
+    frame = page.frame_locator("#orm-test-frame")
+    expect(frame.locator("#panelLeksjon")).to_be_attached()
+    page.evaluate("""module => new Promise(resolve => {
+        const frame = document.querySelector('#orm-test-frame');
+        const send = () => frame.contentWindow.postMessage(
+            {type:'ormritaren:leksjon', modul:module, indeks:2}, location.origin);
+        if (frame.contentDocument.body?.dataset.forhandsvis === '1') { send(); resolve(); }
+        else frame.addEventListener('load', () => { send(); resolve(); }, {once:true});
+    })""", modules[0])
+    expect(frame.get_by_text("Frå argument til retur", exact=True)).to_be_visible()
+    expect(frame.get_by_role("button", name="Merk som gjennomgått")).to_have_count(0)
+    assert page.evaluate("() => JSON.stringify(OrmFramgang.alle())") == before
+    print("Lærarførehandsvising: opning, svar, navigering og redigeringsramme utan framgangsendring.", flush=True)
+
+
 def check_integration(page, base, modules):
     page.goto(base + "kode.html")
     expect(page.locator("#koyrKnapp")).to_be_enabled(timeout=40_000)
@@ -118,7 +192,7 @@ def check_integration(page, base, modules):
     for module in modules[1:]:
         page.goto(route(base, module["id"], module["leksjonar"][0]["id"]))
         expect(page.locator(".orm-leksjonstopp")).to_contain_text(module["leksjonar"][0]["tittel"])
-        expect(page.get_by_text("Førebuing og små øvingar", exact=True)).to_be_visible()
+        expect(page.locator('[data-bolk="grunnlag"],[data-bolk="stotte"]').first).to_be_visible()
     page.goto(base + "kode.html?modul=grunnkurs&leksjon=print")
     expect(page.locator(".orm-leksjonstopp")).to_contain_text("Dei fyrste instruksjonane")
     page.evaluate("""() => OrmFramgang.merk('grunnkurs', 'print', {status:'ferdig'})""")
@@ -188,6 +262,8 @@ def main():
             page.goto(base)
             assert "Ormritaren" in page.title()
             check_integration(page, base, modules)
+            check_teacher_preview(page, base, modules)
+            check_review_regressions(page, base, modules)
             check_pilots(browser, base, args.bilete)
             print(f"Pilotane: {len(PILOTS)} inngangar ved {len(WIDTHS)} breidder.", flush=True)
             result = check_programs(page, base, modules)

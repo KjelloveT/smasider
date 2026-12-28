@@ -31,6 +31,21 @@ Grunnlag er fersk main på Vyrdepil, commit 11731c8 etter #191 og #192. Oppgåve
 - Depotet sin felles UI-kontroll melder dei eksisterande modalstilane i Frødebrett, Heite stavrim og Ormritaren. Revisjonen endrar ikkje dei reglane.
 - Azure-førehandsvising og Astra sin andre kontroll kjem etter at GitHub har teke imot greina.
 
+## Oppfølging av Astra si kontroll på 4c56053
+
+Med rettemotor og oppgåvedata frå 4c56053 godkjende den same matrisa 7 av dei 35 rette fargerekkjene og 9 av dei 93 gale. Den oppdaterte kontrollen brukar kvar mogleg posisjon éin gong ved trekk med tilbakelegging og kvar ordna kombinasjon av to ulike posisjonar ved trekk utan tilbakelegging. Ho følgjer opp med fleire rundar og kontrollerer nemnaren. Når choice eller sample får fargenamna, kontrollerer ho òg den faktiske samansetjinga i eska. Fargane kan stå i kva rekkjefølgje som helst.
+
+| Funn | Motdøme eller prøve | Venta resultat |
+| --- | --- | --- |
+| med-1, med-3, utan-1 og utan-3 | Alle 32 rekkjene for kvar oppgåve. Prøver òg dobbelt fargebyte og feil tilbakelegging | 35 rette godkjende, 93 gale avviste. Begge tilbakeleggingsfeila avviste |
+| tilf-1 og tilf-3 | Omvend rekkje i choice, desimaltal, float med heiltalsverdi, duplikat og skeiv modulo | Omvend rekkje godkjend. Alle seks heiltalsverdiar må kome éin gong i det styrte utfallsrommet |
+| teo-1 | Styrte par med femmarar og utan seksarar | Ingen treff. Ein funksjon som tel femmarar som treff fell |
+| Lærarvising | Opning frå elevinngangen, studentoppgåve svart rett i lærarvising, neste leksjon og redigeringsramma | Ingen gjennomgåttknapp eller elevframgang. Forkunnskapsbruene er med i begge lærarvisingane |
+| Før syntaksen blir brukt | Tidleg funksjonskall, type og typenamn, oppdatering med += og -=, og kompakte vilkårsuttrykk | Synlege døme før dei relevante oppgåvene. 22 bruer køyrde med referansesvara i CPython |
+| Variasjon | 47 nye utforskingsspørsmål, 18 bruksoppgåver og valfri gissing i eksisterande øvingskall | Alle dei tidlegare oppgåvene er framleis med. Dei 18 nye oppgåvene har eigne startprogram og funksjonelle testar |
+
+Køyr verifiser_ormritaren.py for dei 145 målretta Astra-prøvene. Verifiser_ormritaren_nettlesar.py køyrer dei same programma i den faktiske Pyodide-workeren og prøver både lærarvisingane i nettlesaren. Førehandsvisingslenkja og dei konkrete Azure-resultata står i PR #193. Sannsynsprøvene dekkjer dei avgrensa trekka frå random-API-et. Algoritmar som byggjer utfallsromma med eigne generatorar krev eigne styrte prøver.
+
 ## Oppgåver og testveg
 
 Sjekk `testar` i modulfila for den opphavlege kontrollen, og `oving` eller `kodeoving` for dei nye tilfella. Metode og resultat står kvar for seg i rettinga. Ei øving med anna krav til programmet har eigen instruksjon og eigen testreferanse.
@@ -88,9 +103,9 @@ Sjekk `testar` i modulfila for den opphavlege kontrollen, og `oving` eller `kode
 | A8 | [mod-1](moduler/algebra.json) | kall | 4 | 2 |
 | A8 | [mod-2](moduler/algebra.json) | 4 lesealternativ | 4 | 2 |
 | A8 | [mod-3](moduler/algebra.json) | kall | 4 | 2 |
-| S1 | [tilf-1](moduler/sannsyn.json) | kall | 4 | 2 |
+| S1 | [tilf-1](moduler/sannsyn.json) | sannsyn | 4 | 2 |
 | S1 | [tilf-2](moduler/sannsyn.json) | 4 lesealternativ | 4 | 2 |
-| S1 | [tilf-3](moduler/sannsyn.json) | kall | 4 | 2 |
+| S1 | [tilf-3](moduler/sannsyn.json) | sannsyn | 4 | 2 |
 | S2 | [hundre-1](moduler/sannsyn.json) | kall | 4 | 2 |
 | S2 | [hundre-2](moduler/sannsyn.json) | 4 lesealternativ | 4 | 2 |
 | S2 | [hundre-3](moduler/sannsyn.json) | kall | 4 | 2 |
@@ -100,12 +115,12 @@ Sjekk `testar` i modulfila for den opphavlege kontrollen, og `oving` eller `kode
 | S4 | [to-1](moduler/sannsyn.json) | kall | 4 | 2 |
 | S4 | [to-2](moduler/sannsyn.json) | 4 lesealternativ | 4 | 2 |
 | S4 | [to-3](moduler/sannsyn.json) | kall | 4 | 2 |
-| S5 | [med-1](moduler/sannsyn.json) | kall | 4 | 2 |
+| S5 | [med-1](moduler/sannsyn.json) | sannsyn | 4 | 2 |
 | S5 | [med-2](moduler/sannsyn.json) | 4 lesealternativ | 4 | 2 |
-| S5 | [med-3](moduler/sannsyn.json) | kall | 4 | 2 |
-| S6 | [utan-1](moduler/sannsyn.json) | kall | 4 | 2 |
+| S5 | [med-3](moduler/sannsyn.json) | sannsyn | 4 | 2 |
+| S6 | [utan-1](moduler/sannsyn.json) | sannsyn | 4 | 2 |
 | S6 | [utan-2](moduler/sannsyn.json) | 4 lesealternativ | 4 | 2 |
-| S6 | [utan-3](moduler/sannsyn.json) | kall | 4 | 2 |
+| S6 | [utan-3](moduler/sannsyn.json) | sannsyn | 4 | 2 |
 | S7 | [monty-1](moduler/sannsyn.json) | kall | 4 | 2 |
 | S7 | [monty-2](moduler/sannsyn.json) | 4 lesealternativ | 4 | 2 |
 | S7 | [monty-3](moduler/sannsyn.json) | kall | 4 | 2 |

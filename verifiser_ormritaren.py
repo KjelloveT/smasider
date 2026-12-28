@@ -30,6 +30,7 @@ import io
 import json
 import contextlib
 import importlib.util
+from itertools import product
 import sys
 import types
 from pathlib import Path
@@ -64,7 +65,7 @@ class Rapport:
     def __init__(self):
         self.feil = []
         self.tal = dict.fromkeys(("loeysing", "startkode", "les", "loype", "doeme",
-                                 "steg", "alternativ", "variant", "avvist", "oving", "kodeoving", "alternativ_kode", "motdoeme"), 0)
+                                 "steg", "alternativ", "variant", "avvist", "oving", "kodeoving", "alternativ_kode", "motdoeme", "astra", "bruk", "bru"), 0)
 
     def klag(self, modul, leksjon, oppgave, kva, detalj=""):
         self.feil.append((modul, leksjon, oppgave, kva, detalj))
@@ -138,6 +139,37 @@ INCORRECT_PROGRAMS = {
 }
 
 
+def probability_regressions(task):
+    """Astra sine motdøme og alle 32 ordningar av fem kuler, per oppgåve."""
+    id_ = task["id"]
+    reference = task.get("loeysing", "")
+    if id_ in ("med-1", "med-3", "utan-1", "utan-3"):
+        expected_red = 4 if id_ == "med-1" else 3
+        lines = reference.splitlines()
+        line = next(line for line in lines if line.startswith("eske = "))
+        for colours in product(("raud", "blaa"), repeat=5):
+            code = reference.replace(line, f"eske = {list(colours)!r}")
+            yield "".join(colour[0] for colour in colours), code, colours.count("raud") == expected_red
+        other = reference.replace('"raud"', '"MIDLERTIDIG"').replace('"blaa"', '"raud"').replace('"MIDLERTIDIG"', '"blaa"')
+        assert other != reference
+        yield "bytte om fargane og telje feil farge", other, False
+        if id_.startswith("utan-"):
+            victim = "    trekk = random.sample(eske, 2)"
+            replacement = "    trekk = [random.choice(eske), random.choice(eske)]"
+            assert victim in reference
+            yield "med tilbakelegging i staden", reference.replace(victim, replacement), False
+    if id_ in ("tilf-1", "tilf-3"):
+        yield "omvend rekkje", "from random import choice\ndef kast(): return choice([6,5,4,3,2,1])", True
+        yield "desimal", "from random import randint\ndef kast(): return randint(1,6) + 0.5", False
+        yield "heiltalsverdi med float-type", "from random import randint\ndef kast(): return float(randint(1,6))", False
+        yield "skeiv terning", "from random import choice\ndef kast(): return choice([1,2,3,4,4,6])", False
+        yield "ulikt sannsyn", "from random import randrange\ndef kast(): return randrange(7) % 6 + 1", False
+    if id_ == "teo-1":
+        result = reference.replace("== 6", ">= 5")
+        assert result != reference
+        yield "femmarar tel òg", result, False
+
+
 def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
     """skriv og rett: løysinga skal passere, startkoden skal feile."""
     testar_json = json.dumps(o["testar"])
@@ -197,6 +229,12 @@ def sjekk_kode_oppgave(motor, o, rapport, m_id, l_id):
         result = json.loads(køyr_med_grense(lambda: motor.koyr_testar(incorrect, testar_json)))
         if not result or all(item["ok"] for item in result):
             rapport.klag(m_id, l_id, o["id"], "MOTDØMET VART GODKJENT", str(result))
+
+    for label, code, expected in probability_regressions(o):
+        rapport.tel("astra")
+        cases = json.loads(køyr_med_grense(lambda: motor.koyr_testar(code, testar_json)))
+        if (bool(cases) and all(item["ok"] for item in cases)) != expected:
+            rapport.klag(m_id, l_id, o["id"], f"ASTRA-PRØVA {label} FEILAR", str(cases))
 
     if "startkode" in o:
         rapport.tel("startkode")
@@ -325,6 +363,27 @@ def sjekk_modul(motor, sti, rapport):
     return len(data["leksjonar"])
 
 
+def sjekk_bruk_og_bruer(motor, modules, rapport):
+    support = json.loads((MODULMAPPE / "bruer.json").read_text())
+    selected = {lesson["id"] for entry in modules
+                for lesson in json.loads((MODULMAPPE / entry["fil"]).read_text())["leksjonar"]}
+    for id_, task in support["apply"].items():
+        if id_ not in selected:
+            continue
+        tests = json.dumps(task["testar"])
+        result = json.loads(køyr_med_grense(lambda: motor.koyr_testar(task["loeysing"], tests)))
+        starter = json.loads(køyr_med_grense(lambda: motor.koyr_testar(task["startkode"], tests)))
+        rapport.tel("bruk")
+        if not all(test["ok"] for test in result) or all(test["ok"] for test in starter):
+            rapport.klag("bruer", id_, "", "BRUKSOPPGÅVA FEILAR", str(result))
+    for name, (_, _, example, _, solution, output, *errors) in support["cards"].items():
+        _, error = køyr_og_fang(example)
+        answer, failure = køyr_og_fang(solution)
+        rapport.tel("bru")
+        if error != (errors[0] if errors else None) or failure or normaliser(answer) != normaliser(output):
+            rapport.klag("bruer", name, "", "BRUA FEILAR", str((error, answer, failure)))
+
+
 def main():
     legg_inn_grafikk()
     motor = hent_rettemotor()
@@ -345,6 +404,7 @@ def main():
         tal = sjekk_modul(motor, MODULMAPPE / m["fil"], rapport)
         print(f"  {m['tittel']:<22} {tal} leksjonar")
 
+    sjekk_bruk_og_bruer(motor, modular, rapport)
     t = rapport.tal
     print()
     print(f"  {t['loeysing']} løysingar, {t['startkode']} startkodar, "
@@ -353,6 +413,8 @@ def main():
     print(f"  {t['variant']} formatvariantar og {t['avvist']} tomme eller ugyldige program")
     print(" ", t["oving"], "nye leseøvingar og", t["kodeoving"], "nye kodeøvingar")
     print(" ", t["alternativ_kode"], "alternative program og", t["motdoeme"], "negative motdøme")
+    print(" ", t["astra"], "Astra-regresjonar, med alle 32 fargerekkjene for kvar av fire oppgåver")
+    print(" ", t["bruk"], "bruksoppgåver,", t["bru"], "forkunnskapsbruer")
     print()
 
     if rapport.feil:
