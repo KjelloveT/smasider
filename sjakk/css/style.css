@@ -116,3 +116,183 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Læringsstien. Same utsnitt knyter kvart skilt til rett stad på kartet. */
+.place-0 { --x:0%; --y:0%; grid-area:1/1 }
+.place-1 { --x:33.33%; --y:0%; grid-area:1/2 }
+.place-2 { --x:66.67%; --y:0%; grid-area:1/3 }
+.place-3 { --x:100%; --y:0%; grid-area:1/4 }
+.place-4 { --x:100%; --y:100%; grid-area:2/4 }
+.place-5 { --x:66.67%; --y:100%; grid-area:2/3 }
+.place-6 { --x:33.33%; --y:100%; grid-area:2/2 }
+.place-7 { --x:0%; --y:100%; grid-area:2/1 }
+.chess-app :is(.start-links button,.chapter) { grid-area:auto }
+.chess-app .vp-app-intro { margin-block:0 .75rem }
+.chess-app .vp-app-intro-board { padding-block:.7rem }
+.chess-app .vp-app-logo,.chess-app .vp-app-intro-mascot { max-height:7.5rem; object-fit:contain }
+#home-title:focus:not(:focus-visible),#activity-title:focus:not(:focus-visible){outline:none}
+#home-title { font-size:1.32rem }
+.chess-app .start-links button { display:grid; grid-template-rows:auto auto 1fr; justify-items:center; justify-content:stretch; grid-template-columns:1fr; padding:0 0 .8rem; gap:.28rem; overflow:hidden; width:100%; color:#142820 }
+.start-links button::before,.goal::before,.landscape button::before {
+  content:""; background:url('../pieces/stien.webp') var(--x) var(--y)/400% 200%; width:100%; aspect-ratio:1.38;
+}
+.start-links button::before { aspect-ratio:2.35; background-size:400% auto; background-position-y:calc(8% + var(--y)*.65); margin-bottom:.45rem; border-bottom:2px solid #162c21 }
+.start-links span,.more-paths span { font-size:1rem; padding-inline:.5rem; text-transform:none; font-weight:500 }
+.more-paths,.families { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block:.9rem }
+.more-paths .vp-button { display:grid; gap:.18rem; justify-items:start; text-align:left; padding:.7rem 1rem }
+.more-paths .vp-button span { padding:0 }
+.tools {margin-top:1rem}
+#home #continue { margin:0 }
+.chess-app .chess-utilities { margin-block:.7rem; padding:.6rem 1rem }
+.chess-app :is(button,select,label,article,section,details,.board-column,.goal,.steps,.portal,.chess-form,.chess-selectors,.chess-actions,.chess-work) { min-width:0; max-width:100%; overflow-wrap:anywhere }
+.chess-app select { width:100% }
+.chess-app button { white-space:normal }
+#activity { scroll-margin-top:1rem }
+#activity[data-mode="map"] {padding:clamp(.45rem,1.4vw,1rem)}
+.trail-next {display:flex; flex-wrap:wrap; align-items:center; gap:.65rem;justify-content:space-between}
+.landscape {display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;background:url('../pieces/stien.webp') center/100% 100%;aspect-ratio:16/9; border-radius:.7rem; border:3px solid #142820; align-items:end; justify-items:center}
+.landscape .place {display:grid;grid-template-columns:auto auto;gap:.05rem .42rem; padding:.35rem .65rem; margin-bottom:11%; min-width:0; max-width:98%;align-items:center; font-size:clamp(.9rem,1.55vw,1.23rem)}
+.place small {grid-column:2;font-weight:500;font-size:.86rem}
+.number {display:grid;place-items:center;border-radius:100%;width:1.9em;height:1.9em;background:#fff1bf;color:#172b1e;border:2px solid currentColor;grid-row:span 2}
+.chapter {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem}
+.goal::before {display:block;aspect-ratio:1.2; border-radius:.65rem; margin-bottom:.85rem}
+.steps {display:grid; gap:.55rem;align-content:start}
+.steps .vp-button {justify-content:flex-start; text-align:left;gap:.5rem; padding:.42rem .7rem}
+.steps small { margin-left:auto; font-weight:600 }
+.portal .chess-selectors { grid-template-columns:2fr repeat(3,1fr) }
+.portal p { margin-block:.4rem .85rem }
+.family {display:grid; grid-template-columns:minmax(5rem,33%) 1fr;gap:.8rem;padding-block:1rem; border-top:2px solid #b2bd9f; align-items:start}
+.family p { margin:.25rem 0;line-height:1.38 }
+.family h3 {margin:0}
+.family .chess-actions {grid-column:1/-1}
+.mini-board {display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;background:repeating-conic-gradient(#76946e 0 25%,#f7e5bb 0 50%) 0/25% 25%;border:2px solid #13281b}
+.mini-cell { display:grid;aspect-ratio:1 }
+.mini-cell img {width:100%;height:100%}
+.key-move {background:#ffc14b}
+#work { row-gap:.55rem }
+.work-heading {grid-area:1/2;align-self:end}
+.board-column {grid-area:1/1/4/2}
+.controls-column {grid-area:2/2;align-self:start}
+#work {grid-template-rows:auto auto 1fr}
+#task-text {font-size:clamp(1.24rem,2.12vw,1.76rem);font-weight:800;line-height:1.23; text-wrap:pretty}
+#turn-text {font-size:1rem}
+#steps {display:flex; gap:.4rem; margin-bottom:.6rem}
+#steps:empty {display:none}
+#steps span { height:.55rem;flex:1;background:#ddd9c9;border-radius:.4rem;border:1px solid #706e62 }
+#steps .current {background:#ffca5e; border:2px solid #664616}
+#steps .finished {background:#377445}
+.chess-app .move-status {padding:.7rem .9rem;background:#f3efd9;border-inline-start:5px solid #776b40;border-radius:.45rem;line-height:1.45}
+.move-status[data-state=hint] {background:#e1f2ff;border-color:#225e8c}
+.move-status[data-state=retry] {background:#fff0cc;border-color:#a95228}
+.move-status:is([data-state=success],[data-state=right]) {background:#dff3cc;border-color:#357044;font-weight:650}
+@media (prefers-reduced-motion:no-preference) {
+  .move-status[data-state=success],.square.solved::after { animation:arrive .32s ease-out }
+  @keyframes arrive {from { transform:translateY(.22rem);opacity:.58 } to { transform:none;opacity:1 }}
+}
+.chess-app #board .square:is([data-guide=file],[data-guide=diagonal]) {background:repeating-linear-gradient(135deg,#86c7eb 0 6px,#c9eeff 6px 12px)}
+.chess-app #board .square[data-guide=rank] {background:#ffdb77 radial-gradient(#87541c 1.3px,transparent 1.5px) 0/9px 9px}
+.chess-app #board .square[data-guide=meet] {background:#ffe993;outline:4px solid #133969;outline-offset:-5px}
+.square[data-guide=meet]::before,.square[data-guide=example]::before {content:"";position:absolute;inset:13%;border-radius:50%;border:3px dashed #1a364e;pointer-events:none}
+.square[data-guide=meet]::before {border-style:solid}
+.square.solved::after,.square.missed::after {content:"✓";position:absolute;bottom:4%;right:4%;width:55%;height:55%;display:grid;place-items:center; background:#124621;color:white;font:bold clamp(14px,2vw,24px)/1 system-ui;border-radius:50%;border:1px solid white}
+.square.missed::after {content:"×";background:#8d3609}
+#board .square.solved {box-shadow:inset 0 0 0 3px #135526}
+#board .square:focus-visible {outline:3px solid #fff;outline-offset:-5px;z-index:2}
+#advanced,.chess-app details[open] > .chess-actions,.portal details .steps {padding:.7rem}
+.chess-app .board-frame--outer {--coordinate-rail:clamp(1.4rem,3vw,2.2rem)}
+.board-ranks,.board-files {font-size:clamp(1rem,1.85vw,1.38rem)}
+#setup:not(:empty) + #work { margin-top:.9rem }
+#activity[data-mode=play] .chess-form { max-width:54rem; margin:1rem auto; width:100% }
+#activity[data-mode=play] .chess-selectors {grid-template-columns:repeat(2,minmax(0,1fr))}
+#activity[data-mode=play] .chess-form button {justify-self:start}
+@media(max-width:900px) {
+ .families {grid-template-columns:1fr}
+ .portal .chess-selectors {grid-template-columns:1fr 1fr}
+ .landscape .place {font-size:.93rem; padding:.3rem .4rem}
+}
+@media(max-width:760px) {
+ .landscape {background:none;aspect-ratio:auto;border:none;grid-template-columns:1fr 1fr;gap:.65rem;grid-template-rows:auto}
+ .landscape .place {grid-area:auto;margin:0;display:flex;flex-direction:column;gap:.1rem;padding:0 0 .45rem; width:100%;max-width:100%;overflow:hidden;position:relative}
+ .landscape button::before {aspect-ratio:1.22; background-size:400% auto; background-position-y:calc(var(--y)*.95)}
+ .landscape .number {position:absolute;left:.22rem;top:.22rem}
+ .more-paths,.chapter,.start-links {grid-template-columns:1fr;gap:.58rem}
+ .chess-app .start-links button {grid-template-columns:29% 1fr;grid-template-rows:1fr 1fr; padding:0; text-align:left; justify-items:start;gap:.15rem .7rem;align-items:end}
+ .start-links button::before {aspect-ratio:auto;align-self:stretch;grid-row:1/3;margin:0;background-size:400% 200%;border:0}
+ .start-links button span {padding:0 .28rem .55rem 0; align-self:start;font-size:.93rem}
+ .start-links button strong {padding-top:.55rem}
+ .goal::before {float:left;width:27%;margin:0 .65rem .4rem 0}
+ .goal p {margin:0}
+ .chess-app .vp-app-logo,.chess-app .vp-app-intro-mascot {max-height:4.7rem}
+ .activity-head {gap:.4rem}
+ .activity-head h2 {font-size:1.2rem}
+ .activity-head button {font-size:.91rem;padding-inline:.5rem}
+ .chess-app #activity {padding:.62rem}
+ .move-status {min-height:0}
+ .portal .chess-selectors label:first-child,.portal .chess-selectors label:nth-child(2) {grid-column:1/-1}
+ #activity[data-mode=play] .chess-selectors {grid-template-columns:1fr 1fr}
+ #activity[data-mode=play] .chess-selectors:first-of-type label:first-child {grid-column:1/-1}
+ #activity[data-mode=play] .chess-selectors:first-of-type label:last-child {grid-column:1/-1}
+ .family {grid-template-columns:28% 1fr}
+ .family h3 {font-size:1.12rem}
+}
+@media(max-width:700px) and (min-height:521px), (max-width:589px) {
+ #activity .chess-work { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto }
+ .work-heading,.controls-column,.board-column {grid-area:auto}
+ .work-heading {order:-1}
+ #task-text {font-size:1.23rem}
+ #progress {font-size:.95rem}
+ .controls-column {gap:.55rem}
+ #steps {margin:0}
+}
+@media(forced-colors:active) {
+ #board .square[data-guide]:not([data-guide=""]) { outline:2px dashed Highlight;outline-offset:-3px }
+}
+.time-grid {border:0;padding:0;display:grid;gap:.55rem;min-width:0}
+.time-grid legend {font-weight:800;font-size:1.14rem;padding:0;margin-bottom:.6rem}
+.presets {display:grid;grid-template-columns:6rem repeat(4,1fr);gap:.4rem;align-items:center}
+.presets:first-of-type .time {grid-column:span 2}
+.time {cursor:pointer;position:relative}
+.time input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.time span {display:grid;place-items:center;border-radius:.5rem;min-height:44px;background:#fff9e7;border:2px solid #273b2a;font-weight:700;font-variant-numeric:tabular-nums}
+.time input:checked+span {background:#ffd270;box-shadow:inset 0 0 0 2px #473918}
+.time input:checked+span::before {content:'✓';position:absolute;left:.4rem}
+.time input:focus-visible+span {outline:4px solid #254878;outline-offset:1px}
+#activity[data-mode=learn] .activity-head h2 {font-size:1.09rem;color:#40513c}
+#activity[data-mode=learn] #task-text {font-size:clamp(1.38rem,2.25vw,1.8rem)}
+#progress:not(:empty) {padding:.25rem .6rem;background:#f3e9cf;border-radius:1rem}
+@media(max-width:760px){
+ .presets {grid-template-columns:repeat(4,1fr);gap:.28rem}
+ .presets strong {grid-column:1/-1}
+ .time span {font-size:clamp(.82rem,3.5vw,1rem)}
+ .time input:checked+span::before {position:static;font-size:.75rem;line-height:1}
+ .time input:checked+span {display:flex;flex-direction:column;justify-content:center}
+ .presets:nth-of-type(2) .time {grid-column:span 2}
+ #activity[data-mode=learn] .activity-head h2 {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #progress:not(:empty){margin-inline-start:auto;font-size:.85rem}
+}
+@media(min-width:761px) {
+ .landscape .place::before {display:none}
+ .landscape .place {margin-bottom:10%}
+ .landscape .place:nth-child(n+5) {margin-bottom:6%}
+ .landscape .place small {justify-self:start}
+ .start-links button::before {width:100%}
+ .start-links .vp-button {justify-content:stretch}
+ .chapter .goal {align-self:start}
+}
+@media(max-width:760px) {
+ #intro .vp-app-intro-board {display:flex;gap:.45rem; padding:.65rem; align-items:center}
+ #intro .vp-app-logo {max-width:22%; height:auto}
+ #intro .vp-app-intro-copy p {display:none}
+ #intro .vp-title {margin:0;font-size:clamp(1.15rem,6vw,1.65rem)}
+ #intro .vp-app-intro-mascot {max-height:5rem}
+ #activity[data-mode=learn] .activity-head {margin-bottom:.4rem}
+ .chess-app .steps .vp-button {gap:.35rem}
+ .portal .chess-selectors {gap:.45rem}
+ .more-paths .vp-button {padding:.52rem .65rem}
+}
+#board .square.missed {box-shadow:inset 0 0 0 3px #8d3609}
+#board .square:focus-visible {outline:3px solid #fff;box-shadow:inset 0 0 0 6px #132647}
+#board .square.solved:focus-visible {box-shadow:inset 0 0 0 6px #125922}
+#activity[data-mode=learn] #move-status:not([hidden]) {min-height:0}
+#activity .chess-actions:empty { display:none }
+#activity .chess-form .vp-accordion[open] > .chess-selectors {padding:.75rem}

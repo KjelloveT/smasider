@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { byId, button, element, selectField, setOptions } from './ui.mjs';
+import { byId, button, element, selectField } from './ui.mjs';
 import { importGame } from './game.mjs';
 import { importVariations } from './variations.mjs';
 
@@ -18,7 +18,25 @@ export function playForm(start) {
   const side = selectField('Di side', [['w', 'Kvit'], ['b', 'Svart'], ['random', 'Tilfeldig']]);
   const level = selectField('Motstand', [['0', 'Roleg'], ['7', 'Vanleg'], ['14', 'Utfordring'], ['20', 'Full styrke']]);
   const mode = selectField('Spelemåte', [['practice', 'Øv med hjelp'], ['match', 'Parti med skjult hjelp']]);
-  const timing = selectField('Klokke', [['0', 'Utan klokke'], ['5', '5 minutt'], ['10', '10 minutt + 5 sekund'], ['custom', 'Eiga tid']]);
+  const timing = element('fieldset','','time-grid');
+  timing.append(element('legend','Kor mykje tid vil de ha?'));
+  for (const [name, choices] of Object.entries({
+    'Fritt val':['0','custom'], Superlyn:['1+0','2+1'], Lyn:['3+0','3+2','5+0','5+3'], Hurtig:['10+0','10+5','15+10','30+0']
+  })) {
+    const group = element('div','','presets');
+    group.append(element('strong',name));
+    for (const choice of choices) {
+      const field = element('label','','time');
+      const input = element('input');
+      Object.assign(input,{type:'radio',name:'clock',value:choice,checked:choice==='0'});
+      const text = choice==='0' ? 'Utan klokke' : choice==='custom' ? 'Eiga tid' : choice.replace('+',' + ');
+      input.setAttribute('aria-label',name+' · '+text);
+      field.append(input,element('span',text));
+      group.append(field);
+    }
+    timing.append(group);
+  }
+  const explanation = element('p', '', 'vp-help');
   const auto = checkbox('Snu brettet ved kvart trekk');
   const handoff = checkbox('Vis «Gje vidare» mellom trekka');
   const custom = element('div', '', 'chess-selectors');
@@ -40,27 +58,32 @@ export function playForm(start) {
       select.disabled = local;
     }
     auto.field.hidden = handoff.field.hidden = !local;
-    custom.hidden = timing.select.value !== 'custom';
+    custom.hidden = form.elements.clock.value !== 'custom';
+    const [base, plus] = form.elements.clock.value.split('+');
+    explanation.textContent = base === '0' ? 'Ta den tida du treng. Ingen klokke går.'
+      : (base === 'custom' ? 'Vel minutt og tillegg nedanfor.' : 'Kvar spelar får ' + base + ' minutt' +
+        (+plus ? ' og ' + plus + ' sekund ekstra etter kvart trekk.' : ' utan tillegg.')) +
+        ' Byter du fane, tek de pause.';
     minutes.disabled = increment.disabled = custom.hidden;
   }
   form.addEventListener('change', sync);
-  choices.append(...[opponent, side, level, mode, timing].map(field => field.wrapper));
+  choices.append(...[opponent, side, level, mode].map(field => field.wrapper));
   const begin = button('Start partiet', () => {}, 'primary');
   begin.type = 'submit';
-  form.append(choices, auto.field, handoff.field, custom,
-    element('p', 'Med klokke: 10 + 5 tyder at kvar spelar får 10 minutt og vinn 5 sekund etter kvart lovleg trekk. Ei gøymd fane set partiet på pause.', 'vp-help'), begin);
+  form.append(element('h3', 'Kven vil du spele mot?'), choices, auto.field, handoff.field,
+    timing, explanation, custom, begin);
   sync();
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const time = timing.select.value;
+    const time = form.elements.clock.value;
     start({
       machine: opponent.select.value !== 'local',
       variant: opponent.select.value === 'full' ? 'full' : 'lite',
       human: side.select.value === 'random' ? (Math.random() < .5 ? 'w' : 'b') : side.select.value,
       skill: Number(level.select.value),
       practice: mode.select.value === 'practice',
-      minutes: time === 'custom' ? Number(minutes.value) : Number(time),
-      increment: time === 'custom' ? Number(increment.value) : (time === '10' ? 5 : 0),
+      minutes: time === 'custom' ? Number(minutes.value) : Number(time.split('+')[0]),
+      increment: time === 'custom' ? Number(increment.value) : Number(time.split('+')[1] || 0),
       auto: auto.input.checked,
       handoff: handoff.input.checked
     });
@@ -112,53 +135,6 @@ export function importForm(open) {
       }
     } catch (error) { feedback(error.message); }
   });
-  return form;
-}
-
-const openingExamples = [
-  ['Italiensk', ['e2e4','e7e5','g1f3','b8c6','f1c4'],
-    'Kvit set løparen på c4 og gjer klar kort rokade.',
-    'Svart kan utvikle springaren til f6 eller få løparen til c5. Sjå etter kva som skjer med e4.'],
-  ['Dronninggambit', ['d2d4','d7d5','c2c4'],
-    'Kvit utfordrar d5 med c-bonden.',
-    'Svart kan slå på c4, støtte d5 med e6 eller støtte d5 med c6. Prøv dei og samanlikn vegane til løparane.'],
-  ['Siciliansk', ['e2e4','c7c5'],
-    'Kvit kan utvikle springaren til f3 og førebu d4.',
-    'Svart sin c-bonde kan slå på d4 om kvit set ein bonde der. Sjå kva line som blir opna.']
-];
-
-export function openingForm(rows, open) {
-  const form = element('div', '', 'chess-form');
-  const examples = element('div', '', 'chess-actions');
-  for (const [name, moves, white, black] of openingExamples) {
-    examples.append(button(name, () => open(moves, name, [white, black]), 'tool'));
-  }
-  const label = element('label', 'Søk etter namn, ECO-kode eller trekk', 'vp-field');
-  const search = element('input', '', 'vp-input');
-  search.type = 'search';
-  label.append(search);
-  const results = selectField('Opningar', []);
-  const status = element('p', '', 'vp-help');
-  status.setAttribute('role', 'status');
-  const begin = button('Opne vald opning', () => {
-    const row = rows[Number(results.select.value)];
-    if (results.select.value && row) open(row[2], row[1]);
-  }, 'primary');
-  function filter() {
-    const query = search.value.trim().toLowerCase();
-    const matches = [];
-    for (let index = 0; index < rows.length && matches.length < 60; index++) {
-      const [eco, name, moves] = rows[index];
-      if ((eco + ' ' + name + ' ' + moves.join(' ')).toLowerCase().includes(query)) matches.push([String(index), eco + ' · ' + name]);
-    }
-    setOptions(results.select, matches);
-    begin.disabled = !matches.length;
-    status.textContent = matches.length === 60 ? 'Viser dei fyrste 60 treffa. Skriv meir for å avgrense søket.'
-      : matches.length ? matches.length + ' treff.' : 'Ingen treff.';
-  }
-  search.addEventListener('input', filter);
-  filter();
-  form.append(examples, label, results.wrapper, status, begin);
   return form;
 }
 

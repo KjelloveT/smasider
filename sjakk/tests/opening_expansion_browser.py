@@ -21,7 +21,9 @@ def move(page, origin, target):
 
 
 def open_workshop(page):
-    page.locator('#home [data-open="workshop"]').click()
+    page.locator('[data-open=openings]').click()
+    page.locator('.family button').first.click()
+    page.locator('#setup summary').first.click()
     expect(page.get_by_label("Opning i verkstaden")).to_have_value("italiensk")
 
 

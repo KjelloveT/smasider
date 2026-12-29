@@ -1,6 +1,6 @@
 # Sjakkstien · kjelder, lisensar og bygging
 
-**Sjakkstien** © 2026 Kjellove Bjørge. Den nye programkoden, oppdraga og den nye applogoen i denne mappa er lisensierte under **GNU GPL versjon 3**, med lisenstekst i [COPYING](COPYING). Programmet blir levert utan garanti. Tidlegare felles Vyrdepil-kode, ressursar og varemerke følgjer dei eksisterande vilkåra i [rotlisensen](../LICENSE). Dei er felles nettstadintegrasjon. Sjakkprogrammet kan køyre utan dei. Komponentar med eigne løyve står nedanfor.
+**Sjakkstien** © 2026 Kjellove Bjørge. Den nye programkoden, oppdraga og den nye applogoen og det genererte kartet i pieces/stien.webp er lisensierte under **GNU GPL versjon 3**, med lisenstekst i [COPYING](COPYING). Programmet blir levert utan garanti. Tidlegare felles Vyrdepil-kode, ressursar og varemerke følgjer dei eksisterande vilkåra i [rotlisensen](../LICENSE). Dei er felles nettstadintegrasjon. Sjakkprogrammet kan køyre utan dei. Komponentar med eigne løyve står nedanfor.
 
 | Komponent | Opphav og vilkår | Bruk og kjelde |
 | --- | --- | --- |

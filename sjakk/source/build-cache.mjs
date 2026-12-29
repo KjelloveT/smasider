@@ -16,7 +16,7 @@ const paths = new Set([
   ...['storage','icons','util','design','app-shell','menu','footer'].map(name => '../js/vyrdepil-' + name + '.js'),
   '../_libs/chess-js-1.4.0/chess.mjs', '../_libs/qrcode-arase/qrcode.js',
   ...['js','wasm'].map(ext => './vendor/stockfish-19.0.2/stockfish-19-lite-single.' + ext),
-  './pieces/logo.png', '../' + background.file,
+  './pieces/logo.png', './pieces/stien.webp', '../' + background.file,
   ...['vyrde.png','wood-contours.png','landscapes/sommar-dag.jpg',
     'post-top.png','post-bottom.png','post-ground-left.png','post-ground-right.png',
     'hero-post.png','hero.png','mascot/vyrde-01.png','mascot/vyrde-02.png',

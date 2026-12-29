@@ -3,7 +3,7 @@ import { openingGroupName, repertoire } from './opening-repertoire.mjs';
 import { workshopMatches } from './opening-workshop.mjs';
 import { element, selectField, setOptions } from './ui.mjs';
 
-export function workshopSetup(onConfigure) {
+export function workshopSetup(onConfigure, initial) {
   const panel = element('div', '', 'chess-form');
   const filters = element('div', '', 'chess-selectors workshop-selectors');
   const label = element('label', 'Søk etter opning, variant eller ECO', 'vp-field');
@@ -17,6 +17,7 @@ export function workshopSetup(onConfigure) {
   const side = selectField('Di side i opningsøvinga', [['w', 'Kvit'], ['b', 'Svart']]);
   const level = selectField('Lengd på repetisjonen', [['2', '2 eigne trekk'], ['4', 'Inntil 4 eigne trekk'], ['8', 'Inntil 8 eigne trekk']]);
   const group = selectField('Motspel', []);
+  if (initial) side.select.value = initial.side;
   const result = element('p', '', 'vp-help');
   result.setAttribute('role', 'status');
   let visible = [];
@@ -58,7 +59,7 @@ export function workshopSetup(onConfigure) {
       for (const item of entries) options.append(new Option(item.name, item.id, false, item.id === previous));
       family.select.append(options);
     }
-    if (!previous && visible.some(item => item.id === 'italiensk')) family.select.value = 'italiensk';
+    if (!previous && visible.some(item => item.id === 'italiensk')) family.select.value = initial?.entry.id || 'italiensk';
     groups();
   }
 
@@ -67,7 +68,9 @@ export function workshopSetup(onConfigure) {
   family.select.addEventListener('change', groups);
   for (const field of [side, level, group]) field.select.addEventListener('change', configure);
   filters.append(category.wrapper, family.wrapper, side.wrapper, level.wrapper, group.wrapper);
-  panel.append(label, filters, result);
+  const advanced = element('details','','vp-accordion');
+  advanced.append(element('summary','Byt opning, farge eller motspel'),label,filters);
+  panel.append(advanced, result);
   filter();
   return panel;
 }

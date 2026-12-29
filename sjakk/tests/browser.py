@@ -31,6 +31,14 @@ def back(page):
     page.locator('#activity [data-open="home"]').click()
 
 def enter(page, mode):
+    if mode in ('teacher','import'):
+        page.locator('[data-open=boards]').click()
+        page.locator('.steps button').nth(0 if mode=='teacher' else 3).click()
+        return
+    if mode=='learn':
+        page.locator('[data-open=map]').click()
+        page.locator('.trail-next button').click()
+        return
     page.locator(f'#home [data-open="{mode}"]').click()
 
 def make(page, start, end):
@@ -60,30 +68,34 @@ with sync_playwright() as playwright:
     page.keyboard.press("Enter")
     status(page, "a er lina")
     page.get_by_role("button", name="Neste oppdrag").click()
-    page.locator("#setup select").select_option("5")
+    page.locator('#back').click()
+    page.locator('.steps button').nth(5).click()
     square(page, "c6").click()
     status(page, "Snu brettet fyrst")
     page.get_by_role("button", name="Snu brettet").click()
     square(page, "c6").click()
     status(page, "Koordinatane følgjer")
-    page.locator("#setup select").select_option(label="Første parti · Byt bonden til springar")
+    back(page)
+    page.locator('[data-open=map]').click()
+    page.locator('.place-4').last.click()
+    page.locator('.steps button').nth(5).click()
     make(page, "a7", "a8")
     expect(page.get_by_role("dialog", name="Vel forvandlingsbrikke")).to_be_visible()
     page.get_by_role("button", name="springar", exact=True).focus()
     page.keyboard.press("Enter")
     status(page, "Ved forvandling")
     page.get_by_role("button", name="Innstillingar").click()
-    page.get_by_label("Hugs framgang på denne eininga").check()
-    page.get_by_label("Hugs siste anonyme parti").check()
+    assert not page.get_by_label("Hugs framgang på denne eininga").count()
+    assert not page.get_by_label("Hugs siste anonyme parti").count()
     page.keyboard.press("Escape")
     expect(page.get_by_role("dialog", name="Innstillingar")).not_to_be_visible()
     expect(page.get_by_role("button", name="Innstillingar")).to_be_focused()
     back(page)
-    expect(page.get_by_role("button", name="Hald fram frå sist")).to_be_visible()
+    expect(page.get_by_role("button", name="Hald fram ·")).to_be_visible()
 
     enter(page, "play")
     page.get_by_label("Motspelar").select_option("local")
-    page.get_by_label("Klokke").select_option("10")
+    page.locator('input[value="10+5"]').check()
     page.get_by_role("button", name="Start partiet").click()
     square(page, "e2").focus()
     page.keyboard.press("Enter")
@@ -102,7 +114,7 @@ with sync_playwright() as playwright:
     make(page, "e7", "e5")
     status(page, "pause")
     page.get_by_role("button", name="Hald fram", exact=True).click()
-    page.get_by_role("button", name="Gje opp").click()
+    page.locator('#tools summary').click(); page.get_by_role("button", name="Gje opp").click()
     page.get_by_role("button", name="Stadfest").click()
     status(page, "Kvit vinn")
     page.get_by_role("button", name="Prøv siste trekk om att").click()
@@ -110,8 +122,9 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Motorvurdering").click()
     expect(page.locator("#extra")).to_contain_text("Stockfish 19 Lite", timeout=20000)
     back(page)
-    expect(page.get_by_role("button", name="Undersøk siste parti")).to_be_visible()
-    page.get_by_role("button", name="Undersøk siste parti").click()
+    expect(page.get_by_role("button", name="Mine parti")).to_be_visible()
+    page.get_by_role("button", name="Mine parti").click()
+    page.locator('.steps button').first.click()
     expect(square(page, "e4")).to_have_attribute("aria-label", "e4, kvit bonde")
     back(page)
 
@@ -144,7 +157,7 @@ with sync_playwright() as playwright:
     assert page.locator("#board .board-arrows path").count() == 1
     page.evaluate("window.print = () => { window.printCalled = true; }")
     page.get_by_role("button", name="Skriv ut med eiga fasit").click()
-    page.wait_for_function("window.printCalled === true")
+    page.wait_for_timeout(300); assert page.evaluate('window.printCalled')
     assert page.locator(".print-material .print-task").count() == 3
     assert page.locator(".print-material .print-answer h3").count() == 3
     page.get_by_role("button", name="Del oppdraget").click()
@@ -162,7 +175,7 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Opne hovudlinja").click()
     expect(square(page, "f3")).to_have_attribute("aria-label", "f3, kvit springar")
     with page.expect_download() as download:
-        page.get_by_role("button", name="Last ned PGN").click()
+        page.locator('#tools summary').click(); page.get_by_role("button", name="Last ned PGN").click()
     contents = Path(download.value.path()).read_text()
     assert "e4 e5 2. Nf3" in contents and "Testnamn" not in contents and "Tekst" not in contents
     back(page)
@@ -178,7 +191,7 @@ with sync_playwright() as playwright:
     square(page, "a2").click()
     page.get_by_role("button", name="Bruk stillinga").click()
     expect(square(page, "a2")).to_have_attribute("aria-label", "a2, kvit tårn")
-    page.get_by_role("button", name="Del stillinga").click()
+    page.locator('#tools summary').click(); page.get_by_role("button", name="Del stillinga").click()
     url = page.get_by_role("textbox", name="Delingslenkje").input_value()
     assert "#stilling=1:" in url and "?" not in url
     shared = context.new_page()
@@ -190,14 +203,15 @@ with sync_playwright() as playwright:
     back(page)
 
     enter(page, "openings")
-    page.get_by_role("button", name="Italiensk", exact=True).click()
+    page.locator('.family button').first.click()
+    expect(page.locator("#extra")).to_contain_text("rokade")
+    page.get_by_role("button",name="Start repetisjon").click()
+    make(page,'f1','c4')
     expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit løpar")
-    expect(page.locator("#extra")).to_contain_text("kort rokade")
-    page.get_by_role("button", name="Førre trekk").click()
-    expect(page.locator("#extra")).not_to_contain_text("kort rokade")
     back(page)
 
     enter(page, "puzzles")
+    page.locator('#setup summary').first.click()
     if os.environ.get("SJAKK_EXTRA") == "1":
         page.get_by_role("button", name="Hent utvida mattpakke").click()
         expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
@@ -219,10 +233,10 @@ with sync_playwright() as playwright:
     page.goto(base + "sjakk/")
     expect(page.locator("#offline")).to_have_text("Klar utan nett", timeout=20000)
     warm = monotonic() - started
-    expect(page.get_by_role("button", name="Hald fram frå sist")).to_be_visible()
+    expect(page.get_by_role("button", name="Hald fram ·")).to_be_visible()
     enter(page, "play")
     page.get_by_role("button", name="Start partiet").click()
-    expect(page.locator("#move-status")).to_have_text("Vel brikka du vil flytte.", timeout=20000)
+    expect(page.locator("#move-status")).to_have_text("Vel brikka du vil flytte, så ruta ho skal til.", timeout=20000)
     make(page, "e2", "e4")
     expect(page.locator("#moves li")).to_have_count(2, timeout=20000)
     page.get_by_role("button", name="Angre", exact=True).click()
@@ -231,6 +245,7 @@ with sync_playwright() as playwright:
     back(page)
     enter(page, "puzzles")
     expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
+    page.locator('#setup summary').first.click()
     if os.environ.get("SJAKK_EXTRA") == "1":
         expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
     back(page)
@@ -238,8 +253,10 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("button", name="Vis svar")).to_be_visible()
     back(page)
     page.get_by_role("button", name="Innstillingar").click()
-    page.get_by_role("button", name="Gløym meg på denne eininga").click()
-    assert page.evaluate("VyrdepilStorage.getGameState('sjakk')") is None
+    for section in ('framgang','partihistorikk'):
+        page.get_by_text('Slett '+section,exact=True).click()
+        page.get_by_text('Stadfest sletting av '+section,exact=True).click()
+    assert not page.evaluate("VyrdepilStorage.getGameState('sjakk').games") and not page.evaluate("VyrdepilStorage.getGameState('sjakk').completed")
 
     page.evaluate("""async () => {
       for (const name of await caches.keys()) {
@@ -264,10 +281,11 @@ with sync_playwright() as playwright:
         page = mobile.new_page()
         watch(page, mobile)
         page.goto(base + "sjakk/")
-        expect(page.locator('#home [data-open="learn"]')).to_be_visible()
+        expect(page.locator('#home [data-open="map"]')).to_be_visible()
         if width in (390, 1280):
             page.screenshot(path=str(run_dir / f"sjakk-start-{width}.png"))
-        page.locator('#home [data-open="learn"]').tap()
+        page.locator('#home [data-open="map"]').tap()
+        page.locator('.trail-next button').tap()
         square(page, "a1").tap()
         status(page, "a er lina")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width

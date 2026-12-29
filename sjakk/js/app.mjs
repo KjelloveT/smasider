@@ -10,9 +10,11 @@ import { Engine } from './engine.mjs';
 import { PositionEditor } from './editor.mjs';
 import { Exercise } from './exercises.mjs';
 import { puzzleSetup } from './puzzle-packs.mjs';
-import { groups, lessons } from './lessons.mjs';
+import { landscape, chapter, worldOf, nextStep, guide } from './trail.mjs';
+import { portal } from './portal.mjs';
+import { lessons } from './lessons.mjs';
 import { openingIndex, openingMatch, loadData, previewOpening } from './study.mjs';
-import { importForm, openingForm, playForm, showSetup } from './forms.mjs';
+import { importForm, playForm, showSetup } from './forms.mjs';
 import { preferences } from './preferences.mjs';
 import { Play } from './play.mjs';
 import { recordResult } from './progress.mjs';
@@ -27,8 +29,9 @@ const studyFull = new Engine('full');
 function cancelStudySearch() { studyEngine.cancel(); studyFull.cancel(); }
 const selectedReviewEngine = () => review?.full ? studyFull : studyEngine;
 const modes = {
-  learn: 'Lær sjakk', play: 'Spel', puzzles: 'Løys ei nøtt',
-  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', workshop: 'Opningsverkstad', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Opning, sluttspel og strategi'
+  map: 'Lær sjakk', world: 'Oppdrag', boards: 'Tavle og analyse', library: 'Mine parti', practice: 'Sluttspel og strategi',
+  learn: 'Lær sjakk', play: 'Spel', puzzles: 'Sjakknøtter',
+  teacher: 'Tavle', import: 'Undersøk eit parti', openings: 'Opningar', workshop: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Sluttspel og strategi'
 };
 const teacherIds = ['springar-midten', 'matt-eller-patt', 'gaffel'];
 const byLesson = new Map(lessons.map((lesson, index) => [lesson.id, index]));
@@ -62,17 +65,64 @@ const note = (message, move) => {
 document.querySelectorAll('[data-open]').forEach(control => {
   control.addEventListener('click', () => open(control.dataset.open));
 });
-byId('last-game').addEventListener('click', () => {
-  try {
-    startReview(importGame(local.state.lastGame).game);
-  } catch {
-    local.state.lastGame = null;
-    local.save();
-    render();
+byId('last-game').addEventListener('click', () => open('library'));
+function homeProgress() {
+  const resume = byId('continue');
+  const prev = byLesson.get(local.state.last);
+  const next = prev == null || local.state.completed[local.state.last] ? nextStep(local.state) : prev;
+  resume.hidden = prev == null;
+  resume.textContent = 'Hald fram · ' + lessons[next].title;
+  resume.onclick = () => open('learn', next);
+  byId('last-game').hidden = !local.state.games.length;
+  byId('last-game').textContent = 'Mine parti (' + local.state.games.length + ')';
+}
+function historyPage() {
+  const list = element('div','','steps');
+  for (const [i,pgn] of local.state.games.entries()) {
+    try {
+      const game = importGame(pgn).game;
+      const moves = game.line.slice(0,6).map(m=>m.san).join(' ');
+      list.append(button((i ? i+1+'. ' : 'Sist spelt · ') + moves + ' · ' + game.line.length + ' halvtrekk',
+        () => startReview(game,{ parent:'library' }), 'quiet'));
+    } catch { list.append(element('p','Dette partiet kunne ikkje lesast.')); }
   }
-});
-byId('continue').addEventListener('click', () => open('learn', byLesson.get(local.state.last) || 0));
-byId('settings').addEventListener('click', () => local.show(render));
+  showSetup(element('p',local.state.games.length ? 'Vel eit parti for å gå gjennom trekka. Du kan slette historikken i innstillingane.' : 'Ingen parti er lagra her.'),list);
+}
+function back(label,action) {
+  const control = byId('back');
+  control.hidden = !label;
+  control.textContent = label || '';
+  control.onclick = action || null;
+}
+function boardsPage() {
+  const choices = element('div','','steps');
+  for (const [label, action] of [
+    ['Vis ei oppgåve · teikn piler og samanlikn forslag',()=>open('teacher')],
+    ['Fritt brett · prøv trekk frå start',()=>startReview(new Game())],
+    ['Bygg ei stilling · plasser brikkene sjølv',openEditor],
+    ['Undersøk eit parti · lim inn eller opne PGN og FEN',()=>open('import')]
+  ]) choices.append(button(label,action,'tool'));
+  showSetup(element('p','For alle. Vis ei stilling til klassa eller undersøk trekka i ro og mak.'),choices);
+}
+function practicePage() {
+  const cols = element('div','','more-paths');
+  for (const theme of ['Sluttspel','Strategi']) {
+    const col = element('section','','steps');
+    col.append(element('h3',theme),element('p',theme==='Sluttspel' ? 'Få bonden i mål og bruk kongen aktivt.' : 'Sjå kva som er truga, og gjer brikkene klare.'));
+    deeperPositions.forEach((item,i)=>{
+      if (item.theme === theme) col.append(button((local.state.completed[item.id] ? '✓ ' : '') + item.title,()=>open('practice',i+openingCourses.length),'quiet'));
+    });
+    col.append(button('Skriv ut lærarhefte · '+theme.toLowerCase(),()=>printChapters(deeperPositions.filter(p=>p.theme===theme),theme),'tool'));
+    cols.append(col);
+  }
+  showSetup(cols);
+}
+byId('settings').addEventListener('click', () => local.show(change=>{
+  if (change === 'progress') workshopVisits.clear();
+  if (mode==='library') historyPage();
+  else if (['world','map','training'].includes(mode)) open(mode,cursor);
+  else render();
+}));
 byId('about').addEventListener('click', () => showDialog('Om sjakk', [
   element('p', 'Sjakkstien køyrer på denne eininga. Du kan spele to saman, øve med den lokale Stockfish-motoren og ta med eigne parti som FEN eller PGN.'),
   element('p', 'Spel med vanlege sjakkreglar. Materialtesten kjenner att vanlege daude stillingar. Sjeldne, låste stillingar kan krevje ei manuell avgjerd.'),
@@ -101,6 +151,12 @@ function open(next, lessonIndex = 0) {
   selected = null;
   status = '';
   mode = next;
+  structure.dataset.mode = mode;
+  back();
+  byId('progress').textContent = '';
+  byId('tools').open = byId('more-moves').open = byId('history').open = false;
+  if (['teacher','editor','import'].includes(mode)) back('Tavle og analyse',()=>open('boards'));
+  if (mode==='workshop') back('Alle opningar',()=>open('openings'));
   view++;
   showSetup();
   byId('extra').replaceChildren();
@@ -109,20 +165,29 @@ function open(next, lessonIndex = 0) {
   structure.hidden = next === 'home';
   work.hidden = true;
   byId('activity-title').textContent = modes[next] || '';
-  byId(next === 'home' ? 'home-title' : 'activity-title').focus();
-  if (next === 'home') {
-    byId('continue').hidden = !local.state.remember || !byLesson.has(local.state.last);
-    byId('last-game').hidden = !local.state.rememberGame || !local.state.lastGame;
+  if (view > 1) byId(next === 'home' ? 'home-title' : 'activity-title').focus({preventScroll:true});
+  window.scrollTo(0,0);
+  if (next === 'home') homeProgress();
+  if (next === 'library') historyPage();
+  if (next === 'boards') boardsPage();
+  if (next === 'map') showSetup(...landscape(local.state,w=>open('world',w.start),i=>open('learn',i)));
+  if (next === 'world') {
+    cursor=lessonIndex;
+    const w=worldOf(cursor);
+    back('Verdskart',()=>open('map'));
+    byId('activity-title').textContent='Verd ' + (w.index+1) + ' av 8';
+    showSetup(chapter(w,local.state,i=>open('learn',i)));
   }
   if (next === 'play') showSetup(playForm(beginPlay));
   if (next === 'learn') openLesson(lessonIndex);
-  if (next === 'training') openTraining(0);
+  if (next === 'training') practicePage();
+  if (next === 'practice') openTraining(lessonIndex);
   if (next === 'puzzles') openPuzzles();
   if (next === 'teacher') openTeacher(0);
   if (next === 'import') showSetup(importForm((game, tree) => startReview(game, { tree })),
     button('Bygg ei stilling', openEditor, 'tool'));
   if (next === 'openings') openOpenings();
-  if (next === 'workshop') openWorkshop();
+  if (next === 'workshop') openWorkshop(lessonIndex);
 }
 
 function openEditor() {
@@ -145,13 +210,8 @@ function beginPlay(config) {
   if (mode !== 'play') open('play');
   showSetup();
   const current = new Play(config, (message, move) => {
-    if (local.state.rememberGame && current.game.line.length && current.game.line.length <= 600) {
-      const pgn = current.game.exportPgn();
-      if (pgn !== local.state.lastGame) {
-        local.state.lastGame = pgn;
-        local.save();
-      }
-    }
+    if (current.game.line.length <= 600)
+      local.record(current.game.line.length ? current.game.exportPgn() : '',current);
     note(message, move);
   }, () => note(''));
   session = current;
@@ -160,23 +220,18 @@ function beginPlay(config) {
   current.boot();
 }
 
-function showLessonSelect() {
-  const field = selectField('Vel oppdrag', lessons.map((lesson, index) =>
-    [String(index), groups[lesson.group] + ' · ' + lesson.title]), String(cursor));
-  field.select.addEventListener('change', () => openLesson(Number(field.select.value), true));
-  showSetup(field.wrapper);
-}
-
 function openLesson(index, focus = false) {
   cursor = index;
   exercise = new Exercise(lessons[index]);
+  const w = worldOf(index);
   local.state.last = exercise.item.id;
   local.save();
   flipped = false;
-  if (!focus || !setup.querySelector('select')) showLessonSelect();
-  else setup.querySelector('select').value = String(cursor);
+  back('← '+w.name,()=>open('world',index));
+  byId('activity-title').textContent = exercise.item.title;
+  showSetup();
   activate();
-  if (focus) board.focus();
+  if (focus) { board.focus(); structure.scrollIntoView({block:'start'}); }
 }
 
 function openTraining(index) {
@@ -186,17 +241,10 @@ function openTraining(index) {
   cursor = index;
   exercise = item.turns ? new OpeningExercise(item) : new Exercise(item);
   flipped = exercise.game.turn === 'b';
-  const picker = selectField('Øving', choices.map((choice, i) => [String(i), choice.theme
-    ? choice.theme + ' · ' + choice.title : 'Opning · ' + choice.title]), String(index));
-  picker.select.addEventListener('change', () => openTraining(Number(picker.select.value)));
-  const teaching = element('div', '', 'chess-actions');
-  for (const theme of ['Sluttspel','Strategi']) {
-    teaching.append(button('Skriv ut lærarhefte · ' + theme.toLowerCase(),
-      () => printChapters(deeperPositions.filter(position => position.theme === theme), 'Sjakkstien · ' + theme.toLowerCase()), 'tool'));
-  }
-  showSetup(picker.wrapper, teaching);
+  back(item.turns ? 'Alle opningar' : 'Alle øvingar',()=>open(item.turns?'openings':'training'));
+  byId('activity-title').textContent = item.title;
+  showSetup();
   activate();
-  picker.select.focus();
 }
 
 function openPuzzles() {
@@ -248,15 +296,16 @@ async function openOpenings() {
     openingRows ||= await loadData('opningar.json');
     openings ||= openingIndex(openingRows);
     if (request !== view) return;
-    showSetup(button('Opne opningsverkstaden', () => open('workshop'), 'primary'), openingForm(openingRows, (moves, name, plans) => {
-      startReview(previewOpening(moves), { name, plans, fromOpening: true });
-    }));
+    showSetup(portal(openingRows,
+      (entry,side,preview) => open('workshop',{entry,side,preview}),
+      (moves,name)=>startReview(previewOpening(moves),{name,fromOpening:true}),
+      index=>open('practice',index)));
   } catch (error) {
     if (request === view) showSetup(element('p', error.message), button('Prøv att', openOpenings));
   }
 }
 
-async function openWorkshop() {
+async function openWorkshop(initial) {
   const request = view;
   showSetup(element('p', 'Lastar den lokale opningsteorien …'));
   try {
@@ -272,9 +321,10 @@ async function openWorkshop() {
       if (!workshopVisits.has(key)) workshopVisits.set(key, { moves: new Map(), seed: local.state.openingRounds[key] || 0 });
       const seen = workshopVisits.get(key);
       workshop = { entry, settings: { ...settings, book: openingRows, memory: seen.moves, seed: seen.seed } };
-      startWorkshop(true);
-    });
-    showSetup(controls, button('Søk i heile opningsboka', () => open('openings'), 'tool'));
+      byId('activity-title').textContent = entry.name;
+      startWorkshop(initial?.preview ?? true);
+    },initial);
+    showSetup(controls);
   } catch (error) {
     if (request === view) showSetup(element('p', error.message), button('Prøv att', openWorkshop));
   }
@@ -345,7 +395,7 @@ function renderWorkshop() {
     const replies = exercise.replies.map(edge => workshopNotation(edge.san)).join(', ');
     explanation.append(element('p', 'Motspel i denne runden: ' + replies + '.'));
   }
-  if (records && local.state.remember) {
+  if (records) {
     const repetitions = local.state.openingRounds[exercise.item.id] || 0;
     explanation.append(element('p', 'Lagra repetisjonar: ' + repetitions + (records.level === 2
       ? '. Siste runde utan hint.' : '. Siste runde med hjelp.')));
@@ -355,7 +405,9 @@ function renderWorkshop() {
 }
 
 function startReview(source, options = {}) {
+  const origin = options.parent || (options.fromOpening ? 'openings' : mode === 'play' ? 'library' : 'boards');
   open('review');
+  back(modes[origin],()=>open(origin));
   const tree = options.tree || new Variations(source);
   const node = tree.main[options.ply ?? source.line.length];
   review = { ...options, source, tree, node, position: tree.gameAt(node), ply: node.ply, analysisRun: 0 };
@@ -407,6 +459,7 @@ function showPromotion(moves) {
 }
 
 function pick(square) {
+  if (exercise?.done && mode !== 'teacher') return;
   if (editor) { editor.put(square); return; }
   if (mode === 'teacher' && teacherMarking) {
     if (!teacherFrom) { teacherFrom = square; note('Vel ruta pila skal peike mot.'); return; }
@@ -416,6 +469,7 @@ function pick(square) {
     note('Pil frå ' + teacherMarks[0] + ' til ' + teacherMarks[1] + '.');
     return;
   }
+  if (exercise) exercise.showingHint = false;
   if (exercise?.diagram && !teacherPreview) {
     if (mode === 'teacher' && !showOpeningPlan) {
       if (exercise.found.has(square)) exercise.found.delete(square);
@@ -440,6 +494,7 @@ function pick(square) {
 }
 
 function cancelSelection() {
+  if (exercise?.done) return;
   selected = null;
   teacherMarking = false;
   note('Valet er fjerna.');
@@ -453,9 +508,10 @@ function drag(from, to) {
 
 function complete(message) {
   if (exercise.done && mode !== 'teacher') {
+    exercise.completion = message;
     const key = exercise.item.id;
     recordResult(local.state.completed, key, Boolean(exercise.usedHint));
-    if (workshop && local.state.remember) {
+    if (workshop) {
       local.state.openingRounds[key] = Math.min(1000000, (local.state.openingRounds[key] || 0) + 1);
     }
     local.save();
@@ -524,13 +580,22 @@ function exerciseActions() {
   }, 'primary']);
   if (!exercise.done) actions.push(['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4', () => {
     exercise.usedHint = true;
+    exercise.showingHint = true;
+    selected = null;
     complete(exercise.help());
   }, 'tool']);
   if (exercise.done) {
     if (mode === 'learn' && cursor < lessons.length - 1) {
-      actions.push(['Neste oppdrag', () => openLesson(cursor + 1, true), 'positive']);
-    } else if (mode === 'training' && cursor < openingCourses.length + deeperPositions.length - 1) {
-      actions.push(['Neste øving', () => openTraining(cursor + 1), 'positive']);
+      const next = worldOf(cursor+1);
+      actions.push([next === worldOf(cursor) ? 'Neste oppdrag' : 'Neste verd · ' + next.name, () => openLesson(cursor + 1, true), 'positive']);
+    } else if (mode === 'practice') {
+      const next = deeperPositions.findIndex((p,i)=>i+openingCourses.length>cursor && p.theme===exercise.item.theme);
+      if (next>=0) actions.push(['Neste øving',()=>openTraining(next+openingCourses.length),'positive']);
+      else actions.push(['Vel ny øving',()=>open(exercise.item.turns?'openings':'training'),'positive']);
+    } else if (mode === 'learn') {
+      actions.push(['Utforsk opningar',()=>open('openings'),'positive']);
+    } else if (mode === 'puzzles' && cursor === round.length-1) {
+      actions.push(['Fem nye nøtter',()=>open('puzzles'),'positive']);
     } else if (mode === 'puzzles' && cursor < round.length - 1) {
       actions.push(['Neste nøtt', () => { openPuzzle(cursor + 1); board.focus(); }, 'positive']);
     } else {
@@ -541,7 +606,7 @@ function exerciseActions() {
 }
 
 function resetExercise() {
-  if (mode === 'training') openTraining(cursor);
+  if (mode === 'practice') openTraining(cursor);
   else if (mode === 'learn') openLesson(cursor, true);
   else if (mode === 'puzzles') openPuzzle(cursor);
   else resetTeacher();
@@ -831,37 +896,56 @@ function renderExtra(game) {
 }
 
 function render() {
-  if (mode === 'home') {
-    byId('continue').hidden = !local.state.remember || !byLesson.has(local.state.last);
-    byId('last-game').hidden = !local.state.rememberGame || !local.state.lastGame;
-    return;
-  }
+  if (mode === 'home') { homeProgress(); return; }
   if (work.hidden) return;
   const game = getGame();
   const diagram = editor?.diagram || exercise?.diagram;
   const last = game?.line.at(-1);
   const selection = game && getPlayable() && selected ? readMoves(game, selected) : [];
-  const coordinates = local.state.coordinates;
+  const coordinates = local.state.coordinates || mode === 'learn';
   const marks = [...(exercise?.marks || []), ...(exercise?.found || []), ...teacherMarks];
   board.root.classList.toggle('high-contrast', local.state.contrast);
   board.render({ game, diagram, selected, targets: local.state.marks ? selection.map(move => move.to) : [],
-    marks, arrow: mode === 'teacher' ? teacherMarks : exercise?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates, outerCoordinates: mode === 'teacher' });
+    marks, arrow: mode === 'teacher' ? teacherMarks : exercise?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates, outerCoordinates: mode === 'teacher' || mode === 'learn' });
+  guide(mode === 'teacher' ? null : exercise,board);
   board.root.style.visibility = session?.handoff ? 'hidden' : '';
   board.root.inert = Boolean(session?.handoff);
   const result = !exercise && game?.result;
   byId('task-text').textContent = (editor ? 'Vel ei brikke frå lista og set henne på ei rute.' : exercise?.prompt) || (session ? session.config.machine
     ? ((session.config.practice ? 'Øving mot ' : 'Parti mot ') + session.engine.label) : 'To ved same brett' : '');
-  byId('turn-text').textContent = result ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
+  if (review) byId('task-text').textContent = review.source.line.length ? 'Bla i trekka eller prøv eit anna trekk.' : 'Flytt ei brikke for å prøve ein idé.';
+  if (mode==='teacher' && !teacherPreview && !showOpeningPlan && !status) status='Prøv forslag på brettet. Vis svaret når de er klare.';
+  byId('turn-text').textContent = result || exercise?.done || exercise?.attempt || exercise?.preview ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
   byId('progress').textContent = workshop && !exercise.preview ? exercise.answers + ' eigne teoritrekk' : mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
     : mode === 'puzzles' ? (cursor + 1) + ' av ' + round.length
       : mode === 'teacher' ? (cursor + 1) + ' av ' + teacherIds.length
         : review ? 'Trekk ' + review.ply + ' av ' + review.source.line.length : '';
+  const steps = byId('steps');
+  if (mode==='learn' || mode==='puzzles') {
+    const w = mode==='learn' ? worldOf(cursor) : {start:0,end:round.length};
+    byId('progress').textContent = 'Steg ' + (cursor-w.start+1) + ' av ' + (w.end-w.start);
+    steps.replaceChildren(...Array.from({length:w.end-w.start},(_,j)=>{
+      const i=j+w.start;
+      const solved = mode==='learn' ? local.state.completed[lessons[i].id] : i<cursor || (i===cursor && exercise.done);
+      return element('span','',solved ? 'finished' : i===cursor ? 'current':'');
+    }));
+  } else steps.replaceChildren();
   let feedback = result ? resultText(result) : status;
   if (!feedback && game?.chess.isCheck()) feedback = sideName(game.turn) + ' står i sjakk.';
   if (!feedback && workshop && exercise?.preview) feedback = 'Følg pila og sjå kva trekket gjer før du startar repetisjonen.';
-  if (!feedback) feedback = diagram ? 'Vel ei rute på brettet.' : 'Vel brikka du vil flytte.';
-  if (!result && status && game?.chess.isCheck() && !status.includes('sjakk')) feedback += ' ' + sideName(game.turn) + ' står i sjakk.';
+  if (!feedback && game && !exercise && !review && !editor) feedback = 'Vel brikka du vil flytte, så ruta ho skal til.';
+  if (!feedback && mode==='learn' && !cursor) feedback = 'Kvar rute har ein bokstav nedst og eit tal langs sida.';
+  if (mode==='learn' && exercise.done) feedback = exercise.completion || exercise.item.reason;
+  if (mode==='learn' && !feedback && exercise.item.origin) feedback='Sjå på brikka på ' + exercise.item.origin + '. Du skal merke ' + (exercise.item.squares.length===1 ? 'éi rute.' : exercise.item.squares.length + ' ruter.');
+  if (mode==='learn' && !feedback && game) feedback='Vel brikka først, så ruta ho skal til.';
+  if (!exercise?.done && !result && status && game?.chess.isCheck() && !status.includes('sjakk')) feedback += ' ' + sideName(game.turn) + ' står i sjakk.';
   const live = byId('move-status');
+  const state = mode === 'teacher' ? '' : exercise?.done ? 'success' : exercise?.attempt || exercise?.missed ? 'retry' :
+    exercise?.hint && (exercise.showingHint || workshop) && !selected && feedback ? 'hint' : feedback.startsWith('Godt trekk') || feedback.includes(' funne.') ? 'right' : '';
+  live.dataset.state = state;
+  if (state==='success') feedback = (mode==='puzzles' && cursor===round.length-1 ? '✓ Heile runden er løyst! ' : '✓ Du klarte det! ') + feedback;
+  if (state==='hint') feedback = 'Hint ' + exercise.hint + ' av 4 · ' + feedback;
+  live.hidden = !feedback;
   if (live.textContent !== feedback) live.textContent = feedback;
   const legal = game && getPlayable() && !(mode === 'teacher' && !showOpeningPlan) ? readMoves(game, selected) : [];
   const list = byId('legal-moves');
@@ -878,10 +962,16 @@ function render() {
   renderHistory(game);
   renderClock();
   renderExtra(game);
-  actionList(mainActions, session ? playActions() : mode === 'teacher' ? teacherActions() : workshop ? workshopActions() : exercise ? exerciseActions() : review ? reviewActions() : []);
+  const all = session ? playActions() : mode === 'teacher' ? teacherActions() : workshop ? workshopActions() : exercise ? exerciseActions() : review ? reviewActions() : [];
+  const advanced = all.filter(([name])=>/^(Krev remis|Tilby remis|Gje opp|Last ned|Del stillinga|Vel Full|Byt til Lite|Skriv ut)/.test(name));
+  actionList(mainActions, all.filter(row=>!advanced.includes(row)));
+  actionList(byId('advanced'),advanced);
+  byId('tools').hidden = !advanced.length;
+  byId('tools').querySelector('summary').textContent = session ? 'Partival' : 'Motor, deling og filer';
   const extra = [['Snu brettet', () => {
     flipped = !flipped;
     if (exercise) exercise.flipped = flipped;
+    if (exercise?.item.id === 'snu' && !exercise.done) status = flipped ? 'No ser du brettet frå svart si side. Finn c6.' : 'Snu brettet slik at svart er nærast.';
     render();
   }]];
   if (exercise && mode !== 'teacher' && !workshop) extra.push(['Start oppgåva om att', resetExercise]);

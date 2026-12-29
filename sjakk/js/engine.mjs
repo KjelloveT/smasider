@@ -88,8 +88,9 @@ export class Engine {
 
   async probe() {
     if (this.variant === 'full') {
-      const asset = await fetch(workerUrls.full, { method: 'HEAD' }).catch(() => null);
-      if (navigator.onLine && (!asset?.ok || !/javascript|ecmascript/.test(asset.headers.get('Content-Type') || ''))) {
+      // GET also reaches the service worker when navigator.onLine is stale.
+      const asset = await fetch(workerUrls.full).catch(() => null);
+      if ((!asset?.ok || !/javascript|ecmascript/.test(asset.headers.get('Content-Type') || ''))) {
         throw new Error('Fullmotoren manglar. Vel Lite eller legg inn fullpakken fyrst.');
       }
     }

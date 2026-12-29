@@ -33,33 +33,32 @@
   <section class="vp-panel vp-panel--plain chess-panel" id="home" aria-labelledby="home-title">
     <h2 id="home-title" tabindex="-1">Kva vil du gjere?</h2>
     <nav class="start-links" aria-label="Elev">
-      <button class="vp-button vp-button--primary" data-open="learn"><strong>Lær sjakk</strong><span>Eg har aldri spelt</span></button>
-      <button class="vp-button vp-button--primary" data-open="play"><strong>Spel</strong><span>Mot maskina eller to saman</span></button>
-      <button class="vp-button vp-button--primary" data-open="puzzles"><strong>Løys ei nøtt</strong><span>Prøv fem stillingar</span></button>
+      <button class="vp-button vp-button--quiet place-1" data-open="map"><strong>Lær sjakk</strong><span>Frå første rute til eit heilt parti</span></button>
+      <button class="vp-button vp-button--quiet place-4" data-open="play"><strong>Spel</strong><span>Mot maskina eller to saman</span></button>
+      <button class="vp-button vp-button--quiet place-5" data-open="puzzles"><strong>Sjakknøtter</strong><span>Løys fem stillingar om gongen</span></button>
     </nav>
-    <div class="chess-actions">
-      <button class="vp-button vp-button--positive" id="continue" hidden>Hald fram frå sist</button>
-      <button class="vp-button vp-button--tool" id="last-game" hidden>Undersøk siste parti</button>
-    </div>
-    <div class="chess-actions" aria-label="Verktøy">
-      <button class="vp-button vp-button--tool" data-open="openings">Opningar</button>
-      <button class="vp-button vp-button--tool" data-open="workshop">Opningsverkstad</button>
-      <button class="vp-button vp-button--tool" data-open="training">Opning, sluttspel og strategi</button>
-      <button class="vp-button vp-button--tool" data-open="import">Undersøk eit parti</button>
-      <button class="vp-button vp-button--tool" data-open="teacher">Tavle for læraren</button>
+    <button class="vp-button vp-button--positive" id="continue" hidden>Hald fram frå sist</button>
+    <nav class="more-paths" aria-label="Utforsk vidare">
+      <button class="vp-button vp-button--tool" data-open="openings"><strong>Opningar</strong><span>Sjå ein plan og øv på dei første trekka</span></button>
+      <button class="vp-button vp-button--tool" data-open="training"><strong>Sluttspel og strategi</strong><span>Øv på å angripe, forsvare og avslutte</span></button>
+    </nav>
+    <div class="chess-actions tools">
+      <button class="vp-button vp-button--quiet" data-open="boards">Tavle og analyse</button>
+      <span>Vis trekk for klassa eller undersøk eit parti sjølv.</span>
+      <button class="vp-button vp-button--quiet" id="last-game" hidden>Mine parti</button>
     </div>
   </section>
 
   <section id="activity" class="vp-panel vp-panel--plain chess-panel" hidden aria-labelledby="activity-title">
     <div class="activity-head">
       <button class="vp-button vp-button--quiet" data-open="home">Til framsida</button>
-      <h2 id="activity-title" tabindex="-1"></h2>
+      <button id="back" class="vp-button vp-button--tool" hidden></button><h2 id="activity-title" tabindex="-1"></h2>
       <span id="progress"></span>
     </div>
     <div id="setup"></div>
     <div id="work" class="chess-work" hidden>
       <div class="work-heading">
-        <p id="task-text"></p>
+        <div id="steps" aria-hidden="true"></div><p id="task-text"></p>
         <p id="turn-text"></p>
       </div>
       <div class="board-column">
@@ -72,9 +71,10 @@
         <div id="bottom-clock" class="chess-clock" hidden></div>
       </div>
       <div class="controls-column">
-        <p class="move-status vp-notice" id="move-status" role="status" aria-atomic="true"></p>
+        <p class="move-status" id="move-status" role="status" aria-atomic="true"></p>
         <div class="chess-actions" id="primary-actions"></div>
         <div class="chess-actions" id="secondary-actions"></div>
+        <details class="vp-accordion" id="tools" hidden><summary>Fleire val</summary><div class="chess-actions" id="advanced"></div></details>
         <details class="vp-accordion" id="more-moves">
           <summary>Spel med tekst og tastatur</summary>
           <div class="vp-accordion-body">

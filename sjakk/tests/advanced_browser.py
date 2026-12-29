@@ -28,6 +28,14 @@ def home(page):
     page.locator('#activity [data-open="home"]').click()
 
 def start(page, name):
+    if name in ('teacher','import'):
+        page.locator('[data-open=boards]').click()
+        page.locator('.steps button').nth(0 if name=='teacher' else 3).click()
+        return
+    if name=='learn':
+        page.locator('[data-open=map]').click()
+        page.locator('.trail-next button').click()
+        return
     page.locator(f'#home [data-open="{name}"]').click()
 
 with sync_playwright() as playwright:
@@ -57,23 +65,26 @@ with sync_playwright() as playwright:
     page.get_by_role('button', name='Nf6', exact=True).click()
     expect(square(page, 'f6')).to_have_attribute('aria-label', 'f6, svart springar')
     with page.expect_download() as download:
-        page.get_by_role('button', name='Last ned PGN').click()
+        page.locator('#tools summary').click(); page.get_by_role('button', name='Last ned PGN').click()
     data = download.value.path().read_text()
     assert 'Privat namn' not in data and '( 1... Nf6 )' in data
     home(page)
 
-    start(page, 'training')
-    page.get_by_label('Øving').select_option(label='Opning · Italiensk · spel svart')
+    start(page, 'openings')
+    page.get_by_label('Eg vil øve med').select_option('b')
+    page.get_by_text('Med rettleiing',exact=True).first.click()
     move(page, 'b8', 'c6')
     expect(square(page, 'c4')).to_have_attribute('aria-label', 'c4, kvit løpar')
     expect(page.locator('#turn-text')).to_have_text('Svart trekkjer.')
-    page.get_by_label('Øving').select_option(label='Sluttspel · Vel forvandling med omtanke')
+    home(page); start(page, 'training')
+    page.get_by_text('Vel forvandling med omtanke').click()
     move(page, 'c7', 'c8')
     page.get_by_role('button', name='tårn', exact=True).click()
     expect(page.locator('#move-status')).to_contain_text('ville blitt patt')
+    page.locator('#back').click()
     page.evaluate('window.print = () => { window.sjakkPrinted = true; }')
     page.get_by_role('button', name='Skriv ut lærarhefte · sluttspel').click()
-    page.wait_for_function('window.sjakkPrinted')
+    page.wait_for_timeout(300); assert page.evaluate('window.sjakkPrinted')
     assert page.locator('.print-material .print-task').count() == 5
     assert page.locator('.print-material .print-answer h3').count() == 5
     page.evaluate("window.dispatchEvent(new Event('afterprint'))")
@@ -83,7 +94,7 @@ with sync_playwright() as playwright:
         start(tab, 'play')
         tab.get_by_label('Motspelar').select_option('full')
         tab.get_by_role('button', name='Start partiet').click()
-        expect(tab.locator('#move-status')).to_have_text('Vel brikka du vil flytte.', timeout=30000)
+        expect(tab.locator('#move-status')).to_have_text('Vel brikka du vil flytte, så ruta ho skal til.', timeout=30000)
         move(tab, 'e2', 'e4')
         expect(tab.locator('#moves li')).to_have_count(2, timeout=30000)
         expect(tab.locator('#task-text')).to_contain_text('Stockfish 19 Full')
@@ -100,6 +111,7 @@ with sync_playwright() as playwright:
         # Start online to fetch one chosen theme and verify its explicit opt-in.
         context.set_offline(False)
         start(page, 'puzzles')
+        page.locator('#setup summary').first.click()
         page.get_by_label('Valfri temapakke').select_option('bakre-rad-matt-2')
         page.get_by_role('button', name='Hent vald temapakke').click()
         expect(page.locator('#move-status')).to_contain_text('Matt på bakre rad er vald.')
@@ -112,6 +124,7 @@ with sync_playwright() as playwright:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(base + '/sjakk/')
         start(page, 'puzzles')
+        page.locator('#setup summary').first.click()
         page.get_by_label('Valfri temapakke').select_option('bakre-rad-matt-2')
         page.get_by_role('button', name='Hent vald temapakke').click()
         expect(page.locator('#move-status')).to_contain_text('Matt på bakre rad er vald.')

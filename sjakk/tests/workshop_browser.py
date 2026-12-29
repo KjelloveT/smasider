@@ -25,7 +25,9 @@ with sync_playwright() as playwright:
     page.goto(base + '/')
     page.locator('a[href="sjakk/index.html"]').first.click()
     expect(page.locator('#offline')).to_have_text('Klar utan nett',timeout=35000)
-    page.locator('[data-open=workshop]').click()
+    page.locator('[data-open=openings]').click()
+    page.locator('.family button').first.click()
+    page.locator('#setup summary').first.click()
     expect(page.locator('.opening-explanation')).to_contain_text('Italiensk')
     assert page.locator('#board .board-arrows path').count() == 1
     begin(page)
@@ -65,10 +67,10 @@ with sync_playwright() as playwright:
         if index != 2:
             page.get_by_role('button',name='Neste repetisjon').click()
     assert len(set(observed)) == 3
-    assert page.evaluate("VyrdepilStorage.getGameState('sjakk')") is None
+    assert page.evaluate("VyrdepilStorage.getGameState('sjakk').openingRounds['opning-italiensk-w']") == 3
 
     page.get_by_role('button',name='Innstillingar').click()
-    page.get_by_label('Hugs framgang på denne eininga').click()
+    assert not page.get_by_label('Hugs framgang på denne eininga').count()
     page.get_by_role('button',name='Lukk',exact=True).click()
     page.get_by_label('Søk etter opning, variant eller ECO').fill('Berlin')
     expect(page.get_by_label('Opning i verkstaden')).to_have_value('spansk')
@@ -88,7 +90,9 @@ with sync_playwright() as playwright:
     page.on('pageerror',lambda error: errors.append(str(error)))
     page.goto(base + '/sjakk/')
     expect(page.locator('#offline')).to_have_text('Klar utan nett',timeout=35000)
-    page.locator('[data-open=workshop]').click()
+    page.locator('[data-open=openings]').click()
+    page.locator('.family button').first.click()
+    page.locator('#setup summary').first.click()
     page.get_by_label('Søk etter opning, variant eller ECO').fill('Dronninggambit')
     page.get_by_label('Motspel').select_option('avslege')
     begin(page)
@@ -101,4 +105,4 @@ with sync_playwright() as playwright:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not external,external
     assert not errors,errors
-    print('Giuoco Piano (c5→f2), to springarar (f6→e4), tre italienske motspel, to godtekne linjer, fire hint, fallgruve, svart Berlin, opt-in-framgang og fråkopla verkstad stadfesta.')
+    print('Giuoco Piano (c5→f2), to springarar (f6→e4), tre italienske motspel, to godtekne linjer, fire hint, fallgruve, svart Berlin, automatisk framgang og fråkopla verkstad stadfesta.')

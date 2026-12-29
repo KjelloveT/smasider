@@ -96,9 +96,11 @@ export async function puzzleSetup({ current, onRound, note, completed }) {
       if (pack) install(pack, fetchPack, true);
     }, 'tool');
     const controls = element('div', '', 'chess-actions');
-    controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', start, 'primary'), expanded);
+    const options = element('details','','vp-accordion');
+    options.append(element('summary','Vel tema, farge eller fleire nøtter'),controls);
+    controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', () => { if (start()) options.open=false; }, 'primary'), expanded);
     if (packs.length) controls.append(choose.wrapper, fetchPack);
-    showSetup(controls);
+    showSetup(options);
     start();
   } catch (error) {
     if (current()) showSetup(element('p', error.message),

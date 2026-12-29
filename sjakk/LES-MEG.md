@@ -2,24 +2,28 @@
 
 Sjakkstien er Vyrdepil sitt lokale sjakkbrett. Opne Vyrdepil og vel **Sjakkstien**, eller bruk `/sjakk/`. Elevane kan øve på ei brikke, spele ein ven eller Stockfish og løyse graderte sjakknøtter. Tavla opnar med fasiten skjult.
 
-## Ei skuletime
+## Kva blir hugsa?
+
+Visingsval, oppgåveframgang og dei ti siste spelte partia blir lagra automatisk på nettlesarprofilen. Delte profilar deler òg historikken. Vel Innstillingar for å fjerne framgang, parti eller fråkopla pakkar kvar for seg. Nettlesaren kan fjerne data. Når lagring er sperra, kan du framleis øve i økta.
+
+## Ein skuletime
 
 1. På tavla vel læraren **Springaren hoppar**. La klassen føreslå kva ruter springaren når frå d4. Merk forslaga før du viser svaret.
-2. I par går elevane frå **Finn ruta** til **Springaren ved kanten**. Byt kven som forklarer og kven som flyttar. Spør kvifor det er færre mål ved kanten enn i midten.
+2. I par går elevane frå **Rutehagen** til **Springaren ved kanten**. Byt kven som forklarer og kven som flyttar. Spør kvifor det er færre mål ved kanten enn i midten.
 3. Prøv **Matt på bakre rad** eller fem mattnøtter. Be eleven peike på fluktrutene før trekket.
 4. Spel ei kort runde med to på same eining. Etterpå kan paret prøve det siste trekket om att og sjå Stockfish si vurdering.
 
-Sida bruker øktmodus som standard. Innstillingane gjev eit aktivt val for lokal framgang. Fråkopla omstart krev at eininga fyrst har opna sida og fått meldinga **Klar utan nett**. Vil du ha ei valfri temapakke eller Full-motoren fråkopla, må du opne den pakken fyrst medan du har nett. «Klar utan nett» gjeld sjakkgrunnpakka, ikkje resten av Vyrdepil. For ei heilt fråkopla eining kan skulen leggje den distribuerte nettstadpakka på ein lokal tenar. Sjå lisens- og byggjeoversikta i [KJELDER.md](KJELDER.md).
+Fråkopla omstart krev at eininga fyrst har opna sida og fått meldinga **Klar utan nett**. Vil du ha ei valfri temapakke eller Full-motoren fråkopla, må du opne den pakken fyrst medan du har nett. «Klar utan nett» gjeld sjakkgrunnpakka, ikkje resten av Vyrdepil. For ei heilt fråkopla eining kan skulen leggje den distribuerte nettstadpakka på ein lokal tenar. Sjå lisens- og byggjeoversikta i [KJELDER.md](KJELDER.md).
 
 ## Tren på opningar med varierande motspel
 
-**Opningsverkstad** har 28 opningsfamiliar. Dei 280 valde teorilinene omfattar 279 ulike trekkrekkjer. Éi eksisterande line blir brukt i både slavisk og dronninggambit. Bruk opningsgruppe eller søk på namn, variant eller ECO. Vel kvit eller svart og to, opptil fire eller opptil åtte eigne trekk. Korte liner stoppar ved den siste dokumenterte stillinga.
+**Opningar** har 28 opningsfamiliar. Dei 280 valde teorilinene omfattar 279 ulike trekkrekkjer. Éi eksisterande line blir brukt i både slavisk og dronninggambit. Bruk opningsgruppe eller søk på namn, variant eller ECO. Vel kvit eller svart og to, opptil fire eller opptil åtte eigne trekk. Korte liner stoppar ved den siste dokumenterte stillinga.
 
 Med blanda motspel vekslar verkstaden mellom dokumenterte svar ved same posisjon. Du kan òg velje ei grein og øve planane i henne. Pila viser nøkkeltrekket eller det siste motspelet. Hinta byrjar med planen og går vidare til brikke, pil og ei konkret fortsetjing. Verkstaden viser internasjonal SAN med norsk brikkebokstav i parentes der han er ulik.
 
 Dronninggambit har 33 liner fordelte på ti val. Dei dekkjer avslege utvikling og avbyte, ortodoks, Carlsbad, Tarrasch, semi-Tarrasch, slavisk, semi-slavisk, Chigorin, Albin og akseptert. I blanda øving møter kvit fem ulike fyrstereaksjonar etter 1.d4 d5 2.c4.
 
-Linene er redaksjonelt valde utdrag frå den lokale CC0-opningsboka. ECO og variantnamn viser dokumentasjon. Knappen **Spør Stockfish Lite** reknar i den faktiske stillinga og viser ei separat, rask vurdering. Med frivillig lagring kan eininga hugse talet på repetisjonar og om du brukte hint. Dei 3 865 linene i den fulle boka er til oppslag på tvers av opningar.
+Linene er redaksjonelt valde utdrag frå den lokale CC0-opningsboka. ECO og variantnamn viser dokumentasjon. Knappen **Spør Stockfish Lite** reknar i den faktiske stillinga og viser ei separat, rask vurdering. På same nettlesarprofil hugsar eininga automatisk talet på repetisjonar og om du brukte hint. Dei 3 865 linene i den fulle boka er til oppslag på tvers av opningar.
 
 ## Matt, taktikk og forsvar
 
