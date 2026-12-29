@@ -34,7 +34,7 @@ with sync_playwright() as playwright:
     observed=[]
     for index,(reply, origin, target) in enumerate([('Bc5','d2','d3'),('Nf6','f3','g5'),('Be7','d2','d4')]):
         click_move(page,'f1','c4')
-        expect(page.locator('#move-status')).to_contain_text('Motspel: ' + reply)
+        expect(page.locator('#move-status')).to_contain_text('Bra!')
         observed.append(reply)
         if index < 2:
             variant, threat, square, piece = [
@@ -79,7 +79,7 @@ with sync_playwright() as playwright:
     begin(page)
     expect(page.locator('#turn-text')).to_have_text('Svart trekkjer.')
     click_move(page,'g8','f6')
-    expect(page.locator('#move-status')).to_contain_text('Motspel: O-O')
+    expect(page.locator('#move-status')).to_contain_text('Rokade')
     click_move(page,'f6','e4')
     expect(page.get_by_role('button',name='Neste repetisjon')).to_be_visible()
     assert page.evaluate("VyrdepilStorage.getGameState('sjakk').openingRounds['opning-spansk-b-berlin']") == 1
@@ -95,7 +95,7 @@ with sync_playwright() as playwright:
     page.locator('#setup summary').first.click()
     page.get_by_label('Søk etter opning, variant eller ECO').fill('Dronninggambit')
     page.get_by_label('Motspel').select_option('avslege')
-    begin(page)
+    page.get_by_role('button',name='Øv sjølv').click()
     click_move(page,'c2','c4')
     click_move(page,'b1','c3')
     page.get_by_role('button',name='Neste repetisjon').click()

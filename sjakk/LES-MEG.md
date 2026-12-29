@@ -10,10 +10,10 @@ Visingsval, oppgåveframgang og dei ti siste spelte partia blir lagra automatisk
 
 1. På tavla vel læraren **Springaren hoppar**. La klassen føreslå kva ruter springaren når frå d4. Merk forslaga før du viser svaret.
 2. I par går elevane frå **Rutehagen** til **Springaren ved kanten**. Byt kven som forklarer og kven som flyttar. Spør kvifor det er færre mål ved kanten enn i midten.
-3. Prøv **Matt på bakre rad** eller fem mattnøtter. Be eleven peike på fluktrutene før trekket.
+3. Prøv **Matt på bakre rad** eller vel nivå sjølv. Be eleven peike på fluktrutene før trekket.
 4. Spel ei kort runde med to på same eining. Etterpå kan paret prøve det siste trekket om att og sjå Stockfish si vurdering.
 
-Fråkopla omstart krev at eininga fyrst har opna sida og fått meldinga **Klar utan nett**. Vil du ha ei valfri temapakke eller Full-motoren fråkopla, må du opne den pakken fyrst medan du har nett. «Klar utan nett» gjeld sjakkgrunnpakka, ikkje resten av Vyrdepil. For ei heilt fråkopla eining kan skulen leggje den distribuerte nettstadpakka på ein lokal tenar. Sjå lisens- og byggjeoversikta i [KJELDER.md](KJELDER.md).
+Fråkopla omstart krev at eininga fyrst har opna sida og fått meldinga **Klar utan nett**. Opne Sjakknøtter med nett for automatisk nedlasting og sjå etter «30 108 nøtter klare utan nett». Opne Full-motoren med nett før du brukar han fråkopla. «Klar utan nett» gjeld sjakkgrunnpakka, ikkje resten av Vyrdepil. For ei heilt fråkopla eining kan skulen leggje den distribuerte nettstadpakka på ein lokal tenar. Sjå lisens- og byggjeoversikta i [KJELDER.md](KJELDER.md).
 
 ## Tren på opningar med varierande motspel
 
@@ -27,7 +27,7 @@ Linene er redaksjonelt valde utdrag frå den lokale CC0-opningsboka. ECO og vari
 
 ## Matt, taktikk og forsvar
 
-Grunnpakka har 300 mattnøtter. Dei valfrie mattpakkane tek samlinga opp i 30 000. Du kan òg hente ni små temapakkar med gaffel, binding, spidding, avdekt angrep, uverna brikke, avleiing, materiellvinst, forsvar og sluttspel. Etter nedlasting tek **Fem blanda** med både matt og taktikk når begge typar finst for den valde sida.
+Grunnpakka har 300 mattnøtter. Dei automatiske mattpakkane tek samlinga opp i 30 000. Du får òg ni små temapakkar med gaffel, binding, spidding, avdekt angrep, uverna brikke, avleiing, materiellvinst, forsvar og sluttspel. Etter nedlasting tek **Blanda** med både matt og taktikk når begge typar finst for den valde sida.
 
 ## Køyre lokalt
 
@@ -54,3 +54,10 @@ Sjakkreglane skil krav ved tre stillingsrepetisjonar eller 50 trekk frå automat
 ## Lokal samspelstest med Dagens utfordringar
 
 Bruk Dagens frå main ved 843cdee0e7089152eb2ccedb9edf9a1d8a360ef0 i ei eiga testmappe. Legg inn sjakkappen og registrer henne i den kopierte appkatalogen. Ta med sjakkavsnittet om personvern, og bygg sjakkmanifestet etter at fellesfilene er på plass. Køyr python3 sjakk/tests/daily_browser.py STIG_TIL_TESTMAPPE med Playwright og Chromium. Prøva kontrollerer begge opningsrekkjefølgjene, cache-fallback for feil filtype, motortrekk og nøttene etter ein kald, fråkopla omstart, og at Talsmia-resultatet og dagsmerket framleis er der.
+
+## Øv i ditt eige tempo
+
+- Vel **Sjå teorien** i Dronninggambit. Gå til kvit sin andre bonde og samanlikn dei fem svara. Bruk lista under greina for å velje ei djupare line. **Øv sjølv** startar ei ny stilling med motspel og farge frå øvingsvala. Pila viser berre eit spela trekk eller eit hint du sjølv har bede om.
+- I **Sluttspel og strategi** kjem seks praktiske planar i kvar gruppe etter dei fem grunnoppgåvene. Dei øver på bestemte mål og døme på motspel. Lærarhefta har startdiagram og fasit med alternative greiner.
+- **Sjakknøtter** bruker dei opphavlege Lichess-tala. Lett er under 1000, middels frå 1000 til 1599 og avansert frå 1600. Grunnpakka har berre lette nøtter. Resten kjem automatisk når du opnar Sjakknøtter på nett. Fullførte og hoppa over nøtter er brukte til du sjølv vel å gjenta eit oppbrukt utval. Ved omlasting startar ei uferdig nøtt frå si eiga startstilling.
+- VyrdepilStorage tek vare på inntil 30 108 brukte nøtte-ID-ar og inntil 32 000 meistringsresultat, inkludert læringsstien. Slett framgang nullstiller begge. Nettlesaren kan avgrense eller slette lokal lagring.

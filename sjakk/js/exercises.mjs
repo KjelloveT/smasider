@@ -162,33 +162,28 @@ export class Exercise {
   }
 }
 
-export function makeRound(puzzles, goal, side, completed = {}) {
-  const available = puzzles.filter(item =>
+export function makeRound(puzzles, goal, side, completed = {}, level = '') {
+  const available = [...new Map(puzzles.filter(item =>
     (goal === 'tactics' ? !item.mate : !goal || item.mate === goal) &&
-    (!side || item.fen.split(' ')[1] === side));
-  const { due, new: fresh } = orderPuzzles(available, completed);
-  const round = due.slice(0, 3);
-  const seen = new Set(round.map(item => item.id));
-  const group = item => item.mate || item.theme || item.goal;
-  const groups = new Set(round.map(group));
-  const mix = !goal && available.some(item => item.mate) && available.some(item => !item.mate);
-  const sample = predicate => {
-    const eligible = item => !seen.has(item.id) && predicate(item);
-    const unseen = fresh.filter(eligible);
-    const pool = unseen.length ? unseen : available.filter(eligible);
-    if (!pool.length) return false;
-    const item = pool[Math.floor(Math.random() * pool.length)];
-    round.push(item);
-    seen.add(item.id);
-    groups.add(group(item));
-    return true;
-  };
-  if (mix) {
-    if (!round.some(item => item.mate)) sample(item => Boolean(item.mate));
-    if (!round.some(item => !item.mate)) sample(item => !item.mate);
+    (!side || item.fen.split(' ')[1] === side) &&
+    (!level || level === (item.rating < 1000 ? 'start' : item.rating < 1600 ? 'mid' : 'deep'))
+  ).map(item=>[item.id,item])).values()];
+  const {due, new:fresh} = orderPuzzles(available,completed);
+  const queued = new Set([...due,...fresh]);
+  function shuffle(a) {
+    for (let i=a.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
   }
-  while (round.length < Math.min(5, available.length)) {
-    if (!sample(item => !groups.has(group(item))) && !sample(() => true)) break;
-  }
-  return round;
+  return [...due,...shuffle(fresh),...shuffle(available.filter(item=>!queued.has(item)))];
+}
+
+export function remaining(pool, stream) {
+  const seen = new Set(stream.seen);
+  const queue = pool.filter(item=>!seen.has(item.id));
+  const resume = queue.findIndex(item=>item.id===stream.current);
+  if (resume>0) queue.unshift(...queue.splice(resume,1));
+  return queue;
 }

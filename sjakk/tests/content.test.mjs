@@ -101,14 +101,14 @@ test('repetisjon tek vare på tidlegare framgang og avgrensar dagssett', async (
   assert.deepEqual(orderPuzzles(items, completed, 6), { due: [items[0]], new: [items[1]] });
 });
 
-test('vel fem unike nøtter med rett side og mategrep', async () => {
+test('vel alle unike nøtter med rett side og mategrep', async () => {
   const { makeRound } = await import('../js/exercises.mjs');
   const { puzzles } = json('../data/notter.json');
   for (const side of ['w','b']) {
     for (const mate of [1,2]) {
       const round = makeRound(puzzles, mate, side);
-      assert.equal(round.length, 5);
-      assert.equal(new Set(round.map(puzzle => puzzle.id)).size, 5);
+      assert.ok(round.length > 12);
+      assert.equal(new Set(round.map(puzzle => puzzle.id)).size, round.length);
       assert.ok(round.every(puzzle => puzzle.mate === mate && puzzle.fen.split(' ')[1] === side));
     }
   }

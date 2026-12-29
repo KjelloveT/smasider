@@ -89,11 +89,11 @@ test('Alternativt trekk er godteke, motspel varierer, og uprøvd lovleg trekk f�
   assert.equal(attempt.game.chess.fen(), fen);
 });
 
-test('Fem blanda gjev med både matt og taktikk sjølv med tre forfalne mattnøtter', () => {
+test('Blanda gjev med både matt og taktikk sjølv med tre forfalne mattnøtter', () => {
   const mate = JSON.parse(data('notter.json')).puzzles;
   const completed = Object.fromEntries(mate.slice(0, 8).map(item => [item.id, { due: 1 }]));
   const round = makeRound([...mate, ...all], 0, '', completed);
-  assert.equal(round.length, 5);
+  assert.equal(round.length, mate.length+all.length);
   assert.deepEqual(round.slice(0, 3), mate.slice(0, 3));
   assert(round.some(item => !item.mate));
 });

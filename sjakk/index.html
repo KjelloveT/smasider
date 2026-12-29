@@ -35,7 +35,7 @@
     <nav class="start-links" aria-label="Elev">
       <button class="vp-button vp-button--quiet place-1" data-open="map"><strong>Lær sjakk</strong><span>Frå første rute til eit heilt parti</span></button>
       <button class="vp-button vp-button--quiet place-4" data-open="play"><strong>Spel</strong><span>Mot maskina eller to saman</span></button>
-      <button class="vp-button vp-button--quiet place-5" data-open="puzzles"><strong>Sjakknøtter</strong><span>Løys fem stillingar om gongen</span></button>
+      <button class="vp-button vp-button--quiet place-5" data-open="puzzles"><strong>Sjakknøtter</strong><span>Vel nivå og løys så mange du vil</span></button>
     </nav>
     <button class="vp-button vp-button--positive" id="continue" hidden>Hald fram frå sist</button>
     <nav class="more-paths" aria-label="Utforsk vidare">
@@ -73,6 +73,7 @@
       <div class="controls-column">
         <p class="move-status" id="move-status" role="status" aria-atomic="true"></p>
         <div class="chess-actions" id="primary-actions"></div>
+        <div id="pilot"></div>
         <div class="chess-actions" id="secondary-actions"></div>
         <details class="vp-accordion" id="tools" hidden><summary>Fleire val</summary><div class="chess-actions" id="advanced"></div></details>
         <details class="vp-accordion" id="more-moves">

@@ -296,3 +296,42 @@
 #activity[data-mode=learn] #move-status:not([hidden]) {min-height:0}
 #activity .chess-actions:empty { display:none }
 #activity .chess-form .vp-accordion[open] > .chess-selectors {padding:.75rem}
+main.chess-app { padding-block-start:clamp(1rem,2vw,1.8rem) !important }
+#move-status {white-space:pre-line}
+.forks { display:grid;gap:.65rem;margin-block:.65rem }
+.fork-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem}
+.fork-grid .vp-button {display:grid;gap:.1rem;padding:.45rem;font-size:1rem}
+.fork-grid small {font-weight:450}
+#pilot .fork-grid .vp-button[aria-pressed=true] {
+  background:#1a513d; color:#fff; border-color:#183a25; box-shadow:inset 0 0 0 2px white;
+}
+#pilot .fork-grid .vp-button[aria-pressed=true]:hover {background:#123e30}
+#pilot .fork-grid .vp-button[aria-pressed=true]:active {background:#092f23}
+#pilot .fork-grid .vp-button:focus-visible {outline:3px solid #103875;outline-offset:2px}
+@media (forced-colors:active) {
+  #pilot .fork-grid .vp-button[aria-pressed=true] {border-style:double;border-width:5px}
+}
+.forks select {max-width:100%;width:100%}
+.forks label {min-width:0}
+@media(max-width:600px){.fork-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#activity[data-mode=puzzles] #setup .chess-actions { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end }
+#activity[data-mode=puzzles] #setup :is(select,label) {width:100%}
+#activity[data-mode=puzzles] #setup details p {padding:.35rem .8rem}
+#activity[data-mode=puzzles] #setup>p {margin:.45rem 0}
+@media(max-width:600px){
+ #activity[data-mode=workshop] .chess-form p {margin:0;font-size:.85rem}
+ #activity[data-mode=workshop] .chess-form {gap:.3rem}
+ #activity[data-mode=workshop] #primary-actions {gap:.4rem}
+ #activity[data-mode=workshop] #primary-actions button {padding-inline:.5rem;font-size:.95rem}
+}
+@media print {
+ body.vp-page[data-vp-design][data-vp-app="sjakk"][data-vp-site-footer]:has(.print-material) {
+   background:white !important;display:block;min-height:0
+ }
+ .print-material {font-size:10pt;line-height:1.25;background:white}
+ .print-material :is(h1,h2,h3,p) {margin:0 0 2mm}
+ .print-material h2 {font-size:12pt}
+ .print-grid {max-width:6.5cm;margin:2mm 0}
+ .print-answer article {break-inside:avoid;margin-bottom:4mm}
+}
+.bank-status {display:block;color:#384939;font-size:.86rem}

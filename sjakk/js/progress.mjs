@@ -5,7 +5,8 @@ export const dayNumber = (date = Date.now()) => Math.floor(date / 86400000);
 export function readProgress(saving) {
   const completed = {};
   if (!saving || typeof saving !== 'object') return completed;
-  for (const [id, value] of Object.entries(saving).slice(0, 500)) {
+  // 30 108 puzzle IDs plus lessons, plans and opening groups.
+  for (const [id, value] of Object.entries(saving).slice(0, 32000)) {
     if (!/^[a-zA-Z0-9-]{1,40}$/.test(id)) continue;
     if (value === 1 || value === 2) {
       completed[id] = { level: value, streak: 0, due: dayNumber() };

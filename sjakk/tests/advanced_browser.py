@@ -85,8 +85,8 @@ with sync_playwright() as playwright:
     page.evaluate('window.print = () => { window.sjakkPrinted = true; }')
     page.get_by_role('button', name='Skriv ut lærarhefte · sluttspel').click()
     page.wait_for_timeout(300); assert page.evaluate('window.sjakkPrinted')
-    assert page.locator('.print-material .print-task').count() == 5
-    assert page.locator('.print-material .print-answer h3').count() == 5
+    assert page.locator('.print-material .print-task').count() == 11
+    assert page.locator('.print-material .print-answer h3').count() == 11
     page.evaluate("window.dispatchEvent(new Event('afterprint'))")
     home(page)
 
@@ -112,9 +112,11 @@ with sync_playwright() as playwright:
         context.set_offline(False)
         start(page, 'puzzles')
         page.locator('#setup summary').first.click()
-        page.get_by_label('Valfri temapakke').select_option('bakre-rad-matt-2')
-        page.get_by_role('button', name='Hent vald temapakke').click()
-        expect(page.locator('#move-status')).to_contain_text('Matt på bakre rad er vald.')
+        page.locator('#setup').get_by_label('Tema').select_option('bakre-rad-matt-2')
+        page.get_by_role('button', name='Bruk vala').click()
+        expect(page.locator('#setup summary')).to_contain_text('Matt på bakre rad')
+        expect(page.locator("#work")).to_be_visible(timeout=20000)
+        expect(page.locator("#setup > p")).to_contain_text("3000 nøtter")
         assert len(page.evaluate("""async () => (await Promise.all((await caches.keys()).map(async name =>
             (await (await caches.open(name)).keys()).filter(req => req.url.includes('bakre-rad-matt-2.json')).length)))
             .filter(count => count > 0)""")) >= 1
@@ -125,9 +127,11 @@ with sync_playwright() as playwright:
         page.goto(base + '/sjakk/')
         start(page, 'puzzles')
         page.locator('#setup summary').first.click()
-        page.get_by_label('Valfri temapakke').select_option('bakre-rad-matt-2')
-        page.get_by_role('button', name='Hent vald temapakke').click()
-        expect(page.locator('#move-status')).to_contain_text('Matt på bakre rad er vald.')
+        page.locator('#setup').get_by_label('Tema').select_option('bakre-rad-matt-2')
+        page.get_by_role('button', name='Bruk vala').click()
+        expect(page.locator('#setup summary')).to_contain_text('Matt på bakre rad')
+        expect(page.locator("#work")).to_be_visible(timeout=20000)
+        expect(page.locator("#setup > p")).to_contain_text("3000 nøtter")
         home(page)
     else:
         page.goto(base + '/sjakk/')

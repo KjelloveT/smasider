@@ -62,23 +62,23 @@ with sync_playwright() as p:
     page.get_by_label("Motspel").select_option("")
     assert page.get_by_label("Lengd på repetisjonen").locator("option").count() == 3
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.get_by_role("button", name="Start repetisjon").click()
+    page.get_by_role("button", name="Øv sjølv").click()
     for index, (san, target, description) in enumerate([
-        ("e6", "e6", "vernar"), ("c6", "c6", "slavisk"), ("dxc4", "c4", "tek bonden"),
+        ("e6", "e6", "frå e7"), ("c6", "c6", "frå c7"), ("dxc4", "c4", "tek den kvite bonden"),
         ("Nc6", "c6", "Chigorin"), ("e5", "e5", "Albin")
     ]):
         move(page, "c2", "c4")
-        expect(page.locator("#move-status")).to_contain_text("Motspel: " + san)
+        expect(page.locator("#move-status")).to_contain_text("Bra!")
         expect(page.locator("#move-status")).to_contain_text(description)
-        expect(square(page, target)).to_have_attribute("aria-label", target + ", svart " + ("springar" if san == "Nc6" else "bonde"))
+        expect(square(page, target)).to_have_attribute("aria-label", target + ", svart " + ("springar" if san == "Nc6" else "bonde") + (", markert" if san=="dxc4" else ""))
         if san == "Nc6":
             expect(page.locator("#board .board-arrows path")).to_have_count(1)
             page.get_by_role("button", name="Hint 1 av 4").click()
             expect(page.locator("#move-status")).to_contain_text("springaren på c6 d4")
             snapshot(page, "Opningsverkstad – Dronninggambit på mobil.png")
         if index < 4:
-            page.get_by_role("button", name="Les teorien").click()
-            page.get_by_role("button", name="Start repetisjon").click()
+            page.get_by_role("button", name="Sjå teorien").click()
+            page.get_by_role("button", name="Øv sjølv").click()
     page.close()
 
     context.set_offline(True)
@@ -100,10 +100,10 @@ with sync_playwright() as p:
     expect(page.locator("#setup [role=status]")).to_contain_text("3 teoriliner")
     page.get_by_text("Teoriliner frå opningsboka", exact=True).click()
     snapshot(page, "Opningsverkstad – Semi-Tarrasch på skrivebord.png")
-    page.get_by_role("button", name="Start repetisjon").click()
+    page.get_by_role("button", name="Øv sjølv").click()
     expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit bonde")
     move(page, "e7", "e6")
-    expect(page.locator("#move-status")).to_contain_text("Dokumentert teoritrekk")
+    expect(page.locator("#move-status")).to_contain_text("Bra!")
     expect(page.locator("#turn-text")).to_contain_text("Svart")
     assert not outside, outside
     assert not errors, errors

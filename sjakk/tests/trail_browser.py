@@ -82,7 +82,7 @@ def run(width):
     click('.family button')
     p.wait_for_selector('#work')
     snap('09-plan')
-    text('Start repetisjon')
+    text('Øv sjølv')
     hint()
     home()
     form('machine','3+2')

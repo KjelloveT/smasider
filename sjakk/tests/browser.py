@@ -207,16 +207,15 @@ with sync_playwright() as playwright:
     expect(page.locator("#extra")).to_contain_text("rokade")
     page.get_by_role("button",name="Start repetisjon").click()
     make(page,'f1','c4')
-    expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit løpar")
+    expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit løpar, markert")
     back(page)
 
     enter(page, "puzzles")
     page.locator('#setup summary').first.click()
     if os.environ.get("SJAKK_EXTRA") == "1":
-        page.get_by_role("button", name="Hent utvida mattpakke").click()
-        expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
-    page.get_by_label("Vel nøttepakke").select_option("1")
-    page.get_by_role("button", name="Start fem nøtter").click()
+        expect(page.locator(".bank-status")).to_have_text("30 108 nøtter klare utan nett",timeout=60000)
+    page.locator('#setup').get_by_label("Tema").select_option("1")
+    page.get_by_role("button", name="Bruk vala").click()
     for _ in range(4):
         page.get_by_role("button", name="Hint").first.click()
     status(page, "Sjakk matt")
@@ -247,7 +246,7 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
     page.locator('#setup summary').first.click()
     if os.environ.get("SJAKK_EXTRA") == "1":
-        expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
+        expect(page.locator(".bank-status")).to_have_text("30 108 nøtter klare utan nett",timeout=60000)
     back(page)
     enter(page, "teacher")
     expect(page.get_by_role("button", name="Vis svar")).to_be_visible()

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Variations } from './variations.mjs';
 import { findTurningPoints } from './turning-points.mjs';
+import { scenarios, Practice } from './scenarios.mjs';
 import { openingCourses, deeperPositions, OpeningExercise } from './training.mjs';
+import { frame, choices } from './gambit.mjs';
 import { workshopNotation, WorkshopRound } from './opening-workshop.mjs';
 import { workshopSetup } from './opening-workshop-ui.mjs';
 import { Board } from './board.mjs';
@@ -104,6 +106,7 @@ function boardsPage() {
   ]) choices.append(button(label,action,'tool'));
   showSetup(element('p','For alle. Vis ei stilling til klassa eller undersøk trekka i ro og mak.'),choices);
 }
+const practiceItems=[...deeperPositions,...scenarios];
 function practicePage() {
   const cols = element('div','','more-paths');
   for (const theme of ['Sluttspel','Strategi']) {
@@ -112,13 +115,17 @@ function practicePage() {
     deeperPositions.forEach((item,i)=>{
       if (item.theme === theme) col.append(button((local.state.completed[item.id] ? '✓ ' : '') + item.title,()=>open('practice',i+openingCourses.length),'quiet'));
     });
-    col.append(button('Skriv ut lærarhefte · '+theme.toLowerCase(),()=>printChapters(deeperPositions.filter(p=>p.theme===theme),theme),'tool'));
+    col.append(element('h3','Prøv ein plan'),element('p','Spel fleire trekk. Sjå korleis motstandaren svarar.'));
+    scenarios.forEach((item,i)=>{
+      if(item.theme===theme) col.append(button((local.state.completed[item.id]?'✓ ':'')+item.title+' · '+item.steps.length+' steg',()=>open('practice',i+deeperPositions.length+openingCourses.length),'quiet'));
+    });
+    col.append(button('Skriv ut lærarhefte · '+theme.toLowerCase(),()=>printChapters(practiceItems.filter(p=>p.theme===theme),theme),'tool'));
     cols.append(col);
   }
   showSetup(cols);
 }
 byId('settings').addEventListener('click', () => local.show(change=>{
-  if (change === 'progress') workshopVisits.clear();
+  if (change === 'progress') { workshopVisits.clear(); if(mode==='puzzles') return open('puzzles'); }
   if (mode==='library') historyPage();
   else if (['world','map','training'].includes(mode)) open(mode,cursor);
   else render();
@@ -142,6 +149,7 @@ function externalLink(label, href) {
 function open(next, lessonIndex = 0) {
   session?.stop();
   cancelStudySearch();
+  byId('pilot').replaceChildren();
   session = exercise = review = editor = round = workshop = teacherPreview = null;
   teacherMarks = [];
   teacherMarking = false;
@@ -235,31 +243,50 @@ function openLesson(index, focus = false) {
 }
 
 function openTraining(index) {
-  const choices = [...openingCourses, ...deeperPositions];
+  const choices = [...openingCourses, ...practiceItems];
   const item = choices[index];
   if (!item) return;
   cursor = index;
-  exercise = item.turns ? new OpeningExercise(item) : new Exercise(item);
+  exercise = item.paths ? new Practice(item) : item.turns ? new OpeningExercise(item) : new Exercise(item);
   flipped = exercise.game.turn === 'b';
   back(item.turns ? 'Alle opningar' : 'Alle øvingar',()=>open(item.turns?'openings':'training'));
   byId('activity-title').textContent = item.title;
   showSetup();
   activate();
+  if(item.paths) note(item.intro);
 }
 
 function openPuzzles() {
   const request = view;
   puzzleSetup({
     current: () => request === view,
-    completed: local.state.completed,
-    onRound: items => { round = items; openPuzzle(0); },
+    local,
+    onRound: (items,finish,count) => {
+      if (!items) { work.hidden=true; exercise=round=null; byId('progress').textContent=''; return; }
+      round={items,finish,count};
+      openPuzzle(0);
+    },
     note
   });
 }
 
+function seenPuzzle() {
+  const stream=local.state.stream;
+  if (!stream.seen.includes(exercise.item.id)) stream.seen.push(exercise.item.id);
+  stream.current=null;
+  round.count(round.items.length-cursor-1);
+  local.save();
+}
+function advancePuzzle() {
+  seenPuzzle();
+  if (cursor+1===round.items.length) { work.hidden=true; exercise=null; byId('progress').textContent=''; round.finish(); }
+  else { openPuzzle(cursor+1); board.focus(); }
+}
 function openPuzzle(index) {
   cursor = index;
-  exercise = new Exercise(round[index], false, puzzleReplies);
+  local.state.stream.current=round.items[index].id;
+  local.save();
+  exercise = new Exercise(round.items[index], false, puzzleReplies);
   flipped = exercise.game.turn === 'b';
   activate();
 }
@@ -335,7 +362,10 @@ function startWorkshop(preview = false) {
   const { entry, settings } = workshop;
   workshop.motor = '';
   exercise = new WorkshopRound(entry, { ...settings, preview });
+  workshop.pilot=null;
+  byId('pilot').replaceChildren();
   flipped = settings.side === 'b';
+  if(preview && entry.id==='dronninggambit') return goTheory(entry.lines.find(l=>!settings.scope || l.group===settings.scope),1);
   activate();
   if (!preview) {
     const reply = exercise.replies.at(-1);
@@ -343,12 +373,31 @@ function startWorkshop(preview = false) {
   }
 }
 
+function goTheory(line,ply) {
+  const focus=document.activeElement;
+  const index=[...byId('pilot').querySelectorAll('button,select')].indexOf(focus);
+  const pilot=workshop.pilot=frame(workshop.entry,line,ply);
+  Object.assign(exercise,{game:pilot.game,arrow:pilot.arrow,marks:pilot.marks});
+  activate();
+  byId('pilot').replaceChildren(choices(pilot,workshop.entry,goTheory,{element,button,selectField}));
+  if(index>=0) byId('pilot').querySelectorAll('button,select')[index]?.focus({preventScroll:true});
+}
+function shiftTheory(by) {
+  const {line,ply}=workshop.pilot;
+  goTheory(line,ply+by);
+}
 function workshopActions() {
+  if(workshop.pilot) {
+    const {ply,path}=workshop.pilot;
+    return [['Førre trekk',()=>shiftTheory(-1),'tool',ply===1],
+      ...(ply===3?[]:[['Neste trekk',()=>shiftTheory(1),'primary',ply===path.length]]),
+      ['Øv sjølv',()=>{startWorkshop();board.focus();},'positive']];
+  }
   if (exercise.preview) return [['Start repetisjon', () => { startWorkshop(); board.focus(); }, 'primary']];
   return [
     ...(exercise.done ? [['Neste repetisjon', () => { startWorkshop(); board.focus(); }, 'primary']]
       : [['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4', () => note(exercise.help()), 'tool']]),
-    ['Les teorien', () => startWorkshop(true), 'tool'],
+    [workshop.entry.id==='dronninggambit'?'Sjå teorien':'Les teorien', () => startWorkshop(true), 'tool'],
     ['Spør Stockfish Lite', workshopAdvice, 'tool']
   ];
 }
@@ -372,11 +421,23 @@ async function workshopAdvice() {
 }
 
 function renderWorkshop() {
+  if(workshop.pilot) {
+    const {title,ply,path}=workshop.pilot;
+    byId('task-text').textContent=title;
+    byId('progress').textContent='Teori · '+ply+(ply>3?' av '+path.length:'');
+    const refs=element('details','','vp-accordion');
+    const list=element('ul');
+    for(const item of exercise.book.refs.filter(l=>!workshop.settings.scope || l.group===workshop.settings.scope))
+      list.append(element('li',item.name+' · '+item.reference.eco));
+    refs.append(element('summary','Teoriliner frå opningsboka'),list);
+    byId('extra').replaceChildren(refs);
+    return;
+  }
   const entry = workshop.entry;
   const records = local.state.completed[exercise.item.id];
   const explanation = element('section', '', 'opening-explanation');
   explanation.append(element('h3', entry.name + ' · ' + entry.eco));
-  for (const [side, goal] of [['Kvit', entry.white], ['Svart', entry.black]]) {
+  if(exercise.preview) for (const [side, goal] of [['Kvit', entry.white], ['Svart', entry.black]]) {
     const paragraph = element('p');
     paragraph.append(element('strong', side + ' · '), document.createTextNode(goal));
     explanation.append(paragraph);
@@ -508,6 +569,7 @@ function drag(from, to) {
 
 function complete(message) {
   if (exercise.done && mode !== 'teacher') {
+    if(mode==='puzzles') seenPuzzle();
     exercise.completion = message;
     const key = exercise.item.id;
     recordResult(local.state.completed, key, Boolean(exercise.usedHint));
@@ -589,19 +651,18 @@ function exerciseActions() {
       const next = worldOf(cursor+1);
       actions.push([next === worldOf(cursor) ? 'Neste oppdrag' : 'Neste verd · ' + next.name, () => openLesson(cursor + 1, true), 'positive']);
     } else if (mode === 'practice') {
-      const next = deeperPositions.findIndex((p,i)=>i+openingCourses.length>cursor && p.theme===exercise.item.theme);
+      const next = practiceItems.findIndex((p,i)=>i+openingCourses.length>cursor && p.theme===exercise.item.theme);
       if (next>=0) actions.push(['Neste øving',()=>openTraining(next+openingCourses.length),'positive']);
       else actions.push(['Vel ny øving',()=>open(exercise.item.turns?'openings':'training'),'positive']);
     } else if (mode === 'learn') {
       actions.push(['Utforsk opningar',()=>open('openings'),'positive']);
-    } else if (mode === 'puzzles' && cursor === round.length-1) {
-      actions.push(['Fem nye nøtter',()=>open('puzzles'),'positive']);
-    } else if (mode === 'puzzles' && cursor < round.length - 1) {
-      actions.push(['Neste nøtt', () => { openPuzzle(cursor + 1); board.focus(); }, 'positive']);
+    } else if (mode === 'puzzles') {
+      actions.push(['Neste nøtt',advancePuzzle,'positive']);
     } else {
       actions.push(['Til framsida', () => open('home'), 'positive']);
     }
   }
+  if(mode==='puzzles' && !exercise.done) actions.push(['Hopp over',advancePuzzle,'tool']);
   return actions;
 }
 
@@ -916,13 +977,15 @@ function render() {
   if (review) byId('task-text').textContent = review.source.line.length ? 'Bla i trekka eller prøv eit anna trekk.' : 'Flytt ei brikke for å prøve ein idé.';
   if (mode==='teacher' && !teacherPreview && !showOpeningPlan && !status) status='Prøv forslag på brettet. Vis svaret når de er klare.';
   byId('turn-text').textContent = result || exercise?.done || exercise?.attempt || exercise?.preview ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
-  byId('progress').textContent = workshop && !exercise.preview ? exercise.answers + ' eigne teoritrekk' : mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
-    : mode === 'puzzles' ? (cursor + 1) + ' av ' + round.length
+  byId('progress').textContent = workshop && !exercise.preview ? (exercise.answers===1?'Eitt eige teoritrekk':exercise.answers + ' eigne teoritrekk') : mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
+    : exercise?.item.paths ? 'Steg '+(1+exercise.index/2)+' av '+exercise.item.steps.length
+    : mode === 'puzzles' ? 'Nøtt · ' + exercise.item.rating
       : mode === 'teacher' ? (cursor + 1) + ' av ' + teacherIds.length
         : review ? 'Trekk ' + review.ply + ' av ' + review.source.line.length : '';
+  if(mode==='puzzles' && exercise.item.mate) byId('turn-text').textContent='';
   const steps = byId('steps');
-  if (mode==='learn' || mode==='puzzles') {
-    const w = mode==='learn' ? worldOf(cursor) : {start:0,end:round.length};
+  if (mode==='learn') {
+    const w = worldOf(cursor);
     byId('progress').textContent = 'Steg ' + (cursor-w.start+1) + ' av ' + (w.end-w.start);
     steps.replaceChildren(...Array.from({length:w.end-w.start},(_,j)=>{
       const i=j+w.start;
@@ -932,6 +995,7 @@ function render() {
   } else steps.replaceChildren();
   let feedback = result ? resultText(result) : status;
   if (!feedback && game?.chess.isCheck()) feedback = sideName(game.turn) + ' står i sjakk.';
+  if(workshop?.pilot) feedback=workshop.pilot.why;
   if (!feedback && workshop && exercise?.preview) feedback = 'Følg pila og sjå kva trekket gjer før du startar repetisjonen.';
   if (!feedback && game && !exercise && !review && !editor) feedback = 'Vel brikka du vil flytte, så ruta ho skal til.';
   if (!feedback && mode==='learn' && !cursor) feedback = 'Kvar rute har ein bokstav nedst og eit tal langs sida.';
@@ -943,7 +1007,7 @@ function render() {
   const state = mode === 'teacher' ? '' : exercise?.done ? 'success' : exercise?.attempt || exercise?.missed ? 'retry' :
     exercise?.hint && (exercise.showingHint || workshop) && !selected && feedback ? 'hint' : feedback.startsWith('Godt trekk') || feedback.includes(' funne.') ? 'right' : '';
   live.dataset.state = state;
-  if (state==='success') feedback = (mode==='puzzles' && cursor===round.length-1 ? '✓ Heile runden er løyst! ' : '✓ Du klarte det! ') + feedback;
+  if (state==='success' && !workshop) feedback = '✓ Du klarte det! ' + feedback;
   if (state==='hint') feedback = 'Hint ' + exercise.hint + ' av 4 · ' + feedback;
   live.hidden = !feedback;
   if (live.textContent !== feedback) live.textContent = feedback;

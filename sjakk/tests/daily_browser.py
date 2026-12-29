@@ -104,18 +104,18 @@ def move(page, notation):
         page.locator(f'#board [data-square="{square}"]').click()
 
 
-def five_puzzles(page):
+def continuous_puzzles(page):
     prompts = []
-    for i in range(5):
+    for i in range(12):
         prompts.append(page.locator("#task-text").inner_text())
-        if i == 4:
+        if i == 11:
             break
         for _ in range(13):
             if page.get_by_role("button", name="Neste nøtt", exact=True).count():
                 break
             page.get_by_role("button", name="Hint", exact=False).first.click()
         page.get_by_role("button", name="Neste nøtt", exact=True).click()
-    assert any("Set matt" in prompt for prompt in prompts), prompts
+    assert len(prompts)==12
     assert any("Vinn materiell" in prompt for prompt in prompts), prompts
 
 
@@ -137,8 +137,8 @@ with sync_playwright() as p:
             chess_ready(page)
             page.locator('#home [data-open="puzzles"]').click()
             page.locator('#setup summary').first.click()
-            page.get_by_label("Valfri temapakke").select_option("taktikk-gaffel")
-            page.get_by_role("button", name="Hent vald temapakke").click()
+            page.locator('#setup').get_by_label("Tema").select_option("taktikk-gaffel")
+            page.get_by_role("button", name="Bruk vala").click()
             expect(page.locator("#task-text")).to_contain_text("Vinn materiell")
             names = sorted(page.evaluate("caches.keys()"))
             assert "vyrdepil-dagens-v1" in names
@@ -156,9 +156,9 @@ with sync_playwright() as p:
             expect(page.locator("#moves li")).to_have_count(2, timeout=35000)
             page.locator('#activity [data-open="home"]').click()
             page.locator('#home [data-open="puzzles"]').click()
-            expect(page.get_by_label("Vel nøttepakke")).to_have_value("0")
+            expect(page.locator('#setup').get_by_label("Tema")).to_have_value("taktikk-gaffel")
             expect(page.locator("#board")).to_be_visible()
-            five_puzzles(page)
+            continuous_puzzles(page)
             page.locator(".vp-brand").first.click()
             assert urlsplit(page.url).path == "/", page.url
             active(page, worker_path)
@@ -167,5 +167,5 @@ with sync_playwright() as p:
             assert page.evaluate(daily_records) == records
             assert sorted(page.evaluate("caches.keys()")) == names
             context.close()
-            print(first + " først: cache-fallback, eigne arbeidarar, motortrekk og blanda nøtter offline, Talsmia og bronse intakte.", flush=True)
+            print(first + " først: cache-fallback, eigne arbeidarar, motortrekk og valt tema offline, Talsmia og bronse intakte.", flush=True)
 server.shutdown()

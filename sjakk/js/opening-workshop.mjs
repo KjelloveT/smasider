@@ -92,7 +92,7 @@ export class WorkshopRound {
     if (this.done) return this.answers < this.length && !this.options().length
       ? 'Her sluttar boklina. Kva plan har kvar side i stillinga?'
       : 'Repetisjonen er ferdig. Kva ville kvar side oppnå?';
-    return 'Finn eit teoritrekk som tener planen.';
+    return this.answers ? 'Korleis vil du svare? Prøv eit trekk frå opninga.' : 'Spel det første trekket ditt. Bruk hint om du står fast.';
   }
 
   options() { return [...(this.node?.next.values() || [])]; }
@@ -113,9 +113,24 @@ export class WorkshopRound {
   }
 
   explain(edge, move) {
-    const why = this.entry.moves[edge.move] || nameMove(move);
-    const source = [...edge.references].join(', ');
-    return why + (source ? ' · ECO ' + source : '');
+    if(this.entry.id==='italiensk' && this.game.line.length===6) {
+      if(edge.move==='f8c5') return 'Giuoco Piano. Løparen på c5 pressar f2.';
+      if(edge.move==='g8f6') return 'Forsvaret med to springarar. Springaren på f6 trugar e4.';
+    }
+    if(this.entry.id==='dronninggambit' && this.game.line.length===4) {
+      const replies={
+        c7c6:'Svart flyttar bonden frå c7 til c6 og støttar d5.',
+        e7e6:'Svart flyttar bonden frå e7 til e6 og støttar d5.',
+        d5c4:'Svart tek den kvite bonden på c4 med bonden frå d5.',
+        b8c6:'Chigorin. Springaren på c6 angrip d4.',
+        e7e5:'Albin-motgambit. Bonden på e5 angrip d4.'
+      };
+      if(replies[edge.move]) return replies[edge.move];
+    }
+    const explanation=this.entry.moves[edge.move];
+    return !explanation || explanation.split('. ')[0].length<14 || explanation.split('. ')[0].length>98
+      ? (move.color==='w'?'Kvit':'Svart')+' · '+nameMove(move)+'.'
+      : explanation.split('. ')[0].replace(/\.$/,'')+'.';
   }
 
   move(notation) {
@@ -140,10 +155,12 @@ export class WorkshopRound {
     else this.done = true;
     if (!this.options().length) this.done = true;
     const reply = this.replies.length > repliesBefore ? this.replies.at(-1) : null;
-    const equal = choices.length > 1 ? ' Fleire teoritrekk passar i utvalet.' : '';
-    return 'Dokumentert teoritrekk. ' + this.explain(edge, move) + equal +
-      (reply ? ' Motspel: ' + workshopNotation(reply.san) + '. ' + reply.explanation : '') +
-      (this.reachedTransposition ? ' Same stilling kan nåast via ei anna trekkrekkje.' : '');
+    this.marks=[move.from,move.to];
+    if(this.entry.id==='dronninggambit' && notation==='c2c4' && ['c7c6','e7e6'].includes(reply?.move)) this.marks.push('d5');
+    if(!reply) this.arrow=[move.from,move.to];
+    const praise=this.entry.id==='dronninggambit' && notation==='c2c4'
+      ? 'Du pressar bonden på d5.' : this.explain(edge,move);
+    return 'Bra! '+praise+(reply?'\n'+reply.explanation:'');
   }
 
   help() {

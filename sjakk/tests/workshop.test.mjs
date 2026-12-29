@@ -61,8 +61,8 @@ test('To dokumenterte svar og same stilling frå ulik trekkrekkje', () => {
   const two = new WorkshopRound(queens, configure);
   one.move('c2c4'); two.move('c2c4');
   assert.deepEqual(one.options().map(edge => edge.move).sort(), ['b1c3','g1f3']);
-  assert.match(one.move('b1c3'), /Fleire teoritrekk/);
-  assert.match(two.move('g1f3'), /Fleire teoritrekk/);
+  assert.match(one.move('b1c3'), /Bra!/);
+  assert.match(two.move('g1f3'), /Bra!/);
   one.move('g1f3'); two.move('b1c3');
   assert.equal(positionKey(one.game.chess), positionKey(two.game.chess));
   assert(one.reachedTransposition && two.reachedTransposition);
@@ -140,7 +140,7 @@ test('Dronninggambit har ti greiner og ulike svar frå same stilling', () => {
   assert.deepEqual(chigorin.options().map(edge => edge.move), ['b8c6']);
   assert.match(chigorin.move('e7e6'), /utanfor denne teoripakka/);
   assert.equal(chigorin.answers, 0);
-  assert.match(chigorin.move('b8c6'), /Dokumentert teoritrekk/);
+  assert.match(chigorin.move('b8c6'), /Bra!/);
 });
 
 test('Dokumentert øvingsline fungerer frå begge sider med to, fire og åtte eigne trekk', () => {
@@ -166,7 +166,7 @@ test('Dokumentert øvingsline fungerer frå begge sider med to, fire og åtte ei
       while (!round.done) {
         assert.equal(round.game.turn, side);
         const next = long.moves[round.game.line.length - queens.start.length];
-        assert.match(round.move(next), /Dokumentert teoritrekk/);
+        assert.match(round.move(next), /Bra!/);
       }
       assert.equal(round.answers, length);
     }

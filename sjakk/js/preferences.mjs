@@ -2,7 +2,7 @@
 import { byId, button, closeDialog, element, showDialog } from './ui.mjs';
 import { readProgress } from './progress.mjs';
 
-const defaults = () => ({ version: 3, games: [], coordinates: true, contrast: false, marks: true, completed: {}, openingRounds: {}, last: null });
+const defaults = () => ({ version: 3, games: [], coordinates: true, contrast: false, marks: true, stream: {}, completed: {}, openingRounds: {}, last: null });
 
 export function preferences() {
   const storage = typeof VyrdepilStorage === 'undefined' ? null : VyrdepilStorage;
@@ -16,6 +16,7 @@ export function preferences() {
     }
     {
       state.completed = readProgress(saved.completed);
+      if (Array.isArray(saved.stream?.seen)) state.stream = { ...saved.stream, seen: saved.stream.seen.filter(id=>typeof id==='string' && /^[a-zA-Z0-9]{5}$/.test(id)).slice(-30108) };
       for (const [id, count] of Object.entries(saved.openingRounds || {}).slice(0, 200)) {
         if (/^opning-[a-z0-9-]{1,64}$/.test(id) && Number.isInteger(count) && count >= 1 && count <= 1000000) {
           state.openingRounds[id] = count;
@@ -68,7 +69,7 @@ export function preferences() {
         setting('Vis lovlege trekk', 'marks', render, status),
         element('h3', 'På denne eininga'),
         element('p', storage?.getStatus().mode === 'persistent'
-          ? 'Nettlesaren hugsar vala, framgangen og dei ti siste partia automatisk. Andre på same profil kan sjå dei. Nettlesaren kan slette dataa.'
+          ? 'Nettlesaren hugsar vala, viste nøtter, framgangen og dei ti siste partia automatisk. Andre på same profil kan sjå dei. Nettlesaren kan slette dataa.'
           : 'Du kan spele vidare, men nettlesaren hugsar berre denne økta.'),
         status,
         ...['framgang', 'partihistorikk'].map((name, i) => {
@@ -79,7 +80,7 @@ export function preferences() {
               return;
             }
             if (i) { state.games = []; active = null; }
-            else Object.assign(state, { completed: {}, openingRounds: {}, last: null });
+            else Object.assign(state, { stream: {}, completed: {}, openingRounds: {}, last: null });
             status.textContent = save() ? 'Sletta.' : 'Fjerna i denne økta.';
             control.disabled = true;
             render(i ? 'games' : 'progress');
