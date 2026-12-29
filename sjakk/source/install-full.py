@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Stage the exact Stockfish 19 Full Single artifacts and corresponding source."""
-from gzip import GzipFile
 from hashlib import sha256
 from pathlib import Path
 import shutil
@@ -9,6 +8,9 @@ import tempfile
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 import sys
+
+sys.dont_write_bytecode = True
+from zip_source import write_source_zip
 
 app = Path(__file__).resolve().parents[1]
 vendor = app / "vendor" / "stockfish-19.0.2-full"
@@ -95,13 +97,6 @@ def fetch(folder, filename, sources, expected):
     return final
 
 
-def normalise(info):
-    info.uid = info.gid = 0
-    info.uname = info.gname = ""
-    info.mtime = 0
-    info.mode = 0o644
-    return info
-
 def main():
     local = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     vendor.mkdir(parents=True, exist_ok=True)
@@ -111,13 +106,11 @@ def main():
         for filename, (_, digest) in files.items():
             fetch(folder if filename.endswith(".nnue") else vendor, filename, sources, digest)
         nnue = folder / next(filename for filename in files if filename.endswith(".nnue"))
-        destination = source / "stockfish-full-kjelde.tar.gz"
-        with (folder / destination.name).open("wb") as raw, GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as zipped:
-            with tarfile.open(fileobj=zipped, mode="w") as archive:
-                for path in [source / "stockfish-js-19.0.2.tar.gz", source / "Stockfish-nett-CC0.txt",
-                             app / "COPYING", source / "FULLMOTOR.md", source / "install-full.py", nnue]:
-                    archive.add(path, arcname=path.name, recursive=False, filter=normalise)
-        shutil.move(folder / destination.name, destination)
+        destination = source / "stockfish-full-kjelde.zip"
+        source_paths = [source / "stockfish-js-19.0.2.tar.gz", source / "Stockfish-nett-CC0.txt",
+                        app / "COPYING", source / "FULLMOTOR.md", source / "install-full.py",
+                        source / "zip_source.py", nnue]
+        write_source_zip(destination, [(path, path.name) for path in source_paths])
     print("Fullmotor:", sum(path.stat().st_size for path in vendor.iterdir()), "byte; kjelde:", destination.stat().st_size, "byte")
 
 

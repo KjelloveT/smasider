@@ -43,6 +43,8 @@ _kjelder/ljodstigen-lyd/
 
 # Sjakkstien sitt kjeldetilbod blir bygd frå den aktuelle pakka.
 /sjakk/source/sjakkstien-kjelde.tar.gz
+/sjakk/source/sjakkstien-kjelde.zip
 # Fullmotor blir bygd inn i deploypakka frå stadfesta utgjevingsfiler.
 /sjakk/vendor/stockfish-19.0.2-full/
 /sjakk/source/stockfish-full-kjelde.tar.gz
+/sjakk/source/stockfish-full-kjelde.zip

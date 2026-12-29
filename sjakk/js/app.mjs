@@ -79,8 +79,8 @@ byId('about').addEventListener('click', () => showDialog('Om sjakk', [
   element('p', 'Sjakkstien © 2026 Kjellove Bjørge. GNU GPL versjon 3 gjev deg rett til å dele og endre programmet. Programmet blir levert utan garanti.'),
   externalLink('Les GPLv3-lisensen', 'COPYING'),
   externalLink('Lisensar, opphav og byggjemåte', 'KJELDER.md'),
-  externalLink('Last ned korresponderande kjelde', 'source/sjakkstien-kjelde.tar.gz'),
-  externalLink('Kjelde til den valfrie fullmotoren', 'source/stockfish-full-kjelde.tar.gz')
+  externalLink('Last ned korresponderande kjelde', 'source/sjakkstien-kjelde.zip'),
+  externalLink('Kjelde til den valfrie fullmotoren', 'source/stockfish-full-kjelde.zip')
 ]));
 
 function externalLink(label, href) {

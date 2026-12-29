@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-c982c118b7d13e0b",
-  "bytes": 5850944,
+  "name": "vyrdepil-sjakk-08262dc8b92aec8c",
+  "bytes": 5854547,
   "paths": [
     "./",
     "./css/style.css",
@@ -131,9 +131,9 @@ self.SJAKK_PACK = {
     "./data/notter.json": "23700c5227acfb9cff41fc7416054eccb3263faa54f616a3568c345c6ecf7dfe",
     "./data/opningar.json": "91cfdfb3b253b6263e63e9f8998be7591d1823d7681146e1b6a8e2624bb0da5b",
     "../css/vyrdepil-design.css": "e3b071a6ceaccd8b996dfcf593eda993606682de263344735d76dc7ce3c00221",
-    "../json/apps.json": "a86bde42f70e4029978137a536000e754ddbc38ab48887f04a25b91d47b73c3c",
+    "../json/apps.json": "496cb59f9b89e89706cca3bffb3394975ad7faceeead17262bd289c0cb5e6e6a",
     "../json/vyrdepil-design.json?v=3": "760c5a1befa7cdd73679da2032c07f141e0ed1daa491c3a4805ddc1e86fe9bed",
-    "../js/vyrdepil-storage.js": "0a92a97a31feaf8099b588254626a9a82469d0f3b294ada7e76fc5530c950ae9",
+    "../js/vyrdepil-storage.js": "ac9fcbb95ab910424e5eb117cf6f453375f00624c0fa843f8783c19a20fb527c",
     "../js/vyrdepil-icons.js": "2b559a42d99f0a49532c3dade6fa21fada11e7f4bc455143e4f1f8d72fe5607f",
     "../js/vyrdepil-util.js": "3e495c16335702818160331246383f5eb5fa57b912d94aab823178aa738d3458",
     "../js/vyrdepil-design.js": "60019cb2b2f1fc4c0cb1bb4f7614584facf1874e960ff568a14f91f2c3ff4a46",
@@ -208,7 +208,7 @@ self.SJAKK_PACK = {
     "../_resources/vyrdepil-design/logos/vegamot-mala.png": "5f69cbbade88e2baedbc888e462f662c878fd174e339255329d6dcb3cfef0646",
     "../livslina/assets/brand/livslina-logo.png": "29dae4ce0ae4ac9ccd98cc45031639f67f97049c5f36c0a8b50116bbbf852bb9",
     "../_resources/vyrdepil-design/logos/tevlingstreet-mala.png": "72c274647be50e61b8c9d1701cfd0c4bac2258c33cf5dbbf8e899a4a743cee7e",
-    "./js/app.mjs": "c5f78b9ba56ada91ff05c513bb8a74ce0ef59957599ed6be99b117fc93bfab9f",
+    "./js/app.mjs": "90cbca3ec8b5d1bdd2d784f8f7051aead856a24035707f1a55e2602a4807655d",
     "./js/board.mjs": "68ec81a38cad31eacc35a4c0583e24b4c103c4ecc6acada322c0c9be2e6c7376",
     "./js/clock.mjs": "2135d2544a1659dd0729ebd38805f1a4108c08bf788d2f861fef30dec2874252",
     "./js/editor.mjs": "09e2579cd2dbfca3a4feaee772c91869472d266625919604308b8b487f86a0d7",
