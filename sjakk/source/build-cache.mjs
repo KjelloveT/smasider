@@ -28,8 +28,9 @@ const paths = new Set([
   ...readdirSync(resolve(app, 'js')).filter(file => file.endsWith('.mjs')).map(file => './js/' + file),
   ...readdirSync(resolve(app, 'pieces')).filter(file => file.endsWith('.svg')).map(file => './pieces/' + file)
 ]);
-const catalogPath = resolve(app, './data/temapakkar.json');
-if (existsSync(catalogPath)) paths.add('./data/temapakkar.json');
+const puzzleIndexes = ['./data/temapakkar.json', './data/taktikkpakkar.json']
+  .filter(file => existsSync(resolve(app, file)));
+for (const index of puzzleIndexes) paths.add(index);
 const hash = createHash('sha256');
 hash.update(readFileSync(resolve(app, 'sw.js')));
 let bytes = 0;
@@ -44,8 +45,8 @@ for (const path of paths) {
 const extraPaths = ['./data/notter-ekstra.json',
   './vendor/stockfish-19.0.2-full/stockfish-19-single.js',
   './vendor/stockfish-19.0.2-full/stockfish-19-single.wasm'];
-if (existsSync(catalogPath)) {
-  for (const pack of JSON.parse(readFileSync(catalogPath)).packs) extraPaths.push('./data/' + pack.id + '.json');
+for (const index of puzzleIndexes) {
+  for (const pack of JSON.parse(readFileSync(resolve(app, index))).packs) extraPaths.push('./data/' + pack.id + '.json');
 }
 const optional = {};
 for (const extra of extraPaths.filter(path => existsSync(resolve(app, path)))) {

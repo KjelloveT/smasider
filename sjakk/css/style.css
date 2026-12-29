@@ -110,3 +110,9 @@
 }
 .board-ranks { grid-area: 1 / 1; grid-template-rows: repeat(8, minmax(0, 1fr)); padding-block: 3px; }
 .board-files { grid-area: 2 / 2; grid-template-columns: repeat(8, minmax(0, 1fr)); padding-inline: 3px; }
+
+@media (max-width: 520px) {
+  .workshop-selectors .workshop-family {
+    grid-column: 1 / -1;
+  }
+}

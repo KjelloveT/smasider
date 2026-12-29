@@ -1,6 +1,6 @@
 # Sjakkstien
 
-Sjakkstien er Vyrdepil sitt lokale sjakkbrett. Opne Vyrdepil og vel **Sjakkstien**, eller bruk `/sjakk/`. Elevane kan øve på ei brikke, spele ein ven eller Stockfish og løyse graderte mattnøtter. Tavla opnar med fasiten skjult.
+Sjakkstien er Vyrdepil sitt lokale sjakkbrett. Opne Vyrdepil og vel **Sjakkstien**, eller bruk `/sjakk/`. Elevane kan øve på ei brikke, spele ein ven eller Stockfish og løyse graderte sjakknøtter. Tavla opnar med fasiten skjult.
 
 ## Ei skuletime
 
@@ -10,6 +10,20 @@ Sjakkstien er Vyrdepil sitt lokale sjakkbrett. Opne Vyrdepil og vel **Sjakkstien
 4. Spel ei kort runde med to på same eining. Etterpå kan paret prøve det siste trekket om att og sjå Stockfish si vurdering.
 
 Sida bruker øktmodus som standard. Innstillingane gjev eit aktivt val for lokal framgang. Fråkopla omstart krev at eininga fyrst har opna sida og fått meldinga **Klar utan nett**. Vil du ha ei valfri temapakke eller Full-motoren fråkopla, må du opne den pakken fyrst medan du har nett. «Klar utan nett» gjeld sjakkgrunnpakka, ikkje resten av Vyrdepil. For ei heilt fråkopla eining kan skulen leggje den distribuerte nettstadpakka på ein lokal tenar. Sjå lisens- og byggjeoversikta i [KJELDER.md](KJELDER.md).
+
+## Tren på opningar med varierande motspel
+
+**Opningsverkstad** har 28 opningsfamiliar. Dei 280 valde teorilinene omfattar 279 ulike trekkrekkjer. Éi eksisterande line blir brukt i både slavisk og dronninggambit. Bruk opningsgruppe eller søk på namn, variant eller ECO. Vel kvit eller svart og to, opptil fire eller opptil åtte eigne trekk. Korte liner stoppar ved den siste dokumenterte stillinga.
+
+Med blanda motspel vekslar verkstaden mellom dokumenterte svar ved same posisjon. Du kan òg velje ei grein og øve planane i henne. Pila viser nøkkeltrekket eller det siste motspelet. Hinta byrjar med planen og går vidare til brikke, pil og ei konkret fortsetjing. Verkstaden viser internasjonal SAN med norsk brikkebokstav i parentes der han er ulik.
+
+Dronninggambit har 33 liner fordelte på ti val. Dei dekkjer avslege utvikling og avbyte, ortodoks, Carlsbad, Tarrasch, semi-Tarrasch, slavisk, semi-slavisk, Chigorin, Albin og akseptert. I blanda øving møter kvit fem ulike fyrstereaksjonar etter 1.d4 d5 2.c4.
+
+Linene er redaksjonelt valde utdrag frå den lokale CC0-opningsboka. ECO og variantnamn viser dokumentasjon. Knappen **Spør Stockfish Lite** reknar i den faktiske stillinga og viser ei separat, rask vurdering. Med frivillig lagring kan eininga hugse talet på repetisjonar og om du brukte hint. Dei 3 865 linene i den fulle boka er til oppslag på tvers av opningar.
+
+## Matt, taktikk og forsvar
+
+Grunnpakka har 300 mattnøtter. Dei valfrie mattpakkane tek samlinga opp i 30 000. Du kan òg hente ni små temapakkar med gaffel, binding, spidding, avdekt angrep, uverna brikke, avleiing, materiellvinst, forsvar og sluttspel. Etter nedlasting tek **Fem blanda** med både matt og taktikk når begge typar finst for den valde sida.
 
 ## Køyre lokalt
 
@@ -32,3 +46,7 @@ Sjakkreglane skil krav ved tre stillingsrepetisjonar eller 50 trekk frå automat
 - Etappe 1 har 40 oppdrag og 300 nøtter, lokal tospeling og Lite, klokke, angre, enkelt partioppslag, lærartavle og fråkopla grunnpakke. Skuletime med elevar, pedagogisk faglesing og sjeldne dommartilfelle står att.
 - Etappe 2 har lokal framgang, opningsoppslag, lærarsekvens med to prøvegreiner og utskrift med eiga fasit, stillingseditor, repetisjon, deling med lokal QR og ei valfri utvida pakke med 3 000 graderte mattnøtter totalt. Prøving med elevar og lærarar står att.
 - Etappe 3 legg til varianttre, fleire motorvurderte vendepunkt, øving med kvit og svart i tre opningar, sluttspel og strategi, 30 000 nøtter og valfri fullmotor. Etappe 4 har lokale lærarhefte med separat fasit. Fysisk utprøving, lyd og vurdering av sluttspelstabellar står att.
+
+## Lokal samspelstest med Dagens utfordringar
+
+Bruk Dagens frå main ved 843cdee0e7089152eb2ccedb9edf9a1d8a360ef0 i ei eiga testmappe. Legg inn sjakkappen og registrer henne i den kopierte appkatalogen. Ta med sjakkavsnittet om personvern, og bygg sjakkmanifestet etter at fellesfilene er på plass. Køyr python3 sjakk/tests/daily_browser.py STIG_TIL_TESTMAPPE med Playwright og Chromium. Prøva kontrollerer begge opningsrekkjefølgjene, cache-fallback for feil filtype, motortrekk og nøttene etter ein kald, fråkopla omstart, og at Talsmia-resultatet og dagsmerket framleis er der.

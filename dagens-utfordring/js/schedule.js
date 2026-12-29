@@ -22,6 +22,7 @@
   ];
 
   const v2Start = '2026-12-07';
+  const v3Start = '2026-12-29';
   const moreSymbols = [
     ['🐧', 'pingvin'], ['👑', 'krone'], ['🍍', 'ananas'], ['🎻', 'fiolin'],
     ['🛶', 'kano'], ['🦀', 'krabbe'], ['🍕', 'pizza'], ['⏰', 'vekkjarklokke'],
@@ -58,12 +59,12 @@
     return choices;
   }
 
-  function clock(day, random, expanded) {
-    const times = TidvisTime.levelMinutes(2);
+  function clock(day, random, expanded, level = 2) {
+    const times = TidvisTime.levelMinutes(level) || Array.from({ length: 60 }, (_, minute) => minute);
     const time = { h: pick([9, 2, 6, 11, 4, 7, 1, 10, 5, 12, 8, 3], day), m: expanded ? pick(times, Math.floor(random() * times.length)) : pick(times, day + Math.floor(day / 12)) };
     TidvisTime.setRng(random);
     try {
-      const distractors = TidvisTime.distractorTimes(time, 2, 3);
+      const distractors = TidvisTime.distractorTimes(time, level, 3);
       const choices = expanded ? analogChoices(time, distractors) : [time, ...distractors];
       const options = Vy.shuffle(choices, random).map(TidvisTime.toDigital);
       return { time, options, answer: TidvisTime.toDigital(time) };
@@ -114,10 +115,10 @@
     return { form: task.form, target: task.target, tiles: Vy.shuffle([...task.used, ...decoys], random), used: task.used };
   }
 
-  function memory(random, expanded) {
+  function memory(random, expanded, blanks = 3) {
     const selected = Vy.shuffle(expanded ? symbols.concat(moreSymbols) : symbols, random).slice(0, 12);
     const board = selected.slice(0, 9);
-    const hidden = Vy.shuffle(board.map((_, index) => index), random).slice(0, 3).sort((a, b) => a - b);
+    const hidden = Vy.shuffle(board.map((_, index) => index), random).slice(0, blanks).sort((a, b) => a - b);
     const tiles = Vy.shuffle([...hidden.map(index => board[index]), ...selected.slice(9)], random);
     return { board, hidden, tiles };
   }
@@ -126,17 +127,19 @@
     const bank = bankFor(date, original, extra);
     const expanded = bank.version === 2;
     const day = DagensCalendar.ordinal(date) - DagensCalendar.ordinal('2026-11-30');
+    const weekday = date < v3Start ? null : DagensSamling.info(date).level;
+    const count = weekday === null ? questionCount : [2, 3, 3, 4, 4, 5, 5][weekday];
     return pick(plans, day + Math.floor(day / 7)).map((kind, index) => {
       const random = Vy.rng(day * 6337 + index * 97 + 11591);
       let data;
       switch (kind) {
         case 'tidvis': {
-          const questions = Array.from({ length: questionCount }, (_, i) => clock(day * questionCount + i, random, expanded));
+          const questions = Array.from({ length: count }, (_, i) => clock(day * questionCount + i, random, expanded, weekday === null ? 2 : weekday < 2 ? 1 : weekday < 5 ? 2 : 3));
           data = { questions };
           break;
         }
-        case 'kims': data = memory(random, expanded); break;
-        case 'talsmia': data = numbers(day, random, expanded); break;
+        case 'kims': data = memory(random, expanded, weekday === null ? 3 : [2, 2, 3, 3, 4, 4, 5][weekday]); break;
+        case 'talsmia': data = numbers(day, random, weekday === null ? expanded : weekday < 3); break;
         case 'duldord': data = pick(bank.duldord, day); break;
         case 'sudoku': data = pick(bank.sudoku, expanded ? day : day + Math.floor(day / 7)); break;
         case 'ordaklok': {
@@ -152,13 +155,13 @@
           break;
         }
         case 'vidfaren': {
-          const questions = Array.from({ length: questionCount }, (_, i) =>
+          const questions = Array.from({ length: count }, (_, i) =>
             flagQuestion(bank.flags, pick(bank.flags, day * 7 + i), random));
           data = { questions };
           break;
         }
         case 'frodebrett': {
-          data = { questions: quizQuestions(day, bank.quiz, news?.[date], random) };
+          data = { questions: quizQuestions(day, bank.quiz, weekday === null ? news?.[date] : undefined, random) };
           break;
         }
       }
@@ -166,5 +169,5 @@
     });
   }
 
-  global.DagensSchedule = { schedule, bankFor, v2Start };
+  global.DagensSchedule = { schedule, bankFor, v2Start, v3Start };
 })(globalThis);

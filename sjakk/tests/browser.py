@@ -232,7 +232,6 @@ with sync_playwright() as playwright:
     enter(page, "puzzles")
     expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
     if os.environ.get("SJAKK_EXTRA") == "1":
-        page.get_by_role("button", name="Hent utvida mattpakke").click()
         expect(page.get_by_role("button", name="3 000 nøtter klare")).to_be_visible(timeout=20000)
     back(page)
     enter(page, "teacher")

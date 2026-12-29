@@ -16,6 +16,14 @@
 
 Sjekksummar per fil ligg i [source/SHA256SUMS](source/SHA256SUMS). Dei fyrste 45 000 CSV-linjene i nøtteutdraget (med hovudraden) hadde SHA-256 `a38af3c72b6b5924d9b2ef83f6a1a5935aafcd9959cbfc7ab516e8185e610f3d`. Grunnutvalet har 75 nøtter per kombinasjon av side og matt i eitt/to. Den utvida pakka har 675 fleire per kombinasjon med same reint lokale format. `source/puzzles-extra.csv` inneheld rågrunnlaget for utvidinga. Ved matt i to går løysingstreet gjennom kvart lovleg forsvar og kvar alternativ løysing innan fristen. Den separate `source/tema/*.csv` kjem frå same CC0-eksport, henta 28. desember 2026. Det ukomprimerte utdraget før filtrering hadde SHA-256 `61c0a14067847cc17999315801280e252e61e457bde36cfbeb7786c8540750fd`. Det er ni valfrie temapakkar à 3 000, med 1 500 kvite og 1 500 svarte oppgåver i kvar. Dei valde radene omfattar opning, midtspel, sluttspel, bakre rad, kongeangrep og offer. Alle er graderte mattoppgåver. Pakke-ID-en i siste kolonne fastset fordeling ved nytt bygg.
 
+## Taktikk utan matt
+
+Dei ni valfrie taktikkpakkane byggjer på 108 rader frå den opne CC0-eksporten til Lichess. Radene ligg i [source/taktikk](source/taktikk/). Kvart tema har to stillingar per kombinasjon av farge og ratingband (under 1400, 1400–1749 og 1750 eller meir). Elevane spelar to eller tre eigne trekk. Stockfish 19 Lite samanliknar fleire kandidatar ved 5 000 og 18 000 nodar og undersøkjer dei godtekne elevtrekka frå stillinga etter trekket. Materielloppgåver krev gevinst også etter alle lovlege gjenslag ved enden av greina. Ustabile vurderingar fell ut. Temamerka kjem frå Lichess. Dei avgrensa taktikkgreinene er skilte frå dei uttømmande mattbevisa, og lovlege trekk utanfor dei kontrollerte greinene får eit nøytralt svar.
+
+## Utvalet til opningsverkstaden
+
+Dei ni fyrste familiane og 62 linene er bevarte. Dei nye linene er redaksjonelt valde frå dei same lokale Lichess-TSV-filene i CC0-tabellen. Opningsmodulen oppgjev kjelde-ECO og fullstendig kjeldnamn per ny line. Testane kan kontrollere kvart utdrag som eit prefiks av det aktuelle bokoppslaget, og spelar alle trekka med sjakkreglane. Gjensidige planar, hint og norsk tekst er nye GPL-bidrag. Boka dokumenterer teori. Eit motoralternativ er ei eiga vurdering i ei stilling og endrar ikkje kva verkstaden reknar som dokumentert.
+
 ## Korresponderande kjelde
 
 [Last ned kjeldearkivet](source/sjakkstien-kjelde.tar.gz). Det inneheld den redigerbare nettlesarkoden, oppdraga, data, grafikkoriginalar, testane, skripta og tredjepartskjeldene for dei distribuerte filene. Dei ferdige regel- og motorfilene følgjer med så pakken kan prøvast utan kompilator. Felles designressursar som er med i arkivet, ligg som eigne filer under dei opphavlege vilkåra.
@@ -26,6 +34,7 @@ Pakk ut i ei ny mappe. Bruk adressa `http://127.0.0.1:8173/sjakk/` når du køyr
 node sjakk/source/build-data.mjs
 node sjakk/source/build-extra-pack.mjs
 node sjakk/source/build-theme-packs.mjs
+node sjakk/source/build-tactics.mjs --replay
 node sjakk/source/build-cache.mjs
 sha256sum -c sjakk/source/SHA256SUMS
 node --test sjakk/tests/*.test.mjs

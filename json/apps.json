@@ -49,7 +49,7 @@
   "apps": [
     {
       "id": "dagens-utfordring",
-      "name": "Dagens utfordring",
+      "name": "Vyrderunden",
       "href": "dagens-utfordring/index.html",
       "cat": "klasseverktoy",
       "btn": "Spel dagens runde",

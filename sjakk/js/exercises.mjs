@@ -3,8 +3,20 @@ import { Game, nameMove, sideName, uci } from './game.mjs';
 import { lessonFen, lessonMoveCorrect } from './lessons.mjs';
 import { orderPuzzles } from './progress.mjs';
 
+const tactics = {
+  material: ['Vinn materiell. Rekn med det sterkaste motspelet.',
+    'Samanlikn slag, sjakkar og trugsmål. Kva kan motstandaren slå att?',
+    'Du vinn materiell i denne greina, også etter eit gjenslag.'],
+  defend: ['Finn eit forsvar. Hald stillinga mot det sterkaste svaret.',
+    'Kva trugar motstandaren? Sjekk vern, avbyte og mottrugsmål.',
+    'Forsvaret held stand i den prøvde greina.'],
+  advantage: ['Finn ei sterk fortsetjing i sluttspelet.',
+    'Sjå etter aktive brikker, fribønder og ruter kongen kan bruke.',
+    'Du held på ein klar fordel i den prøvde greina.']
+};
+
 export class Exercise {
-  constructor(item, teacher = false) {
+  constructor(item, teacher = false, replies = new Map()) {
     this.item = item;
     this.game = item.diagram ? null : new Game(item.mate ? item.fen : lessonFen(item));
     this.diagram = item.diagram;
@@ -15,11 +27,13 @@ export class Exercise {
     this.arrow = [];
     this.done = false;
     this.teacher = teacher;
+    this.replies = replies;
     this.reply = '';
   }
 
   get prompt() {
     if (this.item.prompt) return this.item.prompt;
+    if (this.item.goal && this.tree) return tactics[this.item.goal][0];
     return sideName(this.game.turn) + ' trekkjer. Set matt ' + (this.item.mate === 1 ? 'i eitt trekk.' : 'innan to trekk.');
   }
 
@@ -56,7 +70,9 @@ export class Exercise {
       if (this.attempt.chess.isStalemate()) return 'Patt. ' + sideName(this.attempt.turn) + ' har ingen lovlege trekk. Står kongen i sjakk? Prøv att.';
       return nameMove(move) + '. ' + (this.item.mate
         ? 'Det finst ei redning etter dette trekket. Sjå etter ei anna sjakk eller bruk eit hint.'
-        : this.item.hint);
+        : this.tree
+          ? 'Dette lovlege trekket er utanfor dei kontrollerte greinene. ' + tactics[this.item.goal][1]
+          : this.item.hint);
     }
     this.attempt = null;
     this.game.move(notation);
@@ -72,10 +88,19 @@ export class Exercise {
       this.done = true;
       return 'Sjakk matt. Kongen kan korkje flytte til ei trygg rute, slå brikka som gjev sjakk eller stengje for sjakken.';
     }
-    const response = Object.keys(this.tree)[0];
+    const replies = Object.keys(this.tree);
+    if (!replies.length) {
+      this.done = true;
+      return tactics[this.item.goal][2];
+    }
+    const key = this.game.chess.fen();
+    const visits = this.replies.get(key) || 0;
+    const response = replies[visits % replies.length];
+    this.replies.set(key, visits + 1);
     const reply = this.game.move(response);
     this.tree = this.tree[response];
-    return 'Rett fyrste trekk. ' + sideName(reply.color) + ' svarar med ' + nameMove(reply) + '. Finn matt no.';
+    return 'Godt trekk. ' + sideName(reply.color) + ' svarar med ' + nameMove(reply) +
+      (this.item.mate ? '. Finn matt no.' : '. Vurder stillinga på nytt før du held fram.');
   }
 
   help() {
@@ -85,7 +110,7 @@ export class Exercise {
     const answer = this.answers()[0];
     this.hint = Math.min(4, this.hint + 1);
     this.attempt = null;
-    if (this.hint === 1) return this.item.hint || 'Kvar kan du gje sjakk? Sjekk også kva fluktruter kongen har.';
+    if (this.hint === 1) return this.item.hint || tactics[this.item.goal]?.[1] || 'Kvar kan du gje sjakk? Sjekk også kva fluktruter kongen har.';
     const target = squares?.[0] || answer?.slice(2, 4);
     if (!target) return '';
     if (!answer) {
@@ -120,22 +145,33 @@ export class Exercise {
   }
 }
 
-export function makeRound(puzzles, mate, side, completed = {}) {
-  const available = puzzles.filter(item => (!mate || item.mate === mate) &&
+export function makeRound(puzzles, goal, side, completed = {}) {
+  const available = puzzles.filter(item =>
+    (goal === 'tactics' ? !item.mate : !goal || item.mate === goal) &&
     (!side || item.fen.split(' ')[1] === side));
   const { due, new: fresh } = orderPuzzles(available, completed);
-  const groups = [available.filter(item => item.mate === 1), available.filter(item => item.mate === 2)];
-  const seen = new Set();
-  const sample = list => {
-    const options = list.filter(item => !seen.has(item.id));
-    if (!options.length) return null;
-    const item = options[Math.floor(Math.random() * options.length)];
+  const round = due.slice(0, 3);
+  const seen = new Set(round.map(item => item.id));
+  const group = item => item.mate || item.theme || item.goal;
+  const groups = new Set(round.map(group));
+  const mix = !goal && available.some(item => item.mate) && available.some(item => !item.mate);
+  const sample = predicate => {
+    const eligible = item => !seen.has(item.id) && predicate(item);
+    const unseen = fresh.filter(eligible);
+    const pool = unseen.length ? unseen : available.filter(eligible);
+    if (!pool.length) return false;
+    const item = pool[Math.floor(Math.random() * pool.length)];
+    round.push(item);
     seen.add(item.id);
-    return item;
+    groups.add(group(item));
+    return true;
   };
-  const revision = due.slice(0, 3);
-  for (const item of revision) seen.add(item.id);
-  const newItems = [groups[0], groups[0], groups[1], groups[0], groups[1]].slice(0, 5 - revision.length)
-    .map(list => sample(fresh.filter(item => list.includes(item))) || sample(fresh) || sample(list) || sample(available));
-  return [...revision, ...newItems].filter(Boolean);
+  if (mix) {
+    if (!round.some(item => item.mate)) sample(item => Boolean(item.mate));
+    if (!round.some(item => !item.mate)) sample(item => !item.mate);
+  }
+  while (round.length < Math.min(5, available.length)) {
+    if (!sample(item => !groups.has(group(item))) && !sample(() => true)) break;
+  }
+  return round;
 }

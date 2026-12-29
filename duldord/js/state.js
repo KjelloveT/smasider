@@ -10,32 +10,34 @@
     'juli', 'august', 'september', 'oktober', 'november', 'desember'];
   const WEEKDAYS = ['Sundag', 'Måndag', 'Tysdag', 'Onsdag', 'Torsdag', 'Fredag', 'Laurdag'];
 
-  /** Talet på ord i denne årgangen. */
-  function wordCount() {
-    return global.DULDORD_WORDS.length;
+  const publishedCount = global.DULDORD_WORDS?.length;
+  const continuation = [
+    'huset bilen guten vegen skule hunde deira sidan halve halde kunne ville måtte mykje noko'.split(' '),
+    'bøker timar netter stolen bordet fiske surre henta vatne'.split(' '),
+    'bruke blada korte varme vinter glade glede teikn drikke kvile'.split(' '),
+    'brett bryte spele augar elvar frukt skift gjere stein'.split(' '),
+    'byrje runde rasta vonar peike liggje kaste skape brygg'.split(' '),
+    'bløme kløne råkar knute skjul skjel sprik sprett tette'.split(' '),
+    'øydde kveik ljose bøtte røyne hylle glytt skjer skodd'.split(' ')
+  ].map(words => words.filter(word => word.length === WORD_LENGTH));
+
+  function dateKeyForIndex(index) {
+    const start = Date.parse(global.DULDORD_START + 'T00:00:00Z');
+    return new Date(start + index * 86400000).toISOString().slice(0, 10);
   }
 
-  /** Startdatoen som eit Date på lokal midnatt. */
-  function startDate() {
-    const [y, m, d] = global.DULDORD_START.split('-').map(Number);
-    return new Date(y, m - 1, d);
-  }
-
-  /**
-   * Kor mange dagar sidan start. Begge datoane blir normaliserte til lokal
-   * midnatt før subtraksjonen, og runda av — då gjer ikkje sommartid noko utslag.
-   */
   function todayIndex() {
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.round((today - startDate()) / 86400000);
+    return DagensCalendar.ordinal(DagensCalendar.dateAt()) - DagensCalendar.ordinal(global.DULDORD_START);
   }
 
-  /** Datoen for ein gitt dagindeks. */
+  function wordCount() {
+    return Math.max(publishedCount, todayIndex() + 1);
+  }
+
+  // Local noon is used only for long-standing calendar display callers.
   function dateForIndex(index) {
-    const d = startDate();
-    d.setDate(d.getDate() + index);
-    return d;
+    const [year, month, day] = dateKeyForIndex(index).split('-').map(Number);
+    return new Date(year, month - 1, day, 12);
   }
 
   function formatDate(date) {
@@ -53,7 +55,13 @@
    */
   function wordForIndex(index) {
     const encoded = global.DULDORD_WORDS[index];
-    if (!encoded) return null;
+    if (!encoded) {
+      if (!Number.isInteger(index) || index < publishedCount) return null;
+      const date = dateKeyForIndex(index);
+      const weekday = (new Date(date + 'T00:00:00Z').getUTCDay() + 6) % 7;
+      const pool = continuation[weekday];
+      return pool[Math.floor((index - publishedCount) / 7) % pool.length];
+    }
     const shift = (index * 7 + 13) % ALPHABET.length;
     let out = '';
     for (const ch of encoded) {
@@ -110,7 +118,7 @@
 
   global.DuldordState = {
     ALPHABET, WORD_LENGTH, MAX_GUESSES,
-    wordCount, todayIndex, dateForIndex, formatDate, formatLongDate,
+    wordCount, todayIndex, dateForIndex, dateKeyForIndex, formatDate, formatLongDate,
     wordForIndex, scoreGuess, letterStates, isLetter
   };
 })(window);

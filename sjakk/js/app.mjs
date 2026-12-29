@@ -2,11 +2,14 @@
 import { Variations } from './variations.mjs';
 import { findTurningPoints } from './turning-points.mjs';
 import { openingCourses, deeperPositions, OpeningExercise } from './training.mjs';
+import { workshopNotation, WorkshopRound } from './opening-workshop.mjs';
+import { workshopSetup } from './opening-workshop-ui.mjs';
 import { Board } from './board.mjs';
 import { Game, importGame, nameMove, other, pieceNames, sideName, uci } from './game.mjs';
 import { Engine } from './engine.mjs';
 import { PositionEditor } from './editor.mjs';
-import { Exercise, makeRound } from './exercises.mjs';
+import { Exercise } from './exercises.mjs';
+import { puzzleSetup } from './puzzle-packs.mjs';
 import { groups, lessons } from './lessons.mjs';
 import { openingIndex, openingMatch, loadData, previewOpening } from './study.mjs';
 import { importForm, openingForm, playForm, showSetup } from './forms.mjs';
@@ -25,14 +28,16 @@ function cancelStudySearch() { studyEngine.cancel(); studyFull.cancel(); }
 const selectedReviewEngine = () => review?.full ? studyFull : studyEngine;
 const modes = {
   learn: 'Lær sjakk', play: 'Spel', puzzles: 'Løys ei nøtt',
-  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Opning, sluttspel og strategi'
+  teacher: 'Tavle for læraren', import: 'Undersøk eit parti', openings: 'Opningar', workshop: 'Opningsverkstad', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Opning, sluttspel og strategi'
 };
 const teacherIds = ['springar-midten', 'matt-eller-patt', 'gaffel'];
 const byLesson = new Map(lessons.map((lesson, index) => [lesson.id, index]));
 const board = new Board(byId('board'), pick, cancelSelection, drag);
 
 let mode = 'home', view = 0;
-let session, exercise, review, editor, round, cursor = 0;
+let session, exercise, review, editor, round, workshop, cursor = 0;
+const workshopVisits = new Map();
+const puzzleReplies = new Map();
 let flipped = false, selected = null, status = '';
 let openingRows, openings;
 let teacherPreview;
@@ -48,7 +53,7 @@ const mainActions = byId('primary-actions');
 const moreActions = byId('secondary-actions');
 const structure = byId('activity');
 const getGame = () => session?.game || teacherPreview || exercise?.attempt || exercise?.game || review?.position;
-const getPlayable = () => session ? session.canMove : (!exercise?.done || mode === 'teacher') && !exercise?.attempt && Boolean(getGame());
+const getPlayable = () => session ? session.canMove : !exercise?.preview && (!exercise?.done || mode === 'teacher') && !exercise?.attempt && Boolean(getGame());
 const note = (message, move) => {
   status = message || (move ? sideName(move.color) + ' · ' + nameMove(move) + '.' : '');
   render();
@@ -87,7 +92,7 @@ function externalLink(label, href) {
 function open(next, lessonIndex = 0) {
   session?.stop();
   cancelStudySearch();
-  session = exercise = review = editor = round = teacherPreview = null;
+  session = exercise = review = editor = round = workshop = teacherPreview = null;
   teacherMarks = [];
   teacherMarking = false;
   teacherFrom = '';
@@ -117,6 +122,7 @@ function open(next, lessonIndex = 0) {
   if (next === 'import') showSetup(importForm((game, tree) => startReview(game, { tree })),
     button('Bygg ei stilling', openEditor, 'tool'));
   if (next === 'openings') openOpenings();
+  if (next === 'workshop') openWorkshop();
 }
 
 function openEditor() {
@@ -193,87 +199,19 @@ function openTraining(index) {
   picker.select.focus();
 }
 
-async function openPuzzles() {
+function openPuzzles() {
   const request = view;
-  const loading = element('p', 'Lastar nøttepakka frå Vyrdepil …');
-  loading.setAttribute('role', 'status');
-  showSetup(loading);
-  try {
-    const { puzzles } = await loadData('notter.json');
-    if (request !== view) return;
-    const goal = selectField('Vel nøttepakke', [['0', 'Fem blanda'], ['1', 'Matt i eitt'], ['2', 'Matt i to']]);
-    const side = selectField('Side', [['', 'Begge fargar'], ['w', 'Kvit'], ['b', 'Svart']]);
-    let bank = puzzles;
-    let activeTheme = null;
-    const controls = element('div', '', 'chess-actions');
-    const start = () => {
-      round = makeRound(bank, activeTheme?.mate || Number(goal.select.value), side.select.value, local.state.completed);
-      if (!round.length) { note('Pakka har ingen nøtter med desse vala.'); return; }
-      openPuzzle(0);
-    };
-    const extra = button('Hent utvida mattpakke', async () => {
-      extra.disabled = true;
-      try {
-        const pack = await loadData('notter-ekstra.json');
-        if (view !== request) return;
-        if (pack.version !== 1 || pack.puzzles.length !== 2700) throw new Error('Pakka er ufullstendig.');
-        bank = [...puzzles, ...pack.puzzles];
-        activeTheme = null;
-        goal.select.disabled = false;
-        extra.textContent = '3 000 nøtter klare';
-        extra.disabled = false;
-        note('Den utvida pakka er klar. Vel «Start fem nøtter» for å trekkje frå heile samlinga.');
-      } catch {
-        if (view !== request) return;
-        extra.disabled = false;
-        note('Den utvida pakka manglar. Grunnpakka har 300 nøtter. Opne sida med nett for å hente resten.');
-      }
-    }, 'tool');
-    controls.append(goal.wrapper, side.wrapper, button('Start fem nøtter', start, 'primary'), extra);
-    showSetup(controls);
-    start();
-    loadData('temapakkar.json').then(catalog => {
-      if (view !== request || catalog.version !== 1 || !Array.isArray(catalog.packs)) return;
-      const packs = catalog.packs.filter(pack => /^[a-z-]+-[123]$/.test(pack.id) && pack.count === 3000);
-      const choose = selectField('Valfri temapakke', packs.map(pack => [pack.id,
-        pack.title + ' · ' + Math.ceil(pack.bytes / 1024) + ' kB']));
-      const fetchPack = button('Hent vald temapakke', async () => {
-        const selectedPack = packs.find(pack => pack.id === choose.select.value);
-        if (!selectedPack) return;
-        fetchPack.disabled = true;
-        try {
-          const data = await loadData(selectedPack.id + '.json');
-          if (view !== request) return;
-          if (data.version !== 1 || data.puzzles.length !== selectedPack.count || !data.puzzles.every(item =>
-              item.mate === selectedPack.mate && item.tags.includes(selectedPack.tag))) throw new Error('Feil pakke.');
-          activeTheme = selectedPack;
-          bank = data.puzzles;
-          goal.select.disabled = true;
-          start();
-          note(selectedPack.title + ' er vald. Du kan halde fram med fem nye nøtter etter denne runden.');
-        } catch {
-          if (view === request) note('Temapakka er utilgjengeleg. Den førre pakka er framleis vald.');
-        } finally {
-          fetchPack.disabled = false;
-        }
-      }, 'tool');
-      const basic = button('Bruk grunnpakka', () => {
-        bank = puzzles;
-        activeTheme = null;
-        goal.select.disabled = false;
-        start();
-      });
-      if (packs.length) controls.append(choose.wrapper, fetchPack, basic);
-    }).catch(() => {});
-
-  } catch (error) {
-    if (request === view) showSetup(element('p', error.message), button('Prøv att', openPuzzles));
-  }
+  puzzleSetup({
+    current: () => request === view,
+    completed: local.state.completed,
+    onRound: items => { round = items; openPuzzle(0); },
+    note
+  });
 }
 
 function openPuzzle(index) {
   cursor = index;
-  exercise = new Exercise(round[index]);
+  exercise = new Exercise(round[index], false, puzzleReplies);
   flipped = exercise.game.turn === 'b';
   activate();
 }
@@ -310,12 +248,110 @@ async function openOpenings() {
     openingRows ||= await loadData('opningar.json');
     openings ||= openingIndex(openingRows);
     if (request !== view) return;
-    showSetup(openingForm(openingRows, (moves, name, plans) => {
+    showSetup(button('Opne opningsverkstaden', () => open('workshop'), 'primary'), openingForm(openingRows, (moves, name, plans) => {
       startReview(previewOpening(moves), { name, plans, fromOpening: true });
     }));
   } catch (error) {
     if (request === view) showSetup(element('p', error.message), button('Prøv att', openOpenings));
   }
+}
+
+async function openWorkshop() {
+  const request = view;
+  showSetup(element('p', 'Lastar den lokale opningsteorien …'));
+  try {
+    openingRows ||= await loadData('opningar.json');
+    if (request !== view) return;
+    const controls = workshopSetup((entry, settings) => {
+      if (!entry) {
+        workshop = exercise = null;
+        work.hidden = true;
+        return;
+      }
+      const key = 'opning-' + [entry.id, settings.side, settings.scope].filter(Boolean).join('-');
+      if (!workshopVisits.has(key)) workshopVisits.set(key, { moves: new Map(), seed: local.state.openingRounds[key] || 0 });
+      const seen = workshopVisits.get(key);
+      workshop = { entry, settings: { ...settings, book: openingRows, memory: seen.moves, seed: seen.seed } };
+      startWorkshop(true);
+    });
+    showSetup(controls, button('Søk i heile opningsboka', () => open('openings'), 'tool'));
+  } catch (error) {
+    if (request === view) showSetup(element('p', error.message), button('Prøv att', openWorkshop));
+  }
+}
+
+function startWorkshop(preview = false) {
+  studyEngine.cancel();
+  const { entry, settings } = workshop;
+  workshop.motor = '';
+  exercise = new WorkshopRound(entry, { ...settings, preview });
+  flipped = settings.side === 'b';
+  activate();
+  if (!preview) {
+    const reply = exercise.replies.at(-1);
+    note(reply ? 'Motspel: ' + workshopNotation(reply.san) + '. ' + reply.explanation : 'Spel fyrste teoritrekk.');
+  }
+}
+
+function workshopActions() {
+  if (exercise.preview) return [['Start repetisjon', () => { startWorkshop(); board.focus(); }, 'primary']];
+  return [
+    ...(exercise.done ? [['Neste repetisjon', () => { startWorkshop(); board.focus(); }, 'primary']]
+      : [['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4', () => note(exercise.help()), 'tool']]),
+    ['Les teorien', () => startWorkshop(true), 'tool'],
+    ['Spør Stockfish Lite', workshopAdvice, 'tool']
+  ];
+}
+
+async function workshopAdvice() {
+  const current = exercise;
+  const game = current.game;
+  const fen = game.chess.fen();
+  try {
+    note('Stockfish undersøkjer denne stillinga …');
+    const answer = await studyEngine.search(game, { nodes: 9000 });
+    if (exercise !== current || game.chess.fen() !== fen || !workshop) return;
+    const candidate = game.legal.find(move => uci(move) === answer.move);
+    if (!candidate) return;
+    workshop.motor = 'Motorråd frå Stockfish Lite · ' + candidate.san + ' · ' + nameMove(candidate) +
+      '. Dette er ei rask motorvurdering. Teoripakka bruker dokumenterte opningstrekk.';
+    note('Motorrådet er klart.');
+  } catch (error) {
+    if (exercise === current && error.name !== 'AbortError') note(error.message);
+  }
+}
+
+function renderWorkshop() {
+  const entry = workshop.entry;
+  const records = local.state.completed[exercise.item.id];
+  const explanation = element('section', '', 'opening-explanation');
+  explanation.append(element('h3', entry.name + ' · ' + entry.eco));
+  for (const [side, goal] of [['Kvit', entry.white], ['Svart', entry.black]]) {
+    const paragraph = element('p');
+    paragraph.append(element('strong', side + ' · '), document.createTextNode(goal));
+    explanation.append(paragraph);
+  }
+  if (exercise.preview) {
+    const start = element('p', 'Pila viser eit nøkkeltrekk: ' + entry.key.slice(0, 2) + '–' + entry.key.slice(2) + '.');
+    const variantList = element('ul');
+    for (const item of exercise.book.refs.filter(line => !workshop.settings.scope || line.group === workshop.settings.scope)) {
+      variantList.append(element('li', item.name + ' · ' + (item.reference?.eco || 'øving')));
+    }
+    const refs = element('details');
+    refs.append(element('summary', 'Teoriliner frå opningsboka'), variantList,
+      element('p', 'ECO-kodane viser kvar trekka er dokumenterte i den lokale Lichess-boka. Fleire trekk kan fungere i same stilling.'));
+    explanation.append(start, refs);
+  } else if (exercise.replies.length) {
+    const replies = exercise.replies.map(edge => workshopNotation(edge.san)).join(', ');
+    explanation.append(element('p', 'Motspel i denne runden: ' + replies + '.'));
+  }
+  if (records && local.state.remember) {
+    const repetitions = local.state.openingRounds[exercise.item.id] || 0;
+    explanation.append(element('p', 'Lagra repetisjonar: ' + repetitions + (records.level === 2
+      ? '. Siste runde utan hint.' : '. Siste runde med hjelp.')));
+  }
+  if (workshop.motor) explanation.append(element('p', workshop.motor, 'vp-notice'));
+  byId('extra').replaceChildren(explanation);
 }
 
 function startReview(source, options = {}) {
@@ -419,6 +455,9 @@ function complete(message) {
   if (exercise.done && mode !== 'teacher') {
     const key = exercise.item.id;
     recordResult(local.state.completed, key, Boolean(exercise.usedHint));
+    if (workshop && local.state.remember) {
+      local.state.openingRounds[key] = Math.min(1000000, (local.state.openingRounds[key] || 0) + 1);
+    }
     local.save();
   }
   note(message);
@@ -439,6 +478,10 @@ function playMove(notation) {
     const move = teacherPreview.move(notation, { study: true });
     note('', move);
   } else if (exercise) {
+    if (workshop) {
+      cancelStudySearch();
+      workshop.motor = '';
+    }
     complete(exercise.move(notation));
   } else if (review) {
     cancelStudySearch();
@@ -741,6 +784,7 @@ function renderHistory(game) {
 }
 
 function renderExtra(game) {
+  if (workshop) { renderWorkshop(); return; }
   if (!review) return;
   const list = [];
   const index = openings && openingMatch(openings, game);
@@ -808,12 +852,13 @@ function render() {
   byId('task-text').textContent = (editor ? 'Vel ei brikke frå lista og set henne på ei rute.' : exercise?.prompt) || (session ? session.config.machine
     ? ((session.config.practice ? 'Øving mot ' : 'Parti mot ') + session.engine.label) : 'To ved same brett' : '');
   byId('turn-text').textContent = result ? '' : game ? sideName(game.turn) + ' trekkjer.' : '';
-  byId('progress').textContent = mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
+  byId('progress').textContent = workshop && !exercise.preview ? exercise.answers + ' eigne teoritrekk' : mode === 'learn' ? (cursor + 1) + ' av ' + lessons.length
     : mode === 'puzzles' ? (cursor + 1) + ' av ' + round.length
       : mode === 'teacher' ? (cursor + 1) + ' av ' + teacherIds.length
         : review ? 'Trekk ' + review.ply + ' av ' + review.source.line.length : '';
   let feedback = result ? resultText(result) : status;
   if (!feedback && game?.chess.isCheck()) feedback = sideName(game.turn) + ' står i sjakk.';
+  if (!feedback && workshop && exercise?.preview) feedback = 'Følg pila og sjå kva trekket gjer før du startar repetisjonen.';
   if (!feedback) feedback = diagram ? 'Vel ei rute på brettet.' : 'Vel brikka du vil flytte.';
   if (!result && status && game?.chess.isCheck() && !status.includes('sjakk')) feedback += ' ' + sideName(game.turn) + ' står i sjakk.';
   const live = byId('move-status');
@@ -833,13 +878,13 @@ function render() {
   renderHistory(game);
   renderClock();
   renderExtra(game);
-  actionList(mainActions, session ? playActions() : mode === 'teacher' ? teacherActions() : exercise ? exerciseActions() : review ? reviewActions() : []);
+  actionList(mainActions, session ? playActions() : mode === 'teacher' ? teacherActions() : workshop ? workshopActions() : exercise ? exerciseActions() : review ? reviewActions() : []);
   const extra = [['Snu brettet', () => {
     flipped = !flipped;
     if (exercise) exercise.flipped = flipped;
     render();
   }]];
-  if (exercise && mode !== 'teacher') extra.push(['Start oppgåva om att', resetExercise]);
+  if (exercise && mode !== 'teacher' && !workshop) extra.push(['Start oppgåva om att', resetExercise]);
   if (review?.fromOpening) extra.push(['Spel frå stillinga', () => {
     const fen = getGame().chess.fen();
     open('play');
@@ -876,6 +921,8 @@ setInterval(() => {
   lastTick = now;
 }, 200);
 
+// The daily root worker installs the canonical homepage URL in its cache.
+document.querySelector('.vp-brand')?.setAttribute('href', new URL('../../', import.meta.url).href);
 const shared = readShared(location.hash);
 open('home');
 if (shared?.teacher && teacherIds.includes(shared.teacher)) {

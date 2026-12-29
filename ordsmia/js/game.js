@@ -54,6 +54,7 @@ const Game = (function() {
     
     // Last inn ordliste
     async function loadWordList() {
+        if (wordList.size) return true;
         try {
             const response = await fetch('norsk_ordliste.json');
             if (!response.ok) {
@@ -170,16 +171,16 @@ const Game = (function() {
     }
     
     // Valider ord
-    function validateWord(word) {
+    function validateWord(word, letters = currentLetters) {
         word = word.toLowerCase().trim();
         if (word.length < 3) {
-            return { valid: false, reason: 'For kort (minst 3 bokstaver)' };
+            return { valid: false, reason: 'Ordet må ha minst tre bokstavar.' };
         }
-        if (!canFormWord(word, currentLetters)) {
-            return { valid: false, reason: 'Kan ikke dannes fra bokstavene' };
+        if (!canFormWord(word, letters)) {
+            return { valid: false, reason: 'Ordet kan ikkje lagast av desse bokstavane.' };
         }
         if (!wordList.has(word)) {
-            return { valid: false, reason: 'Ikke et gyldig norsk ord' };
+            return { valid: false, reason: 'Ordet finst ikkje i ordlista.' };
         }
         return { valid: true, length: word.length, score: calculateScore(word.length) };
     }
@@ -203,7 +204,7 @@ const Game = (function() {
         
         for (const word of wordListSorted) {
             if (word.length < 3) continue;
-            if (canFormWord(word, currentLetters)) {
+            if (canFormWord(word, letters)) {
                 results.push(word);
                 if (results.length >= maxCount) break;
             }

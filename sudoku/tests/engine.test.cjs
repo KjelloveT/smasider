@@ -3,8 +3,9 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 require('../../js/vyrdepil-util.js');
+require('../../dagens-utfordring/js/calendar.js');
 for (const file of ['puzzles', 'constraints', 'search', 'logic', 'patterns', 'generate',
-  'daily-bank', 'daily', 'guide-examples', 'guides', 'variant-cards', 'learn',
+  'daily-bank', 'classic-weekdays', 'daily', 'guide-examples', 'guides', 'variant-cards', 'learn',
   'print-guides', 'print', 'exports']) require('../js/' + file + '.js');
 
 const { puzzles, constraints, logic, search, generate, daily, guides } = Sudoku;

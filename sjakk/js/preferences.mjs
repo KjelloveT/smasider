@@ -2,7 +2,7 @@
 import { byId, button, closeDialog, element, showDialog } from './ui.mjs';
 import { readProgress } from './progress.mjs';
 
-const defaults = () => ({ version: 2, remember: false, rememberGame: false, lastGame: null, coordinates: true, contrast: false, marks: true, completed: {}, last: null });
+const defaults = () => ({ version: 2, remember: false, rememberGame: false, lastGame: null, coordinates: true, contrast: false, marks: true, completed: {}, openingRounds: {}, last: null });
 
 export function preferences() {
   const storage = typeof VyrdepilStorage === 'undefined' ? null : VyrdepilStorage;
@@ -17,7 +17,14 @@ export function preferences() {
     for (const key of ['coordinates', 'contrast', 'marks']) {
       if (typeof saved[key] === 'boolean') state[key] = saved[key];
     }
-    if (state.remember) state.completed = readProgress(saved.completed);
+    if (state.remember) {
+      state.completed = readProgress(saved.completed);
+      for (const [id, count] of Object.entries(saved.openingRounds || {}).slice(0, 200)) {
+        if (/^opning-[a-z0-9-]{1,64}$/.test(id) && Number.isInteger(count) && count >= 1 && count <= 1000000) {
+          state.openingRounds[id] = count;
+        }
+      }
+    }
     if (state.remember && typeof saved.last === 'string' && /^[a-z0-9-]{1,40}$/.test(saved.last)) state.last = saved.last;
   }
   const save = () => {
@@ -27,6 +34,7 @@ export function preferences() {
       return true;
     }
     const data = { ...state, completed: state.remember ? state.completed : {},
+      openingRounds: state.remember ? state.openingRounds : {},
       last: state.remember ? state.last : null, lastGame: state.rememberGame ? state.lastGame : null };
     storage.setGameState('sjakk', data);
     return storage.getStatus().mode === 'persistent';

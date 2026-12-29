@@ -1,0 +1,13 @@
+PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes
+00E29,r1bq1rk1/4bppp/p1n5/3P4/Pp6/3B1N2/1B3PPP/R2Q1RK1 b - - 0 17,d8d5 d3h7 g8h7 d1d5,1016,79,86,359,crushing discoveredAttack kingsideAttack middlegame short
+00R2A,2kr1b1R/p5p1/8/3P1p2/8/4B3/PPPK1P2/8 w - - 1 25,c2c4 f8b4 d2d3 d8h8,788,80,99,1716,crushing discoveredAttack endgame short
+00jCD,r4r1k/ppp1b1pp/3qQn2/6B1/8/2N5/PPP2PPP/R4RK1 w - - 3 14,e6b3 f6g4 g2g3 e7g5,1331,74,95,2750,advantage discoveredAttack middlegame short
+00kZF,r3r3/1p1n2pk/2p1pq1p/2P5/1p2R3/P2Q1N1P/5PP1/R5K1 b - - 1 24,f6a1 e4e1 h7h8 e1a1,1325,79,91,2526,crushing discoveredAttack discoveredCheck middlegame short
+022Uz,8/p7/5kpp/b4p2/2R5/1B4P1/P2r1P1P/4K3 w - - 6 36,c4c5 d2d5 c5a5 d5a5,1637,76,92,1818,crushing discoveredAttack discoveredCheck endgame short
+02ye0,2kr1bR1/ppp2p1p/4pq2/8/5p2/2N2Q2/PPPBBK2/8 w - - 1 24,f3f4 f6f4 d2f4 f8c5 f2f3 d8g8,2011,81,92,1219,advantage discoveredAttack exposedKing long middlegame
+02z15,r6k/qb3Q1p/p4p2/2p5/1P6/2P2N2/P4PrP/R3R1K1 w - - 0 21,g1g2 b7f3 g2f3 a7f7,1544,77,94,4269,crushing discoveredAttack middlegame short
+044hT,r3k2r/pp3pbp/2p3p1/q3nb2/1PB1QB2/2N1P2P/P1P2PP1/R3K2R b KQkq - 0 13,a5b4 c4f7 e8f7 e4b4,1400,77,94,1101,attackingF2F7 crushing discoveredAttack middlegame pin short
+047uP,6k1/6pp/4pp2/3b4/1P6/1P6/6PP/rBR3K1 b - - 2 34,d5b3 b1h7 g8h7 c1a1,1559,74,94,14279,crushing discoveredAttack endgame short
+04Qe0,8/pp3k2/1npQ4/3pP3/8/2P1b3/PP2b2q/1K1R1B2 b - - 0 26,e2d1 e5e6 f7f6 d6h2,1862,76,93,14683,crushing discoveredAttack endgame short
+05LmX,7k/8/5PRp/1pr5/4K3/8/8/8 b - - 0 51,c5c6 g6h6 h8g8 f6f7 g8f7 h6c6,2104,77,93,3441,advancedPawn crushing discoveredAttack endgame exposedKing long rookEndgame
+09Pji,N6k/pp5p/4Q1p1/2pPb1q1/2P1pr2/7P/PP2BP1K/4RR2 w - - 2 24,e6e8 f4f8 e8e5 g5e5,1811,78,91,1452,advantage discoveredAttack discoveredCheck middlegame short

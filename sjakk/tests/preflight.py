@@ -96,8 +96,19 @@ with sync_playwright() as p:
         link = page.locator('a[href="sjakk/index.html"]').first
         link.click()
         expect(page.locator('#offline')).to_have_text('Klar utan nett', timeout=35000)
-        old = page.evaluate('caches.keys()')
-        assert len(old) == 1
+        old = page.evaluate('''async withDaily => {
+            const names = await caches.keys();
+            if (!withDaily || names.includes('vyrdepil-dagens-v1')) return names.sort();
+            for (let i = 0; i < 40; i++) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+                const updated = await caches.keys();
+                if (updated.includes('vyrdepil-dagens-v1')) return updated.sort();
+            }
+            return names.sort();
+        }''', (root / 'dagens-cache.js').exists())
+        assert sum(name.startswith('vyrdepil-sjakk-') for name in old) == 1
+        if (root / 'dagens-cache.js').exists():
+            assert 'vyrdepil-dagens-v1' in old
         state.update(version=str(index), path=path, fault=fault)
         page.evaluate("""async () => {
             const registration = await navigator.serviceWorker.getRegistration();
@@ -110,7 +121,7 @@ with sync_playwright() as p:
                 });
             });
         }""")
-        assert page.evaluate('caches.keys()') == old
+        assert page.evaluate('caches.keys().then(names => names.sort())') == old
         page.close()
         context.set_offline(True)
         page = context.new_page()

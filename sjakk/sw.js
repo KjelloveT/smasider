@@ -103,6 +103,15 @@ self.addEventListener('fetch', event => {
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'sjakk-status') event.waitUntil(checkCache().then(status => event.ports[0]?.postMessage(status)));
+  if (event.data?.type === 'sjakk-puzzle-files') {
+    event.waitUntil((async () => {
+      const store = await caches.open(name);
+      const dataPath = new URL('data/', homepage).pathname;
+      const files = (await store.keys()).map(request => new URL(request.url).pathname)
+        .filter(path => path.startsWith(dataPath)).map(path => path.slice(dataPath.length));
+      event.ports[0]?.postMessage(files);
+    })());
+  }
   if (event.data?.type !== 'sjakk-update') return;
   event.waitUntil((async () => {
     const tabs = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
