@@ -3,6 +3,11 @@
 Alle merkbare endringar i prosjektet blir dokumenterte her.
 Format: [Keep a Changelog](https://keepachangelog.com/), datoar i ISO 8601.
 
+## [I arbeid]
+
+### Endra
+- **Sjakkstien.** Dronninggambit har stegvis teori med fem svar og 33 liner. Sluttspel og strategi har fått 12 fleirstegsplanar. Sjakknøttene held fram med valt tema, nivå og farge til utvalet er brukt.
+
 ## [2.4.1] — 2026-10-25
 
 ### Fiksa

@@ -23,3 +23,8 @@ _libs/** -text
 
 # Historisk designreferanse; blir liggjande i GitHub, ikkje i nettstadpakken.
 /neobrutalisme_test/** export-ignore
+
+# Preserve vendored byte identity and ignore the upstream generator indentation.
+_libs/chess-js-1.4.0/chess.mjs whitespace=-space-before-tab
+/sjakk/vendor/** -text
+/sjakk/vendor/stockfish-19.0.2/COPYING whitespace=cr-at-eol

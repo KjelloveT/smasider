@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "appCatalog": "json/apps.json",
   "policy": {
     "allocation": "random-unused-on-creation",
@@ -12,6 +12,7 @@
     "name": "Måla flater",
     "files": {
       "dagens-utfordring": "_resources/vyrdepil-design/vyrde.png",
+      "sjakk": "sjakk/pieces/logo.png",
       "sannsynslaben": "sannsynslaben/art/bowl.png",
       "sudoku": "_resources/vyrdepil-design/logos/sudoku-mala.png",
       "fykefuga": "fykefuga/assets/logo.png",
@@ -963,7 +964,7 @@
         1672,
         941
       ],
-      "assignedTo": null
+      "assignedTo": "sjakk"
     },
     {
       "id": "bypark-vinter-kveld",
@@ -2568,6 +2569,9 @@
     },
     "sannsynslaben": {
       "backgroundId": "vidde-sommar-morgon"
+    },
+    "sjakk": {
+      "backgroundId": "myr-var-natt"
     }
   },
   "siteBackgroundSets": {

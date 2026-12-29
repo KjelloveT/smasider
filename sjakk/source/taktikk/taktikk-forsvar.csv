@@ -1,0 +1,13 @@
+PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes
+00Gvr,8/1b3pp1/1k4Pp/4K2P/4PP2/8/8/8 b - - 0 46,f7f6 e5e6 b7e4 e6f7,1301,78,89,2812,advantage bishopEndgame defensiveMove endgame master short
+00hA5,6n1/2p3k1/1p1p2P1/p2P1K1P/P1P5/1P6/8/8 b - - 2 53,g8h6 f5e6 h6g8 e6d7,1819,76,96,3028,crushing defensiveMove endgame knightEndgame master short
+01312,8/pp6/8/2pp1k1P/8/2P3K1/PP6/8 b - - 0 39,d5d4 c3d4 c5d4 g3f3,1996,79,91,938,crushing defensiveMove endgame pawnEndgame short
+01Btz,2r1k2r/1p2bppp/1q1p4/p2Pp1P1/5n1P/1N3P2/PPPQ4/2KR1B1R w k - 0 17,a2a4 b6b3 f1b5 e8f8,1458,74,94,33410,advantage defensiveMove middlegame pin short
+01NZA,8/p7/6p1/P1KR1k1p/1P2r3/8/8/8 b - - 2 52,e4e5 d5e5 f5e5 b4b5,1711,77,94,3332,crushing defensiveMove endgame rookEndgame short
+01UYy,3k4/1K1p4/4p2p/2P1Pp2/B4n2/8/7P/8 w - - 0 51,a4d7 f4d3 d7b5 d3c5 b7c6 c5e4,2236,84,90,460,crushing defensiveMove endgame long master
+01pet,8/8/2Pk2pp/1b6/1N1K4/7P/6P1/8 b - - 3 42,b5c6 b4c6 d6c6 d4e5,1250,76,93,354,crushing defensiveMove endgame master short
+02GU0,8/1pr5/3k2p1/3P1p1p/1KR1p2P/P5P1/5P2/8 b - - 0 44,c7c4 b4c4 b7b6 a3a4,1503,79,93,6239,crushing defensiveMove endgame master short
+02kp5,8/8/8/5K2/pr5p/6kP/R5P1/8 w - - 0 58,f5g5 b4b5 g5f6 b5a5,1718,76,91,784,advantage defensiveMove endgame master rookEndgame short
+037cs,8/5p1p/3p1kp1/3P4/5PP1/8/3K3P/8 w - - 1 44,h2h4 h7h5 g4g5 f6f5,1324,82,93,2041,crushing defensiveMove endgame pawnEndgame short
+03Feb,8/8/4k2p/1p1pp1p1/pPpP4/P1P1KPPP/8/8 w - - 1 48,f3f4 g5f4 g3f4 e5e4,2189,95,89,1091,crushing defensiveMove endgame pawnEndgame short
+04EKu,8/1p3k2/p2p1np1/3P4/1P2BP2/4K3/P7/8 w - - 4 38,e3f3 f6e4 f3e4 f7f6,991,79,100,354,crushing defensiveMove endgame short

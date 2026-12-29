@@ -407,3 +407,10 @@ nytt under planlegginga av Vitjingsruta då han vart flytta hit.
 ### Boksmakaren
 
 Boksmakaren brukar OpenType.js 1.3.4 lokalt for å lese skrifter og lage vektorbanar. Den pinna fila og MIT-lisensen følgjer med i `_libs/boksmakaren/`. Dei innebygde DejaVu-skriftene blir brukte til å få førehandsvising og eksport med same bokstavformer. Lisens og opphav står i `_libs/boksmakaren/fonts-data.js`.
+
+## chess.js 1.4.0 og Stockfish.js 19.0.2 Lite Single
+
+Sjakkstien bruker `chess-js-1.4.0/chess.mjs` frå chess.js (BSD-2-Clause).
+Stockfish blir servert under `../sjakk/vendor/stockfish-19.0.2/` (GPLv3) slik at
+den dedikerte arbeidstråden kan hente WASM også utan nett. Kjelder, kreditering
+og sjekksummar er i [Sjakkstien si kjeldeoversikt](../sjakk/KJELDER.md).
