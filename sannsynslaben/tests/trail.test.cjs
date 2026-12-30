@@ -86,3 +86,12 @@ test('To samtidige forsøk har uavhengige seriar og innstillingar',()=>{
   assert.equal(b.data.n,100000);
   assert.deepEqual(b.v,[0]);
 });
+
+test('Tavlelenkjer bevarer lotterioppsett og eldre fri taltrekking',()=>{
+  const setup=[1,[['numbers',[48,6,2],true],['numbers',[50,5,3],false]],1000];
+  const route=data=>'tavle-'+encodeURIComponent(JSON.stringify(data));
+  assert.deepEqual(decodeBoard(route(setup)),setup);
+  const old=[1,[['numbers',[34,7],false]],10];
+  assert.deepEqual(decodeBoard(route(old)),old);
+  assert.equal(decodeBoard(route([1,[['numbers',[50,5,1],false]],10])),null);
+});

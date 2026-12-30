@@ -57,3 +57,39 @@ test('Kombinasjonar og ordna kort',()=>{
 test('Ugyldige verdiar',()=>{
   for(const [id,v] of [['__proto__',[]],['numbers',[4,5]],['wheel',[0,0,0]],['bowl',[1,-1,1,1]],['monty',[4]],['bag',[3]],['coin',[NaN]]])assert.equal(valid(id,v),false);
 });
+
+test('Lotteritrekk held hovudtal og tillegg frå kvarandre',()=>{
+  const exact=[[34,7,1,'1/5379616'],[48,6,2,'1/61357560'],[50,5,3,'1/139838160']];
+  for(const [a,b,key,fraction] of exact){
+    const v=[a,b,key];
+    assert.ok(valid('numbers',v));
+    assert.equal(theory('numbers',v).raw,fraction);
+    const t=trial('numbers',v,()=>0);
+    assert.deepEqual(t.cards,range(b));
+    assert.deepEqual(t.extra,key===1?[b]:key===2?[0]:[0,1]);
+    assert.equal(t.hit,true);
+    const draws=series();
+    record(draws,t);
+    assert.equal(draws.extraBins[b+'+'+t.extraMatches],1);
+    let i=0;
+    const other=trial('numbers',v,n=>i++<b?0:n-1);
+    assert.equal(other.hit,key===1);
+    const seeded=Vy.rng(42);
+    for(let j=0;j<100;j++){
+      const run=trial('numbers',v,n=>Math.floor(seeded()*n));
+      assert.equal(new Set(run.cards).size,b);
+      assert.equal(new Set(run.extra).size,run.extra.length);
+      assert.ok(run.cards.every(x=>x>=0&&x<a));
+      if(key===1)assert.ok(!run.cards.includes(run.extra[0]));
+      else assert.ok(run.extra.every(x=>x>=0&&x<(key===2?5:12)));
+    }
+  }
+  assert.ok(!valid('numbers',[34,7,3]));
+  assert.ok(!valid('numbers',[50,5]));
+  assert.ok(valid('numbers',[34,7]));
+  let i=0;
+  const sixAndExtra=trial('numbers',[34,7,1],()=>i++===6?1:0);
+  assert.equal(sixAndExtra.bin,6);
+  assert.equal(sixAndExtra.extraMatches,1);
+  assert.equal(sixAndExtra.hit,false);
+});

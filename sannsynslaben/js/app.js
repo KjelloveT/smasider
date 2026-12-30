@@ -262,7 +262,7 @@
       if(!Array.isArray(payload)||payload.length!==7)throw Error();
       const [version,id,v,t,i,seed,sharedBoard]=payload;
       if(typeof sharedBoard!=='boolean')throw Error();
-      if(version!==1||typeof id!=='string'||!valid(id,v))throw Error();
+      if(version!==1||typeof id!=='string'||!valid(id,v)||(id==='numbers'&&L.numberPreset(v)))throw Error();
       if(t!==null&&(!Array.isArray(t)||t.length!==2||!t.every(Number.isInteger)||t[1]<0||t[1]>3||L.lessons[t[0]]?.[t[1]+2]?.[0]!==id))throw Error();
       if(i!==null&&(!Number.isInteger(i)||!L.sessions[i]||!(L.sessions[i][1]===id||i===3&&id==='numbers')))throw Error();
       if(seed!==null&&(id==='bag'||!Number.isInteger(seed)||seed<1||seed>4294967295))throw Error();

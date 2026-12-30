@@ -62,7 +62,7 @@
       form.append(p('Vel ei dør. Verten veit kvar premien er og opnar berre tomme dører. Ved fleire val trekkjer verten lodd.'));
     }
     if(id==='shuffle')form.append(slider('Ulike kort',a,52,n=>change([n]),'',3),p('Vi samanliknar med den faste rekkja øvst.'));
-    if(id==='numbers'){
+    if(id==='numbers'&&!L.numberPreset(v)){
       step(0,'Tal i alt');step(1,'Trekk');
       form.append(button('7 av 34',()=>change([34,7])),button('2 av 5',()=>change([5,2])),p('Vi vel tala 1 til '+b+'. Rekkefølgja tel ikkje.'));
     }
@@ -202,8 +202,20 @@
       else stage.append(art('shuffle'));
     }
     if(id==='numbers'){
-      stage.append(art(id),bold('Valde tal'),row(...range(b).map(i=>el('b','token',i+1))));
-      if(t)stage.append(bold(t.bin+(t.bin===1?' rett':' rette')),row(...t.cards.map(i=>el('b','token'+(i<b?' picked':''),i+1))));
+      const preset=L.numberPreset(v);
+      const chips=(values,limit=0)=>row(...values.map(i=>{
+        const matched=i<limit;
+        const chip=el('b','token'+(matched?' picked':''),i+1);
+        if(matched)chip.setAttribute('aria-label',(i+1)+', rett');
+        return chip;
+      }));
+      stage.append(art(id),bold(preset?'Fast rekkje · hovudtal':'Valde tal'),chips(range(b)));
+      if(preset?.extraPool)stage.append(bold('Fast rekkje · '+preset.extraLabel.toLowerCase()),chips(range(preset.extraCount)));
+      if(t){
+        stage.append(bold((preset?'Siste trekk · ':'')+t.bin+(t.bin===1?' rett':' rette')+(preset?' hovudtal':'')),chips(t.cards,b));
+        if(preset)stage.append(bold(preset.extraLabel+' · '+t.extraMatches+(t.extraMatches===1?' rett':' rette')),
+          chips(t.extra,preset.extraPool?preset.extraCount:b));
+      }
     }
     if(t&&['bowl','bag'].includes(id)){
       const red=id==='bag'?s.secret:a;
