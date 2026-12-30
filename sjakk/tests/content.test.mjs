@@ -16,6 +16,7 @@ test('40 unike oppdrag; alle trekk, fire hint og omstart', () => {
     exercise.flipped = true;
     assert.equal(exercise.hint, 0);
     for (let i = 0; i < 4; i++) assert.ok(exercise.help(), lesson.id);
+    assert(!exercise.done && !exercise.found.size);
     if (lesson.squares) {
       for (const square of lesson.squares) {
         assert.match(square, /^[a-h][1-8]$/);
@@ -25,6 +26,8 @@ test('40 unike oppdrag; alle trekk, fire hint og omstart', () => {
       const start = new Game(lessonFen(lesson));
       const moves = start.legal.map(uci).filter(move => lessonMoveCorrect(lesson, start, move));
       assert.ok(moves.length, lesson.id);
+      exercise.move(moves[0]);
+      if(exercise.follow) exercise.move(exercise.follow);
       if (lesson.goal[0].length >= 4 && !['mate','playable'].includes(lesson.goal[0])) assert.deepEqual([...moves].sort(), [...lesson.goal].sort(), lesson.id);
     }
     assert.ok(exercise.done, lesson.id);

@@ -11,6 +11,7 @@ import os
 import re
 import sys
 
+from puzzle_move import follow_suggestion
 from playwright.sync_api import expect, sync_playwright
 
 root = Path(sys.argv[1]).resolve()
@@ -110,10 +111,11 @@ def continuous_puzzles(page):
         prompts.append(page.locator("#task-text").inner_text())
         if i == 11:
             break
-        for _ in range(13):
+        for hint in range(13):
             if page.get_by_role("button", name="Neste nøtt", exact=True).count():
                 break
             page.get_by_role("button", name="Hint", exact=False).first.click()
+            if hint%4==3:follow_suggestion(page)
         page.get_by_role("button", name="Neste nøtt", exact=True).click()
     assert len(prompts)==12
     assert any("Vinn materiell" in prompt for prompt in prompts), prompts

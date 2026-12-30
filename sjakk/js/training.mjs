@@ -43,7 +43,7 @@ const position = (id, title, theme, fen, question, answers, reason) =>
 export const deeperPositions = [
   position('opposisjon', 'Ta direkte opposisjon', 'Sluttspel', '8/8/4k3/8/8/4K3/4P3/8 w - - 0 1',
     'Flytt kongen slik at det står éi tom rute mellom kongane på same line. Svart skal få trekket.', 'e3e4',
-    'Etter Ke4 står kongane på e4 og e6. Svart kan ikkje gå til e5 og må velje ei anna line.'),
+    'Etter kongesteget står kongane på e4 og e6. Svart kan ikkje gå til e5 og må vike til sida eller bakover.'),
   position('opposisjon-svart', 'Opposisjon frå svart si side', 'Sluttspel', '8/4p3/4k3/8/8/4K3/8/8 b - - 0 1',
     'Plasser svart konge på same line som kvit, med nøyaktig ei tom rute imellom.', 'e6e5',
     'Kongane står på e5 og e3. Kvit kan ikkje gå til e4 og må flytte til sida eller bakover.'),
@@ -51,10 +51,10 @@ export const deeperPositions = [
     'Forvandle bonden til ei sterk brikke som kan setje matt saman med kongen. Svart må ha eit lovleg trekk etterpå.', 'c7c8r',
     'Dronning på c8 ville dekkje a6 og a8, medan kongen dekkjer b7 og b6. Det ville blitt patt. Etter tårn i staden kan svart gå til a6.'),
   position('bakre-rad-forsvar', 'Lag ei fluktrute', 'Strategi', '6k1/5ppp/8/8/8/8/R7/K7 b - - 0 1',
-    'Tårnet trugar matt på a8. Flytt ein av ytterbøndene slik at kongen får ei fluktrute på rad 7.', 'h7h6 h7h5 f7f6 f7f5',
+    'Tårnet trugar matt på a8. Flytt ein bonde slik at kongen får ei fluktrute på rad 7.', 'h7h6 h7h5 f7f6 f7f5 g7g6 g7g5',
     'Ruta bak den flytte bonden blir ledig. Etter Ra8+ kan kongen flytte frå bakre rad.'),
   position('bakre-rad-forsvar-2', 'Snu perspektivet på bakre rad', 'Strategi', 'k7/r7/8/8/8/8/5PPP/6K1 w - - 0 1',
-    'Svart trugar matt med Ra1. Lag rom på f2 eller h2 for kongen.', 'h2h3 h2h4 f2f3 f2f4',
+    'Svart trugar matt med tårnet på a1. Lag ei fluktrute på rad 2 med eit bondetrekk.', 'h2h3 h2h4 f2f3 f2f4 g2g3 g2g4',
     'Etter ...Ra1+ finst ei fluktrute på rad 2. Sjekk om ruta er dekt før du brukar ideen i eit anna parti.'),
   position('tarn-open', 'Ta den opne lina', 'Strategi', '6k1/5ppp/8/8/8/8/PPP2PPP/R5K1 w - - 0 1',
     'Set tårnet på e-lina. Sjå fyrst om nokon bonde står i lina.', 'a1e1',
@@ -67,7 +67,7 @@ export const deeperPositions = [
     'Løparen stengjer e-lina. Legg merke til skilnaden mellom å stengje, slå og flytte kongen.'),
   position('springar-forsvar', 'Verna ei truga rute', 'Strategi', '4k3/8/8/4p3/8/5N2/8/4K3 b - - 0 1',
     'Kvit springar trugar e5. Flytt bonden slik at springaren på f3 ikkje kan slå han på neste trekk.', 'e5e4',
-    'Frå f3 kan ikkje springaren nå e4. Bonden kom unna materieltapet og trugar no f3.'),
+    'Frå f3 kan ikkje springaren nå e4. Bonden kom unna springaren og trugar no f3.'),
   position('kongen-fram', 'Få kongen nær fribonden', 'Sluttspel', '7k/8/8/8/3P4/8/8/K7 w - - 0 1',
     'Før kongen eitt steg nærare d4 i begge retningar på ein gong.', 'a1b2',
     'Kb2 er eit diagonalt steg. Kongen nærmar seg fribonden raskare enn ved å gå langs kanten.')
@@ -95,6 +95,7 @@ export class OpeningExercise {
     this.index++;
     this.hint = 0;
     this.marks = [];
+    this.arrow=reply?[reply.from,reply.to]:[notation.slice(0,2),notation.slice(2,4)];
     this.done = this.index === this.item.turns.length;
     return turn.reason + (reply ? ' Motspel: ' + nameMove(reply) + '.' : '');
   }
@@ -102,7 +103,7 @@ export class OpeningExercise {
   help() {
     if (this.done) return '';
     const { answer, question } = this.item.turns[this.index];
-    this.hint++;
+    this.hint=Math.min(4,this.hint+1);
     if (this.hint === 1) return question;
     this.marks = this.hint === 2 ? [answer.slice(0, 2)] : [answer.slice(0, 2), answer.slice(2)];
     if (this.hint === 2) return 'Start på ' + this.marks[0] + '.';

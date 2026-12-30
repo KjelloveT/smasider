@@ -6,6 +6,7 @@ from pathlib import Path
 from time import monotonic
 from urllib.parse import urlparse
 
+from puzzle_move import follow_suggestion
 from playwright.sync_api import expect, sync_playwright
 
 base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8173/"
@@ -67,6 +68,8 @@ with sync_playwright() as playwright:
     square(page, "a1").focus()
     page.keyboard.press("Enter")
     status(page, "a er lina")
+    page.get_by_role("button", name="Prøv i ei ny stilling").click()
+    square(page,"f3").click()
     page.get_by_role("button", name="Neste oppdrag").click()
     page.locator('#back').click()
     page.locator('.steps button').nth(5).click()
@@ -204,8 +207,9 @@ with sync_playwright() as playwright:
 
     enter(page, "openings")
     page.locator('.family button').first.click()
+    page.locator(".opening-explanation summary").click()
     expect(page.locator("#extra")).to_contain_text("rokade")
-    page.get_by_role("button",name="Start repetisjon").click()
+    page.get_by_role("button",name="Øv sjølv").click()
     make(page,'f1','c4')
     expect(square(page, "c4")).to_have_attribute("aria-label", "c4, kvit løpar, markert")
     back(page)
@@ -218,6 +222,7 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Bruk vala").click()
     for _ in range(4):
         page.get_by_role("button", name="Hint").first.click()
+    follow_suggestion(page)
     status(page, "Sjakk matt")
     page.get_by_role("button", name="Neste nøtt").click()
     expect(page.get_by_role("button", name="Hint 1 av 4")).to_be_visible()
@@ -287,6 +292,8 @@ with sync_playwright() as playwright:
         page.locator('.trail-next button').tap()
         square(page, "a1").tap()
         status(page, "a er lina")
+        page.get_by_role("button", name="Prøv i ei ny stilling").click()
+        square(page,"f3").click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         if width in (390, 1280):
             page.screenshot(path=str(run_dir / f"sjakk-board-{width}.png"))

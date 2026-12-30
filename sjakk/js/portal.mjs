@@ -62,7 +62,7 @@ export function portal(rows, pick, inspect, course) {
       const body = element('div');
       const controls = element('div','','chess-actions');
       const colour = side.select.value;
-      controls.append(button(entry.id==='dronninggambit'?'Sjå teorien':'Sjå planen',()=>pick(entry,colour,true),'tool'),
+      controls.append(button('Sjå teorien',()=>pick(entry,colour,true),'tool'),
         button(entry.id==='dronninggambit'?'Øv sjølv': 'Øv som '+(colour==='w'?'kvit':'svart'),()=>pick(entry,colour,false),'positive'));
       const idx = openingCourses.findIndex(c => c.id===entry.id+'-'+(colour==='w'?'kvit':'svart'));
       if (idx>=0) controls.append(button('Med rettleiing',()=>course(idx),'quiet'));

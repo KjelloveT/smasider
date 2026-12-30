@@ -335,3 +335,19 @@ main.chess-app { padding-block-start:clamp(1rem,2vw,1.8rem) !important }
  .print-answer article {break-inside:avoid;margin-bottom:4mm}
 }
 .bank-status {display:block;color:#384939;font-size:.86rem}
+
+/* Same board for the worked example, the attempt and the explanation. */
+.chess-app .move-status[data-state=example] {
+  background:#e5f2fb;
+  border-color:#205476;
+  color:#14364b;
+}
+#activity[data-mode=learn] #primary-actions .vp-button {
+  min-height:2.8rem;
+  white-space:normal;
+  text-align:start;
+}
+#activity[data-mode=learn] #progress {white-space:normal}
+#activity[data-mode=learn] #board {scroll-margin-block:5rem}
+#activity .forks .vp-field {display:grid;max-width:100%}
+#activity .forks select {min-width:0;width:100%;max-width:100%}

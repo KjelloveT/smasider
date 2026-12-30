@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Start tests/serve.py on port 8181. Pass viewport width as the first argument."""
+from puzzle_move import follow_suggestion
 from playwright.sync_api import sync_playwright,expect
 import os,sys,json
 from pathlib import Path
@@ -26,6 +27,7 @@ def solve():
  for i in range(14):
   if p.get_by_text('Neste nøtt',exact=True).count():return
   click('#primary-actions button:has-text("Hint")')
+  if i%4==3:follow_suggestion(p)
  raise AssertionError('solution')
 def contrast(i):
  loc=p.locator('.fork-grid button').nth(i)
