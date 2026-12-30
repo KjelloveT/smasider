@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-08ccfa7d3a1c2a20",
-  "bytes": 6334956,
+  "name": "vyrdepil-sjakk-55efff9d9c695531",
+  "bytes": 6334978,
   "paths": [
     "./",
     "./css/style.css",
@@ -136,8 +136,8 @@ self.SJAKK_PACK = {
     "./data/taktikkpakkar.json"
   ],
   "digests": {
-    "./": "e6b6f5d2aeeb9295744b7dbbc16cabf73335dddb4781a4b6ed8ee1f9a3518566",
-    "./css/style.css": "864844773a67efbec5fbbab77552b05342e6bc08acedbcfc87989816f9cd75ee",
+    "./": "041bd2479a6698d53676ed4b8dc62b85e7e9b72377fd71be00ed3fbce60775bc",
+    "./css/style.css": "80171528e9f3ec497a2c2a408c266afb37eebb9d9e78ee4a21a7b8f2eb38a448",
     "./data/notter.json": "23700c5227acfb9cff41fc7416054eccb3263faa54f616a3568c345c6ecf7dfe",
     "./data/opningar.json": "91cfdfb3b253b6263e63e9f8998be7591d1823d7681146e1b6a8e2624bb0da5b",
     "../css/dagens-samling.css?v=4": "2230c1577cfaa3e8af88fad5008ef25685ad94cfc3eb660b79e5e8d17f998d36",
