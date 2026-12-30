@@ -153,6 +153,7 @@
         const container=m.screen==='class'?root:root.querySelector('[data-desk="'+(m.slots[0]===s?'A':'B')+'"]');
         if(!container)continue;
         if(s.id==='bowl')D.bowl.animate(container,s,duration);
+        else if(D.stations[s.id])D.animateTrial(container,s,duration);
         else for(const f of container.querySelectorAll('.desk-faces .die-face')){
           f.animate([{transform:'translateY(-9px) rotate(-14deg)'},{transform:'rotate(5deg)'},{transform:'none'}],
             {duration:Math.min(300,duration),easing:'ease-out'});

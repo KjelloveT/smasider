@@ -2,6 +2,7 @@
 (function(L,D){
   'use strict';
   const focusIds=['bowl','die','dice'];
+  const lessonIds=[...focusIds,'coin','wheel','bag','cards','monty','walk','shuffle','numbers'];
   const config=s=>[s.id,s.v.slice(),s.show];
   const same=(a,b)=>a.id===b.id && a.v.join()===b.v.join();
   function markedPairs([sides,sum]){
@@ -13,7 +14,7 @@
     return {left,n,model:n?L.ratio(left,n):null};
   }
   function create(route,paint,reduced=()=>L.reduced.matches){
-    const lesson=focusIds.find(k=>route==='tavle-okt-'+k);
+    const lesson=lessonIds.find(k=>route==='tavle-okt-'+k);
     const library=route==='undervisning';
     const payload=L.decodeBoard(route);
     const [,setup,count]=payload||L.decodeBoard('tavle');
@@ -29,7 +30,17 @@
     }
     function make([id,values,show]){
       const s=L.experiment(id,values,refresh);
-      Object.assign(s,{out:null,show,marks:[],hint:0,grid:false,goal:id==='dice'?values[1]:values[0],peek:false});
+      Object.assign(s,{out:null,show,study:{},marks:[],hint:0,grid:false,goal:id==='dice'?values[1]:values[0],peek:false});
+      const change=s.change;
+      s.change=values=>{
+        if(L.valid(id,values)&&s.v.join()!==values.join())s.study={};
+        change(values);
+      };
+      const finish=s.finish;
+      s.finish=swap=>{
+        if(s.pending)s.played={swap,round:s.pending};
+        finish(swap);
+      };
       s.explore=goal=>{s.goal=goal;s.grid=true;s.hint=0;s.marks=[];s.peek=false;s.built=null;refresh();};
       return s;
     }
@@ -48,6 +59,12 @@
         const spec=id==='bowl'?D.starter():[id,L.defaults[id],false];
         replace(index,make(spec));
       }
+      go('free');
+    }
+    function preset(index,values){
+      const s=m.slots[index];
+      if(s.id!=='bag'&&values.join()===s.v.join())return;
+      replace(index,make([s.id,values,false]));
       go('free');
     }
     function compare(){
@@ -92,11 +109,11 @@
       if(!j||j.paused||closed)return;
       const amount=Math.min(j.left,j.step);
       for(const s of j.targets){
-        if(s.id==='bowl'&&s.v[2]===2){
+        if(s.id==='bowl'&&s.v[2]===2||s.id==='wheel'){
           const t=s.data.traces??=[];
           for(let i=0;i<amount;i++){
             const trial=L.trial(s.id,s.params);
-            L.record(s.data,trial);t.push(trial.cards);if(t.length>10)t.shift();
+            L.record(s.data,trial);t.push(s.id==='wheel'?trial.bin:trial.cards);if(t.length>10)t.shift();
           }
         }else s.run(amount);
       }
@@ -110,10 +127,14 @@
     }
     function run(targets,n){
       if(closed||m.job||!targets.length||!Number.isInteger(n)||n<1||n>100000||targets.some(s=>s.pending||s.out!==null))return;
-      const slow=!reduced()&&n<=20&&targets.every(s=>focusIds.includes(s.id));
-      const time=targets.some(s=>s.id==='bowl')?(targets.some(s=>s.id==='bowl'&&s.v[2]===2)?1150:700):340;
+      const slow=!reduced()&&n<=20;
+      const time=Math.max(...targets.map(s=>s.id==='bowl'?(s.v[2]===2?1150:700):
+        ({bag:600,coin:420,wheel:710,cards:480,walk:500,shuffle:460,numbers:440})[s.id]||340));
       m.more=null;m.undo=null;
-      for(const s of targets)s.built=null;
+      for(const s of targets){
+        s.built=null;s.replay=null;
+        if(s.id==='bag'&&!s.data.n&&m.screen==='class')s.study.first=s.estimate;
+      }
       m.job={targets,total:n,left:n,paused:false,step:slow?1:n<=1000?100:2000,interval:slow?time:55};
       tick();
     }
@@ -132,17 +153,17 @@
     function prepare(id){
       m.guess=null;m.exit=null;
       m.lesson=id;m.step=0;m.answer=false;
-      const init=id==='guide'||id==='bowl'?D.starter():[id,L.defaults[id],false];
+      const init=id==='guide'||id==='bowl'?D.starter():[id,D.lessons?.[id]?.values||L.defaults[id],false];
       m.rounds=[make(init),make(init)];
       m.rounds[1].order=m.rounds[0].order?.slice();
     }
     function begin(id){
       prepare(id);go('class');
     }
-    Object.assign(m,{make,active,refresh,choose,compare,editSlot:edit,apply,go,begin,run,pause,skip,reset,restore,
+    Object.assign(m,{make,active,refresh,choose,preset,compare,editSlot:edit,apply,go,begin,run,pause,skip,reset,restore,
       stop:()=>{cancel();refresh();},close:()=>{closed=true;cancel();}});
     if(lesson){prepare(lesson);m.screen='class';}
     return m;
   }
-  Object.assign(D,{focusIds,markedPairs,inspect,create,same});
+  Object.assign(D,{focusIds,lessonIds,markedPairs,inspect,create,same});
 })(Lab,Lab.desk);

@@ -33,12 +33,12 @@
       return line(...L.range(n).map(k=>choice(first+k,()=>set(idx,first+k),s.v[idx]===first+k)));
     }
     const two=s.id==='dice';
-    const editor=s.id==='bowl'?D.bowl.editor(m,s):pair(
+    const editor=D.stations[s.id]?D.editPreview(m,s):s.id==='bowl'?D.bowl.editor(m,s):pair(
       area('wood',art(s.id),subtitle(two?'Sum '+s.v[1]:'Talet '+s.v[0])),
       area('sky',two?stack(bold('Sider på den blå terningen'),line(...[6,8].map(k=>choice(k+' sider',()=>set(0,k),s.v[0]===k)))):null,
         subtitle(two?'Kva sum skal vi telje?':'Kva tal skal vi telje?'),
         two?options(1,s.v[0]+5,2):options(0,6,1)));
-    return panel(title(individual(m,i)+(s.id==='bowl'?'Endre skåla':'Vel kva som gir treff')),editor,
+    return panel(title(individual(m,i)+(D.stations[s.id]?.edit||(s.id==='bowl'?'Endre skåla':'Vel kva som gir treff'))),editor,
       changed&&current.data.n?p('Ei endring startar ein ny serie'+(m.dual?' for '+letter(i):'')+'. Du kan angre fram til neste forsøk.'):null,
       spread(action('Avbryt',()=>m.go('free'),'quiet','arrowLeft'),primary(changed?'Bruk oppsettet':'Ferdig',m.apply)));
   }
@@ -47,7 +47,7 @@
     if(s.id==='bowl')return c===2?'Kor ofte får vi to raude på rad?':'Kva farge trur de kjem oftast?';
     if(s.id==='die')return 'Kor ofte får vi '+a+'?';
     if(s.id==='dice')return 'Kor ofte får vi summen '+b+'?';
-    return names[s.id][1];
+    return D.introduction(s);
   }
   function description(s){
     const [a,b,c,d]=s.v;
@@ -59,9 +59,11 @@
       return b+' av '+a+' hovudtal · '+(extraPool?extraCount+' av '+extraPool+' '+extraLabel.toLowerCase():
         '1 tilleggstal frå dei '+(a-b)+' tala som står att')+'. Simulering utan pengar.';
     }
-    return {walk:a+' steg · like stor sjanse til begge sider',cards:a+' trekk '+(b?'med':'utan')+' tilbakelegging',
-      bag:'10 kuler · med tilbakelegging',wheel:'Vi tel kor ofte pila stoppar på raudt.',coin:'Vi tel kor ofte vi får kron.',
-      monty:a+' dører · verten opnar berre tomme dører',numbers:b+' av '+a,shuffle:a+' ulike kort'}[s.id];
+    return {walk:a+' steg · like stor sjanse til begge sider ved kvart steg.',
+      cards:a===1?'Vi trekkjer eitt kort og legg det tilbake før neste forsøk.':'To kort '+(b?'med':'utan')+' tilbakelegging i kvart forsøk.',
+      bag:'Ti kuler i posen. Vi legg kula tilbake etter kvart trekk.',wheel:'Vi tel kor ofte pila stoppar på raudt.',coin:'Vi tel kor ofte vi får kron.',
+      monty:a+' dører · Verten opnar alltid '+(a-2)+(a===3?' tom dør.':' tomme dører.'),
+      numbers:'Vi trekkjer '+b+' av '+a+' tal utan tilbakelegging. Rekkefølgja tel ikkje.',shuffle:a+' ulike kort. Vi ser etter den same rekkja som før.'}[s.id];
   }
   function extra(m,targets,index){
     const input=el('input','vp-input custom-size');
@@ -80,48 +82,42 @@
   function runRow(m,targets,index){
     if(m.job||targets.some(s=>s.out!==null||s.pending))return null;
     const [s]=targets,both=index===2,draw=s.id==='bowl'&&s.v[2]===1;
-    const what=both?'Køyr':draw?'Trekk':dice(s)?'Kast':s.id==='wheel'?'Snurr':'Køyr';
+    const terms=D.commands(s);
+    const what=both?'Køyr':draw?'Trekk':dice(s)?'Kast':terms?.[1]||'Prøv';
     const first=both?'Køyr begge éin gong':draw?(m.dual?'Trekk éi frå '+letter(index):'Trekk éi kule'):s.id==='bowl'?'Trekk to kuler':
-      dice(s)?'Kast '+(s.id==='die'?'terningen':'terningane'):what+' éin gong';
-    const more=both?'Fleire i begge':draw?'Fleire trekk':dice(s)?'Fleire kast':'Fleire forsøk';
+      dice(s)?'Kast '+(s.id==='die'?'terningen':'terningane'):terms[0];
+    const more=both?'Fleire i begge':draw?'Fleire trekk':dice(s)?'Fleire kast':'Fleire '+(terms?.[2]||'forsøk');
+    const repeat=k=>what+' '+fmt(k)+(both?' i begge':s.id==='numbers'?' gonger':s.id==='monty'?' rundar':s.id==='cards'&&s.v[0]===2?' par':'');
     const open=m.more===index;
     const expand=action(more,()=>{m.more=open?null:index;m.refresh();},'quiet','chevronDown','more-'+index);
     expand.setAttribute('aria-expanded',open);
-    const custom=!open&&m.count!==1&&m.count!==10?action(what+' '+fmt(m.count)+(both?' i begge':''),()=>m.run(targets,m.count),'tool'):null;
+    const custom=!open&&m.count!==1&&m.count!==10?action(repeat(m.count),()=>m.run(targets,m.count),'tool'):null;
     return stack(line(primary(first,()=>m.run(targets,1),'run-'+index),
-      action(what+' 10'+(both?' i begge':s.data.n?' til':''),()=>m.run(targets,10),'tool',null,'ten-'+index),
+      action(repeat(10)+(!both&&s.data.n?' til':''),()=>m.run(targets,10),'tool',null,'ten-'+index),
       custom,expand),open?extra(m,targets,index):null);
   }
-  function alternatives(s){
+  function alternatives(m,s,i){
     const selected=preset(s);
-    return line(...L.lotteryPresets.map(o=>choice(o.name,()=>s.change(o.values),o===selected)),
-      selected?action('Fri taltrekking',()=>s.change(L.defaults.numbers)):null);
-  }
-  function other(s){
-    const {n,hits}=s.data,[a,b]=s.v;
-    return area('sky',bold('Vi tel · '+D.event(s)),
-      s.pending?p('Vel om du vil byte før du køyrer fleire rundar.'):null,
-      n?stack(subtitle(fmt(hits)+' treff på '+fmt(n)+' forsøk'),D.chances(s,'Treffdel'),
-        s.id==='monty'?bold('Byt vann '+fmt(hits)+' · Bli vann '+fmt(n-hits)):null):
-        p('Kva trur de vil skje? Prøv éin gong først.'),
-      s.show?area('mint',bold('Sjansen i kvart forsøk'),subtitle(L.fraction(s.model)+' · '+L.percent(s.model.p)),
-        preset(s)&&!preset(s).extraPool?p('Sjanse for 6 rette og tilleggstalet · '+L.fraction(L.ratio(b,L.choose(a,b)))):null):null);
+    return line(...L.lotteryPresets.map(o=>choice(o.name,()=>m.preset(i,o.values),o===selected)),
+      selected?action('Fri taltrekking',()=>m.preset(i,L.defaults.numbers)):null);
   }
   function slot(m,s,i){
-    const bowl=s.id==='bowl',focus=D.focusIds.includes(s.id),id=letter(i),both=m.dual;
+    const bowl=s.id==='bowl',station=D.stations[s.id],id=letter(i),both=m.dual;
     const swap=action('Byt forsøk'+(both?' '+id:''),()=>{m.pick=i;m.more=null;m.refresh();},'quiet','layoutGrid','swap-'+i);
     const compare=action('Samanlikn',m.compare,'tool','arrowLeftRight');
 
     const reveal=action(s.show?'Skjul sjansen':s.id==='bag'?'Opne posen':'Vis sjansen',
       ()=>{s.show=!s.show;m.refresh();},'positive',s.show?'eyeOff':'eye','theory-'+i);
-    const config=action(both?'Endre '+id:bowl?'Endre skåla':'Endre terning'+(s.id==='die'?'en':'ane'),()=>m.editSlot(i),'quiet','sliders','edit-'+i);
-    const explore=dice(s)?action(s.id==='dice'?'Finn terningpar':'Vel fleire sider',()=>{
+    const config=s.id==='bag'?action('Ny pose',()=>m.preset(i,[]),'quiet','rotateCcw','edit-'+i):
+      preset(s)?null:action(both?'Endre '+id:station?station.edit:bowl?'Endre skåla':'Endre terning'+(s.id==='die'?'en':'ane'),()=>m.editSlot(i),'quiet','sliders','edit-'+i);
+    const exploreTitle=station?station.explore:s.id==='dice'?'Finn terningpar':'Vel fleire sider';
+    const explore=bowl||s.pending||s.id==='bag'&&s.show?null:action(exploreTitle,()=>{
       s.grid=true;s.peek=false;m.refresh();
-    },'tool','grid3x3','find-'+i):null;
+    },'tool','grid3x3','find-'+i);
     const single=runRow(m,[s],i);
-    const left=bowl?D.bowl.dish(m,s):dice(s)?D.dice.toss(m,s):area('wood',L.scene(s));
-    const result=bowl?D.bowl.results(m,s):dice(s)?D.dice.distribution(m,s):other(s);
-    const model=focus&&s.show&&s.out===null?(bowl?D.bowl.model(s):D.dice.model(s)):null;
+    const left=bowl?D.bowl.dish(m,s):dice(s)?D.dice.toss(m,s):D.picture(m,s);
+    const result=bowl?D.bowl.results(m,s):dice(s)?D.dice.distribution(m,s):D.studioResults(m,s);
+    const model=s.show&&s.out===null?(station?station.math(s):bowl?D.bowl.model(s):D.dice.model(s)):null;
     const more=D.dataPanel(s);
     if(s.id==='dice'&&model){
       model.append(action('Bygg søylene',e=>{
@@ -130,24 +126,23 @@
       },'quiet','grid3x3'));
     }
     const reset=s.data.n||s.pending?action('Nullstill'+(both?' '+id:''),()=>m.reset([i]),'quiet','rotateCcw'):null;
-    const settings=focus||preset(s)?null:L.fold('Innstillingar'+(both?' for '+id:''),L.settings(s,s.change));
     let card;
-    if(both&&focus){
-      const summary=bowl?s.v[2]===1?'Eitt trekk · med tilbakelegging':'To trekk · '+(s.v[3]?'med':'utan')+' tilbakelegging':
+    if(both){
+      const summary=station?description(s):bowl?s.v[2]===1?'Eitt trekk · med tilbakelegging':'To trekk · '+(s.v[3]?'med':'utan')+' tilbakelegging':
         (s.id==='die'?'Seks sider · talet '+s.v[0]:'6 og '+s.v[0]+' sider · sum '+s.v[1]);
       const info=model?L.fold('Slik finn vi sjansen',model):null;
       const tools=!m.job&&s.out===null?line(reveal,explore,reset):null;
-      card=panel(spread(subtitle(D.titles[ids.indexOf(s.id)]+' '+id),m.job?null:line(config,swap)),bold(summary),
+      card=panel(spread(subtitle((preset(s)?.name||D.titles[ids.indexOf(s.id)])+' '+id),m.job?null:line(config,swap)),bold(summary),
+        s.id==='numbers'?alternatives(m,s,i):null,
         left,result,s.show&&s.data.n<2&&s.out===null?bold('Sjansen · '+L.percent(s.model.p)):null,
         single,tools,info,more);
       card.classList.add('desk-compact');
     }else{
-      const head=spread(label(individual(m,i)+name(s),'compass'),m.job?null:line(swap,both?null:compare));
-      const tools=!m.job&&s.out===null?line(reveal,focus?config:null,explore):null;
-      const parts=both?stack:pair;
-      card=panel(head,both?subtitle(question(s)):title(question(s)),p(description(s)),
-        s.id==='numbers'?alternatives(s):null,parts(left,model?stack(result,model):result),box('desk-controls',single,tools),
-        settings,more,reset?line(reset):null);
+      const head=spread(label(name(s),'compass'),m.job?null:line(swap,compare));
+      const tools=!m.job&&s.out===null?line(reveal,config,explore):null;
+      card=panel(head,title(question(s)),p(description(s)),
+        s.id==='numbers'?alternatives(m,s,i):null,pair(left,model?stack(result,model):result),box('desk-controls',single,tools),
+        more,reset?line(reset):null);
     }
     card.classList.add('board-slot',both?'double-slot':'single-slot');
     card.dataset.desk=id;
@@ -175,8 +170,12 @@
     const investigation=m.active().find(s=>s.grid);
     if(investigation){
       const s=investigation;
-      return panel(spread(title(s.id==='dice'?'Kva par gir same sum?':'Kva sider gir treff?'),
-        action('Tilbake til kasta',()=>{s.grid=false;m.refresh();},'quiet','arrowLeft')),D.dice.grid(m,s));
+      const station=D.stations[s.id];
+      const heading=station?station.explore:s.id==='dice'?'Kva par gir same sum?':'Kva sider gir treff?';
+      return panel(spread(title(heading),
+        action(station?'Tilbake til forsøket':'Tilbake til kasta',()=>{s.grid=false;m.refresh();},'quiet','arrowLeft')),
+        station&&s.id!=='bag'?p('Her kan de prøve sjølve. Serien de har køyrt, blir ståande.'):null,
+        station?D.investigate(m,s):D.dice.grid(m,s));
     }
     const undo=m.undo?area('warm',spread(bold('Ny serie · '+m.undo.map(({index})=>name(m.slots[index])).join(' og ')),action('Angre',m.restore,'quiet','undo'))):null;
     const cards=m.active().map((s,i)=>slot(m,s,i));

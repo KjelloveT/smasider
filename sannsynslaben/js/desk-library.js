@@ -53,36 +53,65 @@
         action('Bruk ei ferdig økt',()=>m.go('library'),'positive','bookOpen'))));
   }
   function library(m){
-    const cards=D.focusIds.map(id=>{
+    const groups={
+      'Alle':D.lessonIds,'Sjansar og delar':['bowl','die','coin','wheel'],
+      'Trekk og val':['bag','cards','monty'],'Tel utfall':['dice','walk','shuffle','numbers']
+    };
+    const selected=m.filter||'Alle';
+    const filters=line(...Object.keys(groups).map(text=>choice(text,()=>{m.filter=text;m.refresh();},selected===text)));
+    const cards=groups[selected].map(id=>{
       const t=lessons[id];
-      return box('vp-panel vp-panel--plain desk-card',art(id),bold(t.topic+' · '+t.time+' min'),subtitle(t.title),p(t.short),
+      return box('vp-panel vp-panel--plain desk-card',id==='walk'?L.walkIcon():art(id),bold(t.topic+' · '+t.time+' min'),subtitle(t.title),p(t.short),
         action('Førebu økta',()=>{m.lesson=id;m.go('prep');},'tool','bookOpen','prep-'+id),
         action('Start i klassen',()=>m.begin(id),'primary','play','start-'+id));
     });
     return stack(panel(title('Kva vil de finne ut?'),p('5.–10. trinn · Vel «Førebu økta» for fagstoff, spørsmål og svar. «Start i klassen» viser berre elevstega.')),
-      box('desk-cards',...cards),fold('Fire lengre økter · 45 min',...L.sessions.map(([text,id],i)=>
+      area('wood',filters),box('desk-cards',...cards),fold('Fire lengre økter · 45 min',...L.sessions.map(([text,id],i)=>
         navButton(text,encodeURIComponent(JSON.stringify([1,id,L.defaults[id],null,i,null,false])),'graduationCap'))));
   }
   function levels(m){
     return line(...['5.–7. trinn','8.–10. trinn'].map((text,i)=>choice(text,()=>{m.level=i;m.refresh();},m.level===i)));
   }
+  function solution(t,i){
+    if(i===0&&t.conclusion)return p(t.conclusion);
+    if(i!==4||!t.exit)return null;
+    const [labels,index,why]=t.exit;
+    return stack(bold('Svar · '+labels[index]),p(why));
+  }
   function teacherNotes(m){
     const t=lessons[m.lesson];
     return area('warm',spread(label('Lærarnotat · eige vindauge','graduationCap'),levels(m)),
-      bold(t.steps[m.step][4]),p(m.level?t.deep:t.adapt),p('Ved spegling ser klassen òg denne skjermen.'));
+      bold(t.steps[m.step][4]),solution(t,m.step),p(m.level?t.deep:t.adapt),p('Ved spegling ser klassen òg denne skjermen.'));
+  }
+  function trySetup(id,t){
+    const setup=(title,v)=>navButton(title,D.shareSetup([{id,v,show:false}],10),'presentation');
+    const values=id==='bowl'?D.starter()[1]:t.values||L.defaults[id];
+    const basic=setup('Prøv forsøket på fri tavle',values);
+    if(id!=='numbers')return basic;
+    return stack(line(basic),area('sky',subtitle('Når utvalet blir stort'),
+      p('Bruk desse simuleringane utan pengar. Start med ti trekk, auk til 1 000 og vis sjansen. Kva tyder det om ingen får alle rette?'),
+      ...L.lotteryPresets.map((o,i)=>stack(line(setup(o.name,o.values)),p([
+        'Kvar kjem tilleggstalet frå? Legg merke til at vi trekkjer frå dei 27 tala som er att. Sju rette krev berre dei sju hovudtala.',
+        'Samanlikn seks av 48 med seks av 48 og eitt av fem vikingtal. Kvifor blir sjansen for fullt treff ein femdel så stor?',
+        'Finn talet på ulike par av stjernetal. Tolv val og elleve val gir 132, men kvart par er talt to gonger. Vi får 66 par.'
+      ][i]),bold('Sjansen for fullt treff · '+L.fraction(L.theory(id,o.values)))))));
   }
   function prep(m){
     const id=m.lesson,t=lessons[id];
-    const sample=id==='bowl'?D.bowl.model(m.make(D.starter())):D.dice.model(m.make([id,L.defaults[id],false]));
+    const sample=D.stations[id]?D.prepFigure(m,t,id):id==='bowl'?D.bowl.model(m.make(D.starter())):D.dice.model(m.make([id,L.defaults[id],false]));
     const steps=t.steps.map(([name,time,q,sub,tip],i)=>fold((i+1)+'. '+name+' · '+time+' min',
-      stack(bold(q),p(sub),area('sky',bold('Prøv dette i klassen'),p(tip)))));
+      stack(bold(q),p(sub),area('sky',bold('Prøv dette i klassen'),p(tip),solution(t,i)))));
+    const links=(tasks[id]||t.tasks).map(i=>{
+      if(typeof i==='number')return navButton(L.missions[i-1].name,'steg-'+i,'footprints');
+      return navButton(L.paths.routes.find(route=>route.key===i).name,'tur-'+i+'-1','footprints');
+    });
     return panel(spread(action('Alle øktene',()=>m.go('library'),'quiet','arrowLeft'),bold('Lærarnotat · '+t.time+' min'),
       action('Start i klassen',()=>m.begin(id),'primary','play')),
       title(t.title),p(t.short),pair(sample,stack(subtitle('Dette ligg bak'),p(t.facts),levels(m),
         area('sky',bold(m.level?'Gå djupare':'Gjer det konkret'),p(m.level?t.deep:t.adapt)),
         area('warm',bold(t.pit),p(t.reply)))),
       subtitle('Slik kan du leie økta'),...steps,
-      area('wood',subtitle('La elevane øve vidare'),line(...tasks[id].map(i=>navButton(L.missions[i-1].name,'steg-'+i,'footprints')))),
+      area('wood',subtitle('La elevane øve vidare'),line(...links),trySetup(id,t)),
       spread(action('Del elevvisinga',()=>L.copyRoute('tavle-okt-'+id),'tool','link'),
         primary('Start i klassen',()=>m.begin(id),'begin-'+id)));
   }

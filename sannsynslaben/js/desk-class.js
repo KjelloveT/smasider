@@ -51,6 +51,7 @@
   }
   function lesson(m){
     if(m.lesson==='guide')return guide(m);
+    if(D.stations[m.lesson])return D.seminar(m);
     const id=m.lesson,t=D.lessons[id],i=m.step;
     const [name,,q,desc]=t.steps[i];
     const [s,second]=m.rounds,bowl=id==='bowl';
@@ -107,5 +108,5 @@
       pair(dish(m,s,false),stack(D.bowl.results(m,s),s.show?model(s):null)),
       m.job?D.progress(m,false):spread(action('Tavlestart',()=>m.go('home'),'quiet','arrowLeft'),go));
   }
-  D.lesson=lesson;
+  Object.assign(D,{lesson,stepBar});
 })(Lab,Lab.desk);

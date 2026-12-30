@@ -34,6 +34,25 @@ Køyr `node --test sannsynslaben/tests/*.cjs` frå rota. Testane brukar Node og 
 5. På éin PC med utvida skrivebord, vel «Opne elevskjerm», flytt vindauget til tavla og vel «Vis på elevskjermen». Byt på å styre med begge vindauga. Sjekk lærarlås, graf, skjult vising, lærarnotat, lukking og blokkert sprettoppvindauge. Ved spegling blir alt på lærarskjermen synleg. Bruk då berre elevstega i klassen.
 6. Prøv redusert rørsle, berøring, tastatur, fullskjerm og skjermbreidder frå 320 til 1920. Test på fysisk tavle i tillegg til nettlesarkontroll.
 
+## Åtte nye forsøk og klasseøkter på Open tavle
+
+1. Gå frå «Bruk ei ferdig økt» til «Alle», «Sjansar og delar», «Trekk og val» og «Tel utfall». Vent 11, 4, 3 og 4 kort. Kvar økt har fem steg. Prøv «Førebu økta» på begge trinna, elevoppdraga og snarvegen til fri tavle. Del elevvisinga og sjekk at ho startar utan lærarnotat og tidlegare seriar.
+2. Prøv alle åtte gjennom «Start i klassen» og direkte med `#tavle-okt-` og ID-en nedanfor. Giss, køyr eitt og så resten, undersøk, gå attende og sjekk at dei same observasjonane står der. Prøv eit feilsvar og eit rett svar på siste steg. Sjekk at «Vis forklaringa» viser rett forklaring. Gjenta med to vindauge. Styr frå begge, lås og sjekk at fasiten i lærarnotata er skjult på elevskjermen til de viser forklaringa.
+3. På fri tavle skal eigne konstruksjonar halde seg skilde frå tilfeldige seriar. Kvar rad har ei konkret utprøving.
+
+| ID | Handling og kontroll |
+| --- | --- |
+| `coin` | Merk KK, KM og MK for minst éin kron. Sjekk 3/4. Med kron på 25 % er sjansen 7/16. |
+| `wheel` | Gjer to gule felt raude. Flytt fargane og hald fire av åtte raude. Snurr, sjekk pila og byt eit felt direkte på det roterte hjulet og med tastatur. Hovudserien skal stå fast. |
+| `bag` | Giss fire. Trekk ti og deretter 90 til. Endre til seks og gå attende. Sjekk første giss, dei første ti trekka, begge gissa og same pose etter hundre trekk. |
+| `cards` | Hald eit hjarter utanfor. Prøv så ein spar. Sjekk 12/51 og 13/51 for neste hjarter. Legg tilbake og sjekk 13/52. To hjarter gir 1/17 utan og 1/16 med tilbakelegging. |
+| `monty` | Vel dør og bli eller byt. Kontroller begge strategiane i dei same rundane. Flytt premien bak kvar dør med fast førsteval. Prøv 3, 10 og 100 dører. |
+| `walk` | Lag VH VH og VV HH, og prøv ein veg to gonger. Vent to av seks vegar til null på fire steg. Vis siste tur stegvis og byt vising. |
+| `shuffle` | Byt om ess og toar. Begge rekkjer tel. Finn alle seks. Med 52 kort skal sjansen vere positiv også etter ein serie utan treff. |
+| `numbers` | Vel 1 og 2, så 2 og 1. Det er eitt par av ti. Prøv òg dei tre ferdige taloppsetta frå lærarrettleiinga. Kontroller kva tal som tel med for fullt treff. |
+
+4. Sjekk rørsle, redusert rørsle, pause, gå rett til siste resultat, nullstilling, angring og samtidskøyring på to ulike forsøk. Prøv ei lita skjermbreidd også etter at hjulet har rotert og med 52 kort eller 100 dører.
+
 ## Trekkjeskogen
 
 - Framsida og #sti skal vise verdskartet med ein gong. Prøv Start her, Hald fram og å gå direkte til #steg-4 i ein ny nettlesarprofil.
