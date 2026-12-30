@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/), datoar i ISO 8601.
 
 ## [I arbeid]
 
+### Lagt til
+- **Dagens utfordringar.** Sjakknøtta er den niande oppgåva. Kvar dagsoppgåve gir opptil ti poeng, og resultatet viser eventuelle trekk og føreslår ei ny oppgåve. Datomerket viser poengsummen på stoffbiten. Diamant krev ni fullførte oppgåver.
+
 ### Endra
 - **Sjakkstien.** Dronninggambit har stegvis teori med fem svar og 33 liner. Sluttspel og strategi har fått 12 fleirstegsplanar. Sjakknøttene held fram med valt tema, nivå og farge til utvalet er brukt.
 

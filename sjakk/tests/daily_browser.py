@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 root = Path(sys.argv[1]).resolve()
 worker_path = "/dagens-cache.js"
-daily_asset = "/js/dagens-samling.js?v=2"
+daily_asset = "/js/dagens-samling.js?v=3"
 faults = {}
 
 
@@ -159,11 +159,15 @@ with sync_playwright() as p:
             expect(page.locator('#setup').get_by_label("Tema")).to_have_value("taktikk-gaffel")
             expect(page.locator("#board")).to_be_visible()
             continuous_puzzles(page)
+            page.goto(base + '/sjakk/#dagens=2027-01-01/sjakknott', wait_until='domcontentloaded')
+            expect(page.locator('#activity-title')).to_have_text('Dagens Sjakknøtta')
+            expect(page.locator('#board [data-square]')).to_have_count(64)
+            expect(page.locator('#task-text')).to_contain_text('Set matt')
             page.locator(".vp-brand").first.click()
             assert urlsplit(page.url).path == "/", page.url
             active(page, worker_path)
             expect(page.get_by_role("link", name="Resultat Talsmia", exact=True)).to_be_visible()
-            expect(page.locator(".daily-medals img").first).to_have_attribute("alt", re.compile("^Bronse"))
+            expect(page.locator(".daily-medals .daily-medal").first).to_have_attribute("aria-label", re.compile("^Bronse"))
             assert page.evaluate(daily_records) == records
             assert sorted(page.evaluate("caches.keys()")) == names
             context.close()

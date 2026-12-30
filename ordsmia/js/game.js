@@ -195,15 +195,12 @@ const Game = (function() {
     }
     
     // Finn de 10 lengste mulige ordene
-    function findLongestPossibleWords(maxCount = 10) {
+    function findLongestPossibleWords(maxCount = 10, letters = currentLetters) {
         const results = [];
-        const available = {};
-        for (const letter of currentLetters) {
-            available[letter] = (available[letter] || 0) + 1;
-        }
         
         for (const word of wordListSorted) {
-            if (word.length < 3) continue;
+            if (word.length > letters.length) continue;
+            if (word.length < 3) break;
             if (canFormWord(word, letters)) {
                 results.push(word);
                 if (results.length >= maxCount) break;

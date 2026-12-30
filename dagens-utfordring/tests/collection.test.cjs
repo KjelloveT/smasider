@@ -50,7 +50,7 @@ test('Oslo-dato, skotdag, sommartid, årsdagsnummer og låst Duldord-indeks', ()
   assert.equal(duldord.dateKeyForIndex(365), '2027-08-04');
 });
 
-test('Eitt års fasitar for kvar av dei åtte utfordringane', async () => {
+test('Eitt års fasitar for dei opphavlege åtte utfordringane', async () => {
   assert.equal(await wordGame.loadWordList(), true);
   const geo = json('vidfaren/data/countries.json').countries;
   const byIso = new Map(geo.map(country => [country.iso2, country]));
@@ -81,6 +81,8 @@ test('Eitt års fasitar for kvar av dei åtte utfordringane', async () => {
     const words = letters(date);
     assert.equal(words.tiles.length, 9, date);
     const word = wordGame.validateWord(words.witness, words.tiles);
+    const longest = wordGame.findLongestPossibleWords(1, words.tiles)[0];
+    assert.ok(wordGame.validateWord(longest, words.tiles).valid && longest.length >= words.witness.length, date);
     assert.ok(word.valid && word.length >= words.minimum, 'Ordsmia ' + date + ' ' + words.witness);
     const task = country(date, code => byIso.get(code), geo);
     assert.equal(new Set(task.options.map(option => option.iso2)).size, 4);
@@ -105,9 +107,60 @@ test('Lokale merke oppgraderer éin gong per spel og gammal dato gir ingen nye m
     assert.equal(results.length, index + 1);
     assert.ok(results.every(result => result.status === 2));
     assert.equal(daily.tier(index + 1)[1],
-      ['Bronse', 'Bronse', 'Sølv', 'Sølv', 'Gull', 'Gull', 'Gull', 'Diamant'][index]);
+      ['Bronse', 'Bronse', 'Sølv', 'Sølv', 'Gull', 'Gull', 'Gull', 'Gull', 'Diamant'][index]);
   });
   assert.equal(daily.streaks(['2026-12-31', now], now).current, 2);
   assert.equal(daily.streaks([now, '2027-01-04'], '2027-01-04', true).current, 2);
   assert.equal(daily.streaks([now, '2027-01-04'], '2027-01-04').current, 1);
+});
+
+test('Poeng blir lagra éin gong, med trekk, og neste oppgåve må vere uferdig', () => {
+  values.clear();
+  const now = calendar.dateAt();
+  daily.track('sudoku', now, 'error', 'same brett');
+  daily.track('sudoku', now, 'error', 'same brett');
+  daily.track('sudoku', now, 'hint', 'same hint');
+  const score = daily.attemptScore('sudoku', now);
+  assert.equal(score.points, 7);
+  assert.equal(score.reasons.map(reason => reason.amount).join(','), '1,2');
+  daily.store('sudoku', now, 'solved', null, score);
+  daily.store('sudoku', now, 'solved', null, daily.score());
+  daily.store('talsmia', now, 'started');
+  daily.store('vidfaren', now, 'complete', 0, daily.score([10, 'Feil land']));
+  const day = daily.records()[now];
+  assert.equal(day.sudoku.score.points, 7);
+  assert.equal(day.vidfaren.score.points, 0);
+  assert.equal(day.vidfaren.result, 0);
+  assert.equal(daily.points(day), 7);
+  assert.equal(daily.nextTask('sudoku', day)[0], 'mathdoku');
+  assert.equal(daily.nextTask('talsmia', day)[0], 'uvissaord');
+  assert.equal(daily.tier(8)[2], 'gull');
+  assert.equal(daily.tier(9)[2], 'diamant');
+  assert.equal(daily.tier(8, daily.goal('2026-12-31', {}))[2], 'diamant');
+});
+
+test('Eitt år med faste, lovlege sjakkoppgåver og mattløysingar', async () => {
+  const { dailyPuzzleId } = await import('../../sjakk/js/dagsnotter.mjs');
+  const { uci } = await import('../../sjakk/js/game.mjs');
+  const { Exercise } = await import('../../sjakk/js/exercises.mjs');
+  const bank = new Map(json('sjakk/data/notter.json').puzzles.map(puzzle => [puzzle.id, puzzle]));
+  const validated = new Set();
+  for (let index = 0; index < 366; index++) {
+    const date = dateAt(index);
+    const weekday = daily.info(date).level;
+    const id = dailyPuzzleId(calendar.ordinal(date), weekday);
+    const item = bank.get(id);
+    assert.equal(item?.mate, weekday < 3 ? 1 : 2, date);
+    if (validated.has(id)) continue;
+    validated.add(id);
+    const exercise = new Exercise(item);
+    let remaining = item.mate;
+    while (!exercise.done && remaining-- > 0) {
+      const [move] = exercise.answers();
+      assert.ok(exercise.game.legal.map(uci).includes(move), id);
+      exercise.move(move);
+    }
+    assert.ok(exercise.done && exercise.game.chess.isCheckmate(), id);
+  }
+  assert.ok(validated.size > 290);
 });

@@ -2,6 +2,10 @@
 (function (global, Sudoku) {
   'use strict';
   const launch = DagensSamling.route('sudoku', 'mathdoku');
+  global.addEventListener('hashchange', () => {
+    const next = DagensSamling.route('sudoku', 'mathdoku');
+    if ((launch || next) && (next?.id !== launch?.id || next?.date !== launch?.date)) location.reload();
+  });
   if (launch) {
     DagensSamling.navigation(launch, document.querySelector('main'));
     if (!launch.current) return;

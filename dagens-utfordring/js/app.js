@@ -45,7 +45,11 @@
     if (round.write(run)) {
       if (run.results.length === run.tasks.length && run.results.some(result => result.outcome !== 'skipped' || result.detail?.outcomes?.includes('correct'))) {
         const total = round.totals(run);
-        DagensSamling.store('vyrderunden', run.date, 'complete', Math.round(total.total / 1000));
+        const time = total.total / 1000;
+        const pace = run.tasks.reduce((sum, task) => sum + tasks.referenceTime(task), 0);
+        const slower = Math.max(0, Math.ceil((time - pace) / (pace / 5)));
+        const score = DagensSamling.score([slower, 'Tida med tidstillegg var ' + Math.ceil(time - pace) + ' sekund over referansetida']);
+        DagensSamling.store('vyrderunden', run.date, 'complete', Math.round(time), score);
       } else if (run.results.length) DagensSamling.store('vyrderunden', run.date, 'started');
       return true;
     }

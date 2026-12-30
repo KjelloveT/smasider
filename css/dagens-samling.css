@@ -28,6 +28,14 @@
 .daily-medal { --daily-medal-width: clamp(44px, 5vw, 62px); display: inline-grid; position: relative; flex: none; width: var(--daily-medal-width); line-height: 1; }
 .daily-medal img { display: block; width: 100%; height: auto; }
 .daily-medal-code { position: absolute; inset: 62% 0 auto; transform: translateY(-50%); text-align: center; color: #142820; font-size: calc(var(--daily-medal-width) * .22); line-height: .93; }
+/* Arket har to kolonnar og to rader. Midtfelt og stoffbit er opne for tekst. */
+.daily-medal--points { aspect-ratio: 1; background: url('../_resources/dagens-utfordringar/Dagsmerke-poeng.webp') 0 0 / 200% 200% no-repeat; --medal-x: 53%; --medal-y: 56%; }
+.daily-medal--solv { background-position: 100% 0; --medal-x: 47%; }
+.daily-medal--gull { background-position: 0 100%; --medal-y: 57%; }
+.daily-medal--diamant { background-position: 100% 100%; --medal-x: 46%; --medal-y: 57%; }
+.daily-medal--points .daily-medal-code, .daily-medal-points { left: var(--medal-x); right: auto; width: max-content; transform: translate(-50%, -50%); }
+.daily-medal--points .daily-medal-code { top: var(--medal-y); font-size: calc(var(--daily-medal-width) * .19); }
+.daily-medal-points { position: absolute; top: 10%; color: #142820; font-size: max(8px, calc(var(--daily-medal-width) * .19)); font-weight: 850; }
 .daily-medal-code b { display: block; }
 .daily-medal-code b + b { margin-top: .08em; font-size: .75em; }
 .daily-celebration { width: min(24rem, calc(100% - 2rem)); padding: 1.25rem; text-align: center; }
@@ -35,7 +43,7 @@
 .daily-celebration h2 { margin: .55rem 0 .3rem; }
 .daily-celebration p { margin: 0 0 .85rem; }
 .daily-celebration button { min-height: 44px; }
-.daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .55rem; }
+.daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .55rem; }
 .daily-card { --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
 .daily-card--peach { --daily-card-color: var(--daily-peach); }
 .daily-card--green { --daily-card-color: var(--daily-green); }
@@ -56,10 +64,14 @@
 .daily-return { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 .8rem; }
 .daily-return p, .daily-return h2 { flex-basis: 100%; margin: 0; }
 .daily-return [hidden], .daily-empty[hidden] { display: none; }
+.daily-game-result { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; margin-block: .45rem 1rem; padding: .6rem .75rem; background: #eaf0e5; border-radius: .4rem; color: #142820; }
+.daily-game-result[hidden] { display: none; }
+.daily-game-result ul { margin: .25rem 0 0; padding: 0; list-style: none; }
+.daily-game-result a { min-height: 44px; }
 .daily-history { display: flex; flex-wrap: wrap; gap: 1.2rem; list-style: none; padding: 0; }
 .daily-history li { display: grid; justify-items: center; text-align: center; }
-@media (max-width: 1050px) {
-  .daily-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .daily-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 580px) {
   .daily-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

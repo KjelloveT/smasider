@@ -25,7 +25,14 @@
     savedVersion = JSON.stringify(snapshot);
     if (!played || descriptor.mode !== 'daily' || descriptor.level !== Schedule.collectionLevel(descriptor.date)) return;
     const madeAttempt = snapshot.questions.some(question => question.outcome || question.purchases.length || question.guesses.length);
-    if (madeAttempt) DagensSamling.store('uvissaord', descriptor.date, result.solved === 5 ? 'solved' : result.complete ? 'complete' : 'started', result.solved);
+    if (madeAttempt) {
+      const missing = 5 - result.solved;
+      const hints = snapshot.questions.reduce((sum, question) => sum + question.purchases.length, 0);
+      const score = DagensSamling.score([missing * 2, missing === 1 ? 'Eitt ord vart ikkje funne' : missing + ' ord vart ikkje funne'],
+        [hints, hints === 1 ? 'Eitt hint' : hints + ' hint']);
+      DagensSamling.store('uvissaord', descriptor.date,
+        result.solved === 5 ? 'solved' : result.complete ? 'complete' : 'started', result.solved, result.complete ? score : undefined);
+    }
   }
   function setup(focus) {
     Effects.clear(); chooseMode = false; round = null;

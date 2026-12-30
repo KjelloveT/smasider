@@ -11,9 +11,10 @@
     ['talsmia', 'Talsmia', 'talsmia', 'talsmia.png', 'yellow'],
     ['vidfaren', 'Vidfaren', 'vidfaren', 'vidfaren.png', 'blue'],
     ['uvissaord', 'UvissaOrd', 'uvissaord', 'vyrdepil-design/logos/uvissaord-mala.png', 'green'],
-    ['ordsmia', 'Ordsmia', 'ordsmia', 'ordsmia.png', 'peach']
+    ['ordsmia', 'Ordsmia', 'ordsmia', 'ordsmia.png', 'peach'],
+    ['sjakknott', 'Sjakknøtta', 'sjakk', '../sjakk/pieces/logo.png', 'lilac']
   ]);
-  const tiers = Object.freeze([[1, 'Bronse', 'bronse'], [3, 'Sølv', 'solv'], [5, 'Gull', 'gull'], [8, 'Diamant', 'diamant']]);
+  const tiers = Object.freeze([[1, 'Bronse', 'bronse'], [3, 'Sølv', 'solv'], [5, 'Gull', 'gull'], [9, 'Diamant', 'diamant']]);
   const ids = new Set(games.map(([id]) => id));
   const start = '2026-12-28';
   const rank = Object.freeze({ started: 1, complete: 2, solved: 3 });
@@ -37,8 +38,56 @@
     return { year, day, id: year + '-' + String(day).padStart(3, '0'), level: (new Date(date + 'T00:00:00Z').getUTCDay() + 6) % 7 };
   }
 
-  function tier(count) {
+  function tier(count, goal = games.length) {
+    if (goal === 8 && count === 8) return [8, 'Diamant', 'diamant'];
     return tiers.findLast(([min]) => count >= min);
+  }
+
+  function points(day = {}) {
+    const scores = Object.values(day).flatMap(entry => entry.score ? [entry.score.points] : []);
+    return scores.length ? scores.reduce((sum, score) => sum + score, 0) : null;
+  }
+
+  function goal(date, day) {
+    return date === today() || day?.sjakknott || points(day) !== null ? games.length : 8;
+  }
+
+  function score(...deductions) {
+    let points = 10;
+    const reasons = [];
+    for (const [amount, text] of deductions) {
+      const actual = Math.min(points, Math.max(0, Math.round(amount)));
+      if (actual) reasons.push({ amount: actual, text });
+      points -= actual;
+    }
+    return { points, reasons };
+  }
+
+  function attempts(id, date) {
+    const saved = VyrdepilStorage.getGameState('dagsforsok-' + id);
+    return saved?.date === date ? saved : { date };
+  }
+
+  function track(id, date, type, signature) {
+    if (date !== today() || records()[date]?.[id]?.status >= rank.complete) return;
+    const state = attempts(id, date);
+    // Same innsending eller hint skal ikkje telje fleire gonger ved dobbeltrykk.
+    if (signature !== undefined && state[type + 'Last'] === signature) return;
+    state[type] = (state[type] || 0) + 1;
+    state[type + 'Last'] = signature;
+    VyrdepilStorage.setGameState('dagsforsok-' + id, state);
+  }
+
+  function attemptScore(id, date) {
+    const { error = 0, hint = 0 } = attempts(id, date);
+    return score([error, error === 1 ? 'Eitt feil forsøk' : error + ' feil forsøk'],
+      [2 * hint, hint === 1 ? 'Eitt hint' : hint + ' hint']);
+  }
+
+  function nextTask(id, day) {
+    const index = games.findIndex(game => game[0] === id);
+    const order = [...games.slice(index + 1), ...games.slice(0, index)];
+    return order.find(([next]) => !(day?.[next]?.status >= rank.complete));
   }
 
   function href(id, path, date) {
@@ -55,12 +104,14 @@
     return Object.values(day).filter(entry => entry.status >= rank.complete).length;
   }
 
-  function store(id, date, status, result) {
+  function store(id, date, status, result, score) {
     if (!ids.has(id) || !Object.hasOwn(rank, status) || date < start || date !== today()) return;
     if (status === 'started') return VyrdepilStorage.recordDailyChallenge(date, id, rank[status], result);
     const before = records()[date];
-    const stored = VyrdepilStorage.recordDailyChallenge(date, id, rank[status], result);
-    if (!stored || before?.[id]?.status >= rank.complete) return stored;
+    if (before?.[id]?.status >= rank.complete) return true;
+    const stored = VyrdepilStorage.recordDailyChallenge(date, id, rank[status], result, score);
+    if (typeof document !== 'undefined') updateResults?.(true);
+    if (!stored) return stored;
     const previous = countCompleted(before);
     const earned = countCompleted(records()[date]);
     for (const [threshold] of tiers) {
@@ -97,6 +148,7 @@
     return { current, longest };
   }
 
+  let updateResults;
   function navigation(launch, root, heading) {
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Dagens utfordringar');
@@ -137,8 +189,56 @@
     share.hidden = !launch.current;
     if (heading) nav.prepend(heading);
     root.prepend(nav);
+    if (launch.current) {
+      const result = document.createElement('div');
+      result.className = 'daily-game-result';
+      result.hidden = true;
+      const detail = document.createElement('div');
+      detail.setAttribute('aria-live', 'polite');
+      const next = document.createElement('a');
+      next.className = 'vp-button vp-button--tool';
+      result.append(detail, next);
+      nav.after(result);
+      let shown;
+      updateResults = (justCompleted) => {
+        if (launch.date !== today()) { result.hidden = true; return; }
+        const day = records()[launch.date];
+        const entry = day?.[launch.id];
+        if (!(entry?.status >= rank.complete)) {
+          shown = undefined;
+          result.hidden = true;
+          return;
+        }
+        const key = countCompleted(day);
+        if (shown === key) return;
+        shown = key;
+        const task = nextTask(launch.id, day);
+        next.href = task ? '../' + href(task[0], task[2], launch.date) : home.href;
+        next.textContent = task ? 'Prøv ' + task[1] : 'Sjå dagens utfordringar';
+        result.hidden = false;
+        if (entry.score) {
+          const label = document.createElement('strong');
+          label.textContent = entry.score.points + ' av 10 poeng';
+          detail.replaceChildren(label);
+          if (entry.score.reasons.length) {
+            const list = document.createElement('ul');
+            for (const { amount, text } of entry.score.reasons) {
+              const reason = document.createElement('li');
+              reason.textContent = '−' + amount + ' p · ' + text;
+              list.append(reason);
+            }
+            detail.append(list);
+          }
+        }
+        if (justCompleted === true) global.requestAnimationFrame(() => result.scrollIntoView({ block: 'nearest' }));
+      };
+      global.addEventListener('storage', updateResults);
+      global.addEventListener('pageshow', updateResults);
+      document.addEventListener('visibilitychange', updateResults);
+      updateResults();
+    }
     return nav;
   }
 
-  global.DagensSamling = { games, tiers, rank, today, valid, info, tier, href, route, store, records, countCompleted, streaks, navigation, start };
+  global.DagensSamling = { games, tiers, rank, today, valid, info, tier, href, route, store, records, countCompleted, streaks, navigation, start, goal, points, score, track, attemptScore, nextTask };
 })(globalThis);

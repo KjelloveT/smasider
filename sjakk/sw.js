@@ -84,6 +84,8 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
+  // Dagslenkjer og delte stillingar brukar same HTML-fil som sjakkframsida.
+  url.hash = '';
   if (event.request.method !== 'GET' || url.origin !== scope.origin || url.href === ownUrl) return;
   const target = cached.get(url.href);
   const extra = extras.get(url.href);
