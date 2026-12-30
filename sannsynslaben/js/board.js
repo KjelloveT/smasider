@@ -20,6 +20,8 @@
   function event(s){
     const [a,b,c]=s.v;
     if(s.id==='walk')return L.walkGoal(s.v);
+    const preset=s.id==='numbers'?L.numberPreset(s.v):null;
+    if(preset)return b+' rette hovudtal'+(preset.extraPool?' + '+preset.extraCount+(preset.extraCount===1?' rett ':' rette ')+preset.extraLabel.toLowerCase():'');
     return {bowl:c===1?'raud kule':'to raude',bag:'raud kule',die:'få '+a,dice:'sum '+b,coin:'kron',
       wheel:'raud',monty:'byte vinn',cards:a===1?'hjarter':'to hjarter',shuffle:'same rekkje',numbers:'alle rette'}[s.id];
   }
@@ -80,7 +82,8 @@
       return b;
     }
     function dataPanel(s){
-      const {n,hits,bins}=s.data;
+      const {n,hits,bins,extraBins}=s.data;
+      const preset=s.id==='numbers'?L.numberPreset(s.v):null;
       const t=el('table','vp-data-table'),head=el('tr');
       head.append(el('th','','Utfall'),el('th','','Tal'),el('th','','Del'));
       t.append(head);
@@ -89,7 +92,14 @@
         r.append(el('td','',name),el('td','',L.fmt(num)),el('td','',n?L.percent(num/n):'–'));t.append(r);
       }
       add(event(s),hits);add(s.id==='monty'?'Bli vinn':'Ikkje treff',n-hits);
-      if(['die','dice','wheel','numbers','shuffle'].includes(s.id)){
+      if(preset){
+        t.prepend(el('caption','','Fordeling etter rette hovudtal og '+preset.extraLabel.toLowerCase()));
+        for(const main of range(s.v[1]+1))for(const extra of range(preset.extraCount+1)){
+          const key=main+'+'+extra;
+          if(preset.extraPool||main<s.v[1]||extra===0)
+            add(main+' + '+extra+' rette',extraBins[key]||0);
+        }
+      }else if(['die','dice','wheel','numbers','shuffle'].includes(s.id)){
         const [a,b]=s.v;
         t.append(Object.assign(el('caption'),{textContent:'Treff og fordeling av utfall'}));
         const outcomes={die:6,dice:a+5,wheel:3,numbers:b+1,shuffle:a+1}[s.id];
@@ -112,9 +122,13 @@
     }
     function card(s,i){
       const {id,v,data,show}=s;
+      const preset=id==='numbers'?L.numberPreset(v):null;
       const title=button('Byt forsøk '+label(i),()=>{editing=i;render();host.querySelector('.rack').scrollIntoView({block:'nearest'});},'compact');
-      const name=h(label(i)+' · '+names[id][0]+' · '+event(s));
-      const details=fold('Innstillingar for '+label(i),L.settings(s,s.change));
+      const name=h(label(i)+' · '+(preset?.name??names[id][0])+' · '+event(s));
+      const presets=id==='numbers'?row(...L.lotteryPresets.map(option=>
+        select(option.name,()=>s.change(option.values),preset===option)),
+        preset?button('Fri taltrekking',()=>s.change(defaults.numbers),'compact'):null):null;
+      const details=preset?null:fold('Innstillingar for '+label(i),L.settings(s,s.change));
       const [a,b,c,d]=v;
       const summary={walk:a+' steg · like stor sjanse til begge sider',bowl:a+' raude · '+b+' blå · '+c+' trekk '+(d?'med':'utan')+' tilbakelegging',
         cards:a+' trekk '+(b?'med':'utan')+' tilbakelegging',bag:'10 kuler · med tilbakelegging',
@@ -140,7 +154,11 @@
         for(const b of scene.querySelectorAll('button'))b.disabled=true;
       }
       const actions=row(title,reveal);
-      const slot=panel(name,actions,scene,p(summary),metric,track,box('ends','0 %',bold('50 %'),bold('100 %')),
+      const lotteryRule=preset?p(v[1]+' av '+v[0]+' hovudtal · '+(preset.extraPool?
+        preset.extraCount+' av '+preset.extraPool+' '+preset.extraLabel.toLowerCase():
+        '1 tilleggstal frå dei '+(v[0]-v[1])+' tala som står att')+'. Simulering utan pengar.'):null;
+      const slot=panel(name,actions,presets,scene,lotteryRule??p(summary),metric,
+        show&&preset&&!preset.extraPool?p('Sjanse for 6 rette og tilleggstalet · '+L.fraction(L.ratio(b,L.choose(a,b)))):null,track,box('ends','0 %',bold('50 %'),bold('100 %')),
         id==='monty'&&n?p('Byt · '+hits+'     Bli · '+(n-hits)):null,
         id==='monty'&&s.pending?p('Vel om du vil byte før du køyrer fleire rundar.'):null,
         details,chart);
