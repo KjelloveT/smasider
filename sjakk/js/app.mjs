@@ -11,6 +11,7 @@ import { Game, importGame, nameMove, other, pieceNames, sideName, uci } from './
 import { Engine } from './engine.mjs';
 import { PositionEditor } from './editor.mjs';
 import { Exercise } from './exercises.mjs';
+import { dailyPuzzleId } from './dagsnotter.mjs';
 import { puzzleSetup } from './puzzle-packs.mjs';
 import { landscape, chapter, worldOf, nextStep, guide } from './trail.mjs';
 import { portal } from './portal.mjs';
@@ -26,13 +27,18 @@ import { printChapters } from './teacher-print.mjs';
 import { byId, button, clockText, closeDialog, element, readMoves, resultText, selectField, setOptions, showDialog } from './ui.mjs';
 
 const local = preferences();
+const daily = globalThis.DagensSamling;
+const dailyLaunch = daily?.route('sjakknott');
+addEventListener('hashchange', () => {
+  if (dailyLaunch?.date !== daily?.route('sjakknott')?.date) location.reload();
+});
 const studyEngine = new Engine();
 const studyFull = new Engine('full');
 function cancelStudySearch() { studyEngine.cancel(); studyFull.cancel(); }
 const selectedReviewEngine = () => review?.full ? studyFull : studyEngine;
 const modes = {
   map: 'Lær sjakk', world: 'Oppdrag', boards: 'Tavle og analyse', library: 'Mine parti', practice: 'Sluttspel og strategi',
-  learn: 'Lær sjakk', play: 'Spel', puzzles: 'Sjakknøtter',
+  learn: 'Lær sjakk', play: 'Spel', puzzles: 'Sjakknøtter', daily: 'Dagens Sjakknøtta',
   teacher: 'Tavle', import: 'Undersøk eit parti', openings: 'Opningar', workshop: 'Opningar', review: 'Undersøk eit parti', editor: 'Bygg ei stilling', training: 'Sluttspel og strategi'
 };
 const teacherIds = ['springar-midten', 'matt-eller-patt', 'gaffel'];
@@ -254,6 +260,47 @@ function openTraining(index) {
   showSetup();
   activate();
   if(item.paths) note(item.intro);
+}
+
+async function openDailyPuzzle() {
+  const { date, id } = dailyLaunch;
+  const request = view;
+  const setupNote = element('p', 'Lastar dagens sjakknøtt …');
+  const free = externalLink('Til Sjakkstien', './');
+  showSetup(setupNote, free);
+  try {
+    const { puzzles } = await loadData('notter.json');
+    if (request !== view) return;
+    const puzzleId = dailyPuzzleId(DagensCalendar.ordinal(date), daily.info(date).level);
+    const item = puzzles.find(puzzle => puzzle.id === puzzleId);
+    if (!item) throw new Error('Manglar dagsnøtta');
+    exercise = new Exercise(item);
+    const progress = VyrdepilStorage.getGameState('dagsnotta-sjakk');
+    if (progress?.date === date && progress.puzzleId === puzzleId && Array.isArray(progress.moves)) {
+      for (const move of progress.moves.slice(0, item.mate)) {
+        if (!exercise.answers().includes(move) || exercise.done) break;
+        exercise.move(move);
+      }
+    }
+    if (daily.records()[date]?.[id]?.status >= daily.rank.complete) exercise.done = true;
+    showSetup(free);
+    flipped = exercise.game.turn === 'b';
+    activate();
+    if (exercise.done) note('Du har løyst dagens sjakknøtt.');
+  } catch {
+    if (request === view) setupNote.textContent = 'Dagens sjakknøtt kunne ikkje lastast. Last sida på nytt for å prøve att.';
+  }
+}
+
+function saveDailyPuzzle() {
+  const { date, id } = dailyLaunch;
+  if (date !== daily.today()) return;
+  if (!exercise.attempt) {
+    const moves = exercise.game.line.filter((_, index) => index % 2 === 0).map(uci);
+    VyrdepilStorage.setGameState('dagsnotta-sjakk', { date, puzzleId: exercise.item.id, moves });
+  }
+  if (exercise.done) daily.store(id, date, 'solved', null, daily.attemptScore(id, date));
+  else daily.store(id, date, 'started');
 }
 
 function openPuzzles() {
@@ -568,6 +615,11 @@ function drag(from, to) {
 }
 
 function complete(message) {
+  if (mode === 'daily') {
+    saveDailyPuzzle();
+    note(message);
+    return;
+  }
   if (exercise.done && mode !== 'teacher') {
     if(mode==='puzzles') seenPuzzle();
     exercise.completion = message;
@@ -583,6 +635,10 @@ function complete(message) {
 
 function playMove(notation) {
   if (!getPlayable()) return;
+  if (mode === 'daily' && dailyLaunch.date !== daily.today()) {
+    note('Ein ny dag har byrja. Hent dagens sjakknøtt frå Dagens utfordringar.');
+    return;
+  }
   const game = getGame();
   if (!game.legal.some(move => uci(move) === notation)) { note('Trekket er ulovleg i denne stillinga.'); return; }
   selected = null;
@@ -600,7 +656,11 @@ function playMove(notation) {
       cancelStudySearch();
       workshop.motor = '';
     }
-    complete(exercise.move(notation));
+    const message = exercise.move(notation);
+    if (mode === 'daily' && exercise.attempt) {
+      daily.track(dailyLaunch.id, dailyLaunch.date, 'error', exercise.game.line.length + ':' + notation);
+    }
+    complete(message);
   } else if (review) {
     cancelStudySearch();
     review.analysis = '';
@@ -644,6 +704,8 @@ function exerciseActions() {
     exercise.usedHint = true;
     exercise.showingHint = true;
     selected = null;
+    if (mode === 'daily') daily.track(dailyLaunch.id, dailyLaunch.date, 'hint',
+      exercise.game.line.length + ':' + (exercise.hint + 1));
     complete(exercise.help());
   }, 'tool']);
   if (exercise.done) {
@@ -658,7 +720,7 @@ function exerciseActions() {
       actions.push(['Utforsk opningar',()=>open('openings'),'positive']);
     } else if (mode === 'puzzles') {
       actions.push(['Neste nøtt',advancePuzzle,'positive']);
-    } else {
+    } else if (mode !== 'daily') {
       actions.push(['Til framsida', () => open('home'), 'positive']);
     }
   }
@@ -1038,7 +1100,7 @@ function render() {
     if (exercise?.item.id === 'snu' && !exercise.done) status = flipped ? 'No ser du brettet frå svart si side. Finn c6.' : 'Snu brettet slik at svart er nærast.';
     render();
   }]];
-  if (exercise && mode !== 'teacher' && !workshop) extra.push(['Start oppgåva om att', resetExercise]);
+  if (exercise && mode !== 'teacher' && mode !== 'daily' && !workshop) extra.push(['Start oppgåva om att', resetExercise]);
   if (review?.fromOpening) extra.push(['Spel frå stillinga', () => {
     const fen = getGame().chess.fen();
     open('play');
@@ -1078,8 +1140,11 @@ setInterval(() => {
 // The daily root worker installs the canonical homepage URL in its cache.
 document.querySelector('.vp-brand')?.setAttribute('href', new URL('../../', import.meta.url).href);
 const shared = readShared(location.hash);
-open('home');
-if (shared?.teacher && teacherIds.includes(shared.teacher)) {
+open(dailyLaunch ? 'daily' : 'home');
+if (dailyLaunch) {
+  daily.navigation(dailyLaunch, document.querySelector('main'));
+  if (dailyLaunch.current) openDailyPuzzle();
+} else if (shared?.teacher && teacherIds.includes(shared.teacher)) {
   open('teacher');
   openTeacher(teacherIds.indexOf(shared.teacher));
 } else if (shared?.game) {

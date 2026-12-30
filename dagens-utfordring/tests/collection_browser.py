@@ -76,7 +76,7 @@ class CollectionTest(unittest.TestCase):
         page.get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
         expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(count)
         tiers = {1: ('bronse', '2 utfordringar att til sølv.'), 3: ('sølv', '2 utfordringar att til gull.'),
-                 5: ('gull', '3 utfordringar att til diamant.'), 8: ('diamant', 'Du fullførte alle åtte utfordringane.')}
+                 5: ('gull', '4 utfordringar att til diamant.'), 9: ('diamant', 'Du fullførte alle ni utfordringane.')}
         if count not in tiers:
             expect(page.get_by_role('dialog')).to_have_count(0)
             return
@@ -129,9 +129,9 @@ class CollectionTest(unittest.TestCase):
             cell.press(str(value))
 
     def test_responsive_and_routes(self):
-        for width, columns in [(320, 2), (390, 2), (900, 4), (1280, 8)]:
+        for width, columns in [(320, 2), (390, 2), (900, 3), (1280, 9)]:
             page = self.player(width=width, zone='America/Los_Angeles')
-            self.assertEqual(page.locator('.daily-card').count(), 8)
+            self.assertEqual(page.locator('.daily-card').count(), 9)
             self.assertEqual(page.locator('.daily-cards').evaluate(
                 'el => getComputedStyle(el).gridTemplateColumns.split(" ").length'), columns)
             self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
@@ -175,7 +175,7 @@ class CollectionTest(unittest.TestCase):
               }
             }""")
             page.reload(wait_until='domcontentloaded')
-            expect(page.locator('.daily-medals img')).to_have_count(8)
+            expect(page.locator('.daily-medals .daily-medal')).to_have_count(8)
             self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
             if width >= 900:
                 self.assertTrue(page.locator('.daily-medals').evaluate("""medals => {
@@ -200,7 +200,7 @@ class CollectionTest(unittest.TestCase):
         page.get_by_label('Rekneuttrykket ditt').fill(expression)
         page.get_by_role('button', name='Sjekk svaret').click()
         expect(other.locator('.daily-action[aria-label="Resultat Talsmia"]')).to_be_visible()
-        expect(other.locator('.daily-medals img')).to_have_count(1)
+        expect(other.locator('.daily-medals .daily-medal')).to_have_count(1)
         # Bring the game tab forward before returning to the collection.
         page.bring_to_front()
         if other.get_by_role('dialog').count():
@@ -212,13 +212,13 @@ class CollectionTest(unittest.TestCase):
         page.clock.set_fixed_time(datetime.fromisoformat('2027-01-01T23:01:00+00:00'))
         expect(page.locator('.daily-date')).to_have_attribute('datetime', '2027-01-02')
         expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(0)
-        expect(page.locator('.daily-medals img')).to_have_count(1)
+        expect(page.locator('.daily-medals .daily-medal')).to_have_count(1)
         expect(page.get_by_role('dialog')).to_have_count(0)
         page.goto(self.base + 'talsmia/#dagens=2027-01-01/talsmia')
         expect(page.get_by_text('Denne lenkja gjeld ein annan dag.', exact=False)).to_be_visible()
         expect(page.get_by_label('Rekneuttrykket ditt')).to_have_count(0)
 
-    def test_play_all_eight_and_advance_medal(self):
+    def test_play_all_nine_and_advance_medal(self):
         page = self.player(width=390, zone='America/Los_Angeles')
         self.capture(page, 'Mobil – før første dagsmerke.png')
         self.open(page, 'Duldord')
@@ -245,7 +245,7 @@ class CollectionTest(unittest.TestCase):
         page.wait_for_timeout(1400)
         page.keyboard.press('Escape')
         self.home(page, 1)
-        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Bronse'))
+        expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Bronse'))
 
         self.open(page, 'Talsmia')
         expression = page.evaluate('DagensOppgaver.numbers(DagensSamling.today()).witnesses[0]')
@@ -260,18 +260,25 @@ class CollectionTest(unittest.TestCase):
         }''')
         page.get_by_role('button', name=answer, exact=True).click()
         self.home(page, 3)
-        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Sølv'))
+        expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Sølv'))
 
         self.grid(page, 'Sudoku')
+        expect(page.locator('.daily-game-result')).to_contain_text('10 av 10 poeng')
+        page.get_by_role('link', name='Prøv Mathdoku', exact=True).click()
+        page.wait_for_load_state('domcontentloaded')
+        expect(page.locator('#sdk-date-caption')).to_contain_text('Dagens Mathdoku')
         self.home(page, 4)
         self.grid(page, 'Mathdoku')
         self.home(page, 5)
-        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Gull'))
+        expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Gull'))
 
         self.open(page, 'Ordsmia')
-        word = page.evaluate('DagensOppgaver.letters(DagensSamling.today()).witness')
-        page.get_by_label('Ordet ditt').fill(word)
+        field = page.get_by_label('Ordet ditt')
+        expect(field).to_be_visible()
+        word = page.evaluate('Game.findLongestPossibleWords(1, DagensOppgaver.letters(DagensSamling.today()).tiles)[0]')
+        field.fill(word)
         page.get_by_role('button', name='Sjekk svaret').click()
+        expect(page.locator('.daily-game-result')).to_contain_text('10 av 10 poeng')
         self.home(page, 6)
 
         self.open(page, 'UvissaOrd')
@@ -297,11 +304,60 @@ class CollectionTest(unittest.TestCase):
                 while skips.count():
                     skips.first.click()
             page.get_by_role('button', name='Sjå resultat' if step == 5 else 'Neste steg', exact=False).click()
+        expect(page.get_by_role('link', name='Prøv Sjakknøtta', exact=True)).to_be_visible()
         self.home(page, 8)
-        expect(page.locator('.daily-medals img')).to_have_attribute('alt', re.compile('^Diamant'))
+        expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Gull'))
+        self.open(page, 'Sjakknøtta')
+        self.chess(page)
+        expect(page.locator('.daily-game-result')).to_contain_text('7 av 10 poeng')
+        expect(page.locator('.daily-game-result')).to_contain_text('Eitt feil forsøk')
+        expect(page.locator('.daily-game-result')).to_contain_text('Eitt hint')
+        page.reload(wait_until='domcontentloaded')
+        expect(page.locator('.daily-game-result')).to_contain_text('7 av 10 poeng')
+        # Both the result box and the navigation link return to the collection after the ninth puzzle.
+        page.locator('.daily-return').get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
+        expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(9)
+        dialog = page.get_by_role('dialog', name='Gratulerer med diamant!')
+        expect(dialog).to_be_visible()
+        expect(dialog.locator('#daily-award-copy')).to_have_text('Du fullførte alle ni utfordringane.')
+        page.keyboard.press('Escape')
+        expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Diamant'))
         page.get_by_role('link', name='Merkesamlinga mi').click()
         expect(page.locator('.daily-history li')).to_have_count(1)
         expect(page.locator('.daily-history')).to_contain_text('Diamant')
+
+    def chess(self, page):
+        expect(page.locator('#work')).to_be_visible()
+        moves, wrong = page.evaluate('''async () => {
+          const { dailyPuzzleId } = await import('./js/dagsnotter.mjs');
+          const { Exercise } = await import('./js/exercises.mjs');
+          const { uci } = await import('./js/game.mjs');
+          const date = DagensSamling.today();
+          const id = dailyPuzzleId(DagensCalendar.ordinal(date), DagensSamling.info(date).level);
+          const { puzzles } = await (await fetch('./data/notter.json')).json();
+          const ex = new Exercise(puzzles.find(puzzle => puzzle.id === id));
+          const wrong = ex.game.legal.map(uci).find(move => !ex.answers().includes(move));
+          const moves = [];
+          while (!ex.done) {
+            const [move] = ex.answers();
+            moves.push(move);
+            ex.move(move);
+          }
+          return [moves, wrong];
+        }''')
+        text_controls = page.locator('#more-moves summary')
+        coordinates = page.locator('#coordinate')
+        text_controls.click()
+        coordinates.fill(wrong)
+        coordinates.press('Enter')
+        page.get_by_role('button', name='Prøv att').click()
+        page.get_by_role('button', name='Hint 1 av 4').click()
+        page.reload(wait_until='domcontentloaded')
+        text_controls.click()
+        expect(coordinates).to_be_visible()
+        for move in moves:
+            coordinates.fill(move)
+            coordinates.press('Enter')
 
     def test_bad_asset_does_not_overwrite_working_offline_game(self):
         if os.environ.get('DAILY_BASE'):
@@ -362,7 +418,7 @@ class CollectionTest(unittest.TestCase):
             self.skipTest('Testen treng ein lokal tenar som kan simulere Azure-fallback.')
         self.addCleanup(QuietHandler.responses.clear)
         QuietHandler.responses['/worker-test-start.html'] = ('text/html', b'<!doctype html><title>Tom testside</title>')
-        url = '/js/vyrdepil-storage.js?v=4'
+        url = '/js/vyrdepil-storage.js?v=5'
         QuietHandler.responses[url] = ('text/html', b'<!doctype html><title>Feil Azure-fallback</title>')
         context = self.browser.new_context()
         self.addCleanup(context.close)
@@ -392,7 +448,7 @@ class CollectionTest(unittest.TestCase):
           VyrdepilStorage.recordDailyChallenge('2027-01-01', 'duldord', 2);
         }""")
         page.reload(wait_until='domcontentloaded')
-        expect(page.locator('.daily-medals img')).to_have_count(2)
+        expect(page.locator('.daily-medals .daily-medal')).to_have_count(2)
         expect(page.get_by_role('dialog')).to_have_count(0)
 
         second = page.context.new_page()
@@ -405,7 +461,7 @@ class CollectionTest(unittest.TestCase):
         game.get_by_label('Rekneuttrykket ditt').fill(expression)
         game.get_by_role('button', name='Sjekk svaret').click()
         for tab in [page, second]:
-            expect(tab.locator('.daily-medals img').first).to_have_attribute('alt', re.compile('^Sølv'))
+            expect(tab.locator('.daily-medals .daily-medal').first).to_have_attribute('aria-label', re.compile('^Sølv'))
         game.close()
         page.bring_to_front()
         page.wait_for_function("""() => localStorage.getItem('VyrdepilStorage:daily-award:1:2027-01-01:3') === 'shown'""")
@@ -413,7 +469,7 @@ class CollectionTest(unittest.TestCase):
                              for tab in [page, second]), 1)
         for tab in [page, second]:
             tab.reload(wait_until='domcontentloaded')
-            expect(tab.locator('.daily-medals img')).to_have_count(2)
+            expect(tab.locator('.daily-medals .daily-medal')).to_have_count(2)
             expect(tab.get_by_role('dialog')).to_have_count(0)
         page.get_by_role('link', name='Merkesamlinga mi').click()
         expect(page.locator('.daily-streaks')).to_contain_text('Dagleg rekkje 2 dagar')

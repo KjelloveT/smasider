@@ -629,11 +629,12 @@ const VyrdepilStorage = (function() {
         clearGameAssets(game).catch(function () {});
     }
     
-    function recordDailyChallenge(date, id, status, result) {
+    function recordDailyChallenge(date, id, status, result, score) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^[a-z]+$/.test(id) || ![1, 2, 3].includes(status)) return false;
         // Separate keys for each status keep a stale tab from replacing a completed attempt.
         const key = DAILY_PREFIX + date + ':' + id + ':' + status;
-        const value = Number.isInteger(result) && result >= 0 ? String(result) : '';
+        const number = Number.isInteger(result) && result >= 0 ? result : null;
+        const value = status >= 2 && score ? JSON.stringify({ result: number, score }) : String(number ?? '');
         try {
             if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
             return true;
@@ -654,8 +655,20 @@ const VyrdepilStorage = (function() {
             if (parts.length !== 3 || ![1, 2, 3].includes(status)) return;
             const pair = date + ':' + id;
             if ((entries.get(pair)?.status || 0) >= status) return;
-            const result = /^\d+$/.test(value) ? Number(value) : null;
-            entries.set(pair, { date, id, status, result });
+            let result = /^\d+$/.test(value) ? Number(value) : null;
+            let score;
+            if (status >= 2 && value?.startsWith('{')) {
+                try {
+                    const saved = JSON.parse(value);
+                    const points = saved.score?.points;
+                    if (Number.isInteger(points) && points >= 0 && points <= 10 && Array.isArray(saved.score.reasons)) {
+                        score = { points, reasons: saved.score.reasons.filter(reason =>
+                            typeof reason?.text === 'string' && Number.isInteger(reason.amount) && reason.amount > 0) };
+                    }
+                    if (Number.isInteger(saved.result) && saved.result >= 0) result = saved.result;
+                } catch { /* Les framleis status frå lagringsnøkkelen. */ }
+            }
+            entries.set(pair, score ? { date, id, status, result, score } : { date, id, status, result });
         }
         try {
             for (let index = 0; index < localStorage.length; index++) {

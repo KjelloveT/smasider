@@ -12,7 +12,7 @@
     return node;
   }
 
-  function badge(date, metal) {
+  function badge(date, metal, points) {
     const info = daily.info(date);
     const badge = make('span', 'daily-medal');
     const img = make('img');
@@ -23,8 +23,20 @@
     const code = make('span', 'daily-medal-code');
     code.setAttribute('aria-hidden', 'true');
     code.append(make('b', '', String(info.day)), make('b', '', info.year.slice(-2)));
-    badge.append(img, code);
+    if (points === null) badge.append(img, code);
+    else {
+      badge.classList.add('daily-medal--points', 'daily-medal--' + metal[2]);
+      badge.setAttribute('role', 'img');
+      badge.setAttribute('aria-label', img.alt + ' · ' + points + ' poeng');
+      const ribbon = make('span', 'daily-medal-points', points + 'p');
+      ribbon.setAttribute('aria-hidden', 'true');
+      badge.append(ribbon, code);
+    }
     return badge;
+  }
+
+  function medalFor(date, day) {
+    return daily.tier(daily.countCompleted(day), daily.goal(date, day));
   }
 
   function resultText(id, entry) {
@@ -47,7 +59,7 @@
     const top = make('div', 'daily-card-art');
     const emblem = make('span', 'daily-card-logo');
     const img = make('img');
-    img.src = '_resources/' + logo;
+    img.src = logo.startsWith('../') ? logo.slice(3) : '_resources/' + logo;
     img.alt = '';
     img.width = img.height = 54;
     emblem.append(img);
@@ -87,16 +99,17 @@
     checkingAward = true;
     function show() {
       if (document.hidden || Vy.anyModalOpen() || date !== daily.today()) return;
-      const currentCount = daily.countCompleted(daily.records()[date]);
+      const day = daily.records()[date];
+      const currentCount = daily.countCompleted(day);
       const tier = daily.tier(currentCount);
       if (!tier || !VyrdepilStorage.claimDailyAward(date, tier[0])) return;
       const next = daily.tiers.find(([minimum]) => minimum > currentCount);
       const steps = next && next[0] - currentCount;
       const title = next ? 'Gratulerer med ' + tier[1].toLowerCase() + '!' : 'Gratulerer med diamant!';
       const message = next ? steps + (steps === 1 ? ' utfordring' : ' utfordringar') + ' att til ' + next[1].toLowerCase() + '.'
-        : 'Du fullførte alle åtte utfordringane.';
+        : 'Du fullførte alle ni utfordringane.';
       awardDate = date;
-      dialog.querySelector('.daily-award-art').replaceChildren(badge(date, tier));
+      dialog.querySelector('.daily-award-art').replaceChildren(badge(date, tier, daily.points(day)));
       dialog.querySelector('#daily-award-title').textContent = title;
       dialog.querySelector('#daily-award-copy').textContent = message;
       Vy.openModal(dialog);
@@ -121,9 +134,9 @@
       const dateLabel = hub.querySelector('.daily-date');
       dateLabel.dateTime = date;
       dateLabel.textContent = DagensCalendar.label(date);
-      const key = days.map(day => day + ':' + daily.tier(daily.countCompleted(records[day]))[0]).join('|');
+      const key = days.map(day => day + ':' + medalFor(day, records[day])[0] + ':' + daily.points(records[day])).join('|');
       if (medalRowKey !== key) {
-        medals.replaceChildren(...days.map(day => badge(day, daily.tier(daily.countCompleted(records[day])))));
+        medals.replaceChildren(...days.map(day => badge(day, medalFor(day, records[day]), daily.points(records[day]))));
         medals.hidden = !days.length;
         medalRowKey = key;
       }
@@ -147,9 +160,10 @@
       list.replaceChildren();
       history.querySelector('.daily-longest').textContent = 'Lengste daglege rekkje ' + streak.longest + ' dagar · Lengste skulevekerekkje ' + school.longest + ' dagar';
       for (const key of days) {
-        const count = daily.countCompleted(records[key]), metal = daily.tier(count);
+        const day = records[key];
+        const count = daily.countCompleted(day), metal = medalFor(key, day);
         const item = make('li');
-        item.append(badge(key, metal), make('strong', '', metal[1]), make('span', '', DagensCalendar.label(key)), make('span', '', count + ' av 8 fullførte'));
+        item.append(badge(key, metal, daily.points(day)), make('strong', '', metal[1]), make('span', '', DagensCalendar.label(key)), make('span', '', count + ' av ' + daily.goal(key, day) + ' fullførte'));
         list.append(item);
       }
       history.querySelector('.daily-empty').hidden = Boolean(days.length);

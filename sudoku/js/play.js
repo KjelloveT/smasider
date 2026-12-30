@@ -84,7 +84,9 @@
         return;
       }
       const wrong = Sudoku.search.conflicts(model, state.values);
-      if (played && context.dailyId && !wrong.size) DagensSamling.store(context.dailyId, context.date, 'solved');
+      if (played && context.dailyId && !wrong.size) {
+        DagensSamling.store(context.dailyId, context.date, 'solved', null, DagensSamling.attemptScore(context.dailyId, context.date));
+      }
       if (wrong.size) {
         if (celebrated) complete.replaceChildren();
         celebrated = false;
@@ -166,6 +168,7 @@
     function check() {
       resetFeedback();
       errors = wrongCells();
+      if (errors.length && context.dailyId) DagensSamling.track(context.dailyId, context.date, 'error', state.values.join(','));
       status.textContent = errors.length === 1 ? 'Sjå ein gong til på den markerte ruta.'
         : errors.length > 1 ? 'Sjå ein gong til på dei ' + errors.length + ' markerte rutene.'
           : 'Alt du har fylt inn, stemmer så langt.';
@@ -217,6 +220,7 @@
       suggestion = report.steps.find(step => step.value) || null;
       const first = report.steps[0];
       if (first) {
+        if (context.dailyId) DagensSamling.track(context.dailyId, context.date, 'hint', state.values.join(','));
         hintList.replaceChildren(...report.steps.map(step =>
           el('li', '', describeStep(step) + (step.changes ? ' ' + changesText(step.changes) : ''))));
       }

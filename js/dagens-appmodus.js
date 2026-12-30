@@ -63,7 +63,11 @@
         return;
       }
       const result = check(input.value);
-      if (result.attempted) daily.store(app, date, result.solved ? 'solved' : 'started');
+      if (result.attempted) {
+        if (app === 'talsmia' && !result.solved) daily.track(app, date, 'error', input.value.replace(/\s/g, ''));
+        daily.store(app, date, result.solved ? 'solved' : 'started', null,
+          result.score ?? daily.attemptScore(app, date));
+      }
       if (result.solved) {
         submit.disabled = true;
         input.readOnly = true;
@@ -104,13 +108,20 @@
       feedback.textContent = 'Ordlista kunne ikkje lastast. Last sida på nytt for å prøve att.';
       return;
     }
+    const maximum = Game.findLongestPossibleWords(1, tiles)[0]?.length;
+    if (!maximum || maximum < minimum) {
+      feedback.textContent = 'Dagens bokstavbrikker kunne ikkje kontrollerast.';
+      return;
+    }
     feedback.textContent = '';
     answerForm('Ordet ditt', word => {
       const attempt = word.trim().normalize('NFC').toLowerCase();
       const result = Game.validateWord(attempt, tiles);
       if (!result.valid) return { message: result.reason };
       const solved = result.length >= minimum;
-      return { attempted: true, solved, message: solved ? 'Godt jobba! Ordet oppfyller kravet.' : 'Ordet er gyldig. Finn eit med minst ' + minimum + ' bokstavar.' };
+      const score = daily.score([10 - Math.round(10 * result.length / maximum),
+        'Ordet ditt hadde ' + result.length + ' bokstavar. Lengste moglege ord hadde ' + maximum + '.']);
+      return { attempted: true, solved, score, message: solved ? 'Godt jobba! Ordet oppfyller kravet.' : 'Ordet er gyldig. Finn eit med minst ' + minimum + ' bokstavar.' };
     }, 'word');
   }
 
@@ -156,7 +167,8 @@
         }
         if (saved()?.status >= daily.rank.complete) { result(saved().result); return; }
         const correct = option.iso2 === answer.iso2;
-        daily.store(app, date, correct ? 'solved' : 'complete', Number(correct));
+        daily.store(app, date, correct ? 'solved' : 'complete', Number(correct),
+          daily.score([correct ? 0 : 10, 'Du valde feil land']));
         result(Number(correct));
       });
       return button;

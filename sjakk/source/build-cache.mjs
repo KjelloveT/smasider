@@ -12,6 +12,7 @@ const catalog = json('json/apps.json');
 const background = design.backgrounds.find(item => item.id === design.apps.sjakk.backgroundId);
 const paths = new Set([
   './', './css/style.css', './data/notter.json', './data/opningar.json',
+  '../css/dagens-samling.css?v=4', '../dagens-utfordring/js/calendar.js?v=2', '../js/dagens-samling.js?v=3',
   '../css/vyrdepil-design.css', '../json/apps.json', '../json/vyrdepil-design.json?v=3',
   ...['storage','icons','util','design','app-shell','menu','footer'].map(name => '../js/vyrdepil-' + name + '.js'),
   '../_libs/chess-js-1.4.0/chess.mjs', '../_libs/qrcode-arase/qrcode.js',
