@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-79a24e06d5f6f858",
-  "bytes": 6303982,
+  "name": "vyrdepil-sjakk-021c788f8ed7afce",
+  "bytes": 6304220,
   "paths": [
     "./",
     "./css/style.css",
@@ -139,7 +139,7 @@ self.SJAKK_PACK = {
     "./css/style.css": "3319afcee04cb2bc0134214714f99055ce9abb2a58ab7b58f8ca3e39cb85bd3c",
     "./data/notter.json": "23700c5227acfb9cff41fc7416054eccb3263faa54f616a3568c345c6ecf7dfe",
     "./data/opningar.json": "91cfdfb3b253b6263e63e9f8998be7591d1823d7681146e1b6a8e2624bb0da5b",
-    "../css/dagens-samling.css?v=4": "788b5e814ba96d6625f2acacbbe6cc21f593fab50d069e22a00659888eeacd9f",
+    "../css/dagens-samling.css?v=4": "2230c1577cfaa3e8af88fad5008ef25685ad94cfc3eb660b79e5e8d17f998d36",
     "../dagens-utfordring/js/calendar.js?v=2": "4911e948b84266edaf9ca195acf5fc568a30f19ad52d75fc4228d63ce38b3b06",
     "../js/dagens-samling.js?v=3": "0515f37891277b2729cf8fba18ee935c1357c3c810fdfb68e5550a5c2774fea0",
     "../css/vyrdepil-design.css": "e3b071a6ceaccd8b996dfcf593eda993606682de263344735d76dc7ce3c00221",

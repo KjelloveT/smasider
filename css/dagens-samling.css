@@ -44,7 +44,7 @@
 .daily-celebration p { margin: 0 0 .85rem; }
 .daily-celebration button { min-height: 44px; }
 .daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .55rem; }
-.daily-card { --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
+.daily-card { container-type: inline-size; --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
 .daily-card--peach { --daily-card-color: var(--daily-peach); }
 .daily-card--green { --daily-card-color: var(--daily-green); }
 .daily-card--blue { --daily-card-color: var(--daily-blue); }
@@ -55,7 +55,13 @@
 .daily-card-logo img { display: block; width: 100%; height: auto; object-fit: contain; }
 .daily-card-plus { position: absolute; bottom: 0; right: 0; line-height: 1; background: var(--daily-card-band); padding: 0 .12rem; }
 .daily-tag { background: #fffdf4; font-size: .61rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .16rem; white-space: nowrap; }
-.daily-card h3 { font-size: clamp(.91rem, 1.25vw, 1.05rem); line-height: 1.2; padding: .23rem .45rem 0; }
+.daily-card h3 {
+  /* Gje plass til det lengste namnet når alle ni korta står på ei rad. */
+  font-size: min(clamp(1.0625rem, calc(.85rem + .68vw), 1.285rem), calc((100cqi - .5rem) / 6.6));
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  padding: .23rem .25rem 0;
+}
 .daily-card-status { font-size: .76rem; padding: .2rem .45rem 0; }
 .daily-card .daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .5rem; font-weight: 800; font-size: .85rem; color: #142820; background: var(--daily-card-band); margin-top: .3rem; text-decoration: none; }
 .daily-action::after { content: '›' / ''; font-size: 1.1em; }
@@ -72,6 +78,7 @@
 .daily-history li { display: grid; justify-items: center; text-align: center; }
 @media (max-width: 1100px) {
   .daily-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .daily-card h3 { padding-inline: .45rem; }
 }
 @media (max-width: 580px) {
   .daily-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
