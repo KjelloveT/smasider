@@ -75,10 +75,10 @@
           "tekst": "Lag ein funksjon `variasjonsbreidd` som tek imot ei liste med tal og returnerer skilnaden mellom det største og det minste.",
           "startkode": "def variasjonsbreidd(tal):\n    # skriv koden her\n",
           "hint": [
-            "Skil plassen i lista frå verdien på plassen.",
-            "[6, 2, 9][1] gjev 2. Lengda på lista er 3.",
-            "`max(tal)` gjev det største, `min(tal)` det minste.",
-            "Prøv den fyrste og den siste plassen, og sjekk kva operasjon som blir brukt på lista."
+            "Finn det største og det minste talet i lista. Kva er avstanden mellom dei?",
+            "I `[6, 2, 9]` er det største 9 og det minste 2. Variasjonsbreidda er 7.",
+            "`max(tal)` finn det største talet og `min(tal)` det minste. Trekk det minste frå det største.",
+            "Skriv `print(variasjonsbreidd([9, 6, 2]))` og `print(variasjonsbreidd([4, 4]))` under funksjonen. Du skal få 7 og 0."
           ],
           "testar": [
             {
@@ -768,10 +768,10 @@
           "tekst": "Lag ein funksjon `oversikt` som tek imot ei liste og returnerer ei **ordbok** med nøklane `tal`, `snitt`, `minste` og `storste`. `snitt` skal vere avrunda til éin desimal.",
           "startkode": "def oversikt(liste):\n    # skriv koden her\n",
           "hint": [
-            "Finn kva felt eller element som skal leggjast til.",
-            "Etter [2, 4].append(6) har lista tre element.",
-            "Ei ordbok skriv du slik: `{\"tal\": len(liste), ...}`",
-            "Følg verdiane kvar for seg frå inndata til oppsummeringa."
+            "Lag plass til fire svar i ordboka. Kvar nøkkel i oppgåva skal få sin eigen verdi.",
+            "For `[2, 4]` er det 2 tal. Snittet er 3, det minste er 2 og det største er 4.",
+            "Bruk `len`, `min` og `max` på lista. For snittet deler du summen på lengda og bruker `round` med 1 som andre argument.",
+            "Køyr `print(oversikt([1, 2, 2]))` under funksjonen. Sjekk dei fire verdiane i ordboka. Snittet skal vere `1.7`."
           ],
           "testar": [
             {
@@ -979,10 +979,10 @@
           "tekst": "Lag ein funksjon `tel_side` som tek imot ei liste med terningkast og eit sidetal, og returnerer kor mange gonger den sida kom. Bruk `count`.",
           "startkode": "def tel_side(kast, side):\n    # skriv koden her\n",
           "hint": [
-            "Finn kva data høyrer til kvar søyle eller kategori.",
-            "For x = [1, 2] og høgder [3, 5] høyrer 5 til x = 2.",
-            "`liste.count(x)` tel kor mange gonger `x` finst i lista.",
-            "Kontroller både talet på søyler og kva som faktisk blir vist."
+            "Sjå etter sidetalet du får inn. Tel éin gong kvar gong det dukkar opp i lista.",
+            "I `[2, 6, 2, 4]` finn du to 2-ar og ingen 5-ar.",
+            "Lista heiter `kast` og sidetalet heiter `side`. Bruk `kast.count(side)` for å telje sida, og returner resultatet.",
+            "Køyr `print(tel_side([2, 6, 2, 4], 2))` og `print(tel_side([2, 6, 2, 4], 5))`. Du skal sjå 2 og 0."
           ],
           "testar": [
             {
@@ -1252,10 +1252,10 @@
           "tekst": "Lag ein funksjon `prosentvis_endring` som tek imot eit gammalt og eit nytt tal og returnerer endringa i prosent, avrunda til éin desimal.",
           "startkode": "def prosentvis_endring(gamal, ny):\n    # skriv koden her\n",
           "hint": [
-            "Finn grunnlaget for prosenten eller den nedre y-grensa.",
-            "Frå 50 til 55 er endringa 10 %. Med nedre aksegrense 49 blir søyleskilnaden stor på skjermen.",
-            "Endringa er `(ny - gamal) / gamal`",
-            "Sjekk talet direkte mot grunnlaget i oppgåva, og les aksen om du teiknar."
+            "Finn endringa i tal og kva tal du skal måle endringa mot.",
+            "Frå 50 til 55 aukar talet med 5. Fem av 50 er ein tidel, altså 10 prosent.",
+            "Del skilnaden på `gamal` og gong med 100. Bruk `round` med 1 som andre argument til slutt.",
+            "Skriv `print(prosentvis_endring(30, 31))` og `print(prosentvis_endring(50, 45))` under funksjonen. Du skal sjå `3.3` og `-10.0`."
           ],
           "testar": [
             {
@@ -1316,10 +1316,10 @@
           "tekst": "Figuren skal vise tala ærleg, med y-aksen frå null. No er han kutta slik at små skilnader ser store ut. Rett det. Vis y-aksen frå 0 til 100.",
           "startkode": "import matplotlib.pyplot as plt\n\nplt.bar([1, 2, 3], [80, 81, 83])\nplt.ylim(79, 84)\nplt.show()",
           "hint": [
-            "Finn grunnlaget for prosenten eller den nedre y-grensa.",
-            "Frå 50 til 55 er endringa 10 %. Med nedre aksegrense 49 blir søyleskilnaden stor på skjermen.",
-            "Kvar startar y-aksen no?",
-            "Sjekk talet direkte mot grunnlaget i oppgåva, og les aksen om du teiknar."
+            "Sjå kvar y-aksen startar og sluttar i figuren.",
+            "Med ei nedre grense på 79 ser søylene for 80, 81 og 83 svært ulike ut. Frå 0 ser du heile høgda til kvar søyle.",
+            "`plt.ylim` tek den nedre grensa fyrst og den øvre grensa sist. Set inn grensene frå oppgåva.",
+            "Køyr figuren. Sjekk at aksen går frå 0 til 100, og at søylehøgdene framleis er 80, 81 og 83."
           ],
           "testar": [
             {

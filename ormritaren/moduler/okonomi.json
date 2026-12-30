@@ -79,10 +79,10 @@
           "tekst": "Lag ein funksjon `vekstfaktor` som tek imot ein prosent og returnerer vekstfaktoren. 20 skal gje `1.2`, og -20 skal gje `0.8`.",
           "startkode": "def vekstfaktor(prosent):\n    # skriv koden her\n",
           "hint": [
-            "Sjekk kva beløp prosenten gjeld.",
-            "20 prosent av 50 er 10. Ein auke på 20 prosent gjev 60.",
-            "Formelen er `1 + prosent / 100`",
-            "Prøv null prosent og ei endring mindre enn null."
+            "Finn faktoren du kan gonge eit startbeløp med for å få beløpet etter prosentendringa.",
+            "Ein auke frå 50 til 60 svarar til faktoren `60 / 50`, altså 1,2.",
+            "Del prosenten på 100 og legg han til 1. Ein negativ prosent gjer faktoren mindre enn 1.",
+            "Køyr `print(vekstfaktor(20))`, `print(vekstfaktor(0))` og `print(vekstfaktor(-20))` under funksjonen. Du skal sjå `1.2`, `1.0` og `0.8`."
           ],
           "testar": [
             {
@@ -168,10 +168,10 @@
           "tekst": "Programmet skal rekne ut prisen etter ein **nedgang** på 25 prosent, men det legg til i staden. Rett vekstfaktoren.",
           "startkode": "pris = 800\nny = pris * 1.25\nprint(ny)",
           "hint": [
-            "Sjekk kva beløp prosenten gjeld.",
-            "20 prosent av 50 er 10. Ein auke på 20 prosent gjev 60.",
-            "Ein nedgang på 25 prosent tyder at du har 75 prosent att.",
-            "Prøv null prosent og ei endring mindre enn null."
+            "Sjå kva del av den gamle prisen som er att etter avslaget.",
+            "Med 100 kr og 25 prosent avslag betaler du 75 kr.",
+            "Skriv 75 prosent som ein faktor ved å dele på 100. Gong `pris` med denne faktoren.",
+            "Køyr programmet med den oppgitte prisen på 800 kr. Den nye prisen skal vere 600 kr."
           ],
           "testar": [
             {
@@ -584,10 +584,10 @@
           "tekst": "Programmet skal spare 500 i månaden i to år, men sluttsummen blir altfor låg. Rett feilen.",
           "startkode": "sparing = 0\nfor maanad in range(24):\n    sparing = 500\nprint(sparing)",
           "hint": [
-            "Finn kva som kjem inn kvar månad.",
-            "Med mål 95 og innskot 40 har du 40, 80 og så 120.",
-            "Sjå nøye på linja inni lykkja. Legg ho til, eller set ho ein ny verdi?",
-            "Prøv eit mål som alt er nådd og kva som skjer når det ikkje kjem inn noko."
+            "Følg sparebeløpet frå éin månad til den neste.",
+            "Etter den fyrste månaden har du 500 kr. Etter den andre har du 1 000 kr.",
+            "Bruk verdien som allereie ligg i `sparing`, og legg månadens 500 kr til den summen.",
+            "Køyr dei 24 månadene i programmet. Sluttsummen skal vere 12 000 kr."
           ],
           "testar": [
             {
@@ -674,9 +674,9 @@
           "startkode": "def maanader_paa_laan(gjeld, rente, terming):\n    if gjeld <= 0:\n        return 0\n    if rente < 0 or terming <= gjeld * rente:\n        return None\n    maanader = 0\n    # skriv lykkja her\n    return maanader\n",
           "hint": [
             "Sjekk om renta blir lagd til før betalinga.",
-            "Ved gjeld 100, rente 10 og terminbeløp 120 blir siste betaling 110.",
-            "Kvar runde: legg til renta, trekk frå terminbeløpet, tel opp.",
-            "Kontroller like stor rente og betaling, og ei siste betaling som er mindre enn terminbeløpet."
+            "Med 100 kr i gjeld, 10 prosent månadsrente (`0.10`) og eit terminbeløp på 120 kr er siste betaling 110 kr.",
+            "Kvar runde: legg til renta, betal det minste av terminbeløpet og det du skuldar, og auk månadsteljaren.",
+            "Køyr `print(maanader_paa_laan(100, 0.10, 120))` og `print(maanader_paa_laan(100, 0.10, 10))` under funksjonen. Du skal sjå `1` for lånet i dømet og `None` når betalinga berre dekkjer renta."
           ],
           "testar": [
             {
@@ -1079,9 +1079,9 @@
           "startkode": "kontant = 8000\nterming = 399\nmaanader = 24\netablering = 500\ntermingebyr = 45\n\ntotal = terming * maanader + etablering + termingebyr\nprint(total - kontant)",
           "hint": [
             "Skil eingongsgebyr frå gebyr i kvar termin.",
-            "Ti terminar på 12 med eingongsgebyr 5 kostar 125.",
-            "Termingebyret kjem **kvar** månad, ikkje éin gong.",
-            "Byt talet på terminar. Sjekk at det same eingongsgebyret framleis berre blir betalt éin gong."
+            "To betalingar på 100 kr med 10 kr i gebyr kvar gong blir 220 kr. Eit etableringsgebyr kjem i tillegg éin gong.",
+            "Legg `termingebyr` til `terming` før du gongar med talet på månader. Legg etableringa til etterpå.",
+            "I programmet er gebyret 45 kr per månad. Sjekk at det blir 1 080 kr over 24 månader, og at meirkostnaden blir 3 156 kr."
           ],
           "testar": [
             {
@@ -1604,10 +1604,10 @@
           "tekst": "Programmet skal summere utgiftene, men det summerer **namna** på postane i staden for beløpa. Rett det.",
           "startkode": "utgifter = {\"mobil\": 199, \"buss\": 350}\nprint(sum(utgifter))",
           "hint": [
-            "Set inntekter og utgifter i kvar si gruppe.",
-            "Med 800 inn og 750 ut blir det 50 att. Byt til 800 ut og du får balanse.",
-            "`sum(ordbok)` går gjennom **nøklane**, ikkje verdiane.",
-            "Prøv også eit underskot og sjå kva det tyder for eit sparemål."
+            "Finn kva som er namn på utgiftspostane, og kva som er beløp.",
+            "I `{\"mobil\": 199, \"buss\": 350}` er 199 og 350 tala du vil leggje saman.",
+            "Bruk `.values()` på `utgifter` for å hente beløpa. Gje dei til `sum`.",
+            "Køyr programmet med dei to oppgitte postane. Du skal få 549 kr til saman."
           ],
           "testar": [
             {

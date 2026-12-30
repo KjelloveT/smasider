@@ -663,8 +663,8 @@
           "hint": [
             "Skil teljaren frå talet på forsøk.",
             "Med to treff på fire kast blir delen 2/4 = 0,5.",
-            "Same lykkja som før — det er berre siste linja som er annleis.",
-            "Tel fyrst, og del på talet på kast etter lykkja."
+            "Fyll inn lykkja før den siste linja. Kast éin gong per runde og auk `treff` når kastet er 6.",
+            "Følg dømeserien 6, 2, 6, 4 for hand. Etter runde fire står `treff` på 2, og den siste linja gjev 0,5."
           ],
           "testar": [
             {
@@ -1044,10 +1044,10 @@
           "tekst": "Lag ein funksjon `andel_sju` som kastar to terningar `n` gonger og returnerer delen som gav summen 7.",
           "startkode": "import random\n\ndef andel_sju(n):\n    treff = 0\n    # skriv lykkja her\n    return treff / n\n",
           "hint": [
-            "Finn kva som skjer når begge terningane viser seks.",
-            "Siste plass i ei liste med tre plassar har indeks 2.",
-            "Du treng to kall til `randint` inni lykkja.",
-            "Prøv para (1, 1), (1, 6) og (6, 6), og sjekk at kvar sum tel opp rett plass."
+            "Legg saman auga på dei to terningane i kvar runde. Berre ein sum på 7 gjev treff.",
+            "Prøv para `(1, 1)`, `(1, 6)` og `(6, 6)`. Summane er 2, 7 og 12. Kor mange treff fekk du?",
+            "Auk `treff` med 1 berre når summen er 7. Sjå for deg at teljaren går frå 0 til 0, så til 1 og blir ståande på 1.",
+            "Del `treff` på `n` etter lykkja. Dei tre prøvekasta skal gje delen `1 / 3`."
           ],
           "testar": [
             {

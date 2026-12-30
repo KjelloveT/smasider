@@ -503,10 +503,10 @@
           "tekst": "Programmet skal spørje om eit heiltal og skrive ut det dobbelte. Med 5 som inndata skriv det ut 55. Rett typen slik at Python kan rekne med talet.",
           "startkode": "tal = input(\"Skriv eit heiltal: \")\nprint(tal + tal)",
           "hint": [
-            "Sjekk typen på det som kjem frå tastaturet.",
-            "int(\"4\") gjev heiltalet 4. Tekstpluss set saman teikna.",
-            "Les feilmeldinga. Kva **type** er `tal`?",
-            "Gjer om inndata på ei eiga linje og prøv med null og eit anna heiltal."
+            "Sjå på kva `input` legg i `tal` når du tastar inn eit heiltal.",
+            "Teksten `\"5\"` lagd saman med `\"5\"` blir `\"55\"`. Heiltalet 5 lagt saman med 5 blir 10.",
+            "Bruk `int` på svaret frå `input` før du doblar det.",
+            "Køyr med 5 og 0. Utskrifta skal vere 10 og 0."
           ],
           "testar": [
             {
@@ -727,10 +727,10 @@
           "tekst": "Programmet skal skrive ut tala **1 til 5**, men det skriv ut noko anna. Rett det.",
           "startkode": "for i in range(5):\n    print(i)",
           "hint": [
-            "Teikn stopptalet som eit kort utanfor rekkja.",
-            "range(2, 4) gjev 2 og 3. Legg dei til ein sum som startar på null.",
-            "`range(5)` gjev 0, 1, 2, 3, 4 — ikkje 1 til 5.",
-            "Gjer éi oppdatering per runde og plasser det endelege svaret etter lykkja."
+            "Finn fyrste tal og stopptal i rekkja som lykkja går gjennom.",
+            "`range(2, 5)` gjev 2, 3 og 4. Talet 5 kjem utanfor rekkja.",
+            "Gje `range` både start og stopp. Start med 1 og vel stopptalet rett etter 5.",
+            "Køyr løysinga. Du skal få fem linjer, frå 1 øvst til 5 nedst."
           ],
           "testar": [
             {
@@ -919,10 +919,10 @@
           "tekst": "Programmet skal sjekke om passordet er rett, men det ryk med ein feilmelding. Finn og rett feilen.",
           "startkode": "passord = \"orm123\"\nif passord = \"orm123\":\n    print(\"Rett passord\")\nelse:\n    print(\"Feil passord\")",
           "hint": [
-            "Set inn talet i den fyrste samanlikninga.",
-            "2 > 5 gjev False. I ein if går Python då vidare til neste grein.",
-            "Les feilmeldinga — ho peikar på `if`-linja.",
-            "Bruk to prøver som vel kvar si grein, og ei tredje med like verdiar."
+            "Finn staden der programmet skal spørje om passordet stemmer.",
+            "`2 == 2` er sant, medan `2 == 5` er usant. Ei `if`-setning bruker svaret til å velje grein.",
+            "Eitt `=` gjev `passord` ein verdi. Bruk `==` i vilkåret som samanliknar passorda.",
+            "Køyr med `orm123`, og prøv så å byte verdien på fyrste linje til `test`. Kontroller begge meldingane."
           ],
           "testar": [
             {
@@ -1099,9 +1099,9 @@
           "startkode": "tal = 3\nwhile tal > 1:\n    print(tal)\n    tal = tal - 1",
           "hint": [
             "Finn kva som kan få vilkåret til å bli usant.",
-            "Frå 4 med minus 2 per runde blir verdiane 4, 2, 0.",
-            "Sjå på vilkåret. Skal 1 vere med?",
-            "Endre både verdien og eventuell teljar i kvar runde. Prøv ei grense som alt er nådd."
+            "Med `tal = 1` er `tal > 1` usant, så 1 blir aldri skrive ut.",
+            "Bruk `>=` når grensa sjølv skal vere med. La oppdateringa av `tal` stå.",
+            "Køyr frå 3 og sjekk at 3, 2 og 1 kjem i den rekkjefølgja. Når `tal` blir 0, skal lykkja stoppe."
           ],
           "testar": [
             {
@@ -1417,10 +1417,10 @@
           "tekst": "Lag ein funksjon `er_partal` som tek imot eit tal og returnerer `True` om det er eit partal, og `False` elles.",
           "startkode": "def er_partal(tal):\n    # skriv koden her\n",
           "hint": [
-            "Finn kva operasjon oppgåva spør etter.",
-            "8 delt på 3 gjev kvotient 2 og rest 2. Vanleg deling gjev eit desimaltal.",
-            "Bruk `%`. Kva blir resten når du deler eit partal på 2?",
-            "Prøv ei eksakt grense og eit tal rett ved grensa."
+            "Tenk på partal som tal du kan dele i par utan noko til overs.",
+            "Med 8 får du fire par. Med 9 får du fire par og éin til overs.",
+            "Bruk `% 2` for å finne resten. Samanlikn resten med 0 for å få `True` eller `False`.",
+            "Køyr `print(er_partal(0))`, `print(er_partal(8))` og `print(er_partal(9))` under funksjonen. Du skal sjå `True`, `True` og `False`."
           ],
           "testar": [
             {
@@ -1635,10 +1635,10 @@
           "tekst": "Dette programmet har **to** feil. Rett begge, så det skriv ut tala 1 til 3.",
           "startkode": "for i in range(1, 4)\nprint(i)",
           "hint": [
-            "Sjå om programmet stoppar, eller om det skriv feil verdi.",
-            "print(tall) gjev NameError om berre tal har fått ein verdi.",
-            "Den fyrste feilen er på `for`-linja. Kva manglar på slutten?",
-            "Rett éin feil om gongen. Køyr mellom kvar endring."
+            "Les kvar Python peikar i den fyrste feilmeldinga. Rett éin ting før du køyrer igjen.",
+            "Ei linje som `for tal in range(2):` endar med kolon. Linja som høyrer til lykkja, står innrykt under henne.",
+            "Sjekk slutten av `for`-linja og innrykket framfor `print`.",
+            "Køyr igjen og sjekk at tala 1, 2 og 3 kjem på kvar si linje utan feilmelding."
           ],
           "testar": [
             {
@@ -1668,10 +1668,10 @@
           "tekst": "Programmet køyrer utan feilmelding, men svaret er feil. Det skal rekne ut gjennomsnittet av dei tre tala. Bruk gjerne **Variablar**-ruta til å finne ut kva som går gale.",
           "startkode": "a = 4\nb = 8\nc = 6\nsnitt = a + b + c / 3\nprint(snitt)",
           "hint": [
-            "Sjå om programmet stoppar, eller om det skriv feil verdi.",
-            "print(tall) gjev NameError om berre tal har fått ein verdi.",
-            "Python reknar deling før pluss — akkurat som i matematikken.",
-            "Rett éin feil om gongen. Køyr mellom kvar endring."
+            "Finn kva tal som faktisk blir delt på 3 i uttrykket.",
+            "I `2 + 4 / 2` skjer delinga fyrst, og svaret blir 4. Med `(2 + 4) / 2` blir svaret 3.",
+            "Legg parentes rundt summen av alle tre tala slik at heile summen blir delt.",
+            "Rekn gjennomsnittet av 4, 8 og 6 for hand. Python skal skrive ut `6.0`."
           ],
           "testar": [
             {
