@@ -4,15 +4,15 @@
   const calendar = global.DagensCalendar;
   const DAY = 86400000;
   const games = Object.freeze([
-    ['vyrderunden', 'Vyrderunden', 'dagens-utfordring', 'dagens-utfordringar/Vyrde-stoppeklokke.webp', 'peach'],
-    ['duldord', 'Duldord', 'duldord', 'duldord.png', 'green'],
-    ['sudoku', 'Sudoku', 'sudoku', 'vyrdepil-design/logos/sudoku-mala.png', 'blue'],
-    ['mathdoku', 'Mathdoku', 'sudoku', 'vyrdepil-design/logos/sudoku-mala.png', 'lilac'],
-    ['talsmia', 'Talsmia', 'talsmia', 'talsmia.png', 'yellow'],
-    ['vidfaren', 'Vidfaren', 'vidfaren', 'vidfaren.png', 'blue'],
-    ['uvissaord', 'UvissaOrd', 'uvissaord', 'vyrdepil-design/logos/uvissaord-mala.png', 'green'],
-    ['ordsmia', 'Ordsmia', 'ordsmia', 'ordsmia.png', 'peach'],
-    ['sjakknott', 'Sjakknøtta', 'sjakk', '../sjakk/pieces/logo.png', 'lilac']
+    ['vyrderunden', 'Vyrderunden', 'dagens-utfordring', null, 'peach'],
+    ['duldord', 'Duldord', 'duldord', 'duldord', 'green'],
+    ['sudoku', 'Sudoku', 'sudoku', 'sudoku', 'blue'],
+    ['mathdoku', 'Mathdoku', 'sudoku', 'sudoku', 'lilac'],
+    ['talsmia', 'Talsmia', 'talsmia', 'talsmia', 'yellow'],
+    ['vidfaren', 'Vidfaren', 'vidfaren', 'vidfaren', 'blue'],
+    ['uvissaord', 'UvissaOrd', 'uvissaord', 'ordvett', 'green'],
+    ['ordsmia', 'Ordsmia', 'ordsmia', 'ordsmia', 'peach'],
+    ['sjakknott', 'Sjakknøtta', 'sjakk', 'sjakk', 'lilac']
   ]);
   const tiers = Object.freeze([[1, 'Bronse', 'bronse'], [3, 'Sølv', 'solv'], [5, 'Gull', 'gull'], [9, 'Diamant', 'diamant']]);
   const ids = new Set(games.map(([id]) => id));

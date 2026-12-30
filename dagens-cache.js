@@ -2,13 +2,15 @@
 const cacheName = 'vyrdepil-dagens-v1';
 const scope = new URL(self.registration.scope).pathname;
 const apps = /^(?:dagens-utfordring|duldord|sudoku|talsmia|vidfaren|uvissaord|ordsmia)\//;
-const otherAssets = /^(?:js|css|_resources|_libs|json)\//;
-const pages = /^(?:index\.html|merke(?:\.html)?)?$/;
+const otherAssets = /^(?:(?:js|css|_resources|_libs|json)\/|sjakk\/pieces\/logo\.png$)/;
+const pages = /^(?:index(?:\.html)?|merke(?:\.html)?)?$/;
+const designRegistry = 'json/vyrdepil-design.json?v=3';
+const dailyLogoApps = ['duldord', 'sudoku', 'talsmia', 'vidfaren', 'ordvett', 'ordsmia', 'sjakk'];
 const homeAssets = [
   './', 'js/vyrdepil-storage.js?v=5', 'dagens-utfordring/js/calendar.js?v=2',
-  'js/dagens-samling.js?v=3', 'js/dagens-samling-ui.js?v=4', 'css/dagens-samling.css?v=5',
+  'js/dagens-samling.js?v=4', 'js/dagens-samling-ui.js?v=5', 'css/dagens-samling.css?v=5',
   '_resources/dagens-utfordringar/Dagsmerke-poeng.webp',
-  'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=15'
+  'js/vyrdepil-design.js?v=1.1', 'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=15'
 ];
 
 const htmlType = /^(?:text\/html|application\/xhtml\+xml)$/;
@@ -46,17 +48,30 @@ async function goodCacheMatch(cache, request) {
   return saved?.ok && allowsStorage(saved) && matchesType(request, saved) ? saved : undefined;
 }
 
+async function precacheAsset(path) {
+  const url = new URL(path, self.registration.scope);
+  if (url.origin !== self.location.origin) throw new Error('Ekstern fil i fråkopla pakke: ' + path);
+  const request = new Request(url, { cache: 'reload' });
+  const response = await fetch(request);
+  if (!response.ok || response.redirected || !allowsStorage(response) || !matchesType(request, response)) {
+    throw new Error('Ugyldig fil for spel utan nett: ' + path);
+  }
+  return [request, response];
+}
+
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
-  const assets = await Promise.all(homeAssets.map(async path => {
-    const request = new Request(new URL(path, self.registration.scope), { cache: 'reload' });
-    const response = await fetch(request);
-    if (!response.ok || response.redirected || !allowsStorage(response) || !matchesType(request, response)) {
-      throw new Error('Ugyldig fil for spel utan nett: ' + path);
-    }
-    return [request, response];
-  }));
-  await Promise.all(assets.map(([request, response]) => cache.put(request, response)));
+  const [design, assets] = await Promise.all([
+    precacheAsset(designRegistry),
+    Promise.all(homeAssets.map(precacheAsset))
+  ]);
+  const registry = await design[1].clone().json();
+  const logoPaths = dailyLogoApps.map(appId => registry.logo.files[appId]);
+  if (logoPaths.some(path => !path)) throw new Error('Ein dagslogo manglar i designregisteret.');
+  const logos = await Promise.all([
+    '_resources/dagens-utfordringar/Vyrde-stoppeklokke.webp', ...logoPaths
+  ].map(precacheAsset));
+  await Promise.all([design, ...assets, ...logos].map(([request, response]) => cache.put(request, response)));
   await self.skipWaiting();
 })()));
 

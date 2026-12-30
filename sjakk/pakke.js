@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 self.SJAKK_PACK = {
-  "name": "vyrdepil-sjakk-021c788f8ed7afce",
-  "bytes": 6304220,
+  "name": "vyrdepil-sjakk-2b9e3e987ee26600",
+  "bytes": 6304783,
   "paths": [
     "./",
     "./css/style.css",
@@ -9,7 +9,7 @@ self.SJAKK_PACK = {
     "./data/opningar.json",
     "../css/dagens-samling.css?v=4",
     "../dagens-utfordring/js/calendar.js?v=2",
-    "../js/dagens-samling.js?v=3",
+    "../js/dagens-samling.js?v=4",
     "../css/vyrdepil-design.css",
     "../json/apps.json",
     "../json/vyrdepil-design.json?v=3",
@@ -135,15 +135,15 @@ self.SJAKK_PACK = {
     "./data/taktikkpakkar.json"
   ],
   "digests": {
-    "./": "e6b6f5d2aeeb9295744b7dbbc16cabf73335dddb4781a4b6ed8ee1f9a3518566",
+    "./": "685c0c2d6d8a6ad7ba135c56b3234dc87774ce56ef08bdb2dbfa15aa01b33e13",
     "./css/style.css": "3319afcee04cb2bc0134214714f99055ce9abb2a58ab7b58f8ca3e39cb85bd3c",
     "./data/notter.json": "23700c5227acfb9cff41fc7416054eccb3263faa54f616a3568c345c6ecf7dfe",
     "./data/opningar.json": "91cfdfb3b253b6263e63e9f8998be7591d1823d7681146e1b6a8e2624bb0da5b",
     "../css/dagens-samling.css?v=4": "2230c1577cfaa3e8af88fad5008ef25685ad94cfc3eb660b79e5e8d17f998d36",
     "../dagens-utfordring/js/calendar.js?v=2": "4911e948b84266edaf9ca195acf5fc568a30f19ad52d75fc4228d63ce38b3b06",
-    "../js/dagens-samling.js?v=3": "0515f37891277b2729cf8fba18ee935c1357c3c810fdfb68e5550a5c2774fea0",
+    "../js/dagens-samling.js?v=4": "1c9d595be95a88bc9695d1c59f479e45b7699f2d7b23affdd43ecce0181ec117",
     "../css/vyrdepil-design.css": "e3b071a6ceaccd8b996dfcf593eda993606682de263344735d76dc7ce3c00221",
-    "../json/apps.json": "f26ea0a7941f0872d1752d3e9c527627b72672ed859461a9f70d6034a0e881ee",
+    "../json/apps.json": "c1cafb6f04a16c2f2466a94123024fbbeff45934efbb12fed0664afcc365349c",
     "../json/vyrdepil-design.json?v=3": "6570d6a130c1109ca9a7890252c11831fd2bd5953b59836b1bc95fdfa7f8685b",
     "../js/vyrdepil-storage.js": "341c8336fa4944193279f53547e2115a0072dea66a876ae30192989d7bb2abae",
     "../js/vyrdepil-icons.js": "2b559a42d99f0a49532c3dade6fa21fada11e7f4bc455143e4f1f8d72fe5607f",

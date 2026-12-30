@@ -128,10 +128,31 @@ class CollectionTest(unittest.TestCase):
             cell.click()
             cell.press(str(value))
 
+    def test_daily_logos_follow_design_registry_and_work_offline(self):
+        page = self.player(width=320)
+        expected = page.evaluate("""async () => {
+          const {logo} = await VyrdepilDesign.loadRegistry();
+          return DagensSamling.games.map(([, , , appId]) => appId
+            ? logo.files[appId] : '_resources/dagens-utfordringar/Vyrde-stoppeklokke.webp');
+        }""")
+        logos_ready = """expected => {
+          const logos = [...document.querySelectorAll('.daily-card-logo img')];
+          return logos.length === expected.length && logos.every((image, i) =>
+            image.getAttribute('src') === expected[i] && image.complete && image.naturalWidth > 0);
+        }"""
+        page.wait_for_function(logos_ready, arg=expected)
+        page.wait_for_function('navigator.serviceWorker.controller !== null')
+        page.context.set_offline(True)
+        page.reload(wait_until='domcontentloaded')
+        page.wait_for_function(logos_ready, arg=expected)
+        page.context.set_offline(False)
+
     def test_responsive_and_routes(self):
         for width, columns in [(320, 2), (390, 2), (900, 3), (1020, 3), (1101, 9), (1280, 9)]:
             page = self.player(width=width, zone='America/Los_Angeles')
             self.assertEqual(page.locator('.daily-card').count(), 9)
+            page.wait_for_function("""() => document.querySelectorAll('.daily-card-logo img').length === 9 &&
+              [...document.querySelectorAll('.daily-card-logo img')].every(image => image.naturalWidth > 0)""")
             self.assertEqual(page.locator('.daily-cards').evaluate(
                 'el => getComputedStyle(el).gridTemplateColumns.split(" ").length'), columns)
             self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)

@@ -54,12 +54,14 @@
   }
 
   const cards = new Map();
-  if (hub) for (const [id, name, , logo, color] of daily.games) {
+  const appLogos = [];
+  if (hub) for (const [id, name, , appId, color] of daily.games) {
     const card = make('li', 'daily-card daily-card--' + color);
     const top = make('div', 'daily-card-art');
     const emblem = make('span', 'daily-card-logo');
     const img = make('img');
-    img.src = logo.startsWith('../') ? logo.slice(3) : '_resources/' + logo;
+    if (appId) appLogos.push({ image: img, appId });
+    else img.src = resource + 'Vyrde-stoppeklokke.webp';
     img.alt = '';
     img.width = img.height = 54;
     emblem.append(img);
@@ -72,6 +74,13 @@
     hub.querySelector('.daily-cards').append(card);
     cards.set(id, { status, action });
   }
+
+  if (appLogos.length) window.VyrdepilDesign?.loadRegistry().then(registry => {
+    for (const { image, appId } of appLogos) {
+      const path = registry.logo.files[appId];
+      if (path) image.src = path;
+    }
+  }).catch(() => {}); // Kortnamn og lenkjer verkar også når designregisteret manglar.
 
   const medals = hub?.querySelector('.daily-medals');
   const dialog = hub?.querySelector('.daily-celebration');
