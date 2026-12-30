@@ -72,14 +72,14 @@
     const [page,a,b]=route.split('-'),w=Number(a)-1;
     const extra=L.paths.parse(route);
     const research=page==='forskar';
-    const trail=research||!!extra||/^veg-[1-6]$/.test(route)||/^(sti|kart|meny|tavle(?:-.*)?|(?:reise|overgang)-[1-5])$/.test(route)
+    const trail=page==='undervisning'||research||!!extra||/^veg-[1-6]$/.test(route)||/^(sti|kart|meny|tavle(?:-.*)?|(?:reise|overgang)-[1-5])$/.test(route)
       ||(/^verd-[1-6](?:-[1-9])?$/.test(route)&&(!b||Number(b)<=worldSteps[w].length))
       ||(/^steg-[1-9]\d?$/.test(route)&&w<missions.length);
     root.classList.toggle('trail-mode',trail);
     if(!trail){root.classList.remove("teaching");last=null;return false;}
     document.querySelector('#notice').textContent='';
     const done=progress(),next=L.nextMission(done);
-    const teacher=page==='tavle'||extra?.teacher===true;
+    const teacher=page==='undervisning'||page==='tavle'||extra?.teacher===true;
     tabs.replaceChildren(nav(teacher?'Open tavle':'Sannsynsstien',teacher?'tavle':'sti',teacher?'presentation':'footprints'),
       teacher?nav('Til elevstien','sti','map'):nav('Open tavle','tavle','presentation'),
       nav('Meny','meny','menu'));

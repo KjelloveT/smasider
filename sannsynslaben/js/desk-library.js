@@ -1,0 +1,90 @@
+/* Lærarsidene og den opne elevvisinga deler faginnhald og rekkjefølgje. */
+(function(L,D){
+  'use strict';
+  const {el,box,p,bold,fold,art,navButton}=L;
+  const {stack,line,pair,area,panel,spread,title,subtitle,action,primary,label,choice}=D;
+  const lessons={
+   bowl:{title:'Må vi få like mange raude?',short:'Skil sjansen i skåla frå det vi får i ein serie.',time:15,topic:'Skål og variasjon',art:'bowl',desc:'Vi legg kvar kule tilbake i skåla. Alle kulene har like stor sjanse til å bli trekte.',
+   facts:'Vi blandar før kvart trekk. Kvar av dei åtte kulene har like stor sjanse. To er raude. Å leggje kula tilbake held sjansen fast.',deep:'Talet på raude i ti uavhengige trekk er i snitt 10 × 0,25 = 2,5 over mange seriar. Ein enkelt serie gir alltid eit heilt tal.',
+   pit:'«No må det bli raudt.»',reply:'Peik på skåla og spør kva som har endra seg sidan førre trekk.',adapt:'Samle dei åtte kulene i fire par. La dei to raude vere saman. Kor mange av para er raude?',
+   steps:[['Giss',2,'Før det første trekket','Kor mange raude trur de vi får på ti trekk?','La to og to grunngi eit giss før de ser resultata. Be dei skilje talet på kuler frå talet på trekk.'],
+   ['Prøv',3,'Kor mange raude får vi?','Vi trekkjer ti gonger og legg kula tilbake kvar gong.','Peik på skåla og på rekkja. Skåla viser kva vi kan få. Rekkja viser kva vi fekk.'],
+   ['Samanlikn',4,'Kva skjer om vi prøver på nytt?','Vi brukar den same skåla og legg tilbake kvar gong.','Får de like mange raude, samanlikn plassane. Får de identiske rekkjer, spør om dei må bli like neste gong.'],
+   ['Forklar',4,'Kva er likt i begge rundane?','Vi legg kula tilbake. Då er to av åtte raude før kvart trekk, sjølv om vi kan få ulikt tal på raude i rundane.','Be ein elev vise éin firedel i skåla. Be ein annan peike på treffdelen i første runde.'],
+   ['Avslutt',2,'Må neste kule vere raud?','Tenk at dei fem siste kulene var blå. Vi la dei tilbake.','Lytt etter at kvar kule er like sannsynleg og alle åtte er tilbake i skåla.']]},
+   dice:{title:'Er 2 og 7 like sannsynlege?',short:'Finn og tel dei ulike para som gir same sum.',time:20,topic:'To terningar',art:'dice',desc:'Éin raud og éin blå terning. Begge er rettferdige og har seks sider.',
+   facts:'Kvart par har sjansen 1 av 36. Berre (1, 1) gir 2. Seks ulike par gir 7. Summane deler altså ikkje sjansen likt.',deep:'To uavhengige terningar med seks og åtte sider gir 48 like sannsynlege par. Summane 7, 8 og 9 har seks par kvar.',
+   pit:'«Det er elleve summar, så kvar har sjansen 1 av 11.»',reply:'Finn to ulike kast som gir 7. Klarer de å finne to som gir 2?',adapt:'Bruk to terningar med ulik farge. Byt om tala 2 og 5. La elevane peike på dei to ulike rutene.',
+   steps:[['Giss',3,'Kva sum trur de kjem oftast, 2 eller 7?','Vel mellom 2 og 7, eller sei at dei er like sannsynlege.','Be elevane vise eit par som gir kvar av dei to summane. Vent med å telje alle.'],
+   ['Prøv',4,'Kva skjer når vi kastar 20 gonger?','Vi legg saman auga på dei to terningane i kvart kast.','Om to kjem oftare enn sju, spør om 20 kast har vist alle dei moglege para.'],
+   ['Finn par',6,'Kor mange måtar kan vi få 7 på?','Raud terning står til venstre. Blå står øvst. Tala i rutene er summane.','Finn (2, 5) og (5, 2). Same sum, to ulike ruter. Vis òg sum 2.'],
+   ['Forklar',4,'Kvifor er 7 meir sannsynleg enn 2?','Alle dei 36 para har like stor sjanse. Berre eitt par gir 2, men seks ulike par gir 7.','La elevane fullføre «Ruter er like sannsynlege fordi …». Peik på dei 36 rutene og dei seks gunstige para.'],
+   ['Avslutt',3,'Er 7 meir sannsynleg enn 6?','Finn para for 6 før de svarar.','Lytt etter fem par for seks og seks par for sju. Utvid med åtte sider på den blå terningen.']]}};
+  lessons.die={
+    title:'Må vi få ein seksar på seks kast?',short:'Prøv seks kast. Finn fleire sider som kan gi treff.',
+    time:12,topic:'Éin terning',art:'die',desc:'Alle seks sidene er like sannsynlege. Vi kastar på nytt kvar gong.',
+    facts:'På kvart kast er éi av seks sider ein seksar. Ein seksar i snitt på seks kast er ingen lovnad om kva vi får i éin runde.',
+    deep:'Sjansen for ingen seksarar i seks uavhengige kast er (5/6)⁶ ≈ 33,5 %. Minst éin seksar har dermed sjansen 1 − (5/6)⁶ ≈ 66,5 %.',
+    pit:'«Vi har fått fem ulike tal. No må det siste kome.»',reply:'Peik på undersida av terningen. Har vi fjerna ei einaste side sidan førre kast?',
+    adapt:'Legg ein terning på bordet. Be elevane finne alle partala og telje kor mange sider som gir treff.',
+    steps:[
+      ['Giss',2,'Må vi få ein seksar på seks kast?','Sjå for dykk seks kast med den same terningen.','Be om grunngivingar for både ja og nei. Kan to kast gi same tal?'],
+      ['Prøv',3,'Kva tal fekk vi i dei seks kasta?','Éin stolpe for kvart tal. Sjå etter tal som går att.','Viss de får akkurat éin seksar, spør kva anna som kunne ha skjedd. Kan nokon vise ein mogleg serie utan seksarar?'],
+      ['Vel sider',3,'Kan de lage ein sjanse på ein halv?','Merk dei sidene de vil telje som treff.','La ein elev velje tre sider, og ein annan vise eit anna val med same sjanse. Tel kor mange av kasta som gir treff.'],
+      ['Forklar',2,'Er det like lett å få eit partal som ein seksar?','Tre sider gir eit partal. Berre éi side gir ein seksar. Sjansen for eit partal er tre gonger så stor.','Peik på tre sider mot éi side. Skil tre gonger så stor sjanse frå tre gonger så mange treff i ein kort serie.'],
+      ['Avslutt',2,'Er det lettare å få ein seksar no?','Vi har kasta fem gonger utan å få ein seksar.','Lytt etter at alle seks sidene framleis er med, og at det nye kastet er uavhengig.']
+    ]
+  };
+  const tasks={bowl:[3,4,31,32],die:[7],dice:[8,9,10]};
+  function home(m){
+    function path(artwork,headline,desc,button){
+      return box('vp-panel vp-panel--plain desk-path',artwork,stack(subtitle(headline),p(desc),button));
+    }
+    const bowl=L.forestView.bowl({balls:[false,false,true,false,false,true,false,false],out:null});
+    const matrix=D.dice.matrix(null,{v:[6,7],goal:7},true,true);
+    const logo=el('img','desk-logo');logo.alt='';logo.src='../_resources/vyrdepil-design/logos/sannsynslaben-mala.png';
+    return box('desk-stack desk-home',m.invalid?area('warm',p('Vi kjenner ikkje att denne tavlelenkja. Vel ei ny oppgåve.')):null,
+      box('vp-panel desk-welcome',logo,stack(bold('Sannsynslaben · Open tavle'),title('Kva vil du gjere?'))),
+      pair(path(box('desk-sky desk-picture',bowl),'Prøv med klassen',
+        m.started?'Hald fram med forsøket eller vel eit nytt.':'Start med ei skål. Trekk ei kule, byt forsøk eller samanlikn to skåler.',
+        action('Utforsk sjølv',()=>m.go('free'),'primary','compass')),
+      path(box('desk-mint desk-picture',art('dice'),matrix),'Følg ei økt steg for steg',
+        'Vel eit spørsmål. Les lærarnotata først, eller gå rett til elevvisinga.',
+        action('Bruk ei ferdig økt',()=>m.go('library'),'positive','bookOpen'))));
+  }
+  function library(m){
+    const cards=D.focusIds.map(id=>{
+      const t=lessons[id];
+      return box('vp-panel vp-panel--plain desk-card',art(id),bold(t.topic+' · '+t.time+' min'),subtitle(t.title),p(t.short),
+        action('Førebu økta',()=>{m.lesson=id;m.go('prep');},'tool','bookOpen','prep-'+id),
+        action('Start i klassen',()=>m.begin(id),'primary','play','start-'+id));
+    });
+    return stack(panel(title('Kva vil de finne ut?'),p('5.–10. trinn · Vel «Førebu økta» for fagstoff, spørsmål og svar. «Start i klassen» viser berre elevstega.')),
+      box('desk-cards',...cards),fold('Fire lengre økter · 45 min',...L.sessions.map(([text,id],i)=>
+        navButton(text,encodeURIComponent(JSON.stringify([1,id,L.defaults[id],null,i,null,false])),'graduationCap'))));
+  }
+  function levels(m){
+    return line(...['5.–7. trinn','8.–10. trinn'].map((text,i)=>choice(text,()=>{m.level=i;m.refresh();},m.level===i)));
+  }
+  function teacherNotes(m){
+    const t=lessons[m.lesson];
+    return area('warm',spread(label('Lærarnotat · eige vindauge','graduationCap'),levels(m)),
+      bold(t.steps[m.step][4]),p(m.level?t.deep:t.adapt),p('Ved spegling ser klassen òg denne skjermen.'));
+  }
+  function prep(m){
+    const id=m.lesson,t=lessons[id];
+    const sample=id==='bowl'?D.bowl.model(m.make(D.starter())):D.dice.model(m.make([id,L.defaults[id],false]));
+    const steps=t.steps.map(([name,time,q,sub,tip],i)=>fold((i+1)+'. '+name+' · '+time+' min',
+      stack(bold(q),p(sub),area('sky',bold('Prøv dette i klassen'),p(tip)))));
+    return panel(spread(action('Alle øktene',()=>m.go('library'),'quiet','arrowLeft'),bold('Lærarnotat · '+t.time+' min'),
+      action('Start i klassen',()=>m.begin(id),'primary','play')),
+      title(t.title),p(t.short),pair(sample,stack(subtitle('Dette ligg bak'),p(t.facts),levels(m),
+        area('sky',bold(m.level?'Gå djupare':'Gjer det konkret'),p(m.level?t.deep:t.adapt)),
+        area('warm',bold(t.pit),p(t.reply)))),
+      subtitle('Slik kan du leie økta'),...steps,
+      area('wood',subtitle('La elevane øve vidare'),line(...tasks[id].map(i=>navButton(L.missions[i-1].name,'steg-'+i,'footprints')))),
+      spread(action('Del elevvisinga',()=>L.copyRoute('tavle-okt-'+id),'tool','link'),
+        primary('Start i klassen',()=>m.begin(id),'begin-'+id)));
+  }
+  Object.assign(D,{home,library,teacherNotes,prep,lessons});
+})(Lab,Lab.desk);

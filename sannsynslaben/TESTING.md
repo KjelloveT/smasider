@@ -25,6 +25,15 @@ Køyr `node --test sannsynslaben/tests/*.cjs` frå rota. Testane brukar Node og 
 - Prøv kvar simulator på tavla. Køyr berre A, berre B og så begge med 100 000 forsøk. Ta pause, hald fram, endre innstillingane for B og kontroller at A er uendra. Vis og skjul teori. Del tavla og kontroller at oppsetta følgjer med utan målingar. Hemmeleg pose får nytt innhald.
 - I Meny → Utfordringar → 2.2 skal to raude og to blå gi rett svar, tre raude og éi blå feil. Gjenta med eitt og to trekk både med og utan tilbakelegging.
 
+## Open tavle med skål og terningar
+
+1. Gå frå framsida via Sannsynslaben til «Open tavle». Prøv «Ny på tavla?» og tel elleve trekk. Vel «Utforsk sjølv». Start med éi skål. Dra, trykk eller bruk Enter på ei raud kule. Sjekk 1/7 når ho ligg på bordet og 2/8 når ho er tilbake. Flytting skal aldri telje som eit tilfeldig trekk.
+2. Trekk ti. Prøv pause og «Vis resten no». Samanlikn med ei ny skål. Endre berre B til to trekk utan tilbakelegging. Prøv begge, éi om gongen og nullstill med angring. Skjul B, vis B igjen og sjekk at serien er intakt. Opne graf og tabell.
+3. Vel sidene 2, 4 og 6 på éin terning. Sjekk 3/6. Med to terningar, lag eit par sjølv og finn ruta. Merk para for summen 7. Byt til åtte sider på blå og sjekk 1/48 for sum 14. Dei sjølvvalde para skal aldri auke talet på kast.
+4. Følg kvar av dei tre korte øktene frå «Bruk ei ferdig økt» og via `#tavle-okt-bowl`, `#tavle-okt-die` og `#tavle-okt-dice`. Gjer eitt forsøk, deretter resten. Gå attende utan å få nye data. Kontroller lærarstoff, deling, øvingslenkjer, samtale og siste spørsmål. Sjekk dei fire lengre øktene under `#undervisning`.
+5. På éin PC med utvida skrivebord, vel «Opne elevskjerm», flytt vindauget til tavla og vel «Vis på elevskjermen». Byt på å styre med begge vindauga. Sjekk lærarlås, graf, skjult vising, lærarnotat, lukking og blokkert sprettoppvindauge. Ved spegling blir alt på lærarskjermen synleg. Bruk då berre elevstega i klassen.
+6. Prøv redusert rørsle, berøring, tastatur, fullskjerm og skjermbreidder frå 320 til 1920. Test på fysisk tavle i tillegg til nettlesarkontroll.
+
 ## Trekkjeskogen
 
 - Framsida og #sti skal vise verdskartet med ein gong. Prøv Start her, Hald fram og å gå direkte til #steg-4 i ein ny nettlesarprofil.

@@ -17,7 +17,7 @@
   function nav(){
     tabs.replaceChildren();
     for(const title of ['Utforsk','Lær','Utfordringar','Undervisning']){
-      const b=button(title,()=>home(title),'tool');
+      const b=button(title,()=>{if(title==='Undervisning')location.hash='undervisning';else home(title);},'tool');
       b.setAttribute('aria-pressed',!s&&page===title);
       tabs.append(b);
     }

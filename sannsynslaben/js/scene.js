@@ -95,7 +95,7 @@
     stage.append(front);
     return stage;
   }
-  function die(n,i,sides){
+  function dieFace(n,sides=6){
     const face=box('die-face');
     if(sides===8)face.append(bold(n));
     else {
@@ -106,7 +106,10 @@
         face.append(pip);
       }
     }
-    return box('lab-panel',face,bold((i?'B':'A')+' · '+n));
+    return face;
+  }
+  function die(n,i,sides){
+    return box('lab-panel',dieFace(n,sides),bold((i?'B':'A')+' · '+n));
   }
   function matrix(s){
     const [a,b]=s.v;
@@ -224,5 +227,5 @@
     }
     return stage;
   }
-  Object.assign(L,{settings,scene,card,bowl});
+  Object.assign(L,{settings,scene,card,bowl,dieFace});
 })(Lab);
