@@ -129,7 +129,7 @@ class CollectionTest(unittest.TestCase):
             cell.press(str(value))
 
     def test_responsive_and_routes(self):
-        for width, columns in [(320, 2), (390, 2), (900, 3), (1280, 9)]:
+        for width, columns in [(320, 2), (390, 2), (900, 3), (1020, 3), (1101, 9), (1280, 9)]:
             page = self.player(width=width, zone='America/Los_Angeles')
             self.assertEqual(page.locator('.daily-card').count(), 9)
             self.assertEqual(page.locator('.daily-cards').evaluate(
@@ -141,13 +141,19 @@ class CollectionTest(unittest.TestCase):
                   const action = card.querySelector('.daily-action');
                   const tag = band.querySelector('.daily-tag').getBoundingClientRect();
                   const logo = band.querySelector('.daily-card-logo').getBoundingClientRect();
-                  const name = card.querySelector('h3').getBoundingClientRect();
+                  const title = card.querySelector('h3');
+                  const name = title.getBoundingClientRect();
+                  const range = new Range();
+                  range.selectNodeContents(title);
+                  const text = range.getBoundingClientRect();
                   const frame = card.getBoundingClientRect();
                   const target = action.getBoundingClientRect();
                   return {
                     order: tag.right <= logo.left && tag.top < logo.bottom && tag.bottom > logo.top,
                     fits: logo.right <= frame.right && tag.left >= frame.left,
                     gap: name.top - logo.bottom,
+                    titleSize: parseFloat(getComputedStyle(title).fontSize),
+                    titleFits: range.getClientRects().length === 1 && text.left >= frame.left && text.right <= frame.right,
                     fullWidth: target.left === frame.left && target.right === frame.right,
                     sameColour: getComputedStyle(band).backgroundColor === getComputedStyle(action).backgroundColor,
                     radius: getComputedStyle(action).borderRadius,
@@ -155,6 +161,9 @@ class CollectionTest(unittest.TestCase):
                 }""")
                 self.assertTrue(layout['order'] and layout['fits'] and layout['fullWidth'] and layout['sameColour'])
                 self.assertGreaterEqual(layout['gap'], 8)
+                self.assertTrue(layout['titleFits'], (width, card.locator('h3').inner_text()))
+                if width == 1020:
+                    self.assertAlmostEqual(layout['titleSize'], 20.56, delta=0.10)
                 self.assertEqual(layout['radius'], '0px')
             self.assertGreaterEqual(page.locator('.daily-action').first.bounding_box()['height'], 44)
             for link in page.locator('.daily-card a').all():
