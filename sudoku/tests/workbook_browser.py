@@ -237,8 +237,6 @@ class Workbook(unittest.TestCase):
                         trace = p.evaluate('record("settled"); samples.slice()')
                         if len(trace) > 1:
                             changes.append([tool, start, trace[:4]])
-                        if changes:
-                            print('trace', width, zoom, changes[-1], flush=True)
                     expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(10)
                     for count in (6, 3, 0):
                         p.evaluate('samples.length=0; record("before undo")')
@@ -246,8 +244,8 @@ class Workbook(unittest.TestCase):
                         expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(count)
                         trace = p.evaluate('record("after undo"); samples.slice()')
                         if len(trace) > 1:
-                            print('trace undo', width, zoom, trace[:4], flush=True)
                             changes.append([tool, 'undo', trace[:4]])
+                print('trace', width, 'zoom', zoom, 'changes', changes[:2], flush=True)
                 self.assertEqual(changes, [])
 
     def test_touch_scroll(self):

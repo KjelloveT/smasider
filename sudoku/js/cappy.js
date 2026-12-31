@@ -30,6 +30,15 @@
     if (reveal && $('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
+  // The pointer handlers draw and pan. Claim native touch gestures on this
+  // surface only, before a long press or a finger leaving the board. Keep
+  // native clicks for the eraser and assistive technology.
+  function boardTouch(event) {
+    if (event.cancelable && tool !== 0) event.preventDefault();
+  }
+  board.addEventListener('touchstart', boardTouch, { passive: false });
+  board.addEventListener('touchmove', boardTouch, { passive: false });
+
   const clearStroke = CappyDrag(board, () => tool === 2, i => {
     if (!state[i] && !clues[i]) cells[i].textContent = '×';
   }, (visited, first, held) => {
@@ -381,10 +390,20 @@
     select(0, true);
     $('message').textContent = 'Brettet er tømt. Angre hentar trekka tilbake.';
   };
-  $('undo').onclick = () => {
+  $('undo').onclick = event => {
     const i = session.undo();
     render();
-    if (i >= 0) select(i, true);
+    if (i < 0) return;
+    // Pointer undo must never bring the whole page along. Keep the normal
+    // keyboard reveal for Ctrl+Z and activation with Enter or Space.
+    select(i, !event.detail);
+    const viewport = $('viewport');
+    if (event.detail && viewport.classList.contains('zoomed')) {
+      const cell = cells[i].getBoundingClientRect(), view = viewport.getBoundingClientRect();
+      const dx = Math.min(0, cell.left - view.left) + Math.max(0, cell.right - view.right);
+      const dy = Math.min(0, cell.top - view.top) + Math.max(0, cell.bottom - view.bottom);
+      viewport.scrollBy(dx, dy);
+    }
   };
   document.addEventListener('keydown', e => {
     if ($('viewport').hidden || victory.open) return;

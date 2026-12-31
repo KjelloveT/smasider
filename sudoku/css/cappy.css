@@ -28,7 +28,11 @@
 #viewport { grid-column: 1; grid-row: 1 / span 8; width: 100%; min-width: 0; overflow: auto; }
 #board { width: 100%; }
 @media screen {
-  #viewport.zoomed { max-height: 64vh; overscroll-behavior: contain; }
+  /* Pan uses scrollTo. Suppress native momentum and edge bounce while marking. */
+  #viewport:has(#board:is(.tapping, .crossing, .panning)) {
+    overflow: hidden; overscroll-behavior: none; overflow-anchor: none;
+  }
+  #viewport.zoomed { max-height: 64vh; }
   #viewport.zoomed #board { width: max(140%, calc(54px * var(--n))); }
 }
 .cell.arrow span {
@@ -86,6 +90,10 @@
   .cappy .vp-panel--compact { padding: 8px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .choose, #viewport { grid-column: auto; grid-row: auto; }
+  /* Neither an asynchronous generator update nor the first mark should
+     collapse a line and shift the board under a finger. */
+  .choose .generation { min-height: max(44px, 2lh); }
+  .feedback #message { margin-top: 5px; min-height: 2lh; }
   .choose select { font-size: clamp(.74rem, 3.7vw, .95rem); }
 }
 @media screen { #paper-code { display: none; } }
