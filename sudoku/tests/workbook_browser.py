@@ -351,6 +351,9 @@ class Workbook(unittest.TestCase):
         def puzzle():
             expect(p.locator('#viewport')).to_be_visible()
             expect(cells).to_have_count(25)
+            expect(p.locator('#progress')).to_have_text('0 av 5 kapybaraar' if not p.locator('#board .cap').count()
+                                                       else '1 av 5 kapybaraar')
+            self.assertNotRegex(p.locator('main').text_content().lower(), r'fast(?:e)? brett|nylaga|reservebrett|av 100')
             code = p.evaluate('location.hash.slice(1)')
             expect(p.locator('#workbook')).to_have_attribute('href', 'index.html#hefte-' + code)
             expect(p.locator('#paper-code')).to_contain_text(code)
@@ -388,6 +391,13 @@ class Workbook(unittest.TestCase):
         expect(p.locator('#board .cap')).to_have_count(1)
         p.goto(self.base + 'cappydoku.html#5-999')
         self.assertNotEqual(puzzle()[0], fixed[0])
+        p.goto(self.base + 'cappydoku.html#trio-v1-2-114y4e')
+        expect(p.locator('#generation')).to_contain_text('ei anna oppgåve på same nivå')
+        expect(p.locator('#retry')).to_have_text('Prøv same brett att')
+        p.get_by_role('button', name='Opne ei anna oppgåve').click()
+        expect(cells).to_have_count(196)
+        self.assertTrue(p.url.endswith('#trio-51'))
+        expect(p.locator('#progress')).to_have_text('0 av 42 kapybaraar')
 
     def test_vibration(self):
         p = self.open(390, 'cappydoku.html#5-1')

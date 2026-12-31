@@ -60,11 +60,10 @@
           <button class="vp-button vp-button--tool vp-button--compact" id="zoom">Forstørr</button>
           <div class="generation">
             <span role="status" id="generation"></span>
-            <button id="fixed" class="vp-button vp-button--compact vp-button--quiet" hidden>Fast brett</button>
             <button id="generator" class="vp-button vp-button--compact vp-button--quiet" hidden>Stopp</button>
           </div>
           <button id="retry" class="vp-button vp-button--compact vp-button--primary" hidden>Prøv same brett att</button>
-          <button id="reserve" class="vp-button vp-button--compact vp-button--tool" hidden>Opne eit anna, fast brett</button>
+          <button id="reserve" class="vp-button vp-button--compact vp-button--tool" hidden>Opne ei anna oppgåve</button>
         </div>
         <div id="viewport">
           <div class="tapping" id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
@@ -80,7 +79,6 @@
         </div>
         <div role="status" class="feedback vp-panel vp-panel--plain vp-panel--compact">
           <strong id="progress"></strong>
-          <div id="wins"></div>
           <div id="message"></div>
           <button id="pair" class="vp-button vp-button--tool vp-button--compact" hidden>Neste par</button>
           <details id="why" hidden>
@@ -90,7 +88,7 @@
           <input class="vp-input" id="link" aria-label="Kopier lenkja" readonly hidden>
         </div>
         <label hidden><input type="checkbox" id="vibration" checked> Vibrasjon</label>
-        <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med siste nylaga brett</button>
+        <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med tidlegare brett</button>
         <button class="vp-button vp-button--compact vp-button--quiet" id="restart">Start brettet om att</button>
         <a class="vp-button vp-button--compact" id="workbook">Legg brettet i arbeidshefte</a>
         <button class="vp-button vp-button--compact" id="png">Last ned PNG</button>
@@ -103,8 +101,8 @@
             <p id="extremeHelp">På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
             <p id="familyHelp">På Ekstrem må du kombinere to grupper. Samanlikn måtane du kan fylle kvar gruppe på. Val som er usamde om ei felles rute, lagar naboar eller gir for mange dyr, fell bort. Bla gjennom dei lovlege kombinasjonane med Neste val. Ei rute som alltid er med, må ha dyr. Ei rute i gruppa som aldri er med, kan få kryss.</p>
             <p>Vel Forstørr og så Flytt brettet. Dra med fingeren eller musa for å sjå eit anna utsnitt. Vel Kryss eller Kapy for å spele vidare der du er.</p>
-            <p>Nytt brett hentar ei ny oppgåve laga på eininga di. Når inga er klar, får du straks eit fast brett på same nivå. Du kan stoppe generatoren og spele vidare. Lagre lenkja om du vil finne att eit nylaga brett.</p>
-            <p>Denne eininga hugsar trekka dine på dei faste bretta og på dei siste 64 nylaga bretta du har endra. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettkoden. Den som opnar lenkja, ser sin eigen framgang.</p>
+            <p>Vel Nytt brett for ei anna oppgåve på same nivå. Lagre lenkja om du vil finne att brettet.</p>
+            <p>Trekka på dei siste bretta blir lagra på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettkoden. Den som opnar lenkja, ser sin eigen framgang.</p>
             <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
           </div>
         </details>

@@ -7,7 +7,7 @@
     '#ffd7e3', '#a5c28b', '#f3d4a4', '#a6a5d8', '#84c2b7', '#ffd0f8'];
   const tools = document.querySelectorAll('[data-tool]');
   const levels = Array.from($('level').options);
-  let session, mode, clues, total, otherWins, levelSize;
+  let session, mode, clues, total, levelSize;
   const variantKey = () => mode === 'classic' ? n : mode;
   let n, number, logic, state, cells, hint;
   const PAN = 3;
@@ -68,8 +68,7 @@
   const queue = CappyQueue(VyrdepilStorage, (text, running) => {
     $('generation').textContent = text;
     $('generator').textContent = running ? 'Stopp' : 'Prøv att';
-    $('fixed').hidden = running || text !== 'Nytt brett klart';
-    $('generator').hidden = !$('fixed').hidden;
+    $('generator').hidden = !running && text === 'Neste brett er klart';
   });
   $('generator').onclick = queue.toggle;
   window.addEventListener('pagehide', queue.stop);
@@ -93,7 +92,7 @@
   $('look').onclick = () => Vy.closeModal(victory);
   $('again').onclick = () => {
     Vy.closeModal(victory);
-    nextBoard(true);
+    nextBoard();
   };
 
   function positionVictory() {
@@ -165,16 +164,12 @@
 
   function invalid(id, level) {
     queue.stop();
-    $('generator').hidden = $('fixed').hidden = true;
-    $('retry').hidden = !id;
-    $('generation').textContent = id
-      ? 'Det delte brettet kunne ikkje opnast. Reservebrettet er ei anna oppgåve på same nivå.'
-      : 'Ukjend brettlenkje. Du kan opne eit fast brett i Klassisk.';
-    const variant = id || '5';
-    const band = level || 0;
-    showLevel(variant, band);
+    $('generator').hidden = true;
+    $('retry').hidden = false;
+    $('generation').textContent = 'Det delte brettet kunne ikkje opnast. Du kan prøve att eller velje ei anna oppgåve på same nivå.';
+    showLevel(id, level);
     $('reserve').hidden = false;
-    $('reserve').onclick = () => { location.hash = variant + '-' + (1 + 25 * band); };
+    $('reserve').onclick = () => { location.hash = id + '-' + (1 + 25 * level); };
   }
 
   function display(result) {
@@ -218,7 +213,6 @@
     $('resume').hidden = !last || last === code;
     $('resume').onclick = () => { if (last) location.hash = last; };
     levelSize = classic ? bank.length : 25;
-    otherWins = session.countOtherWins(bank, classic ? 1 : +$('level').value, levelSize, total);
     $('extremeHelp').hidden = !classic;
     $('familyHelp').hidden = classic;
     setZoom(false);
@@ -282,8 +276,7 @@
     const count = state.filter(v => v === 1).length;
     const { conflict, reason, remaining } = logic.inspect(state);
     const won = !conflict && count === total;
-    $('progress').textContent = (typeof number === 'string' ? 'Nylaga brett' : 'Brett ' + number) + ' · ' + count + ' av ' + total + ' kapybaraar';
-    $('wins').textContent = 'Løyste faste brett på nivået – ' + (otherWins + Number(won && typeof number === 'number')) + ' av ' + levelSize;
+    $('progress').textContent = count + ' av ' + total + ' kapybaraar';
     $('hint').disabled = !!conflict || won;
     $('message').textContent = conflict ? 'Sjå over markeringane (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
@@ -453,17 +446,16 @@
   $('mode').onchange = () => location.hash = ($('mode').value === 'classic' ? 5 : $('mode').value) + '-1';
   $('level').onchange = () => location.hash = $('mode').value === 'classic' ? $('level').value + '-1' : mode + '-' + $('level').value;
   const cursors = new Map();
-  function nextBoard(preferGenerated) {
+  function nextBoard() {
     const start = mode === 'classic' ? 1 : +$('level').value;
     const key = variantKey() + '-' + start;
     const last = typeof number === 'number' ? number : cursors.get(key) || start;
-    const generated = preferGenerated && queue.take();
+    const generated = queue.take();
     const next = start + (last - start + 1) % levelSize;
     cursors.set(key, generated ? last : next);
     location.hash = generated || variantKey() + '-' + next;
   }
-  $('next').onclick = () => nextBoard(true);
-  $('fixed').onclick = () => nextBoard(false);
+  $('next').onclick = () => nextBoard();
   function setZoom(large) {
     $('viewport').classList.toggle('zoomed', large);
     $('zoom').textContent = large ? 'Vis heile' : 'Forstørr';

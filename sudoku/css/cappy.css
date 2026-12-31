@@ -43,7 +43,6 @@
   position: absolute; content: '↑→'; background: white; font: bold 13px/1 sans-serif;
   border-radius: 3px; z-index: 1;
 }
-#wins { font-size: .88rem; }
 .cell.arrow:before { z-index: 1; }
 
 .dir-0 { top: 0; left: 50%; transform: translateX(-50%); }

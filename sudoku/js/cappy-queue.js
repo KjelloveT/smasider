@@ -42,22 +42,22 @@ globalThis.CappyQueue = function (store, status) {
     if (!foreground) {
       current = { id, level, queue };
       if (active?.key === key && !active.foreground) {
-        status(queue.length ? 'Nytt brett klart' : 'Lagar brett i bakgrunnen …', true);
+        status(queue.length ? 'Neste brett er klart' : 'Gjer klart neste brett …', true);
         return;
       }
     }
     stop();
     if (!foreground && (paused || queue.length >= 2)) {
-      status(queue.length ? 'Nytt brett klart' : 'Generatoren er stoppa', false);
+      status(queue.length ? 'Neste brett er klart' : 'Førebuinga er sett på pause', false);
       return;
     }
-    status(replay ? 'Kontrollerer brettlenkja …' : foreground ? 'Lagar nytt brett …' : 'Lagar brett i bakgrunnen …', true);
+    status(replay ? 'Kontrollerer brettlenkja …' : foreground ? 'Lagar nytt brett …' : 'Gjer klart neste brett …', true);
     let job = null;
     function finish() {
       if (active !== job) return;
       stop();
       if (foreground) receive(null, id, level);
-      else status(queue.length ? 'Nytt brett klart' : 'Brukar faste brett', false);
+      else status(queue.length ? 'Neste brett er klart' : 'Du kan spele vidare', false);
     }
     try {
       const worker = new Worker('js/cappy-worker.js');
@@ -72,7 +72,7 @@ globalThis.CappyQueue = function (store, status) {
           receive(data);
         } else {
           queue.push(data);
-          status('Nytt brett klart', true);
+          status('Neste brett er klart', true);
         }
       };
       worker.postMessage({ id, level, seed: seed || Vy.newSeed(), replay,

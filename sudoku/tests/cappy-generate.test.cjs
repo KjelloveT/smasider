@@ -111,7 +111,7 @@ test('Avbrot, gamle svar, feil på arbeidstråd og ugyldige kodar', t => {
   assert.equal(queue.load('5-v1-0-zzzzzzz', assert.fail), false);
   global.Worker = class { constructor() { throw Error(); } };
   queue.start('5', 0);
-  assert.equal(text, 'Brukar faste brett');
+  assert.equal(text, 'Du kan spele vidare');
 });
 
 test('Nylaga brett har avgrensa lagring og eigne angresteg', () => {
