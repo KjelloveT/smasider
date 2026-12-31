@@ -180,6 +180,62 @@ class Workbook(unittest.TestCase):
                 expect(p.locator('#board .cap')).to_have_count(0)
                 expect(p.locator('#level')).to_have_value('5')
 
+    def test_switch_touch(self):
+        for width in (320, 390):
+            with self.subTest(width=width):
+                p = self.open(width, 'cappydoku.html#5-1')
+                p.set_viewport_size({'width': width, 'height': width - 4})
+                client = p.context.new_cdp_session(p)
+                p.wait_for_function('document.fonts.status === "loaded"')
+                cells = p.locator('#board button')
+                tools = p.locator('.tools')
+                p.evaluate("""() => {
+                  const board = document.querySelector('#board'), v = visualViewport;
+                  const bar = document.querySelector('.tools');
+                  window.motion = [];
+                  window.sample = name => {
+                    const bg = getComputedStyle(document.body,'::before');
+                    const value = JSON.stringify([scrollY,board.getBoundingClientRect().top,
+                      bar.getBoundingClientRect().top, v.offsetTop, v.height, v.pageTop,
+                      bg.height, bg.transform, bg.backgroundPosition]);
+                    if (motion.at(-1)?.[1] !== value) motion.push([name,value]);
+                  };
+                  for (const name of ['pointerdown','pointerup','touchstart','touchmove','touchend',
+                                      'pointercancel','click','scroll','focusin'])
+                    document.addEventListener(name, () => sample(name), true);
+                  function frame() { sample('frame'); requestAnimationFrame(frame); }
+                  frame();
+                }""")
+
+                def tap(target, delay=0, drift=0):
+                    box = target.bounding_box()
+                    x, y = box['x']+box['width']/2, box['y']+box['height']/2
+                    for kind in (['Start', 'Move', 'End'] if drift else ['Start', 'End']):
+                        client.send('Input.dispatchTouchEvent', {'type': 'touch'+kind,
+                                    'touchPoints': [] if kind == 'End' else
+                                    [{'x': x, 'y': y + (drift if kind == 'Move' else 0)}]})
+                        if kind == 'Start' and delay:
+                            p.wait_for_timeout(delay)
+
+                for i, (delay, drift) in enumerate([(0, 0), (240, 0), (65, 9)]):
+                    tools.evaluate('''(bar,offset)=>window.scrollBy(0,bar.getBoundingClientRect().top - innerHeight + offset)''',
+                                   [64, 74, 68][i])
+                    self.assertLess(p.locator('#board').bounding_box()['y'], 0)
+                    p.evaluate('motion.length=0; sample("start")')
+                    for tool, index, mark in [(2, 6+i, 'kryss'), (1, 11+i, 'kapybara')]:
+                        button = p.locator(f'[data-tool="{tool}"]')
+                        tap(button)
+                        expect(button).to_have_attribute('aria-pressed', 'true')
+                        expect(button.locator('.vp-selection-mark')).to_be_visible()
+                        tap(cells.nth(index), delay, drift)
+                        p.wait_for_timeout(120)
+                        label = cells.nth(index).get_attribute('aria-label')
+                        trace = p.evaluate('sample("end"); motion.slice()')
+                        print('switch', width, delay, drift, tool, label, trace[1:3], flush=True)
+                        self.assertIn(mark, label)
+                        self.assertEqual(len(trace), 1)
+                        expect(button).to_have_attribute('aria-pressed', 'true')
+
     def test_stroke_frames(self):
         for width, zoom in [(320, None), (390, None), (320, False), (390, False), (320, True), (390, True)]:
             classic = zoom is None
