@@ -198,7 +198,8 @@
     if (clues[i] || (!value && !state[i])) return;
     const wasWon = complete;
     session.play(i, value);
-    if (render() && !wasWon) {
+    render();
+    if (complete && !wasWon) {
       $('victory-text').textContent = 'Alle ' + total + ' kapybaraane er på rett plass.';
       Vy.openModal(victory);
       positionVictory();
@@ -235,7 +236,6 @@
         (clues[i] ? 'tom pilrute, ' + CappyGuide.directions(clues[i]) : ['tom', 'kapybara', 'kryss'][state[i]]) + (conflict?.includes(i) ? ', konflikt' : ''));
     });
     complete = won;
-    return won;
   }
 
   function coordinates(indices) {

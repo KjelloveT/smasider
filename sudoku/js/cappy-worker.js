@@ -5,9 +5,9 @@ self.onmessage = ({ data: { id, level, seed, replay, excluded, amount, worksheet
   if (worksheet && fixed) {
     const classic = !!CappyBank[id];
     const board = classic ? { map: CappyBank[id][fixed - 1] } : CappyFamilyBank[id][fixed - 1];
+    const [n, quota, areaQuota] = CappyFamilyBuilder.sizes[id] || [];
     const answers = classic ? CappyClassicBuilder.solutions(board.map)
-      : CappyFamilyBuilder.search(CappyFamilyBuilder.sizes[id][0], CappyFamilyBuilder.sizes[id][1], null,
-        board.map, CappyFamilyBuilder.sizes[id][2], board.clues);
+      : CappyFamilyBuilder.search(n, quota, null, board.map, areaQuota, board.clues);
     if (answers.length === 1) postMessage({ board, solution: answers[0],
       key: CappyGenerate.canonical(board.map), code: id + '-' + fixed });
     postMessage({ done: true });

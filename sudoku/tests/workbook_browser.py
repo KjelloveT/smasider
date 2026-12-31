@@ -1,9 +1,8 @@
 """Run from the repository root with Python, Playwright and Chromium."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-import io
 import os
-from pypdf import PdfReader
+import pymupdf
 import shutil
 import unittest
 import zipfile
@@ -39,16 +38,38 @@ class Workbook(unittest.TestCase):
         page.goto(self.base + path)
         return page
 
+    def check_compass(self, pix):
+        # Measure actual black foreground ink, including both tips in R7C7.
+        gray = pymupdf.Pixmap(pymupdf.csGRAY, pix) if pix.n != 1 else pix
+        w, h, data = gray.width, gray.height, gray.samples
+        top = next(y for y in range(h) if data[y*w:(y+1)*w].count(0) > .8*w)
+        row = data[w*(top+2):w*(top+3)]
+        left, right = row.index(0), row.rindex(0)
+        cell = (right - left) / 10.08
+
+        def ink(i, dx, dy):
+            x = round(left + cell * (i % 10 + .54 + dx))
+            y = round(top + cell * (i // 10 + .54 + dy))
+            return min(gray.pixel(x+a, y+b)[0] for a in range(-2, 3) for b in range(-2, 3))
+
+        self.assertGreater(ink(0, 0, 0), 220)
+        for i, dirs in {16:'L', 18:'U', 47:'U', 48:'R', 59:'U', 64:'U',
+                        66:'UD', 71:'D', 93:'U', 94:'R', 99:'L'}.items():
+            for direction, (dx, dy) in zip('URDL', [(0,-.2), (.2,0), (0,.2), (-.2,0)]):
+                self.assertEqual(ink(i, dx, dy) < 90, direction in dirs, (i, direction))
+
     def test_mixed(self):
         p = self.open(path='cappydoku.html#compass-51')
         p.locator('#board button').first.click()
         with p.expect_download() as png:
             p.locator('#png').click()
         self.assertEqual(png.value.suggested_filename, 'cappydoku-compass-51.png')
+        self.check_compass(pymupdf.Pixmap(png.value.path().read_bytes()))
         p.locator('#workbook').click()
         rows = p.locator('.sdk-work-item')
         expect(rows).to_have_count(1)
         expect(rows.first).to_contain_text('compass-51')
+        expect(p.locator('#sdk-work-form [name=level]')).to_have_value('2')
         p.fill('[name=amount]', '1')
         for i, family in enumerate(['cappy-trio', 'cappy-duo', 'cappy-small', 'cappy-classic', 'classic', 'math']):
             p.select_option('#sdk-work-form [name=family]', family)
@@ -70,21 +91,26 @@ class Workbook(unittest.TestCase):
             'es => es.map(e=>e.dataset.arrow.split("-")[0])'))), 11)
         pdf = p.pdf(format='A4', print_background=False, display_header_footer=False,
               path=os.getenv('WORKBOOK_PDF') or None)
-        pages = PdfReader(io.BytesIO(pdf)).pages
+        pages = pymupdf.open(stream=pdf, filetype='pdf')
+        self.check_compass(pages[1].get_pixmap(matrix=pymupdf.Matrix(2, 2), colorspace=pymupdf.csGRAY))
         self.assertEqual(len(pages), p.locator('.sdk-a4').count())
-        self.assertEqual(sum('compass-51' in page.extract_text() for page in pages), 2)
+        self.assertEqual(sum('compass-51' in page.get_text() for page in pages), 2)
         self.assertTrue(all(593 < float(page.mediabox.width) < 598 for page in pages))
         with p.expect_download(timeout=45000) as download:
             p.click('[data-work-zip]')
         with zipfile.ZipFile(download.value.path()) as z:
             self.assertEqual(len(z.namelist()), 15)
             for name in z.namelist():
-                self.assertTrue(z.read(name).startswith(b'\x89PNG'))
+                image = pymupdf.Pixmap(z.read(name))
+                self.assertGreaterEqual(image.width, 1440)
         p.locator('[data-row=share]').nth(1).click()
         url = p.locator('[data-share-link]').input_value()
         self.assertIn('#trio-v1-2-', url)
         p.goto(url)
         expect(p.locator('#board button')).to_have_count(196)
+        p.click('#workbook')
+        expect(rows.first).to_contain_text(url.split('#')[1])
+        expect(p.locator('#sdk-work-form [name=level]')).to_have_value('2')
 
     def test_collection(self):
         p = self.open(390)
@@ -177,9 +203,39 @@ class Workbook(unittest.TestCase):
             expect(p.locator('#board button', has_text='×')).to_have_count(0)
             cells.first.tap() if width < 500 else cells.first.click()
             expect(p.locator('#board .cap')).to_have_count(1)
+            p.locator('#board').scroll_into_view_if_needed()
+            a, b = [cells.nth(i).bounding_box() for i in [0, 10 if width == 320 else 28]]
+            x, y = a['x'] + a['width']/2, a['y'] + a['height']/2
+            end_y = b['y'] + b['height']/2
+            if width < 500:
+                touch('Start', x)
+                expect(p.locator('#board.holding')).to_be_visible()
+                y = end_y
+                touch('Move', x)
+                touch('End')
+            else:
+                p.mouse.move(x, y)
+                p.mouse.down()
+                expect(p.locator('#board.holding')).to_be_visible()
+                p.mouse.move(x, end_y)
+                p.mouse.up()
+            expect(p.locator('#board .cap')).to_have_count(1)
+            expect(p.locator('#board button', has_text='×')).to_have_count(2)
+            p.click('#undo')
             p.click('#zoom')
             p.click('#pan')
             expect(p.locator('#board.panning')).to_be_visible()
+            if width == 390:
+                view = p.locator('#viewport')
+                view.scroll_into_view_if_needed()
+                rect = view.bounding_box()
+                y = rect['y'] + rect['height'] * .75
+                touch('Start', rect['x'] + rect['width'] * .8)
+                touch('Move', rect['x'] + rect['width'] * .2)
+                touch('End')
+                self.assertGreater(view.evaluate('e=>e.scrollLeft'), 0)
+                expect(p.locator('#board button', has_text='×')).to_have_count(0)
+                expect(p.locator('#board .cap')).to_have_count(1)
             p.click('[data-tool="2"]')
             expect(p.locator('#board.crossing')).to_be_visible()
 

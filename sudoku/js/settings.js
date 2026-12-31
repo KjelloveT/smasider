@@ -22,6 +22,7 @@
         const size = cappy.id === 'classic' ? index + 5 : cappy.id === 'trio' ? 14 : 10;
         return option(index, size + '×' + size + ' · ' + name);
       }));
+      if (cappy.levels[difficulty]) level.value = difficulty;
       hideOperation.checked = false;
       hideOperation.disabled = hideOperation.closest('.vp-choice').hidden = true;
       return;

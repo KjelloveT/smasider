@@ -23,7 +23,7 @@
   });
   worker.addEventListener('error', () => {
     unavailable = true;
-    finish('error');
+    if (active?.id) finish('error');
   });
 
   // Reuse the bounded game worker. Each batch yields back to the UI, and a

@@ -63,8 +63,10 @@
     if (image) {
       svg.setAttribute('width', 1600);
       svg.setAttribute('height', 1760);
-      svg.append(node('text', { x: w / 2, y: w * 1.065, 'text-anchor': 'middle', 'font-size': w * .029 },
-        (solved ? 'Fasit · ' : '') + address(code)));
+      const title = describe({ ...parse(code), board: { map } });
+      svg.append(node('text', { x: w / 2, y: w * 1.039, 'text-anchor': 'middle', 'font-size': w * .031 },
+        (solved ? 'Fasit · ' : '') + title),
+        node('text', { x: w / 2, y: w * 1.08, 'text-anchor': 'middle', 'font-size': w * .026 }, address(code)));
     }
     return svg;
   }

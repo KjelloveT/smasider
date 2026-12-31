@@ -30,7 +30,7 @@
 
     const chosen = () => workbook.flatMap((item, index) =>
       item.selected ? [{ puzzle: item.puzzle, number: index + 1 }] : []);
-    const describe = puzzle => puzzle.code ? Sudoku.cappy.describe(puzzle) + " #" + puzzle.code : label(puzzle) + ' · ' + levelLabel(puzzle);
+    const describe = puzzle => puzzle.code ? Sudoku.cappy.describe(puzzle) + ' #' + puzzle.code : label(puzzle) + ' · ' + levelLabel(puzzle);
 
     function focusRow(item, action) {
       list.querySelector('[data-entry="' + item.id + '"] [data-row="' + action + '"]:enabled')?.focus();
@@ -145,7 +145,7 @@
           if (replacement) replacement.puzzle = puzzle;
           else workbook.push({ id: ++nextId, puzzle, selected: true });
           status.textContent = 'Laga ' + index + ' av ' + amount + '.';
-          if (index === 1 || index % 5 === 0) render();
+          if (!puzzle.code || index === 1 || index % 5 === 0) render();
         },
         done(type, total) {
           const focusedStop = document.activeElement === stop;
