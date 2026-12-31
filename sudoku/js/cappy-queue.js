@@ -54,12 +54,12 @@ globalThis.CappyQueue = function (store, status) {
     function finish() {
       if (active !== job) return;
       stop();
-      if (replay) receive(null);
+      if (replay) receive(null, id, level);
       else status(queue.length ? 'Nytt brett klart' : 'Brukar faste brett', false);
     }
     try {
       const worker = new Worker('js/cappy-worker.js');
-      job = active = { key, replay, worker, timer: setTimeout(finish, 6000) };
+      job = active = { key, replay, worker, finish, timer: setTimeout(finish, 6000) };
       worker.onerror = finish;
       worker.onmessage = ({ data }) => {
         if (active !== job) return;
@@ -101,7 +101,7 @@ globalThis.CappyQueue = function (store, status) {
       return true;
     },
     toggle() {
-      if (active?.replay) return;
+      if (active?.replay) return active.finish();
       paused = !!active;
       stop();
       if (current) start(current.id, current.level);

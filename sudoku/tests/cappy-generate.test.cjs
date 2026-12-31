@@ -142,3 +142,40 @@ test('Frosne v1-lenkjer beheld kart, orientering og piler', () => {
     assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(board)).digest('hex').slice(0, 12), digest);
   }
 });
+
+test('Krasj og tidsavbrot gjev same nivå og kan prøvast att med same frø', t => {
+  const original = global.Worker;
+  t.after(() => { global.Worker = original; });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let job, data;
+  global.Worker = class {
+    postMessage(msg) { job = this; this.msg = msg; }
+    terminate() { this.stopped = true; }
+  };
+  const store = { getGameState: () => data, setGameState: (_, v) => { data = v; } };
+  const queue = CappyQueue(store, () => {});
+  const code = 'trio-v1-2-114y4e';
+  const session = () => CappySession(store, 14, code.slice(5), 'trio');
+  session().cross(new Set([193, 194, 195]));
+  const failures = [];
+  const fail = (...args) => failures.push(args);
+  queue.load(code, fail);
+  const first = job;
+  first.onerror();
+  assert.ok(first.stopped);
+  queue.load(code, fail);
+  assert.deepEqual(job.msg, first.msg);
+  t.mock.timers.tick(5999);
+  assert.equal(failures.length, 1);
+  t.mock.timers.tick(1);
+  assert.ok(job.stopped);
+  assert.deepEqual(failures, [[null, 'trio', 2], [null, 'trio', 2]]);
+  let result;
+  queue.load(code, item => { result = item; });
+  assert.deepEqual(job.msg, first.msg);
+  job.onmessage({ data: CappyGenerate.verify(job.msg.id, job.msg.level, job.msg.seed) });
+  assert.equal(result.code, code);
+  assert.deepEqual(session().state.slice(-3), [2, 2, 2]);
+  session().undo();
+  assert.ok(session().state.every(v => !v));
+});

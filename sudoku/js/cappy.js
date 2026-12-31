@@ -43,16 +43,13 @@
     $('fixed').hidden = running || text !== 'Nytt brett klart';
     $('generator').hidden = !$('fixed').hidden;
   });
-  $('generator').onclick = () => {
-    if ($('viewport').hidden) {
-      queue.stop();
-      location.hash = '5-1';
-    } else queue.toggle();
-  };
+  $('generator').onclick = queue.toggle;
   window.addEventListener('pagehide', queue.stop);
   window.addEventListener('pageshow', e => { if (e.persisted) openBoard(); });
 
+  $('retry').onclick = openBoard;
   function openBoard() {
+    $('retry').hidden = $('reserve').hidden = true;
     clearStroke();
     const code = location.hash.slice(1);
     if (code.includes('-v')) {
@@ -62,10 +59,10 @@
       document.querySelector('.feedback').hidden = true;
       $('mode').disabled = $('level').disabled = true;
       $('next').disabled = $('zoom').disabled = $('restart').disabled = true;
-      if (queue.load(code, result => {
+      if (queue.load(code, (result, id, level) => {
         if (location.hash.slice(1) !== code) return;
         if (result) display(result);
-        else invalid();
+        else invalid(id, level);
       })) return;
       invalid();
       return;
@@ -73,12 +70,28 @@
     display();
   }
 
-  function invalid() {
+  function showLevel(id, level) {
+    const classic = !!CappyBank[id];
+    const size = classic ? +id : Math.sqrt(CappyFamilyBank[id][0].map.length);
+    $('mode').value = classic ? 'classic' : id;
+    if (classic) $('level').replaceChildren(...levels);
+    else $('level').replaceChildren(...['Lettare', 'Vanskeleg', 'Ekstrem'].map((label, i) =>
+      new Option(size + '×' + size + ' · ' + label, 1 + i * 25)));
+    $('level').value = classic ? id : 1 + 25 * level;
+  }
+
+  function invalid(id, level) {
     queue.stop();
-    $('generation').textContent = 'Kunne ikkje stadfeste brettet.';
-    $('fixed').hidden = true;
-    $('generator').hidden = false;
-    $('generator').textContent = 'Fast brett';
+    $('generator').hidden = $('fixed').hidden = true;
+    $('retry').hidden = !id;
+    $('generation').textContent = id
+      ? 'Det delte brettet kunne ikkje opnast. Reservebrettet er ei anna oppgåve på same nivå.'
+      : 'Ukjend brettlenkje. Du kan opne eit fast brett i Klassisk.';
+    const variant = id || '5';
+    const band = level || 0;
+    showLevel(variant, band);
+    $('reserve').hidden = false;
+    $('reserve').onclick = () => { location.hash = variant + '-' + (1 + 25 * band); };
   }
 
   function display(result) {
@@ -104,11 +117,7 @@
     logic = classic ? CappyLogic(map) : CappyFamily(mode, data);
     total = n * (logic.quota || 1);
     session = CappySession(VyrdepilStorage, n, number, mode, clues);
-    $('mode').value = mode;
-    if (classic) $('level').replaceChildren(...levels);
-    else $('level').replaceChildren(...['Lettare', 'Vanskeleg', 'Ekstrem'].map((label, i) =>
-      new Option(n + '×' + n + ' · ' + label, 1 + i * 25)));
-    $('level').value = classic ? n : 1 + 25 * level;
+    showLevel(id, level);
     queue.start(id, level);
     const last = result ? null : session.latest(id + '-v1-' + level + '-');
     $('resume').hidden = !last;
