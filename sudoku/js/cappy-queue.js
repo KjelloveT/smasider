@@ -33,38 +33,40 @@ globalThis.CappyQueue = function (store, status) {
   }
 
   function start(id, level, receive, seed) {
-    const replay = !!receive;
+    // A foreground request without a seed asks for one fresh, verified board.
+    const foreground = !!receive;
+    const replay = !!seed;
     const key = id + ':' + level;
     if (!queues.has(key)) queues.set(key, []);
     const queue = queues.get(key);
-    if (!replay) {
+    if (!foreground) {
       current = { id, level, queue };
-      if (active?.key === key && !active.replay) {
+      if (active?.key === key && !active.foreground) {
         status(queue.length ? 'Nytt brett klart' : 'Lagar brett i bakgrunnen …', true);
         return;
       }
     }
     stop();
-    if (!replay && (paused || queue.length >= 2)) {
+    if (!foreground && (paused || queue.length >= 2)) {
       status(queue.length ? 'Nytt brett klart' : 'Generatoren er stoppa', false);
       return;
     }
-    status(replay ? 'Kontrollerer brettlenkja …' : 'Lagar brett i bakgrunnen …', true);
+    status(replay ? 'Kontrollerer brettlenkja …' : foreground ? 'Lagar nytt brett …' : 'Lagar brett i bakgrunnen …', true);
     let job = null;
     function finish() {
       if (active !== job) return;
       stop();
-      if (replay) receive(null, id, level);
+      if (foreground) receive(null, id, level);
       else status(queue.length ? 'Nytt brett klart' : 'Brukar faste brett', false);
     }
     try {
       const worker = new Worker('js/cappy-worker.js');
-      job = active = { key, replay, worker, finish, timer: setTimeout(finish, 6000) };
+      job = active = { key, foreground, worker, finish, timer: setTimeout(finish, foreground && !replay ? 750 : 6000) };
       worker.onerror = finish;
       worker.onmessage = ({ data }) => {
         if (active !== job) return;
         if (data.done) return finish();
-        if (replay) {
+        if (foreground) {
           stop();
           remember(data);
           receive(data);
@@ -74,7 +76,7 @@ globalThis.CappyQueue = function (store, status) {
         }
       };
       worker.postMessage({ id, level, seed: seed || Vy.newSeed(), replay,
-        amount: replay ? 1 : 2 - queue.length,
+        amount: foreground ? 1 : 2 - queue.length,
         excluded: replay ? [] : [...recentKeys(), ...[...queues.values()].flat().map(b => b.key)] });
     } catch { finish(); }
   }
@@ -101,7 +103,7 @@ globalThis.CappyQueue = function (store, status) {
       return true;
     },
     toggle() {
-      if (active?.replay) return active.finish();
+      if (active?.foreground) return active.finish();
       paused = !!active;
       stop();
       if (current) start(current.id, current.level);

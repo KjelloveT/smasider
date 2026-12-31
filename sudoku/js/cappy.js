@@ -114,22 +114,43 @@
     $('workbook').hidden = $('png').hidden = $('print').hidden = true;
     $('paper-code').textContent = '';
     const code = location.hash.slice(1);
-    if (code.includes('-v')) {
-      $('resume').hidden = true;
-      $('viewport').hidden = true;
-      document.querySelector('.tools').hidden = true;
-      document.querySelector('.feedback').hidden = true;
-      $('mode').disabled = $('level').disabled = true;
-      $('next').disabled = $('zoom').disabled = $('restart').disabled = true;
-      if (queue.load(code, (result, id, level) => {
-        if (location.hash.slice(1) !== code) return;
-        if (result) display(result);
-        else invalid(id, level);
-      })) return;
-      invalid();
+    const fixed = /^([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(code);
+    if (fixed && +fixed[2] > 0 && +fixed[2] <= (CappyBank[fixed[1]] || CappyFamilyBank[fixed[1]]).length) {
+      display();
       return;
     }
-    display();
+    queue.stop();
+    $('resume').hidden = true;
+    $('viewport').hidden = true;
+    document.querySelector('.tools').hidden = true;
+    document.querySelector('.feedback').hidden = true;
+    $('mode').disabled = $('level').disabled = true;
+    $('next').disabled = $('zoom').disabled = $('restart').disabled = true;
+    if (queue.load(code, (result, id, level) => {
+      if (location.hash.slice(1) !== code) return;
+      if (result) display(result);
+      else invalid(id, level);
+    })) return;
+
+    // Replace this entry so Back/Forward and reload restore exactly this puzzle.
+    queue.start('5', 0, result => {
+      if (location.hash.slice(1) !== code) return;
+      const chosen = result?.code || randomFixed();
+      history.replaceState(history.state, '', '#' + chosen);
+      display(result);
+    });
+  }
+
+  function randomFixed() {
+    const saved = VyrdepilStorage.getGameState('cappydoku')?.boards;
+    const all = CappyBank[5].map((_, i) => '5-' + (i + 1));
+    let previous;
+    try { previous = localStorage.getItem('cappydoku.lastFixed'); } catch {}
+    const fresh = all.filter(code => code !== previous && !saved?.[code]);
+    const choices = fresh.length ? fresh : all.filter(code => code !== previous);
+    const chosen = choices[Math.floor(Math.random() * choices.length)];
+    try { localStorage.setItem('cappydoku.lastFixed', chosen); } catch {}
+    return chosen;
   }
 
   function showLevel(id, level) {
@@ -193,8 +214,8 @@
     session = CappySession(VyrdepilStorage, n, number, mode, clues);
     showLevel(id, level);
     queue.start(id, level);
-    const last = result ? null : session.latest(id + '-v1-' + level + '-');
-    $('resume').hidden = !last;
+    const last = session.latest(id + '-v1-' + level + '-');
+    $('resume').hidden = !last || last === code;
     $('resume').onclick = () => { if (last) location.hash = last; };
     levelSize = classic ? bank.length : 25;
     otherWins = session.countOtherWins(bank, classic ? 1 : +$('level').value, levelSize, total);
