@@ -113,20 +113,20 @@
 #board { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 /* Declare the gesture policy before hit testing, including child elements. */
 #viewport, #board, #board * { touch-action: none; }
-@media screen {
-  html.cappy-drag, html.cappy-drag body { overflow: hidden; }
-  html.cappy-touch, html.cappy-touch body {
-    touch-action: none;
-    overscroll-behavior: none;
-    overflow-anchor: none;
-  }
-}
 @media screen and (pointer: coarse), screen and (max-width: 740px) {
   .tools [data-tool] { touch-action: manipulation; }
   .tools [data-tool]:active:not(:disabled) { transform: none; }
-  /* Keep the same landscape on a stable layer. The mobile toolbar can
-     resize the visible area without re-scaling a fixed cover background. */
+  /* The document never scrolls on mobile. The body scrolls independently,
+     including the site header and footer. Do not change overflow mid-swipe. */
+  html { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body.vp-page > * { flex-shrink: 0; }
   body.vp-page[data-vp-design][data-vp-app][data-vp-open-shell] {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    overflow-anchor: none;
     background-image: none !important;
     isolation: isolate;
   }
@@ -135,7 +135,7 @@
     position: fixed;
     inset: 0 0 auto;
     height: 100vh;
-    height: 100lvh;
+    height: max(100lvh, var(--cappy-screen-height, 0px));
     background: var(--vp-landscape) center top / cover no-repeat;
     pointer-events: none;
     z-index: -1;

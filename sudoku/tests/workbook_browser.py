@@ -196,7 +196,7 @@ class Workbook(unittest.TestCase):
                   window.motion = [];
                   window.sample = name => {
                     const bg = getComputedStyle(document.body,'::before');
-                    const value = JSON.stringify([scrollY,board.getBoundingClientRect().top,
+                    const value = JSON.stringify([scrollY,document.body.scrollTop,board.getBoundingClientRect().top,
                       bar.getBoundingClientRect().top, ...Array.from(tools, b => b.getBoundingClientRect().top),
                       getComputedStyle(document.documentElement).overflowY, v.offsetTop, v.height, v.pageTop,
                       bg.height, bg.transform, bg.backgroundPosition]);
@@ -220,7 +220,7 @@ class Workbook(unittest.TestCase):
                             p.wait_for_timeout(delay)
 
                 for i, (delay, drift) in enumerate([(0, 0), (240, 0), (65, 9)]):
-                    tools.evaluate('''(bar,offset)=>window.scrollBy(0,bar.getBoundingClientRect().top - innerHeight + offset)''',
+                    tools.evaluate('''(bar,offset)=>document.body.scrollBy(0,bar.getBoundingClientRect().top - innerHeight + offset)''',
                                    [64, 74, 68][i])
                     self.assertLess(p.locator('#board').bounding_box()['y'], 0)
                     p.evaluate('motion.length=0; sample("start")')
@@ -286,12 +286,17 @@ class Workbook(unittest.TestCase):
                                 'touchPoints': [] if kind in ('Cancel', 'End') else [{'x': x, 'y': y}]})
 
                 changes = []
-                locked = 'getComputedStyle(document.documentElement).touchAction === "none"'
-                overflow = 'getComputedStyle(document.documentElement).overflowY === "hidden"'
+                def check_scrollport():
+                    self.assertEqual(p.evaluate("""[scrollY, document.documentElement.scrollTop,
+                        getComputedStyle(document.documentElement).overflowY,
+                        getComputedStyle(document.body).overflowY,
+                        getComputedStyle(document.querySelector('#board')).touchAction]"""),
+                                     [0, 0, 'hidden', 'auto', 'none'])
+
                 for tool in (('1',) if classic else ('1', '2')):
                     if not classic:
                         p.tap('[data-tool="' + tool + '"]')
-                    board.evaluate('''(e,zoom)=>window.scrollBy(0,e.getBoundingClientRect().top +
+                    board.evaluate('''(e,zoom)=>document.body.scrollBy(0,e.getBoundingClientRect().top +
                                       (zoom ? 14 : -50))''', zoom or classic)
                     expected = []
                     paths = [([0, 14, 28], False), ([43, 29, 15], False), ([56, 57, 58, 59], False),
@@ -307,17 +312,15 @@ class Workbook(unittest.TestCase):
                             return (a['x'] + a['width']/2 + (b['x'] - a['x'])*t,
                                     a['y'] + a['height']/2 + (b['y'] - a['y'])*t)
                         touch('Start', *point(0))
-                        self.assertTrue(p.evaluate(locked))
+                        check_scrollport()
                         for step in range(1, 6):
                             touch('Move', *point(step/5))
                             p.wait_for_timeout(32)
                         self.assertGreater(p.locator('#board button', has_text='×').count(), len(expected))
-                        self.assertTrue(p.evaluate(locked))
-                        self.assertTrue(p.evaluate(overflow))
+                        check_scrollport()
                         touch('Cancel' if cancel else 'End')
                         p.wait_for_timeout(350)
-                        self.assertFalse(p.evaluate(locked))
-                        self.assertFalse(p.evaluate(overflow))
+                        check_scrollport()
                         trace = p.evaluate('record("settled"); samples.slice()')
                         if len(trace) > 1:
                             changes.append([tool, start, trace[:4]])
@@ -333,22 +336,20 @@ class Workbook(unittest.TestCase):
                         if not classic:
                             cells.nth(42).tap()
                         p.tap('[data-tool="0"]')
-                        board.evaluate('e=>window.scrollBy(0,e.getBoundingClientRect().top+14)')
+                        board.evaluate('e=>document.body.scrollBy(0,e.getBoundingClientRect().top+14)')
                         line = [2, 7, 12, 17, 22] if classic else [42, 28, 14, 0]
                         a, b = [cells.nth(i).bounding_box() for i in (line[0], line[-1])]
                         for abort in (True, False):
                             p.evaluate('samples.length=0; record("erase")')
                             touch('Start', *point(0))
-                            self.assertTrue(p.evaluate(locked))
+                            check_scrollport()
                             touch('Move', *point(1))
                             p.wait_for_timeout(90)
                             expect(p.locator('#board .cap')).to_have_count(0)
                             expect(p.locator('#board button', has_text='×')).to_have_count(10)
-                            self.assertTrue(p.evaluate(overflow))
                             touch('Cancel' if abort else 'End')
                             p.wait_for_timeout(350)
-                            self.assertFalse(p.evaluate(locked))
-                            self.assertFalse(p.evaluate(overflow))
+                            check_scrollport()
                             trace = p.evaluate('record("erase settled"); samples.slice()')
                             if len(trace) > 1:
                                 changes.append(['erase', abort, trace[:4]])
@@ -371,6 +372,68 @@ class Workbook(unittest.TestCase):
                 print('trace', width, 'zoom', zoom, 'changes', changes[:2], flush=True)
                 self.assertEqual(changes, [])
 
+    def test_upward_swipes(self):
+        for width in (320, 390):
+            with self.subTest(width=width):
+                p = self.open(width, 'cappydoku.html#5-1')
+                client = p.context.new_cdp_session(p)
+                p.wait_for_function('document.fonts.status === "loaded"')
+                p.set_viewport_size({'width': width, 'height': 680})
+                p.evaluate("""() => {
+                  const board = document.querySelector('#board'), bar = document.querySelector('.tools');
+                  const v = visualViewport;
+                  window.trace = [];
+                  window.sample = () => {
+                    const bg = getComputedStyle(document.body, '::before');
+                    const state = [scrollY, document.body.scrollTop, board.getBoundingClientRect().top,
+                      bar.getBoundingClientRect().top, v.offsetTop, v.pageTop, v.height,
+                      bg.height, bg.backgroundPosition, bg.transform];
+                    if (trace.at(-1)?.some((x,i)=>x!==state[i]) !== false) trace.push(state);
+                  };
+                  for (const name of ['touchstart','touchmove','touchend','pointerdown','pointermove',
+                                      'pointerup','pointercancel','scroll','resize'])
+                    window.addEventListener(name, sample, true);
+                  v.addEventListener('resize', sample);
+                  v.addEventListener('scroll', sample);
+                  function frame() { sample(); requestAnimationFrame(frame); }
+                  frame();
+                }""")
+                cells = p.locator('#board button')
+                for tool, columns in [(2, [0, 1]), (1, [2, 3]), (0, [0, 1, 2, 3])]:
+                    p.tap(f'[data-tool="{tool}"]')
+                    p.locator('#board').evaluate('e=>document.body.scrollBy(0,e.getBoundingClientRect().top+8)')
+                    for col in columns:
+                        a, b = [cells.nth(i).bounding_box() for i in (20+col, col)]
+                        x, y = a['x']+a['width']/2, a['y']+a['height']/2
+                        p.evaluate('trace.length=0; sample()')
+                        for step in range(9):
+                            client.send('Input.dispatchTouchEvent', {
+                                'type': 'touchMove' if step else 'touchStart',
+                                'touchPoints': [{'x': x, 'y': y + (b['y']-a['y'])*step/8}]})
+                            p.wait_for_timeout(24)
+                        client.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+                        p.wait_for_timeout(350)
+                        trace = p.evaluate('sample(); trace.slice()')
+                        self.assertEqual(trace[0][0], 0)
+                        self.assertGreater(trace[0][1], 0)
+                        self.assertEqual(len(trace), 1, trace[:4])
+                        for row in range(5):
+                            self.assertEqual(cells.nth(row*5+col).text_content(), '' if tool == 0 else '×')
+                # Model changes in host height. Only visualViewport.height should change.
+                p.evaluate('trace.length=0; sample()')
+                for height in (630, 725, 680):
+                    p.set_viewport_size({'width': width, 'height': height})
+                    p.wait_for_function('h=>visualViewport.height===h', arg=height)
+                    p.evaluate('sample()')
+                trace = p.evaluate('trace.slice()')
+                self.assertGreaterEqual(len(trace), 4)
+                self.assertEqual(len({tuple(row[:6]+row[7:]) for row in trace}), 1, trace[:5])
+                print('upward', width, '8 strokes stable; resize', trace[0][:8], flush=True)
+                p.emulate_media(media='print')
+                expect(p.locator('body')).to_have_css('position', 'static')
+                expect(cells).to_have_count(25)
+                expect(p.locator('#paper-code')).to_be_visible()
+
     def test_touch_scroll(self):
         for tool in ('1', '2'):
             with self.subTest(tool=tool):
@@ -379,7 +442,7 @@ class Workbook(unittest.TestCase):
                 p.tap('#zoom')
                 p.tap('[data-tool="' + tool + '"]')
                 board = p.locator('#board')
-                board.evaluate('e=>window.scrollBy(0,e.getBoundingClientRect().top+14)')
+                board.evaluate('e=>document.body.scrollBy(0,e.getBoundingClientRect().top+14)')
                 a = p.locator('#board button').first.bounding_box()
                 x, y = a['x']+a['width']/2, a['y']+a['height']/2
                 client = p.context.new_cdp_session(p)
@@ -388,7 +451,7 @@ class Workbook(unittest.TestCase):
                     client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind,
                                 'touchPoints': [] if y is None else [{'x': x, 'y': y}]})
 
-                start = p.evaluate('scrollY')
+                start = p.evaluate('document.body.scrollTop')
                 self.assertGreater(start, 0)
                 touch('Start', y)
                 if tool == '1':
@@ -398,22 +461,22 @@ class Workbook(unittest.TestCase):
                     # Spread the four movements over a realistic finger stroke.
                     p.wait_for_timeout(60)
                     touch('Move', y + offset)
-                    positions.append(p.evaluate('scrollY'))
+                    positions.append(p.evaluate('document.body.scrollTop'))
                 touch('End')
                 # The provisional × appears before pointerup commits the stroke.
                 marked = p.locator('#board button[aria-label$=", kryss"]')
                 expect(marked).to_have_count(3)
                 expect(p.locator('#undo')).to_be_enabled()
-                positions.append(p.evaluate('scrollY'))
-                print('scrollY', tool, start, positions, flush=True)
+                positions.append(p.evaluate('document.body.scrollTop'))
+                print('body scrollTop', tool, start, positions, flush=True)
                 self.assertEqual(set(positions), {start})
                 # Allow time to lift the finger and reach the toolbar. Chrome
                 # can suppress the click on an immediate post-swipe touchend.
                 p.wait_for_timeout(350)
-                self.assertEqual(p.evaluate('scrollY'), start)
+                self.assertEqual(p.evaluate('document.body.scrollTop'), start)
                 p.tap('#undo')
                 expect(marked).to_have_count(0)
-                p.evaluate('window.scrollTo(0,0)')
+                p.evaluate('document.body.scrollTo(0,0)')
                 background = '''() => {
                     const layer = getComputedStyle(document.body,'::before');
                     return [layer.backgroundImage, layer.position, layer.height,
@@ -426,7 +489,8 @@ class Workbook(unittest.TestCase):
                 for pos in (132, 110, 90, 65):
                     touch('Move', pos)
                 touch('End')
-                p.wait_for_function('scrollY > 10', timeout=2000)
+                p.wait_for_function('document.body.scrollTop > 10', timeout=2000)
+                self.assertEqual(p.evaluate('scrollY'), 0)
                 self.assertEqual(p.evaluate(background), before)
 
     def test_victory(self):

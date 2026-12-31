@@ -21,35 +21,31 @@
     return cell;
   }
 
-  // Stop document panning before the first movement. Keep the existing
-  // scroll origin throughout, including while a captured finger is outside.
-  const root = document.documentElement;
-  let touchId = null, startX, startY;
-  function releasePage(event) {
-    if (touchId === null || (event?.pointerId != null && event.pointerId !== touchId)) return;
-    root.classList.remove('cappy-touch', 'cappy-drag');
-    touchId = null;
+  // An embedded browser can resize its view as its controls appear. Keep
+  // the landscape scaled to the screen across height-only changes.
+  let landscapeWidth;
+  function sizeLandscape() {
+    if (landscapeWidth === innerWidth) return;
+    landscapeWidth = innerWidth;
+    const height = matchMedia('(pointer: coarse)').matches ? Math.max(screen.height, innerHeight) : 0;
+    document.body.style.setProperty('--cappy-screen-height', height + 'px');
+  }
+  sizeLandscape();
+  window.addEventListener('resize', sizeLandscape);
+
+  let touchId = null;
+  function releaseTouch(event) {
+    if (event.pointerId === touchId) touchId = null;
   }
   board.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.pointerType !== 'touch') return;
-    touchId = e.pointerId;
-    startX = e.screenX;
-    startY = e.screenY;
-    root.classList.add('cappy-touch');
-  }, true);
-  // Changing root overflow can toggle Android browser controls. Native
-  // touch blocking is immediate, but only a drag needs the overflow guard.
-  board.addEventListener('pointermove', e => {
-    if (touchId === e.pointerId && Math.hypot(e.screenX - startX, e.screenY - startY) > 12) {
-      root.classList.add('cappy-drag');
-    }
+    if (e.isPrimary && e.pointerType === 'touch') touchId = e.pointerId;
   }, true);
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    window.addEventListener(name, releasePage);
+    window.addEventListener(name, releaseTouch);
   }
   function interrupt() {
     if (touchId === null) return;
-    releasePage();
+    touchId = null;
     clearStroke();
     if (session) render();
   }
@@ -153,6 +149,7 @@
   }
   window.addEventListener('resize', positionVictory);
   window.addEventListener('scroll', positionVictory);
+  document.body.addEventListener('scroll', positionVictory);
 
   function openBoard() {
     if (victory.open) Vy.closeModal(victory);
