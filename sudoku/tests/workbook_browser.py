@@ -40,8 +40,11 @@ class Workbook(unittest.TestCase):
 
     def check_compass(self, pix):
         # Measure actual black foreground ink, including both tips in R7C7.
+        if pix.alpha:
+            pix = pymupdf.Pixmap(pix, 0)
         gray = pymupdf.Pixmap(pymupdf.csGRAY, pix) if pix.n != 1 else pix
         w, h, data = gray.width, gray.height, gray.samples
+        data = data.translate(bytes(int(value >= 80) for value in range(256)))
         top = next(y for y in range(h) if data[y*w:(y+1)*w].count(0) > .8*w)
         row = data[w*(top+2):w*(top+3)]
         left, right = row.index(0), row.rindex(0)
@@ -111,6 +114,24 @@ class Workbook(unittest.TestCase):
         p.click('#workbook')
         expect(rows.first).to_contain_text(url.split('#')[1])
         expect(p.locator('#sdk-work-form [name=level]')).to_have_value('2')
+
+    def test_mobile_files(self):
+        p = self.open(320, 'index.html#hefte-compass-51')
+        expect(p.locator('.sdk-work-item')).to_have_count(1)
+        with p.expect_download() as png:
+            p.click('[data-row=png]')
+        self.check_compass(pymupdf.Pixmap(png.value.path().read_bytes()))
+        p.check('[data-work-answers]')
+        with p.expect_download() as archive:
+            p.click('[data-work-zip]')
+        with zipfile.ZipFile(archive.value.path()) as z:
+            self.assertEqual(len(z.namelist()), 2)
+            self.assertTrue(any(name.startswith('fasit/') for name in z.namelist()))
+        p.click('[data-work-preview]')
+        self.assertEqual(p.evaluate('document.documentElement.scrollWidth'), 320)
+        pages = pymupdf.open(stream=p.pdf(format='A4', print_background=False), filetype='pdf')
+        self.assertEqual(len(pages), 2)
+        self.check_compass(pages[0].get_pixmap(matrix=pymupdf.Matrix(2, 2), colorspace=pymupdf.csGRAY))
 
     def test_collection(self):
         p = self.open(390)
