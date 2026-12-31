@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cappydoku — Sudoku på Vyrdepil</title>
+  <link rel="icon" href="capy.webp">
+  <link rel="stylesheet" href="../css/vyrdepil-design.css">
+  <link rel="stylesheet" href="css/cappy.css">
+  <script src="../js/vyrdepil-storage.js?v=5" defer></script>
+  <script src="../js/vyrdepil-icons.js" defer></script>
+  <script src="../js/vyrdepil-util.js" defer></script>
+  <script src="../js/vyrdepil-design.js" defer></script>
+  <script src="../js/vyrdepil-app-shell.js" defer></script>
+  <script src="../js/vyrdepil-menu.js" defer></script>
+  <script src="../js/vyrdepil-footer.js" defer></script>
+  <script src="js/cappy-bank.js" defer></script>
+  <script src="js/cappy-logic.js" defer></script>
+  <script src="js/cappy-family-bank.js" defer></script>
+  <script src="js/cappy-family.js" defer></script>
+  <script src="js/cappy-guide.js" defer></script>
+  <script src="js/cappy-session.js" defer></script>
+  <script src="js/cappy-drag.js" defer></script>
+  <script src="js/cappy-queue.js" defer></script>
+  <script src="js/cappy.js" defer></script>
+</head>
+<body class="vp-page" data-vp-design data-vp-app="sudoku" data-vp-layout="medium" data-vp-open-shell data-vp-site-footer>
+  <main class="vp-shell cappy" id="hovudinnhald">
+    <header class="vp-app-intro vp-panel vp-panel--plain vp-panel--compact">
+      <img src="capy.webp" width="68" height="68" alt="">
+      <h1 class="vp-title">Cappydoku</h1>
+      <a href="index.html">Sudoku</a>
+      <p id="rule"></p>
+      <div class="mini" id="sample" aria-hidden="true"></div>
+    </header>
+    <section class="vp-panel vp-panel--compact play" aria-label="Spel">
+      <div class="vp-decor vp-decor--grain"></div>
+      <div class="vp-content layout">
+        <div class="choose">
+          <select class="vp-input" aria-label="Vel variant" id="mode">
+            <option value="classic">Klassisk</option>
+            <option value="duo">Duo</option>
+            <option value="trio">Trio</option>
+            <option value="small">Småområde</option>
+            <option value="compass">Kompass</option>
+          </select>
+          <select class="vp-input" aria-label="Vel nivå" id="level">
+            <option value="5">5×5 · Lett</option>
+            <option value="6">6×6 · Middels</option>
+            <option value="7">7×7 · Vanskeleg</option>
+            <option value="8">8×8 · Ekstrem</option>
+          </select>
+          <button class="vp-button vp-button--primary vp-button--compact" id="next">Nytt brett</button>
+          <button class="vp-button vp-button--tool vp-button--compact" id="zoom">Forstørr</button>
+          <div class="generation">
+            <span role="status" id="generation"></span>
+            <button id="fixed" class="vp-button vp-button--compact vp-button--quiet" hidden>Fast brett</button>
+            <button id="generator" class="vp-button vp-button--compact vp-button--quiet" hidden>Stopp</button>
+          </div>
+          <button id="retry" class="vp-button vp-button--compact vp-button--primary" hidden>Prøv same brett att</button>
+          <button id="reserve" class="vp-button vp-button--compact vp-button--tool" hidden>Opne eit anna, fast brett</button>
+        </div>
+        <div id="viewport">
+          <div id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
+        </div>
+        <div class="tools" role="group" aria-label="Vel reiskap og trykk på ei rute">
+          <button class="vp-button vp-button--compact vp-button--tool" data-tool="3" id="pan" aria-pressed="false" hidden>Flytt brettet</button>
+          <button class="vp-button vp-button--compact" data-tool="1" aria-pressed="true">Kapy</button>
+          <button class="vp-button vp-button--compact" data-tool="2" aria-pressed="false">Kryss</button>
+          <button class="vp-button vp-button--compact" data-tool="0" aria-pressed="false">Visk ut</button>
+          <button class="vp-button vp-button--compact vp-button--tool" id="undo">Angre</button>
+          <button class="vp-button vp-button--compact vp-button--positive" id="hint">Hint</button>
+          <button class="vp-button vp-button--compact vp-button--tool" id="share">Del</button>
+        </div>
+        <div role="status" class="feedback vp-panel vp-panel--plain vp-panel--compact">
+          <strong id="progress"></strong>
+          <div id="wins"></div>
+          <div id="message"></div>
+          <button id="pair" class="vp-button vp-button--tool vp-button--compact" hidden>Neste par</button>
+          <details id="why" hidden>
+            <summary id="whyTitle">Kvifor er dei andre rutene sperra?</summary>
+            <ul id="reasons"></ul>
+          </details>
+          <input class="vp-input" id="link" aria-label="Kopier lenkja" readonly hidden>
+        </div>
+        <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med siste nylaga brett</button>
+        <button class="vp-button vp-button--compact vp-button--quiet" id="restart">Start brettet om att</button>
+        <details class="vp-accordion">
+          <summary>Slik spelar du</summary>
+          <div class="vp-accordion-body">
+            <div id="examples"></div>
+            <p>I hinta tyder R2K3 rad 2, kolonne 3. Ei stipla ramme viser kvar du skal leite. Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
+            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Vel Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Angre fjernar heile strøket.</p>
+            <p id="extremeHelp">På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
+            <p id="familyHelp">På Ekstrem må du kombinere to grupper. Samanlikn måtane du kan fylle kvar gruppe på. Val som er usamde om ei felles rute, lagar naboar eller gir for mange dyr, fell bort. Bla gjennom dei lovlege kombinasjonane med Neste val. Ei rute som alltid er med, må ha dyr. Ei rute i gruppa som aldri er med, kan få kryss.</p>
+            <p>Vel Forstørr og så Flytt brettet. Dra med fingeren eller musa for å sjå eit anna utsnitt. Vel Kryss eller Kapy for å spele vidare der du er.</p>
+            <p>Nytt brett hentar ei ny oppgåve laga på eininga di. Når inga er klar, får du straks eit fast brett på same nivå. Du kan stoppe generatoren og spele vidare. Lagre lenkja om du vil finne att eit nylaga brett.</p>
+            <p>Denne eininga hugsar trekka dine på dei faste bretta og på dei siste 64 nylaga bretta du har endra. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettkoden. Den som opnar lenkja, ser sin eigen framgang.</p>
+            <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
