@@ -78,15 +78,17 @@ globalThis.CappyGenerate = (() => {
     return reshape(id, bank ? { map: bank[index] } : CappyFamilyBank[id][level * 25 + index], rng);
   }
 
-  function verify(id, level, seed) {
+  function verify(id, level, seed, worksheet = false) {
     const board = proposal(id, level, seed);
     if (!board) return null;
     const { map, clues } = board;
     const key = canonical(map);
     if (originals.has(key)) return null;
+    let solution;
     if (CappyBank[id]) {
       const answers = classic.solutions(map);
       if (answers.length !== 1) return null;
+      solution = answers[0];
       const stats = {};
       const score = classic.grade(map, stats, answers[0]);
       if (score < [0, 3, 6, 9][id - 5] || score > [2, 5, Infinity, Infinity][id - 5]) return null;
@@ -101,13 +103,14 @@ globalThis.CappyGenerate = (() => {
       try {
         const answers = family.search(n, q, null, map, k, clues, 100000);
         if (answers.length !== 1 || marks.some((v, i) => (v === 1) !== answers[0].includes(i))) return null;
+        solution = answers[0];
         if (clues && family.search(n, q, null, map, k, {}, 100000).length !== 2) return null;
       } catch (error) {
         if (error instanceof RangeError) return null;
         throw error;
       }
     }
-    return { board, key, code: id + '-v1-' + level + '-' + seed.toString(36) };
+    return { board, key, ...(worksheet ? { solution } : {}), code: id + '-v1-' + level + '-' + seed.toString(36) };
   }
   return { canonical, verify };
 })();

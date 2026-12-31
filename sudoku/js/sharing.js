@@ -19,11 +19,11 @@
       }
     });
     return puzzle => {
-      const hash = Sudoku.share.encode(puzzle);
+      const hash = puzzle.code || Sudoku.share.encode(puzzle);
       if (!hash) return false;
       const link = new URL(global.location.pathname, global.location.origin);
       link.hash = hash;
-      field.value = link.href;
+      field.value = puzzle.code ? Sudoku.cappy.link(puzzle.code) : link.href;
       status.textContent = '';
       openModal(dialog);
       return true;

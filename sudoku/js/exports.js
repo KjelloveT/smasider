@@ -6,8 +6,9 @@
   const { el, slug } = global.Vy;
 
   function filename(puzzle, index) {
-    const { name, size, id } = variants[puzzle.variant];
     const prefix = index === undefined ? '' : String(index).padStart(2, '0') + '-';
+    if (puzzle.code) return prefix + 'cappydoku-' + puzzle.code + '.png';
+    const { name, size, id } = variants[puzzle.variant];
     const boardSize = id === 'samurai' ? '5x9x9' : size + 'x' + size;
     const mode = puzzle.hideOperation ? '-skjult-rekneart' : '';
     return prefix + slug(name) + '-' + boardSize + '-' + slug(levels[puzzle.level]) + mode + '.png';
@@ -41,6 +42,7 @@
   }
 
   function png(puzzle, { solved = false } = {}) {
+    if (puzzle.code) return drawingPng(Sudoku.cappy.render(puzzle, solved, true));
     const drawing = Sudoku.draw.render(puzzle, { values: solved ? puzzle.solution : puzzle.givens,
       showSolution: solved, forPrint: true });
     const side = Math.max(1440, Math.round(Sudoku.draw.frame(puzzle).extent * 110));

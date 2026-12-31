@@ -8,7 +8,7 @@
   function connect(root, output, share) {
     const get = selector => root.querySelector(selector);
     const form = get('form');
-    const settings = Sudoku.settings.connect(form);
+    const settings = Sudoku.settings.connect(form, true);
     const list = get('.sdk-work-list');
     const overview = get('.sdk-work-overview');
     const masterCheck = get('[data-work-select-all]');
@@ -30,7 +30,7 @@
 
     const chosen = () => workbook.flatMap((item, index) =>
       item.selected ? [{ puzzle: item.puzzle, number: index + 1 }] : []);
-    const describe = puzzle => label(puzzle) + ' · ' + levelLabel(puzzle);
+    const describe = puzzle => puzzle.code ? Sudoku.cappy.describe(puzzle) + " #" + puzzle.code : label(puzzle) + ' · ' + levelLabel(puzzle);
 
     function focusRow(item, action) {
       list.querySelector('[data-entry="' + item.id + '"] [data-row="' + action + '"]:enabled')?.focus();
@@ -51,7 +51,7 @@
       exportZip.disabled = !selected.length || zipping;
       openPreview.disabled = !selected.length;
       const familyNames = new Map(selected.map(({ puzzle }) => {
-        const item = variants[puzzle.variant];
+        const item = variants[puzzle.variant] || Sudoku.cappy.variants[puzzle.variant];
         return [item.family, item.name];
       }));
       ruleChoices.replaceChildren(...[...familyNames].map(([family, name]) => {
@@ -136,21 +136,22 @@
       stop.hidden = !active;
     }
 
-    function generate(amount, replacement) {
-      const config = replacement?.puzzle || settings.get();
+    function generate(amount, replacement, source) {
+      const config = source || replacement?.puzzle || settings.get();
       const kicked = Sudoku.jobs.start({
-        variant: config.variant, level: config.level, hideOperation: config.hideOperation, amount,
-        excluded: workbook.map(item => fingerprint(item.puzzle)),
+        ...source, variant: config.variant, level: config.level, hideOperation: config.hideOperation, amount,
+        excluded: workbook.map(item => item.puzzle.key || fingerprint(item.puzzle)),
         receive(puzzle, index) {
           if (replacement) replacement.puzzle = puzzle;
           else workbook.push({ id: ++nextId, puzzle, selected: true });
           status.textContent = 'Laga ' + index + ' av ' + amount + '.';
-          render();
+          if (index === 1 || index % 5 === 0) render();
         },
         done(type, total) {
           const focusedStop = document.activeElement === stop;
           setGenerating(false);
-          if (type === 'cancel') status.textContent = 'Stansa etter ' + total + ' av ' + amount + ' oppgåver.';
+          if (source && !total && type !== 'cancel') status.textContent = 'Fekk ikkje opna brettet. Last sida på nytt for å prøve att.';
+          else if (type === 'cancel') status.textContent = 'Stansa etter ' + total + ' av ' + amount + ' oppgåver.';
           else if (total < amount) status.textContent = 'Laga ' + total + ' av ' + amount + '. Prøv att for fleire.';
           else status.textContent = replacement ? 'Oppgåva er bytt ut.' : 'Laga ' + total + (total === 1 ? ' oppgåve.' : ' oppgåver.');
           render();
@@ -218,7 +219,11 @@
     });
     output.querySelector('[data-print-now]').addEventListener('click', () => global.print());
     render();
-    return { closePreview: previewOff };
+    function importBoard(source) {
+      settings.set(source.variant, String(source.level));
+      generate(1, null, source);
+    }
+    return { closePreview: previewOff, importBoard };
   }
 
   Sudoku.workbook = { connect };

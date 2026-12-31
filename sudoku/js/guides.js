@@ -182,6 +182,11 @@
   }
 
   function picture(demo, options = {}) {
+    if (demo.cappy) {
+      const drawing = Sudoku.cappy.render(demo, true);
+      drawing.classList.add('sdk-guide-picture');
+      return drawing;
+    }
     const { reveal = false, compact = false, forPrint = false, decorative = false } = options;
     const marks = demo.focus.filter(cell => demo.puzzle.givens[cell]).map(cell => symbol(demo.puzzle.givens[cell]));
     const clue = demo.clues[0];

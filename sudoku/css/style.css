@@ -395,6 +395,12 @@
   break-inside: avoid;
 }
 
+.sdk-sheet-puzzle a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: .9rem;
+}
+
 .sdk-sheet-puzzle figcaption {
   text-align: center;
 }

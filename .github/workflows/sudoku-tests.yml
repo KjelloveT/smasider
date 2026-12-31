@@ -1,0 +1,25 @@
+name: Sudoku · Arbeidshefte og spel
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sudoku/**'
+      - '.github/workflows/sudoku-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sudoku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24'
+      - run: node --test sudoku/tests/*.test.cjs
+      - run: python -m pip install playwright==1.56.0 pypdf==6.6.0
+      - run: python sudoku/tests/workbook_browser.py -v

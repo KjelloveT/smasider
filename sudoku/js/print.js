@@ -5,13 +5,20 @@
   const { el } = global.Vy;
   const { label, levelLabel, variants } = Sudoku.puzzles;
 
-  const fullPage = puzzle => puzzle.variant === 'samurai' || puzzle.variant === 'hexa';
+  const info = puzzle => variants[puzzle.variant] || Sudoku.cappy.variants[puzzle.variant];
+  const fullPage = puzzle => !!puzzle.code || puzzle.variant === 'samurai' || puzzle.variant === 'hexa';
 
   function board(entry, solved, largeCageLabels) {
     const { number, puzzle } = entry;
     const large = fullPage(puzzle);
-    const name = number + '. ' + label(puzzle) + ' · ' + levelLabel(puzzle);
+    const name = number + '. ' + (puzzle.code ? Sudoku.cappy.describe(puzzle) : label(puzzle) + ' · ' + levelLabel(puzzle));
     const figure = el('figure', 'sdk-sheet-puzzle' + (large ? ' sdk-sheet-puzzle--large' : ''));
+    if (puzzle.code) {
+      const link = el('a', '', Sudoku.cappy.address(puzzle.code));
+      link.href = Sudoku.cappy.link(puzzle.code);
+      figure.append(el('figcaption', '', name), Sudoku.cappy.render(puzzle, solved), link);
+      return figure;
+    }
     const drawing = Sudoku.draw.render(puzzle, { values: solved ? puzzle.solution : puzzle.givens,
       showSolution: solved, forPrint: true, largeCageLabels,
       caption: (solved ? 'Fasit for ' : 'Brett for ') + name });
@@ -21,21 +28,21 @@
 
   function includeBasics(entries, rules) {
     return entries.some(({ puzzle }) => {
-      const family = variants[puzzle.variant].family;
-      return family !== 'math' && rules.has(family);
+      const family = info(puzzle).family;
+      return !puzzle.code && family !== 'math' && rules.has(family);
     });
   }
 
   function instructionsFor(entries, rules) {
     const familyVariants = new Map();
     for (const { puzzle } of entries) {
-      const { family } = variants[puzzle.variant];
+      const { family } = info(puzzle);
       if (family === 'classic' || !rules.has(family)) continue;
       if (!familyVariants.has(family)) familyVariants.set(family, new Set());
       familyVariants.get(family).add(puzzle.variant);
     }
     const byFamily = new Map([...familyVariants].map(([family, ids]) => [
-      family, family === 'math'
+      family, family.startsWith('cappy-') ? Sudoku.cappy.guide(family) : family === 'math'
         ? Sudoku.printGuides.math([...ids], {
           hidden: entries.some(({ puzzle }) => ids.has(puzzle.variant) && puzzle.hideOperation),
           shown: entries.some(({ puzzle }) => ids.has(puzzle.variant) && !puzzle.hideOperation),
@@ -98,7 +105,7 @@
       for (const [family, guide] of instructions.byFamily) addGuide(family, guide, true);
     }
     for (const entry of entries) {
-      const family = variants[entry.puzzle.variant].family;
+      const family = info(entry.puzzle).family;
       const guide = instructions.byFamily.get(family);
       if (perPage === 2 && guide && !introduced.has(family)) {
         addGuide(family, guide, family === 'math' || fullPage(entry.puzzle));
