@@ -20,9 +20,13 @@ globalThis.CappySession = function (store, n, number, mode = 'classic', clues = 
   function save() {
     // Read again so a change to another board in another tab is kept.
     const boards = readBoards();
-    if (marks === empty && !history.length) delete boards[key];
-    else boards[key] = { marks, history: history.slice() };
-    store.setGameState('cappydoku', { version: 1, boards });
+    // Keep the fixed bank intact while bounding new undo histories.
+    delete boards[key];
+    if (marks !== empty || history.length) boards[key] = { marks, history: history.slice() };
+    const generated = Object.keys(boards).filter(k => k.includes('-v1-'));
+    for (const k of generated.slice(0, -64)) delete boards[k];
+    const recent = store.getGameState('cappydoku')?.recent;
+    store.setGameState('cappydoku', { version: 1, boards, recent });
   }
 
   function change(next) {
@@ -34,6 +38,12 @@ globalThis.CappySession = function (store, n, number, mode = 'classic', clues = 
   }
 
   return {
+    latest(prefix) {
+      const boards = readBoards();
+      return Object.keys(boards).reverse().find(k => k.startsWith(prefix) &&
+        /^[1-9a-z][0-9a-z]{0,6}$/.test(k.slice(prefix.length)) &&
+        typeof boards[k]?.marks === 'string' && boards[k].marks.length === size && /[12]/.test(boards[k].marks));
+    },
     get state() { return Array.from(marks, Number); },
     countOtherWins(bank, start, length, total) {
       const boards = readBoards();

@@ -21,6 +21,7 @@
   <script src="js/cappy-guide.js" defer></script>
   <script src="js/cappy-session.js" defer></script>
   <script src="js/cappy-drag.js" defer></script>
+  <script src="js/cappy-queue.js" defer></script>
   <script src="js/cappy.js" defer></script>
 </head>
 <body class="vp-page" data-vp-design data-vp-app="sudoku" data-vp-layout="medium" data-vp-open-shell data-vp-site-footer>
@@ -51,6 +52,11 @@
           </select>
           <button class="vp-button vp-button--primary vp-button--compact" id="next">Nytt brett</button>
           <button class="vp-button vp-button--tool vp-button--compact" id="zoom">Forstørr</button>
+          <div class="generation">
+            <span role="status" id="generation"></span>
+            <button id="fixed" class="vp-button vp-button--compact vp-button--quiet" hidden>Fast brett</button>
+            <button id="generator" class="vp-button vp-button--compact vp-button--quiet" hidden>Stopp</button>
+          </div>
         </div>
         <div id="viewport">
           <div id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
@@ -75,6 +81,7 @@
           </details>
           <input class="vp-input" id="link" aria-label="Kopier lenkja" readonly hidden>
         </div>
+        <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med siste nylaga brett</button>
         <button class="vp-button vp-button--compact vp-button--quiet" id="restart">Start brettet om att</button>
         <details class="vp-accordion">
           <summary>Slik spelar du</summary>
@@ -85,7 +92,8 @@
             <p id="extremeHelp">På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
             <p id="familyHelp">På Ekstrem må du kombinere to grupper. Samanlikn måtane du kan fylle kvar gruppe på. Val som er usamde om ei felles rute, lagar naboar eller gir for mange dyr, fell bort. Bla gjennom dei lovlege kombinasjonane med Neste val. Ei rute som alltid er med, må ha dyr. Ei rute i gruppa som aldri er med, kan få kryss.</p>
             <p>Vel Forstørr og så Flytt brettet. Dra med fingeren eller musa for å sjå eit anna utsnitt. Vel Kryss eller Kapy for å spele vidare der du er.</p>
-            <p>Trekka blir lagra automatisk på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre varianten og brettnummeret. Den som opnar lenkja, ser sin eigen framgang.</p>
+            <p>Nytt brett hentar ei ny oppgåve laga på eininga di. Når inga er klar, får du straks eit fast brett på same nivå. Du kan stoppe generatoren og spele vidare. Lagre lenkja om du vil finne att eit nylaga brett.</p>
+            <p>Denne eininga hugsar trekka dine på dei faste bretta og på dei siste 64 nylaga bretta du har endra. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettkoden. Den som opnar lenkja, ser sin eigen framgang.</p>
             <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
           </div>
         </details>

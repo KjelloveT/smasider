@@ -37,16 +37,67 @@
     select(first);
   }, render, () => tool === PAN ? $('viewport') : null);
 
+  const queue = CappyQueue(VyrdepilStorage, (text, running) => {
+    $('generation').textContent = text;
+    $('generator').textContent = running ? 'Stopp' : 'Prøv att';
+    $('fixed').hidden = running || text !== 'Nytt brett klart';
+    $('generator').hidden = !$('fixed').hidden;
+  });
+  $('generator').onclick = () => {
+    if ($('viewport').hidden) {
+      queue.stop();
+      location.hash = '5-1';
+    } else queue.toggle();
+  };
+  window.addEventListener('pagehide', queue.stop);
+  window.addEventListener('pageshow', e => { if (e.persisted) openBoard(); });
+
   function openBoard() {
     clearStroke();
+    const code = location.hash.slice(1);
+    if (code.includes('-v')) {
+      $('resume').hidden = true;
+      $('viewport').hidden = true;
+      document.querySelector('.tools').hidden = true;
+      document.querySelector('.feedback').hidden = true;
+      $('mode').disabled = $('level').disabled = true;
+      $('next').disabled = $('zoom').disabled = $('restart').disabled = true;
+      if (queue.load(code, result => {
+        if (location.hash.slice(1) !== code) return;
+        if (result) display(result);
+        else invalid();
+      })) return;
+      invalid();
+      return;
+    }
+    display();
+  }
+
+  function invalid() {
+    queue.stop();
+    $('generation').textContent = 'Kunne ikkje stadfeste brettet.';
+    $('fixed').hidden = true;
+    $('generator').hidden = false;
+    $('generator').textContent = 'Fast brett';
+  }
+
+  function display(result) {
+    $('viewport').hidden = false;
+    document.querySelector('.tools').hidden = false;
+    document.querySelector('.feedback').hidden = false;
+    $('mode').disabled = $('level').disabled = false;
+    $('next').disabled = $('zoom').disabled = false;
+    clearStroke();
     const match = /^#([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(location.hash);
-    const id = match?.[1] || '5';
+    const id = result?.code.split('-')[0] || match?.[1] || '5';
     mode = CappyBank[id] ? 'classic' : id;
     const classic = mode === 'classic';
     const bank = classic ? CappyBank[id] : CappyFamilyBank[id];
     number = +match?.[2] || 1;
     if (number > bank.length) number = 1;
-    const data = classic ? { map: bank[number - 1] } : bank[number - 1];
+    if (result) number = result.code.slice(id.length + 1);
+    const level = classic ? 0 : result ? +number.split('-')[1] : Math.floor((number - 1) / 25);
+    const data = result?.board || (classic ? { map: bank[number - 1] } : bank[number - 1]);
     const { map } = data;
     n = Math.sqrt(map.length);
     clues = data.clues || {};
@@ -57,7 +108,11 @@
     if (classic) $('level').replaceChildren(...levels);
     else $('level').replaceChildren(...['Lettare', 'Vanskeleg', 'Ekstrem'].map((label, i) =>
       new Option(n + '×' + n + ' · ' + label, 1 + i * 25)));
-    $('level').value = classic ? n : 1 + 25 * Math.floor((number - 1) / 25);
+    $('level').value = classic ? n : 1 + 25 * level;
+    queue.start(id, level);
+    const last = result ? null : session.latest(id + '-v1-' + level + '-');
+    $('resume').hidden = !last;
+    $('resume').onclick = () => { if (last) location.hash = last; };
     levelSize = classic ? bank.length : 25;
     otherWins = session.countOtherWins(bank, classic ? 1 : +$('level').value, levelSize, total);
     $('extremeHelp').hidden = !classic;
@@ -116,8 +171,8 @@
     const count = state.filter(v => v === 1).length;
     const { conflict, reason, remaining } = logic.inspect(state);
     const won = !conflict && count === total;
-    $('progress').textContent = 'Brett ' + number + ' · ' + count + ' av ' + total + ' kapybaraar';
-    $('wins').textContent = 'Løyste brett på nivået – ' + (otherWins + Number(won)) + ' av ' + levelSize;
+    $('progress').textContent = (typeof number === 'string' ? 'Nylaga brett' : 'Brett ' + number) + ' · ' + count + ' av ' + total + ' kapybaraar';
+    $('wins').textContent = 'Løyste faste brett på nivået – ' + (otherWins + Number(won && typeof number === 'number')) + ' av ' + levelSize;
     $('hint').disabled = !!conflict || won;
     $('message').textContent = conflict ? 'Sjå over markeringane (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
@@ -264,17 +319,26 @@
     if (i >= 0) select(i);
   };
   document.addEventListener('keydown', e => {
+    if ($('viewport').hidden) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && session.canUndo) {
       e.preventDefault();
       $('undo').click();
     }
   });
   $('mode').onchange = () => location.hash = ($('mode').value === 'classic' ? 5 : $('mode').value) + '-1';
-  $('level').onchange = () => location.hash = mode === 'classic' ? $('level').value + '-1' : mode + '-' + $('level').value;
-  $('next').onclick = () => {
+  $('level').onchange = () => location.hash = $('mode').value === 'classic' ? $('level').value + '-1' : mode + '-' + $('level').value;
+  const cursors = new Map();
+  function nextBoard(preferGenerated) {
     const start = mode === 'classic' ? 1 : +$('level').value;
-    location.hash = variantKey() + '-' + (start + (number - start + 1) % levelSize);
-  };
+    const key = variantKey() + '-' + start;
+    const last = typeof number === 'number' ? number : cursors.get(key) || start;
+    const generated = preferGenerated && queue.take();
+    const next = start + (last - start + 1) % levelSize;
+    cursors.set(key, generated ? last : next);
+    location.hash = generated || variantKey() + '-' + next;
+  }
+  $('next').onclick = () => nextBoard(true);
+  $('fixed').onclick = () => nextBoard(false);
   function setZoom(large) {
     $('viewport').classList.toggle('zoomed', large);
     $('zoom').textContent = large ? 'Vis heile' : 'Forstørr';

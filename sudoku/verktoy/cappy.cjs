@@ -2,66 +2,8 @@
 require('../../js/vyrdepil-util.js');
 require('../js/cappy-logic.js');
 
-// Independent exhaustive row search, stopping at the second solution.
-function solutions(map) {
-  const n = Math.sqrt(map.length);
-  const found = [];
-  function visit(path, cols, areas, prev) {
-    if (path.length === n) return found.push(path);
-    for (let c = 0; c < n && found.length < 2; c++) {
-      const i = path.length * n + c;
-      if (Math.abs(c - prev) <= 1 || cols & (1 << c) || areas & (1 << map[i])) continue;
-      visit([...path, i], cols | (1 << c), areas | (1 << map[i]), c);
-    }
-  }
-  visit([], 0, 0, -2);
-  return found;
-}
-
-function grow(n, seed) {
-  const random = Vy.rng(seed);
-  const columns = Array.from({ length: n }, (_, i) => i);
-  let path;
-  do {
-    path = Vy.shuffle(columns, random);
-  } while (path.some((c, i) => Math.abs(c - path[i - 1]) <= 1));
-  const map = Array(n * n).fill(null);
-  const edges = [];
-  // Vary expansion rates for larger boards so small regions can survive.
-  const slow = n === 8 ? Vy.shuffle(columns, random).slice(0, 4) : [];
-  function paint(i, area) {
-    map[i] = area;
-    for (const j of [i - n, i + n, i - 1, i + 1]) {
-      if (map[j] === null && Math.abs(i % n - j % n) <= 1) edges.push([j, area]);
-    }
-  }
-  path.forEach((c, r) => paint(r * n + c, r));
-  while (edges.length) {
-    const [j, area] = edges.splice(Math.floor(random() * edges.length), 1)[0];
-    if (map[j] !== null) continue;
-    if (slow.includes(area) && random() < 0.86) edges.unshift([j, area]);
-    else paint(j, area);
-  }
-  // Canonical labels in reading order so labels do not disclose solution rows.
-  const labels = [...new Set(map)];
-  return map.map(a => labels.indexOf(a)).join('');
-}
-
-function grade(map, stats = {}) {
-  stats.pairs = 0;
-  const logic = CappyLogic(map);
-  const state = Array(map.length).fill(0);
-  let placed = 0, deductions = 0;
-  while (placed < Math.sqrt(map.length)) {
-    const move = logic.step(state);
-    if (!move) return -1;
-    if (move.pairs) stats.pairs++;
-    if (move.value === 1) placed++;
-    else deductions++;
-    for (const i of move.targets) state[i] = move.value;
-  }
-  return deductions;
-}
+require('../js/cappy-build-classic.js');
+const { solutions, grade, grow } = CappyClassicBuilder;
 
 // 100 selected from a scan of 3,120,000 seeds, ordered by deduction cost.
 const extremeSeeds = [
