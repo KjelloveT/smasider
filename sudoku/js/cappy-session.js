@@ -1,10 +1,10 @@
 // Each board keeps its own marks and up to 50 undo snapshots, including restarts.
-globalThis.CappySession = function (store, n, number) {
-  const key = n + '-' + number;
+globalThis.CappySession = function (store, n, number, mode = 'classic', clues = {}) {
+  const key = (mode === 'classic' ? n : mode) + '-' + number;
   const size = n * n;
   const limit = 50;
   const empty = '0'.repeat(size);
-  const valid = s => typeof s === 'string' && s.length === size && /^[012]+$/.test(s);
+  const valid = s => typeof s === 'string' && s.length === size && /^[012]+$/.test(s) && Object.keys(clues).every(i => s[i] === '0');
 
   function readBoards() {
     const data = store.getGameState('cappydoku');
@@ -35,13 +35,30 @@ globalThis.CappySession = function (store, n, number) {
 
   return {
     get state() { return Array.from(marks, Number); },
+    countOtherWins(bank, start, length, total) {
+      const boards = readBoards();
+      let count = 0;
+      for (let id = start; id < start + length; id++) {
+        if (id === number) continue;
+        const classic = mode === 'classic';
+        const value = boards[(classic ? n : mode) + '-' + id]?.marks;
+        if (typeof value !== 'string' || value.length !== size || !/^[012]+$/.test(value)) continue;
+        if (value.split('1').length - 1 !== total) continue;
+        const data = bank[id - 1];
+        if (!classic && Object.keys(data.clues || {}).some(i => value[i] !== '0')) continue;
+        const logic = classic ? CappyLogic(data) : CappyFamily(mode, data);
+        if (logic.inspect(Array.from(value, Number)).remaining?.length === 0) count++;
+      }
+      return count;
+    },
     get canUndo() { return history.length > 0; },
     play(i, value) {
+      if (clues[i]) return;
       const next = +marks[i] === value ? 0 : value;
       change(marks.slice(0, i) + next + marks.slice(i + 1));
     },
     cross(indices) {
-      change(Array.from(marks, (v, i) => v === '0' && indices.has(i) ? '2' : v).join(''));
+      change(Array.from(marks, (v, i) => v === '0' && !clues[i] && indices.has(i) ? '2' : v).join(''));
     },
     restart() { change(empty); },
     undo() {

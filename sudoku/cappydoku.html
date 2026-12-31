@@ -16,6 +16,9 @@
   <script src="../js/vyrdepil-footer.js" defer></script>
   <script src="js/cappy-bank.js" defer></script>
   <script src="js/cappy-logic.js" defer></script>
+  <script src="js/cappy-family-bank.js" defer></script>
+  <script src="js/cappy-family.js" defer></script>
+  <script src="js/cappy-guide.js" defer></script>
   <script src="js/cappy-session.js" defer></script>
   <script src="js/cappy-drag.js" defer></script>
   <script src="js/cappy.js" defer></script>
@@ -26,12 +29,20 @@
       <img src="capy.webp" width="68" height="68" alt="">
       <h1 class="vp-title">Cappydoku</h1>
       <a href="index.html">Sudoku</a>
-      <p>Set éin kapybara i kvart farga område, i kvar rad og i kvar kolonne. Dei kan ikkje vere naboar, heller ikkje på skrå.</p>
+      <p id="rule"></p>
+      <div class="mini" id="sample" aria-hidden="true"></div>
     </header>
     <section class="vp-panel vp-panel--compact play" aria-label="Spel">
       <div class="vp-decor vp-decor--grain"></div>
       <div class="vp-content layout">
         <div class="choose">
+          <select class="vp-input" aria-label="Vel variant" id="mode">
+            <option value="classic">Klassisk</option>
+            <option value="duo">Duo</option>
+            <option value="trio">Trio</option>
+            <option value="small">Småområde</option>
+            <option value="compass">Kompass</option>
+          </select>
           <select class="vp-input" aria-label="Vel nivå" id="level">
             <option value="5">5×5 · Lett</option>
             <option value="6">6×6 · Middels</option>
@@ -39,8 +50,11 @@
             <option value="8">8×8 · Ekstrem</option>
           </select>
           <button class="vp-button vp-button--primary vp-button--compact" id="next">Nytt brett</button>
+          <button class="vp-button vp-button--tool vp-button--compact" id="zoom">Forstørr</button>
         </div>
-        <div id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
+        <div id="viewport">
+          <div id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
+        </div>
         <div class="tools" role="group" aria-label="Vel reiskap og trykk på ei rute">
           <button class="vp-button vp-button--compact" data-tool="1" aria-pressed="true">Kapy</button>
           <button class="vp-button vp-button--compact" data-tool="2" aria-pressed="false">Kryss</button>
@@ -51,10 +65,11 @@
         </div>
         <div role="status" class="feedback vp-panel vp-panel--plain vp-panel--compact">
           <strong id="progress"></strong>
+          <div id="wins"></div>
           <div id="message"></div>
           <button id="pair" class="vp-button vp-button--tool vp-button--compact" hidden>Neste par</button>
           <details id="why" hidden>
-            <summary>Kvifor er dei andre rutene sperra?</summary>
+            <summary id="whyTitle">Kvifor er dei andre rutene sperra?</summary>
             <ul id="reasons"></ul>
           </details>
           <input class="vp-input" id="link" aria-label="Kopier lenkja" readonly hidden>
@@ -66,8 +81,10 @@
             <div id="examples"></div>
             <p>I hinta tyder R2K3 rad 2, kolonne 3. Ei stipla ramme viser kvar du skal leite. Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
             <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Vel Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Angre fjernar heile strøket.</p>
-            <p>På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
-            <p>Trekka blir lagra automatisk på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettnummer og storleik. Den som opnar lenkja, ser sin eigen framgang.</p>
+            <p id="extremeHelp">På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
+            <p id="familyHelp">På Ekstrem må du kombinere to grupper. Samanlikn måtane du kan fylle kvar gruppe på. Val som er usamde om ei felles rute, lagar naboar eller gir for mange dyr, fell bort. Bla gjennom dei lovlege kombinasjonane med Neste val. Ei rute som alltid er med, må ha dyr. Ei rute i gruppa som aldri er med, kan få kryss.</p>
+            <p>På forstørra brett kan du flytte utsnittet med fingeren når Kapy er vald. Vel Kryss når du vil teikne.</p>
+            <p>Trekka blir lagra automatisk på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre varianten og brettnummeret. Den som opnar lenkja, ser sin eigen framgang.</p>
             <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
           </div>
         </details>

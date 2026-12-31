@@ -2,49 +2,33 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const board = $('board');
-  const colors = ['#ffe09b', '#b3dfec', '#ffc1ae', '#c5e5a5', '#ddc5f2', '#91dac9', '#f8bbd4', '#c1c9fa'];
+  const colors = ['#ffe09b', '#b3dfec', '#ffc1ae', '#c5e5a5', '#ddc5f2', '#91dac9', '#f8bbd4', '#c1c9fa',
+    '#f7ae82', '#91c2f5', '#ede58a', '#d3d7bf', '#eba5df', '#b5f3dd',
+    '#ffd7e3', '#a5c28b', '#f3d4a4', '#a6a5d8', '#84c2b7', '#ffd0f8'];
   const tools = document.querySelectorAll('[data-tool]');
-  let session;
+  const levels = Array.from($('level').options);
+  let session, mode, clues, total, otherWins, levelSize;
+  const variantKey = () => mode === 'classic' ? n : mode;
   let n, number, logic, state, cells, hint;
   let tool = 1;
 
   function tile(map, size, i, tag) {
     const cell = Vy.el(tag, 'cell');
-    cell.style.setProperty('--area', colors[map[i]]);
+    cell.style.setProperty('--area', colors[Number.isNaN(+map[i]) ? map.charCodeAt(i) - 65 : +map[i]]);
     if (i >= size && map[i] !== map[i - size]) cell.classList.add('top');
     if (i % size && map[i] !== map[i - 1]) cell.classList.add('left');
     return cell;
   }
 
-  const examples = [
-    ['001011222', 0, [1, 3], 'Éin i kvart farga område. Bokstaven er lik i heile området.'],
-    ['012012012', 4, [3, 5], 'Éin i kvar rad, frå venstre til høgre.'],
-    ['000111222', 4, [1, 7], 'Éin i kvar kolonne, ovanfrå og ned.'],
-    ['001011222', 4, [0, 1, 2, 3, 5, 6, 7, 8], 'Ingen naboar. Alle åtte rutene rundt dyret er sperra.']
-  ];
-  examples.forEach(([map, cap, crosses, text], k) => {
-    const mini = Vy.el('div', 'mini');
-    mini.setAttribute('aria-hidden', 'true');
-    Array.from(map, (area, i) => {
-      const cell = tile(map, 3, i, 'span');
-      if (i === cap) cell.classList.add('cap');
-      else if (crosses.includes(i)) cell.textContent = '×';
-      if (!k && i !== cap) cell.dataset.letter = String.fromCharCode(65 + +area);
-      mini.append(cell);
-    });
-    const rule = Vy.el('div', 'rule');
-    rule.append(mini, text);
-    $('examples').append(rule);
-  });
-
   function select(i) {
     for (const cell of cells) cell.tabIndex = -1;
     cells[i].tabIndex = 0;
     cells[i].focus({ preventScroll: true });
+    if ($('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   const clearStroke = CappyDrag(board, () => tool === 2, i => {
-    if (!state[i]) cells[i].textContent = '×';
+    if (!state[i] && !clues[i]) cells[i].textContent = '×';
   }, (visited, first) => {
     if (visited.size === 1) return play(first, 2);
     session.cross(visited);
@@ -54,18 +38,42 @@
 
   function openBoard() {
     clearStroke();
-    const match = /^#([5678])-(\d{1,3})$/.exec(location.hash);
-    n = match ? +match[1] : 5;
+    const match = /^#([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(location.hash);
+    const id = match?.[1] || '5';
+    mode = CappyBank[id] ? 'classic' : id;
+    const classic = mode === 'classic';
+    const bank = classic ? CappyBank[id] : CappyFamilyBank[id];
     number = +match?.[2] || 1;
-    if (number > CappyBank[n].length) number = 1;
-    $('level').value = n;
-    const map = CappyBank[n][number - 1];
-    logic = CappyLogic(map);
-    session = CappySession(VyrdepilStorage, n, number);
+    if (number > bank.length) number = 1;
+    const data = classic ? { map: bank[number - 1] } : bank[number - 1];
+    const { map } = data;
+    n = Math.sqrt(map.length);
+    clues = data.clues || {};
+    logic = classic ? CappyLogic(map) : CappyFamily(mode, data);
+    total = n * (logic.quota || 1);
+    session = CappySession(VyrdepilStorage, n, number, mode, clues);
+    $('mode').value = mode;
+    if (classic) $('level').replaceChildren(...levels);
+    else $('level').replaceChildren(...['Lettare', 'Vanskeleg', 'Ekstrem'].map((label, i) =>
+      new Option(n + '×' + n + ' · ' + label, 1 + i * 25)));
+    $('level').value = classic ? n : 1 + 25 * Math.floor((number - 1) / 25);
+    levelSize = classic ? bank.length : 25;
+    otherWins = session.countOtherWins(bank, classic ? 1 : +$('level').value, levelSize, total);
+    $('extremeHelp').hidden = !classic;
+    $('familyHelp').hidden = classic;
+    $('viewport').classList.remove('zoomed');
+    $('zoom').textContent = 'Forstørr';
+    $('hovudinnhald').classList.toggle('family', !classic);
+    CappyGuide.draw(mode, tile);
     board.style.setProperty('--n', n);
     cells = Array.from(map, (area, i) => {
       const cell = tile(map, n, i, 'button');
-      cell.dataset.letter = String.fromCharCode(65 + +area);
+      cell.dataset.letter = classic ? String.fromCharCode(65 + +area) : area;
+      if (clues[i]) {
+        cell.setAttribute('aria-disabled', 'true');
+        cell.classList.add('arrow');
+        for (const d of clues[i]) cell.append(Vy.el('span', 'dir-' + d, CappyGuide.arrows(d)));
+      }
       cell.tabIndex = i ? -1 : 0;
       // Pointer capture sends the release click to the board. Keep keyboard clicks.
       cell.onclick = e => {
@@ -89,7 +97,7 @@
 
   function play(i, value) {
     select(i);
-    if (!value && !state[i]) return;
+    if (clues[i] || (!value && !state[i])) return;
     session.play(i, value);
     render();
   }
@@ -107,20 +115,21 @@
     $('undo').disabled = !session.canUndo;
     const count = state.filter(v => v === 1).length;
     const { conflict, reason, remaining } = logic.inspect(state);
-    const won = !conflict && count === n;
-    $('progress').textContent = 'Brett ' + number + ' · ' + count + ' av ' + n + ' kapybaraar';
+    const won = !conflict && count === total;
+    $('progress').textContent = 'Brett ' + number + ' · ' + count + ' av ' + total + ' kapybaraar';
+    $('wins').textContent = 'Løyste brett på nivået – ' + (otherWins + Number(won)) + ' av ' + levelSize;
     $('hint').disabled = !!conflict || won;
-    $('message').textContent = conflict ? 'To kapybaraar er i konflikt (' + reason + ').'
+    $('message').textContent = conflict ? 'Sjå over markeringane (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
-      : !remaining[0].options.length ? 'Ingen ledig plass i ' + remaining[0].name + '. Sjå over trekka dine.'
+      : remaining[0].options.length < (remaining[0].need || 1) ? 'For få ledige ruter i ' + remaining[0].name + '. Sjå over trekka dine.'
       : state.some(Boolean) ? '' : 'Trykk med Kapy, eller vel Kryss og dra over fleire ruter.';
     cells.forEach((cell, i) => {
-      cell.classList.remove('source', 'target', 'partner', 'paired');
+      cell.classList.remove('source', 'target', 'partner', 'paired', 'shared');
       cell.classList.toggle('cap', state[i] === 1);
       cell.classList.toggle('bad', !!conflict?.includes(i));
-      cell.textContent = state[i] === 2 ? '×' : '';
+      if (!clues[i]) cell.textContent = state[i] === 2 ? '×' : '';
       cell.setAttribute('aria-label', logic.position(i) + ', område ' + cell.dataset.letter + ', ' +
-        ['tom', 'kapybara', 'kryss'][state[i]] + (conflict?.includes(i) ? ', konflikt' : ''));
+        (clues[i] ? 'tom pilrute, ' + CappyGuide.directions(clues[i]) : ['tom', 'kapybara', 'kryss'][state[i]]) + (conflict?.includes(i) ? ', konflikt' : ''));
     });
   }
 
@@ -130,8 +139,15 @@
 
   function explain(hint) {
     $('why').hidden = !hint.reasons.length;
+    $('whyTitle').textContent = mode === 'classic' ? 'Kvifor er dei andre rutene sperra?' : 'Korleis kom vi hit?';
     $('reasons').replaceChildren();
-    for (const { value, options, name, blocked, pairs } of hint.reasons) {
+    for (const { value, options, name, blocked, pairs, choices, distances } of hint.reasons) {
+      if (mode !== 'classic') {
+        const basis = distances ? 'avstand ' + distances.join(' eller ') : choices.length + ' moglege val';
+        $('reasons').append(Vy.el('li', '', 'Frå ' + name + ' (' + basis + ') – ' +
+          (value === 1 ? 'dyr i ' : 'kryss i ') + coordinates(blocked) + '.'));
+        continue;
+      }
       const cause = pairs
         ? 'Kvart lovleg par i ' + name + ' (' + pairs.map(coordinates).join(' / ') + ')'
         : value === 1
@@ -142,6 +158,7 @@
   }
 
   function showPair({ pairs, targets }, index) {
+    $('pair').textContent = 'Neste par';
     const pair = pairs[index];
     const blocker = pair.find(i => logic.clash(i, targets[0]));
     cells.forEach((cell, i) => cell.classList.toggle('paired', pair.includes(i)));
@@ -152,6 +169,45 @@
     $('pair').onclick = () => showPair({ pairs, targets }, (index + 1) % pairs.length);
   }
 
+  function familyHint(move, reveal, index = 0) {
+    const { name, options, need, choices, targets, value, distances } = move;
+    const answer = value === 1 ? 'Set dyr' : 'Set kryss';
+    if (distances) {
+      const direction = CappyGuide.directions(clues[options[0]]);
+      $('message').textContent = 'Sjå på ' + name + ' (' + direction + '). ' +
+        (reveal ? 'Moglege avstandar i ruter – ' + distances.join(', ') + '. ' +
+          (value === 1 ? 'Pila krev dyr' : 'Det kan ikkje stå dyr nærare eller like nær i andre retningar') +
+          '. ' + answer + ' i ' + coordinates(targets) + '.'
+          : 'Kor langt kan det vere til næraste dyr? Alle pilene må nå like langt, utan nærare dyr i nokon retning.');
+      return;
+    }
+    let intro = 'I ' + name + ' manglar det ' + need + ' dyr. ';
+    if (move.groups) {
+      const [a, b] = move.groups;
+      intro = 'Kombiner ' + a.name + ' (' + a.need + ' att) og ' + b.name + ' (' + b.need + ' att). ';
+      if (!reveal) {
+        for (const i of b.options) {
+          if (a.options.includes(i)) cells[i].classList.add('shared');
+          else cells[i].classList.replace('source', 'partner');
+        }
+        $('message').textContent = intro + 'Den første er stipla, den andre prikka. Doble rammer høyrer til begge. Kva val passar saman utan naboskap eller for mange dyr?';
+        return;
+      }
+    }
+    if (!reveal) {
+      $('message').textContent = intro + 'Finn alle måtane å plassere dei i dei stipla rutene utan naboar eller for mange dyr i ei gruppe.';
+      return;
+    }
+    const why = value === 1 ? 'Alle vala brukar' : move.invalid || move.groups ? 'Ingen av vala brukar' : 'Kvart val har ein nabo til';
+    cells.forEach((cell, i) => cell.classList.toggle('paired', choices[index].includes(i)));
+    $('message').textContent = intro + 'Val ' + (index + 1) + ' av ' + choices.length +
+      ' (ringar) – ' + coordinates(choices[index]) + '. ' + why + ' ' + coordinates(targets) +
+      '. ' + answer + ' i lilla ramme.';
+    $('pair').hidden = choices.length < 2;
+    $('pair').textContent = 'Neste val';
+    $('pair').onclick = () => familyHint(move, true, (index + 1) % choices.length);
+  }
+
   $('hint').onclick = () => {
     if (!hint) {
       render();
@@ -159,7 +215,8 @@
       if (!hint) return;
       explain(hint);
       for (const i of hint.options) cells[i].classList.add('source');
-      if (hint.pairs) {
+      if (mode !== 'classic') familyHint(hint, false);
+      else if (hint.pairs) {
         const [a, b] = hint.groups;
         for (const i of b.options) cells[i].classList.replace('source', 'partner');
         $('message').textContent = 'Finn eitt dyr i ' + a.name + ' (stipla) og eitt i ' + b.name +
@@ -173,7 +230,9 @@
     } else {
       const { targets, value, name } = hint;
       for (const i of targets) cells[i].classList.add('target');
-      if (hint.pairs) showPair(hint, 0);
+      if ($('viewport').classList.contains('zoomed')) cells[targets[0]].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (mode !== 'classic') familyHint(hint, true);
+      else if (hint.pairs) showPair(hint, 0);
       else {
         const example = hint.options.map(i => coordinates([i]) + ' (' + logic.clash(i, targets[0]) + ')');
         $('message').textContent = value === 1
@@ -207,13 +266,22 @@
       $('undo').click();
     }
   });
-  $('level').onchange = () => location.hash = $('level').value + '-1';
-  $('next').onclick = () => location.hash = n + '-' + (number % CappyBank[n].length + 1);
+  $('mode').onchange = () => location.hash = ($('mode').value === 'classic' ? 5 : $('mode').value) + '-1';
+  $('level').onchange = () => location.hash = mode === 'classic' ? $('level').value + '-1' : mode + '-' + $('level').value;
+  $('next').onclick = () => {
+    const start = mode === 'classic' ? 1 : +$('level').value;
+    location.hash = variantKey() + '-' + (start + (number - start + 1) % levelSize);
+  };
+  $('zoom').onclick = () => {
+    const large = $('viewport').classList.toggle('zoomed');
+    $('zoom').textContent = large ? 'Vis heile' : 'Forstørr';
+    if (!large) $('viewport').scrollTo(0, 0);
+  };
   $('print').onclick = () => window.print();
   $('share').onclick = async () => {
     const url = new URL(location.href);
     url.search = '';
-    url.hash = n + '-' + number;
+    url.hash = variantKey() + '-' + number;
     try {
       await navigator.clipboard.writeText(url.href);
       $('message').textContent = 'Brettlenkja er kopiert utan trekka dine.';
