@@ -181,10 +181,19 @@ class Workbook(unittest.TestCase):
                 expect(p.locator('#level')).to_have_value('5')
 
     def test_stroke_frames(self):
-        for width, zoom in [(320, False), (390, False), (320, True), (390, True)]:
+        for width, zoom in [(320, None), (390, None), (320, False), (390, False), (320, True), (390, True)]:
+            classic = zoom is None
             with self.subTest(width=width, zoom=zoom):
-                p = self.open(width, 'cappydoku.html#trio-51')
+                p = self.open(width, 'cappydoku.html#' + ('5-1' if classic else 'trio-51'))
                 p.set_viewport_size({'width': width, 'height': 710 if zoom else 840})
+                if classic:
+                    p.locator('#board button').nth(2).tap()
+                    expect(p.locator('#board .cap')).to_have_count(1)
+                    p.locator('#board button').nth(1).evaluate('''e => {
+                      const child = document.createElement('span');
+                      child.style.cssText = 'position:absolute;inset:0';
+                      e.append(child);
+                    }''')
                 if zoom:
                     p.tap('#zoom')
                 p.wait_for_function('document.fonts.status === "loaded"')
@@ -197,12 +206,15 @@ class Workbook(unittest.TestCase):
                   window.record = phase => {
                     const b = board.getBoundingClientRect();
                     const a = [scrollY, b.top, b.left, b.height, v.offsetTop, v.offsetLeft, v.height,
-                               board.parentNode.scrollTop, board.parentNode.scrollLeft];
+                               board.parentNode.scrollTop, board.parentNode.scrollLeft,
+                               document.body.scrollTop, document.documentElement.scrollTop,
+                               document.querySelector('.tools').getBoundingClientRect().top,
+                               v.pageTop, v.scale, innerHeight];
                     if (!samples.length || a.some((x,i)=>x!==prev[i])) samples.push([phase,...a]);
                     prev = a;
                   };
                   for (const name of ['pointerdown','pointermove','pointerup','pointercancel','focusin',
-                                      'touchstart','touchend','touchcancel','scroll','click'])
+                                      'touchstart','touchmove','touchend','touchcancel','scroll','click','lostpointercapture'])
                     document.addEventListener(name, () => record(name), true);
                   v.addEventListener('scroll', () => record('visual scroll'));
                   v.addEventListener('resize', () => record('visual resize'));
@@ -215,14 +227,19 @@ class Workbook(unittest.TestCase):
                                 'touchPoints': [] if kind in ('Cancel', 'End') else [{'x': x, 'y': y}]})
 
                 changes = []
-                for tool in ('1', '2'):
-                    p.tap('[data-tool="' + tool + '"]')
+                locked = 'getComputedStyle(document.documentElement).overflowY === "hidden"'
+                for tool in (('1',) if classic else ('1', '2')):
+                    if not classic:
+                        p.tap('[data-tool="' + tool + '"]')
                     board.evaluate('''(e,zoom)=>window.scrollBy(0,e.getBoundingClientRect().top +
-                                      (zoom ? 14 : -50))''', zoom)
+                                      (zoom ? 14 : -50))''', zoom or classic)
                     expected = []
-                    for path, cancel in [([0, 14, 28], False), ([43, 29, 15], False),
-                                         ([56, 57, 58, 59], False), ([71, 86, 101], False),
-                                         ([73, 72, 71, 70], True)]:
+                    paths = [([0, 14, 28], False), ([43, 29, 15], False), ([56, 57, 58, 59], False),
+                             ([71, 86, 101], False), ([73, 72, 71, 70], True)]
+                    if classic:
+                        paths = [([1, 6, 11, 16, 21], False), ([23, 18, 13, 8, 3], False),
+                                 ([22, 17, 12, 7, 2], False), ([4, 9, 14, 19, 24], True)]
+                    for path, cancel in paths:
                         start, end = path[0], path[-1]
                         a, b = [p.locator('#board button').nth(i).bounding_box() for i in (start, end)]
                         p.evaluate('samples.length=0; record("start")')
@@ -230,22 +247,25 @@ class Workbook(unittest.TestCase):
                             return (a['x'] + a['width']/2 + (b['x'] - a['x'])*t,
                                     a['y'] + a['height']/2 + (b['y'] - a['y'])*t)
                         touch('Start', *point(0))
+                        self.assertTrue(p.evaluate(locked))
                         for step in range(1, 6):
                             touch('Move', *point(step/5))
                             p.wait_for_timeout(32)
                         self.assertGreater(p.locator('#board button', has_text='×').count(), len(expected))
+                        self.assertTrue(p.evaluate(locked))
                         touch('Cancel' if cancel else 'End')
                         p.wait_for_timeout(350)
+                        self.assertFalse(p.evaluate(locked))
                         trace = p.evaluate('record("settled"); samples.slice()')
                         if len(trace) > 1:
                             changes.append([tool, start, trace[:4]])
                         if not cancel:
-                            expected.extend(path)
+                            expected.extend(i for i in path if not classic or i != 2)
                         actual = p.locator('#board button').evaluate_all(
                             'es=>es.flatMap((e,i)=>e.getAttribute("aria-label").endsWith(", kryss")?[i]:[])')
                         self.assertEqual(actual, sorted(expected))
-                        self.assertEqual(p.locator('#board .cap').count(), 0)
-                    for count in (10, 6, 3, 0):
+                        self.assertEqual(p.locator('#board .cap').count(), int(classic))
+                    for count in ((10, 5, 0) if classic else (10, 6, 3, 0)):
                         p.evaluate('samples.length=0; record("before undo")')
                         p.tap('#undo')
                         expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(count)
@@ -298,11 +318,20 @@ class Workbook(unittest.TestCase):
                 p.tap('#undo')
                 expect(marked).to_have_count(0)
                 p.evaluate('window.scrollTo(0,0)')
+                background = '''() => {
+                    const layer = getComputedStyle(document.body,'::before');
+                    return [layer.backgroundImage, layer.position, layer.height,
+                            getComputedStyle(document.body).backgroundImage];
+                }'''
+                before = p.evaluate(background)
+                self.assertIn('url(', before[0])
+                self.assertEqual((before[1], before[3]), ('fixed', 'none'))
                 touch('Start', 148)
                 for pos in (132, 110, 90, 65):
                     touch('Move', pos)
                 touch('End')
                 p.wait_for_function('scrollY > 10', timeout=2000)
+                self.assertEqual(p.evaluate(background), before)
 
     def test_victory(self):
         for width, code in [(320, '5-1'), (390, 'trio-51'), (1280, 'compass-51'),

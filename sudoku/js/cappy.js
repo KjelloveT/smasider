@@ -21,23 +21,50 @@
     return cell;
   }
 
-  // A finger may start on a partly visible cell. Revealing that cell on
-  // release would also move the page, even with touch-action disabled.
+  // Stop document panning before the first movement. Keep the existing
+  // scroll origin throughout, including while a captured finger is outside.
+  const root = document.documentElement;
+  let touchId = null;
+  function releasePage(event) {
+    if (touchId === null || (event?.pointerId != null && event.pointerId !== touchId)) return;
+    root.classList.remove('cappy-touch');
+    touchId = null;
+  }
+  board.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.pointerType !== 'touch') return;
+    touchId = e.pointerId;
+    root.classList.add('cappy-touch');
+  }, true);
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    window.addEventListener(name, releasePage);
+  }
+  function interrupt() {
+    if (touchId === null) return;
+    releasePage();
+    clearStroke();
+    if (session) render();
+  }
+  window.addEventListener('blur', interrupt);
+  window.addEventListener('pagehide', interrupt);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) interrupt(); });
+
+  // Native touch events retain their initial target. Keep these listeners
+  // off the rest of the page and preserve the eraser's native click.
+  function boardTouch(event) {
+    if (event.cancelable && (tool !== 0 || event.type === 'touchmove')) event.preventDefault();
+  }
+  for (const name of ['touchstart', 'touchmove']) {
+    board.addEventListener(name, boardTouch, { capture: true, passive: false });
+  }
+
   function select(i, reveal = false) {
     for (const cell of cells) cell.tabIndex = -1;
     cells[i].tabIndex = 0;
+    // Touch updates the keyboard entry point without asking Android to reveal it.
+    if (touchId !== null && !reveal) return;
     cells[i].focus({ preventScroll: true });
     if (reveal && $('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-
-  // The pointer handlers draw and pan. Claim native touch gestures on this
-  // surface only, before a long press or a finger leaving the board. Keep
-  // native clicks for the eraser and assistive technology.
-  function boardTouch(event) {
-    if (event.cancelable && tool !== 0) event.preventDefault();
-  }
-  board.addEventListener('touchstart', boardTouch, { passive: false });
-  board.addEventListener('touchmove', boardTouch, { passive: false });
 
   function savePreference(name, value) {
     const data = VyrdepilStorage.getGameState('cappydoku');

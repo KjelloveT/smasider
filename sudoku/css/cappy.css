@@ -10,7 +10,7 @@
 .choose select { flex: 1; min-width: 0; padding-inline: 5px; }
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
 #pan { grid-column: 1 / -1; }
-#board.panning, #board.panning .cell { touch-action: none; cursor: grab; }
+#board.panning, #board.panning .cell { cursor: grab; }
 #board.panning:active, #board.panning:active .cell { cursor: grabbing; }
 .tools button { padding-inline: 2px; gap: 2px; }
 .feedback { overflow-wrap: anywhere; }
@@ -63,7 +63,7 @@
   position: relative; display: grid; place-items: center; min-width: 0; padding: 0;
   color: black; background: var(--area); border: 1px solid #14282035;
   font: bold calc(48cqw / var(--n)) / 1 var(--vp-font);
-  cursor: pointer; touch-action: manipulation;
+  cursor: pointer;
 }
 .cell::before { content: attr(data-letter); position: absolute; top: 3%; left: 5%; font-size: clamp(9px, 2.8cqw, 14px); }
 .cell.cap::after { content: ''; position: absolute; inset: 10% 2% 1% 9%; background: url(../capy.webp) center / contain no-repeat; }
@@ -111,10 +111,36 @@
 }
 
 #board { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-/* Set this on the touched cell before pointerdown, including the hold delay. */
-#board.tapping, #board.tapping .cell { touch-action: none; }
+/* Declare the gesture policy before hit testing, including child elements. */
+#viewport, #board, #board * { touch-action: none; }
+@media screen {
+  html.cappy-touch, html.cappy-touch body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    overflow-anchor: none;
+  }
+}
+@media screen and (pointer: coarse), screen and (max-width: 740px) {
+  /* Keep the same landscape on a stable layer. The mobile toolbar can
+     resize the visible area without re-scaling a fixed cover background. */
+  body.vp-page[data-vp-design][data-vp-app][data-vp-open-shell] {
+    background-image: none !important;
+    isolation: isolate;
+  }
+  body.vp-page::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    background: var(--vp-landscape) center top / cover no-repeat;
+    pointer-events: none;
+    z-index: -1;
+    transform: translateZ(0);
+  }
+}
 #board.holding { outline: 3px solid #8b4700; cursor: crosshair; }
-#board.crossing, #board.crossing .cell { touch-action: none; cursor: crosshair; }
+#board.crossing, #board.crossing .cell { cursor: crosshair; }
 .cell.shared { outline: 4px double black; outline-offset: -5px; }
 .cell.partner { outline: 3px dotted black; outline-offset: -5px; }
 .cell.partner::before { top: 7px; left: 8px; }

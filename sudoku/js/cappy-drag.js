@@ -64,7 +64,8 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
     const right = e.pointerType === 'mouse' && e.button === 2;
     const shortPress = right || enabled() ? null : tap();
     if (!right && (e.button !== 0 || (!enabled() && !shortPress))) return;
-    const first = Array.prototype.indexOf.call(board.children, e.target);
+    const cell = e.target.closest?.('.cell') || e.target;
+    const first = Array.prototype.indexOf.call(board.children, cell);
     if (first < 0) return;
     e.preventDefault();
     board.setPointerCapture(e.pointerId);
