@@ -1,0 +1,265 @@
+"""Run from the repository root with Python, Playwright and Chromium."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+import os
+import pymupdf
+import shutil
+import unittest
+import zipfile
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Workbook(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+        Thread(target=server.serve_forever, daemon=True).start()
+        cls.addClassCleanup(server.server_close)
+        cls.addClassCleanup(server.shutdown)
+        cls.base = f'http://127.0.0.1:{server.server_port}/sudoku/'
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        cls.browser = playwright.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('google-chrome') or shutil.which('chromium'))
+        cls.addClassCleanup(cls.browser.close)
+
+    def open(self, width=1280, path=''):
+        page = self.browser.new_page(viewport={'width': width, 'height': 880}, has_touch=width < 500)
+        self.addCleanup(page.close)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(e.stack))
+        self.addCleanup(lambda: self.assertEqual(errors, []))
+        page.set_default_timeout(8000)
+        page.goto(self.base + path)
+        return page
+
+    def check_compass(self, pix):
+        # Measure actual black foreground ink, including both tips in R7C7.
+        if pix.alpha:
+            pix = pymupdf.Pixmap(pix, 0)
+        gray = pymupdf.Pixmap(pymupdf.csGRAY, pix) if pix.n != 1 else pix
+        w, h, data = gray.width, gray.height, gray.samples
+        data = data.translate(bytes(int(value >= 80) for value in range(256)))
+        top = next(y for y in range(h) if data[y*w:(y+1)*w].count(0) > .8*w)
+        row = data[w*(top+2):w*(top+3)]
+        left, right = row.index(0), row.rindex(0)
+        cell = (right - left) / 10.08
+
+        def ink(i, dx, dy):
+            x = round(left + cell * (i % 10 + .54 + dx))
+            y = round(top + cell * (i // 10 + .54 + dy))
+            return min(gray.pixel(x+a, y+b)[0] for a in range(-2, 3) for b in range(-2, 3))
+
+        self.assertGreater(ink(0, 0, 0), 220)
+        for i, dirs in {16:'L', 18:'U', 47:'U', 48:'R', 59:'U', 64:'U',
+                        66:'UD', 71:'D', 93:'U', 94:'R', 99:'L'}.items():
+            for direction, (dx, dy) in zip('URDL', [(0,-.2), (.2,0), (0,.2), (-.2,0)]):
+                self.assertEqual(ink(i, dx, dy) < 90, direction in dirs, (i, direction))
+
+    def test_mixed(self):
+        p = self.open(path='cappydoku.html#compass-51')
+        p.locator('#board button').first.click()
+        with p.expect_download() as png:
+            p.locator('#png').click()
+        self.assertEqual(png.value.suggested_filename, 'cappydoku-compass-51.png')
+        self.check_compass(pymupdf.Pixmap(png.value.path().read_bytes()))
+        p.locator('#workbook').click()
+        rows = p.locator('.sdk-work-item')
+        expect(rows).to_have_count(1)
+        expect(rows.first).to_contain_text('compass-51')
+        expect(p.locator('#sdk-work-form [name=level]')).to_have_value('2')
+        p.fill('[name=amount]', '1')
+        for i, family in enumerate(['cappy-trio', 'cappy-duo', 'cappy-small', 'cappy-classic', 'classic', 'math']):
+            p.select_option('#sdk-work-form [name=family]', family)
+            if family.startswith('cappy'):
+                p.select_option('#sdk-work-form [name=level]', '3' if family == 'cappy-classic' else '2')
+            p.click('[data-work-add]')
+            expect(rows).to_have_count(i + 2, timeout=20000)
+        p.check('[data-work-answers]')
+        p.locator('.sdk-rule-choices input').first.check()
+        p.click('[data-work-preview]')
+        boards = p.locator('.sdk-sheet-puzzle')
+        expect(boards).to_have_count(14)
+        for i, count in enumerate([20, 42, 20, 20, 8]):
+            task, answer = boards.nth(i), boards.nth(i + 7)
+            self.assertEqual(task.locator('a').get_attribute('href'), answer.locator('a').get_attribute('href'))
+            expect(task.locator('circle')).to_have_count(0)
+            expect(answer.locator('circle')).to_have_count(count)
+        self.assertEqual(len(set(boards.first.locator('[data-arrow]').evaluate_all(
+            'es => es.map(e=>e.dataset.arrow.split("-")[0])'))), 11)
+        pdf = p.pdf(format='A4', print_background=False, display_header_footer=False,
+              path=os.getenv('WORKBOOK_PDF') or None)
+        pages = pymupdf.open(stream=pdf, filetype='pdf')
+        self.check_compass(pages[1].get_pixmap(matrix=pymupdf.Matrix(2, 2), colorspace=pymupdf.csGRAY))
+        self.assertEqual(len(pages), p.locator('.sdk-a4').count())
+        self.assertEqual(sum('compass-51' in page.get_text() for page in pages), 2)
+        self.assertTrue(all(593 < float(page.mediabox.width) < 598 for page in pages))
+        with p.expect_download(timeout=45000) as download:
+            p.click('[data-work-zip]')
+        with zipfile.ZipFile(download.value.path()) as z:
+            self.assertEqual(len(z.namelist()), 15)
+            for name in z.namelist():
+                image = pymupdf.Pixmap(z.read(name))
+                self.assertGreaterEqual(image.width, 1440)
+        p.locator('[data-row=share]').nth(1).click()
+        url = p.locator('[data-share-link]').input_value()
+        self.assertIn('#trio-v1-2-', url)
+        p.goto(url)
+        expect(p.locator('#board button')).to_have_count(196)
+        p.click('#workbook')
+        expect(rows.first).to_contain_text(url.split('#')[1])
+        expect(p.locator('#sdk-work-form [name=level]')).to_have_value('2')
+
+    def test_mobile_files(self):
+        p = self.open(320, 'index.html#hefte-compass-51')
+        expect(p.locator('.sdk-work-item')).to_have_count(1)
+        with p.expect_download() as png:
+            p.click('[data-row=png]')
+        self.check_compass(pymupdf.Pixmap(png.value.path().read_bytes()))
+        p.check('[data-work-answers]')
+        with p.expect_download() as archive:
+            p.click('[data-work-zip]')
+        with zipfile.ZipFile(archive.value.path()) as z:
+            self.assertEqual(len(z.namelist()), 2)
+            self.assertTrue(any(name.startswith('fasit/') for name in z.namelist()))
+        p.click('[data-work-preview]')
+        self.assertEqual(p.evaluate('document.documentElement.scrollWidth'), 320)
+        pages = pymupdf.open(stream=p.pdf(format='A4', print_background=False), filetype='pdf')
+        self.assertEqual(len(pages), 2)
+        self.check_compass(pages[0].get_pixmap(matrix=pymupdf.Matrix(2, 2), colorspace=pymupdf.csGRAY))
+
+    def test_collection(self):
+        p = self.open(390)
+        p.click('[data-route=workbook]')
+        p.select_option('#sdk-work-form [name=family]', 'cappy-trio')
+        p.select_option('#sdk-work-form [name=level]', '2')
+        p.fill('[name=amount]', '40')
+        p.click('[data-work-add]')
+        p.click('[data-work-stop]')
+        expect(p.locator('.sdk-work-status')).to_contain_text('Stansa')
+        existing = p.locator('.sdk-work-item').count()
+        p.click('[data-work-add]')
+        expect(p.locator('.sdk-work-item')).to_have_count(existing + 40, timeout=90000)
+        expect(p.locator('[data-work-stop]')).to_be_hidden()
+        p.click('[data-work-preview]')
+        expect(p.locator('.sdk-sheet-puzzle')).to_have_count(existing + 40)
+        self.assertEqual(p.evaluate('document.documentElement.scrollWidth'), 390)
+
+    def test_victory(self):
+        for width, code in [(320, '5-1'), (390, 'trio-51'), (1280, 'compass-51'),
+                            (390, 'small-26'), (1280, 'duo-1')]:
+            p = self.open(width, 'index.html#hefte-' + code)
+            expect(p.locator('.sdk-work-item')).to_have_count(1)
+            p.check('[data-work-answers]')
+            p.click('[data-work-preview]')
+            answer = p.locator('.sdk-sheet-puzzle').last
+            indices = answer.locator('circle').evaluate_all('es=>es.map(e=>+e.dataset.animal)')
+            self.assertGreaterEqual(len(indices), 5)
+            p.goto(answer.locator('a').get_attribute('href'))
+            if width == 390:
+                p.click('#zoom')
+                p.emulate_media(reduced_motion='reduce')
+            level = p.locator('#level').input_value()
+            for i in indices:
+                expect(p.locator('#victory')).to_be_hidden()
+                p.locator('#board button').nth(i).click()
+            dialog = p.locator('#victory')
+            expect(dialog).to_be_visible()
+            box = dialog.bounding_box()
+            self.assertTrue(0 <= box['x'] and box['x'] + box['width'] <= width)
+            self.assertTrue(0 <= box['y'] and box['y'] + box['height'] <= 880)
+            if width == 390:
+                self.assertEqual(dialog.locator('img').evaluate('e=>getComputedStyle(e).animationName'), 'none')
+            p.keyboard.press('Escape')
+            expect(dialog).to_be_hidden()
+            p.reload()
+            expect(p.locator('#board .cap')).to_have_count(len(indices))
+            expect(dialog).to_be_hidden()
+            p.click('#undo')
+            p.locator('#board button').nth(indices[-1]).click()
+            p.click('#again')
+            expect(dialog).to_be_hidden()
+            expect(p.locator('#board .cap')).to_have_count(0)
+            expect(p.locator('#level')).to_have_value(level)
+            self.assertNotIn('#' + code, p.url)
+
+    def test_hold(self):
+        for width, code in [(320, '5-1'), (390, 'trio-51'), (1280, 'trio-51')]:
+            p = self.open(width, 'cappydoku.html#' + code)
+            cells = p.locator('#board button')
+            p.locator('#board').scroll_into_view_if_needed()
+            a, b = [cells.nth(i).bounding_box() for i in [0, 2]]
+            y = a['y'] + a['height']/2
+            x, end = [v['x'] + v['width']/2 for v in [a, b]]
+            if width < 500:
+                client = p.context.new_cdp_session(p)
+
+                def touch(kind, x=None):
+                    client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind,
+                                'touchPoints': [] if x is None else [{'x': x, 'y': y}]})
+                touch('Start', x)
+                expect(p.locator('#board.holding')).to_be_visible()
+                touch('Move', end)
+                touch('Cancel')
+                expect(p.locator('#board button', has_text='×')).to_have_count(0)
+                touch('Start', x)
+                expect(p.locator('#board.holding')).to_be_visible()
+                touch('Move', end)
+                touch('End')
+            else:
+                p.mouse.move(x, y)
+                p.mouse.down()
+                expect(p.locator('#board.holding')).to_be_visible()
+                p.mouse.move(end, y)
+                p.mouse.up()
+            expect(p.locator('#board button', has_text='×')).to_have_count(3)
+            expect(p.locator('#board .cap')).to_have_count(0)
+            p.reload()
+            p.click('#undo')
+            expect(p.locator('#board button', has_text='×')).to_have_count(0)
+            cells.first.tap() if width < 500 else cells.first.click()
+            expect(p.locator('#board .cap')).to_have_count(1)
+            p.locator('#board').scroll_into_view_if_needed()
+            a, b = [cells.nth(i).bounding_box() for i in [0, 10 if width == 320 else 28]]
+            x, y = a['x'] + a['width']/2, a['y'] + a['height']/2
+            end_y = b['y'] + b['height']/2
+            if width < 500:
+                touch('Start', x)
+                expect(p.locator('#board.holding')).to_be_visible()
+                y = end_y
+                touch('Move', x)
+                touch('End')
+            else:
+                p.mouse.move(x, y)
+                p.mouse.down()
+                expect(p.locator('#board.holding')).to_be_visible()
+                p.mouse.move(x, end_y)
+                p.mouse.up()
+            expect(p.locator('#board .cap')).to_have_count(1)
+            expect(p.locator('#board button', has_text='×')).to_have_count(2)
+            p.click('#undo')
+            p.click('#zoom')
+            p.click('#pan')
+            expect(p.locator('#board.panning')).to_be_visible()
+            if width == 390:
+                view = p.locator('#viewport')
+                view.scroll_into_view_if_needed()
+                rect = view.bounding_box()
+                y = rect['y'] + rect['height'] * .75
+                touch('Start', rect['x'] + rect['width'] * .8)
+                touch('Move', rect['x'] + rect['width'] * .2)
+                touch('End')
+                self.assertGreater(view.evaluate('e=>e.scrollLeft'), 0)
+                expect(p.locator('#board button', has_text='×')).to_have_count(0)
+                expect(p.locator('#board .cap')).to_have_count(1)
+            p.click('[data-tool="2"]')
+            expect(p.locator('#board.crossing')).to_be_visible()
+
+
+if __name__ == '__main__':
+    unittest.main()

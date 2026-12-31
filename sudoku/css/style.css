@@ -319,6 +319,7 @@
 }
 
 .sdk-work-item {
+  overflow-wrap: anywhere;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -387,12 +388,19 @@
 }
 
 .sdk-sheet-puzzle {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   justify-items: center;
   gap: 3px;
   margin: 0;
   font-weight: 650;
   break-inside: avoid;
+}
+
+.sdk-sheet-puzzle a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: .9rem;
 }
 
 .sdk-sheet-puzzle figcaption {

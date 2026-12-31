@@ -14,6 +14,11 @@
   <script src="../js/vyrdepil-app-shell.js" defer></script>
   <script src="../js/vyrdepil-menu.js" defer></script>
   <script src="../js/vyrdepil-footer.js" defer></script>
+  <script src="js/puzzles.js" defer></script>
+  <script src="js/draw.js" defer></script>
+  <script src="js/cappy-paper.js" defer></script>
+  <script src="js/export-credit.js" defer></script>
+  <script src="js/exports.js" defer></script>
   <script src="js/cappy-bank.js" defer></script>
   <script src="js/cappy-logic.js" defer></script>
   <script src="js/cappy-family-bank.js" defer></script>
@@ -31,6 +36,7 @@
       <h1 class="vp-title">Cappydoku</h1>
       <a href="index.html">Sudoku</a>
       <p id="rule"></p>
+      <p id="paper-code"></p>
       <div class="mini" id="sample" aria-hidden="true"></div>
     </header>
     <section class="vp-panel vp-panel--compact play" aria-label="Spel">
@@ -61,7 +67,7 @@
           <button id="reserve" class="vp-button vp-button--compact vp-button--tool" hidden>Opne eit anna, fast brett</button>
         </div>
         <div id="viewport">
-          <div id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
+          <div class="tapping" id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
         </div>
         <div class="tools" role="group" aria-label="Vel reiskap og trykk på ei rute">
           <button class="vp-button vp-button--compact vp-button--tool" data-tool="3" id="pan" aria-pressed="false" hidden>Flytt brettet</button>
@@ -85,12 +91,14 @@
         </div>
         <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med siste nylaga brett</button>
         <button class="vp-button vp-button--compact vp-button--quiet" id="restart">Start brettet om att</button>
+        <a class="vp-button vp-button--compact" id="workbook">Legg brettet i arbeidshefte</a>
+        <button class="vp-button vp-button--compact" id="png">Last ned PNG</button>
         <details class="vp-accordion">
           <summary>Slik spelar du</summary>
           <div class="vp-accordion-body">
             <div id="examples"></div>
             <p>I hinta tyder R2K3 rad 2, kolonne 3. Ei stipla ramme viser kvar du skal leite. Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
-            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Vel Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Angre fjernar heile strøket.</p>
+            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Med Kapy kan du trykkje kort for å setje eller fjerne eit dyr. Hald inne til krysset kjem, og dra for å setje fleire kryss. Du kan òg velje Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Angre fjernar heile strøket.</p>
             <p id="extremeHelp">På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
             <p id="familyHelp">På Ekstrem må du kombinere to grupper. Samanlikn måtane du kan fylle kvar gruppe på. Val som er usamde om ei felles rute, lagar naboar eller gir for mange dyr, fell bort. Bla gjennom dei lovlege kombinasjonane med Neste val. Ei rute som alltid er med, må ha dyr. Ei rute i gruppa som aldri er med, kan få kryss.</p>
             <p>Vel Forstørr og så Flytt brettet. Dra med fingeren eller musa for å sjå eit anna utsnitt. Vel Kryss eller Kapy for å spele vidare der du er.</p>
@@ -102,5 +110,12 @@
       </div>
     </section>
   </main>
+  <dialog id="victory" class="vp-dialog" aria-labelledby="victory-title" aria-describedby="victory-text">
+    <img src="../_resources/vyrdepil-design/vyrde.png" alt="" width="96" height="92">
+    <h2 class="vp-heading" id="victory-title">Du greidde det!</h2>
+    <p id="victory-text" aria-live="polite"></p>
+    <button class="vp-button vp-button--primary vp-button--compact" id="again">Nytt brett</button>
+    <button class="vp-button vp-button--compact" id="look" autofocus>Sjå brettet</button>
+  </dialog>
 </body>
 </html>

@@ -25,7 +25,7 @@
   aspect-ratio: 1; border: 2px solid var(--vp-frame); border-radius: 8px;
   overflow: hidden; container-type: inline-size;
 }
-#viewport { grid-column: 1; grid-row: 1 / span 6; width: 100%; min-width: 0; overflow: auto; }
+#viewport { grid-column: 1; grid-row: 1 / span 8; width: 100%; min-width: 0; overflow: auto; }
 #board { width: 100%; }
 @media screen {
   #viewport.zoomed { max-height: 64vh; overscroll-behavior: contain; }
@@ -88,6 +88,7 @@
   .choose, #viewport { grid-column: auto; grid-row: auto; }
   .choose select { font-size: clamp(.74rem, 3.7vw, .95rem); }
 }
+@media screen { #paper-code { display: none; } }
 @media print {
   body > :not(main), .cappy header a, .layout > :not(#viewport), .vp-decor, .cell.cap::after { display: none !important; }
   .layout { display: block; }
@@ -103,6 +104,8 @@
 }
 
 #board { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#board.tapping { touch-action: pinch-zoom; }
+#board.holding { outline: 3px solid #8b4700; cursor: crosshair; }
 #board.crossing, #board.crossing .cell { touch-action: none; cursor: crosshair; }
 .cell.shared { outline: 4px double black; outline-offset: -5px; }
 .cell.partner { outline: 3px dotted black; outline-offset: -5px; }
@@ -117,3 +120,19 @@
 .generation { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; min-height: 40px; font-size: .9rem; }
 .cappy [hidden] { display: none !important; }
 #retry, #reserve { grid-column: 1 / -1; }
+
+#victory {
+  position: fixed; margin: 0; inset: auto; text-align: center;
+  width: min(330px, 100% - 24px); padding: 15px;
+}
+#victory h2, #victory p { margin: 4px 0 9px; }
+#victory button { margin: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  #victory[open] img { transform-origin: 50% 90%; animation: cappy-dance .7s ease-in-out 4; }
+  @keyframes cappy-dance {
+    25% { transform: translate(-7px, -7px) rotate(-13deg); }
+    50% { transform: scale(1.04, .94); }
+    75% { transform: translate(7px, -7px) rotate(13deg); }
+  }
+}
+@media print { #victory { display: none; } }

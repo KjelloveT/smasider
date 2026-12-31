@@ -11,7 +11,7 @@
   const variantKey = () => mode === 'classic' ? n : mode;
   let n, number, logic, state, cells, hint;
   const PAN = 3;
-  let tool = 1, lastMarkTool = 1;
+  let tool = 1, lastMarkTool = 1, complete = false;
 
   function tile(map, size, i, tag) {
     const cell = Vy.el(tag, 'cell');
@@ -30,12 +30,12 @@
 
   const clearStroke = CappyDrag(board, () => tool === 2, i => {
     if (!state[i] && !clues[i]) cells[i].textContent = '×';
-  }, (visited, first) => {
-    if (visited.size === 1) return play(first, 2);
+  }, (visited, first, held) => {
+    if (!held && visited.size === 1) return play(first, 2);
     session.cross(visited);
     render();
     select(first);
-  }, render, () => tool === PAN ? $('viewport') : null);
+  }, render, () => tool === PAN ? $('viewport') : null, () => tool === 1 ? i => play(i, 1) : null);
 
   const queue = CappyQueue(VyrdepilStorage, (text, running) => {
     $('generation').textContent = text;
@@ -48,9 +48,31 @@
   window.addEventListener('pageshow', e => { if (e.persisted) openBoard(); });
 
   $('retry').onclick = openBoard;
+  const victory = $('victory');
+  Vy.bindOverlayClose(victory);
+  $('look').onclick = () => Vy.closeModal(victory);
+  $('again').onclick = () => {
+    Vy.closeModal(victory);
+    nextBoard(true);
+  };
+
+  function positionVictory() {
+    if (!victory.open) return;
+    const rect = $('viewport').getBoundingClientRect();
+    const center = (Math.max(0, rect.top) + Math.min(innerHeight, rect.bottom)) / 2;
+    const fit = (value, max) => Math.max(8, Math.min(value, max - 8));
+    victory.style.left = fit(rect.left + (rect.width - victory.offsetWidth) / 2, innerWidth - victory.offsetWidth) + 'px';
+    victory.style.top = fit(center - victory.offsetHeight / 2, innerHeight - victory.offsetHeight) + 'px';
+  }
+  window.addEventListener('resize', positionVictory);
+  window.addEventListener('scroll', positionVictory);
+
   function openBoard() {
+    if (victory.open) Vy.closeModal(victory);
     $('retry').hidden = $('reserve').hidden = true;
     clearStroke();
+    $('workbook').hidden = $('png').hidden = $('print').hidden = true;
+    $('paper-code').textContent = '';
     const code = location.hash.slice(1);
     if (code.includes('-v')) {
       $('resume').hidden = true;
@@ -112,6 +134,18 @@
     const level = classic ? 0 : result ? +number.split('-')[1] : Math.floor((number - 1) / 25);
     const data = result?.board || (classic ? { map: bank[number - 1] } : bank[number - 1]);
     const { map } = data;
+    const code = id + '-' + number;
+    const puzzle = { code, board: data };
+    $('workbook').hidden = $('png').hidden = $('print').hidden = false;
+    $('workbook').href = 'index.html#hefte-' + code;
+    $('paper-code').textContent = Sudoku.cappy.address(code);
+    $('png').onclick = async () => {
+      try {
+        Vy.downloadBlob(await Sudoku.exports.png(puzzle), Sudoku.exports.filename(puzzle));
+      } catch {
+        $('message').textContent = 'Biletet kunne ikkje lagast. Prøv att.';
+      }
+    };
     n = Math.sqrt(map.length);
     clues = data.clues || {};
     logic = classic ? CappyLogic(map) : CappyFamily(mode, data);
@@ -141,7 +175,7 @@
       cell.tabIndex = i ? -1 : 0;
       // Pointer capture sends the release click to the board. Keep keyboard clicks.
       cell.onclick = e => {
-        if (tool !== PAN && (!e.detail || tool !== 2)) play(i, tool);
+        if (tool !== PAN && (!e.detail || tool === 0)) play(i, tool);
       };
       cell.onkeydown = e => {
         const shift = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
@@ -162,8 +196,14 @@
   function play(i, value) {
     select(i);
     if (clues[i] || (!value && !state[i])) return;
+    const wasWon = complete;
     session.play(i, value);
     render();
+    if (complete && !wasWon) {
+      $('victory-text').textContent = 'Alle ' + total + ' kapybaraane er på rett plass.';
+      Vy.openModal(victory);
+      positionVictory();
+    }
   }
 
   function render() {
@@ -186,7 +226,7 @@
     $('message').textContent = conflict ? 'Sjå over markeringane (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
       : remaining[0].options.length < (remaining[0].need || 1) ? 'For få ledige ruter i ' + remaining[0].name + '. Sjå over trekka dine.'
-      : state.some(Boolean) ? '' : 'Trykk med Kapy, eller vel Kryss og dra over fleire ruter.';
+      : state.some(Boolean) ? '' : 'Trykk med Kapy for eit dyr. Hald inne og dra for kryss.';
     cells.forEach((cell, i) => {
       cell.classList.remove('source', 'target', 'partner', 'paired', 'shared');
       cell.classList.toggle('cap', state[i] === 1);
@@ -195,6 +235,7 @@
       cell.setAttribute('aria-label', logic.position(i) + ', område ' + cell.dataset.letter + ', ' +
         (clues[i] ? 'tom pilrute, ' + CappyGuide.directions(clues[i]) : ['tom', 'kapybara', 'kryss'][state[i]]) + (conflict?.includes(i) ? ', konflikt' : ''));
     });
+    complete = won;
   }
 
   function coordinates(indices) {
@@ -309,7 +350,10 @@
     }
   };
   function chooseTool(value) {
+    if (board.classList.contains('holding')) render();
+    else clearStroke();
     tool = value;
+    board.classList.toggle('tapping', tool === 1);
     if (tool !== PAN) lastMarkTool = tool;
     board.classList.toggle('panning', tool === PAN);
     board.classList.toggle('crossing', tool === 2);
@@ -328,7 +372,7 @@
     if (i >= 0) select(i);
   };
   document.addEventListener('keydown', e => {
-    if ($('viewport').hidden) return;
+    if ($('viewport').hidden || victory.open) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && session.canUndo) {
       e.preventDefault();
       $('undo').click();

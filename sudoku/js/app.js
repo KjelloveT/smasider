@@ -246,7 +246,11 @@
   global.addEventListener('hashchange', openSharedHash);
   const key = global.history.state?.sudokuShare;
   const saved = !launch && !Sudoku.share.matches(global.location.hash) && Sudoku.session.shared(key);
-  if (saved) showShared(key, saved);
+  const source = !launch && global.location.hash.startsWith('#hefte-') && Sudoku.cappy.parse(global.location.hash.slice(7));
+  if (source) {
+    switchTo('workbook');
+    workbook.importBoard(source);
+  } else if (saved) showShared(key, saved);
   else {
     switchTo('daily');
     openSharedHash();
