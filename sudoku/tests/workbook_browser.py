@@ -196,7 +196,8 @@ class Workbook(unittest.TestCase):
                   window.sample = name => {
                     const bg = getComputedStyle(document.body,'::before');
                     const value = JSON.stringify([scrollY,board.getBoundingClientRect().top,
-                      bar.getBoundingClientRect().top, v.offsetTop, v.height, v.pageTop,
+                      bar.getBoundingClientRect().top, kapy.getBoundingClientRect().top,
+                      getComputedStyle(document.documentElement).overflowY, v.offsetTop, v.height, v.pageTop,
                       bg.height, bg.transform, bg.backgroundPosition]);
                     if (motion.at(-1)?.[1] !== value) motion.push([name,value]);
                   };
@@ -283,7 +284,8 @@ class Workbook(unittest.TestCase):
                                 'touchPoints': [] if kind in ('Cancel', 'End') else [{'x': x, 'y': y}]})
 
                 changes = []
-                locked = 'getComputedStyle(document.documentElement).overflowY === "hidden"'
+                locked = 'getComputedStyle(document.documentElement).touchAction === "none"'
+                overflow = 'getComputedStyle(document.documentElement).overflowY === "hidden"'
                 for tool in (('1',) if classic else ('1', '2')):
                     if not classic:
                         p.tap('[data-tool="' + tool + '"]')
@@ -309,9 +311,11 @@ class Workbook(unittest.TestCase):
                             p.wait_for_timeout(32)
                         self.assertGreater(p.locator('#board button', has_text='×').count(), len(expected))
                         self.assertTrue(p.evaluate(locked))
+                        self.assertTrue(p.evaluate(overflow))
                         touch('Cancel' if cancel else 'End')
                         p.wait_for_timeout(350)
                         self.assertFalse(p.evaluate(locked))
+                        self.assertFalse(p.evaluate(overflow))
                         trace = p.evaluate('record("settled"); samples.slice()')
                         if len(trace) > 1:
                             changes.append([tool, start, trace[:4]])
@@ -338,9 +342,11 @@ class Workbook(unittest.TestCase):
                             p.wait_for_timeout(90)
                             expect(p.locator('#board .cap')).to_have_count(0)
                             expect(p.locator('#board button', has_text='×')).to_have_count(10)
+                            self.assertTrue(p.evaluate(overflow))
                             touch('Cancel' if abort else 'End')
                             p.wait_for_timeout(350)
                             self.assertFalse(p.evaluate(locked))
+                            self.assertFalse(p.evaluate(overflow))
                             trace = p.evaluate('record("erase settled"); samples.slice()')
                             if len(trace) > 1:
                                 changes.append(['erase', abort, trace[:4]])

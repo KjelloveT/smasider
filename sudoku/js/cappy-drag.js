@@ -24,6 +24,14 @@ globalThis.CappyDrag = function (board, getAction, preview, commit, cancel, panV
     const s = stroke;
     if (!s.shortPress || s.painting) return false;
     if (Math.hypot(e.clientX - s.x, e.clientY - s.y) <= 7) return true;
+    // A finger can roll several pixels on release. In Kapy mode, wait for
+    // a second cell before painting. A deliberate hold still marks one cell.
+    if (s.touch) {
+      const { left, top, width, height } = s.bounds;
+      const col = Math.floor((e.clientX - left) * s.n / width);
+      const row = Math.floor((e.clientY - top) * s.n / height);
+      if (col === s.first % s.n && row === Math.floor(s.first / s.n)) return true;
+    }
     startPainting(s);
     return false;
   }

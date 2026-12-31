@@ -24,16 +24,25 @@
   // Stop document panning before the first movement. Keep the existing
   // scroll origin throughout, including while a captured finger is outside.
   const root = document.documentElement;
-  let touchId = null;
+  let touchId = null, startX, startY;
   function releasePage(event) {
     if (touchId === null || (event?.pointerId != null && event.pointerId !== touchId)) return;
-    root.classList.remove('cappy-touch');
+    root.classList.remove('cappy-touch', 'cappy-drag');
     touchId = null;
   }
   board.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.pointerType !== 'touch') return;
     touchId = e.pointerId;
+    startX = e.screenX;
+    startY = e.screenY;
     root.classList.add('cappy-touch');
+  }, true);
+  // Changing root overflow can toggle Android browser controls. Native
+  // touch blocking is immediate, but only a drag needs the overflow guard.
+  board.addEventListener('pointermove', e => {
+    if (touchId === e.pointerId && Math.hypot(e.screenX - startX, e.screenY - startY) > 12) {
+      root.classList.add('cappy-drag');
+    }
   }, true);
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     window.addEventListener(name, releasePage);

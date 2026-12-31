@@ -114,13 +114,16 @@
 /* Declare the gesture policy before hit testing, including child elements. */
 #viewport, #board, #board * { touch-action: none; }
 @media screen {
+  html.cappy-drag, html.cappy-drag body { overflow: hidden; }
   html.cappy-touch, html.cappy-touch body {
-    overflow: hidden;
+    touch-action: none;
     overscroll-behavior: none;
     overflow-anchor: none;
   }
 }
 @media screen and (pointer: coarse), screen and (max-width: 740px) {
+  .tools [data-tool] { touch-action: manipulation; }
+  .tools [data-tool]:active:not(:disabled) { transform: none; }
   /* Keep the same landscape on a stable layer. The mobile toolbar can
      resize the visible area without re-scaling a fixed cover background. */
   body.vp-page[data-vp-design][data-vp-app][data-vp-open-shell] {
