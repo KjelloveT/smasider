@@ -197,6 +197,11 @@ class Workbook(unittest.TestCase):
                     client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind,
                                 'touchPoints': [] if y is None else [{'x': x, 'y': y}]})
 
+                p.evaluate('''() => {
+                  window.events = [];
+                  for (const name of ['pointerdown','pointerup','touchstart','touchend','pointercancel','click'])
+                    document.addEventListener(name, e => events.push([e.type, e.target.id || e.target.tagName]), true);
+                }''')
                 start = p.evaluate('scrollY')
                 self.assertGreater(start, 0)
                 touch('Start', y)
@@ -207,12 +212,16 @@ class Workbook(unittest.TestCase):
                     touch('Move', y + offset)
                     positions.append(p.evaluate('scrollY'))
                 touch('End')
-                expect(p.locator('#board button', has_text='×')).to_have_count(3)
+                # The provisional × appears before pointerup commits the stroke.
+                marked = p.locator('#board button[aria-label$=", kryss"]')
+                expect(marked).to_have_count(3)
+                expect(p.locator('#undo')).to_be_enabled()
                 positions.append(p.evaluate('scrollY'))
                 print('scrollY', tool, start, positions, flush=True)
                 self.assertEqual(set(positions), {start})
                 p.tap('#undo')
-                expect(p.locator('#board button', has_text='×')).to_have_count(0)
+                print('events', p.evaluate('events'), flush=True)
+                expect(marked).to_have_count(0)
                 p.evaluate('window.scrollTo(0,0)')
                 touch('Start', 148)
                 for pos in (132, 110, 90, 65):
