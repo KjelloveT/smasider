@@ -39,10 +39,27 @@
   board.addEventListener('touchstart', boardTouch, { passive: false });
   board.addEventListener('touchmove', boardTouch, { passive: false });
 
-  const clearStroke = CappyDrag(board, () => tool === 2, i => {
-    if (!state[i] && !clues[i]) cells[i].textContent = '×';
-  }, (visited, first, held) => {
-    if (!held && visited.size === 1) return play(first, 2);
+  const vibration = $('vibration');
+  const vibrationKey = 'cappydoku.vibration';
+  let lastPulse = -Infinity;
+  if (typeof navigator.vibrate === 'function') {
+    vibration.parentElement.hidden = false;
+    try { vibration.checked = localStorage.getItem(vibrationKey) !== 'off'; } catch {}
+    vibration.onchange = () => {
+      try { localStorage.setItem(vibrationKey, vibration.checked ? 'on' : 'off'); } catch {}
+    };
+  }
+
+  const clearStroke = CappyDrag(board, () => tool === 2, (i, touch) => {
+    if (state[i] || clues[i]) return;
+    cells[i].textContent = '×';
+    if (!touch || !vibration.checked || typeof navigator.vibrate !== 'function') return;
+    const now = performance.now();
+    if (now - lastPulse < 65) return;
+    lastPulse = now;
+    try { navigator.vibrate(10); } catch {}
+  }, (visited, first, paintOnly) => {
+    if (!paintOnly && visited.size === 1) return play(first, 2);
     session.cross(visited);
     render();
     select(first);
@@ -250,7 +267,7 @@
     $('message').textContent = conflict ? 'Sjå over markeringane (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
       : remaining[0].options.length < (remaining[0].need || 1) ? 'For få ledige ruter i ' + remaining[0].name + '. Sjå over trekka dine.'
-      : state.some(Boolean) ? '' : 'Trykk med Kapy for eit dyr. Hald inne og dra for kryss.';
+      : state.some(Boolean) ? '' : 'Med Kapy kan du trykkje for eit dyr eller sveipe for kryss.';
     cells.forEach((cell, i) => {
       cell.classList.remove('source', 'target', 'partner', 'paired', 'shared');
       cell.classList.toggle('cap', state[i] === 1);

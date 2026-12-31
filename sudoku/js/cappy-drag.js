@@ -3,11 +3,27 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
   let stroke;
 
   function clear() {
-    if (stroke?.hold) {
+    if (stroke?.shortPress) {
       clearTimeout(stroke.timer);
       board.classList.remove('holding');
     }
     stroke = null;
+  }
+
+  function startPainting(s) {
+    clearTimeout(s.timer);
+    s.painting = true;
+    board.classList.add('holding');
+    preview(s.first, s.touch);
+  }
+
+  // Check release too: a quick flick may have no intermediate pointermove.
+  function pendingTap(e) {
+    const s = stroke;
+    if (!s.shortPress || s.painting) return false;
+    if (Math.hypot(e.clientX - s.x, e.clientY - s.y) <= 7) return true;
+    startPainting(s);
+    return false;
   }
 
   function extend(e) {
@@ -27,8 +43,8 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
       const i = y * s.n + x;
       if (s.visited.has(i)) continue;
       s.visited.add(i);
-      if (s.visited.size === 2) preview(s.first);
-      preview(i);
+      if (s.visited.size === 2 && !s.painting) preview(s.first, s.touch);
+      preview(i, s.touch);
     }
     s.x = e.clientX;
     s.y = e.clientY;
@@ -52,38 +68,29 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
     if (first < 0) return;
     e.preventDefault();
     board.setPointerCapture(e.pointerId);
-    stroke = { id: e.pointerId, first, visited: new Set([first]), n: Math.sqrt(board.children.length),
+    stroke = { id: e.pointerId, first, touch: e.pointerType === 'touch', visited: new Set([first]), n: Math.sqrt(board.children.length),
       bounds: board.getBoundingClientRect(), x: e.clientX, y: e.clientY };
     if (shortPress) {
       const s = stroke;
-      s.hold = true;
       s.shortPress = shortPress;
-      s.timer = setTimeout(() => {
-        s.held = true;
-        board.classList.add('holding');
-        preview(first);
-      }, 420);
+      s.timer = setTimeout(() => startPainting(s), 420);
     }
   };
   board.onpointermove = e => {
-    if (stroke?.id !== e.pointerId) return;
-    if (stroke.hold && !stroke.held) {
-      if (Math.hypot(e.clientX - stroke.x, e.clientY - stroke.y) > 9) clear();
-      return;
-    }
+    if (stroke?.id !== e.pointerId || pendingTap(e)) return;
     extend(e);
   };
   board.onpointerup = e => {
     if (stroke?.id !== e.pointerId) return;
-    const { visited, first, shortPress, held, x, y } = stroke;
-    if (shortPress && !held) {
+    const { visited, first, shortPress } = stroke;
+    if (pendingTap(e)) {
       clear();
-      if (Math.hypot(e.clientX - x, e.clientY - y) <= 9) shortPress(first);
+      shortPress(first);
       return;
     }
     extend(e);
     clear();
-    if (visited) commit(visited, first, held);
+    if (visited) commit(visited, first, !!shortPress);
   };
   board.onpointercancel = board.onlostpointercapture = e => {
     if (stroke?.id !== e.pointerId) return;

@@ -219,26 +219,33 @@ class Workbook(unittest.TestCase):
                     p.tap('[data-tool="' + tool + '"]')
                     board.evaluate('''(e,zoom)=>window.scrollBy(0,e.getBoundingClientRect().top +
                                       (zoom ? 14 : -50))''', zoom)
-                    for start, end, cancel in [(0, 28, False), (43, 15, False),
-                                               (56, 59, False), (73, 70, True)]:
+                    expected = []
+                    for path, cancel in [([0, 14, 28], False), ([43, 29, 15], False),
+                                         ([56, 57, 58, 59], False), ([71, 86, 101], False),
+                                         ([73, 72, 71, 70], True)]:
+                        start, end = path[0], path[-1]
                         a, b = [p.locator('#board button').nth(i).bounding_box() for i in (start, end)]
                         p.evaluate('samples.length=0; record("start")')
                         def point(t):
                             return (a['x'] + a['width']/2 + (b['x'] - a['x'])*t,
                                     a['y'] + a['height']/2 + (b['y'] - a['y'])*t)
                         touch('Start', *point(0))
-                        if tool == '1':
-                            expect(p.locator('#board.holding')).to_be_visible()
                         for step in range(1, 6):
-                            p.wait_for_timeout(45)
                             touch('Move', *point(step/5))
+                            p.wait_for_timeout(32)
+                        self.assertGreater(p.locator('#board button', has_text='×').count(), len(expected))
                         touch('Cancel' if cancel else 'End')
                         p.wait_for_timeout(350)
                         trace = p.evaluate('record("settled"); samples.slice()')
                         if len(trace) > 1:
                             changes.append([tool, start, trace[:4]])
-                    expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(10)
-                    for count in (6, 3, 0):
+                        if not cancel:
+                            expected.extend(path)
+                        actual = p.locator('#board button').evaluate_all(
+                            'es=>es.flatMap((e,i)=>e.getAttribute("aria-label").endsWith(", kryss")?[i]:[])')
+                        self.assertEqual(actual, sorted(expected))
+                        self.assertEqual(p.locator('#board .cap').count(), 0)
+                    for count in (10, 6, 3, 0):
                         p.evaluate('samples.length=0; record("before undo")')
                         p.tap('#undo')
                         expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(count)
@@ -336,6 +343,49 @@ class Workbook(unittest.TestCase):
             expect(p.locator('#board .cap')).to_have_count(0)
             expect(p.locator('#level')).to_have_value(level)
             self.assertNotIn('#' + code, p.url)
+
+    def test_vibration(self):
+        p = self.open(390, 'cappydoku.html#5-1')
+        client = p.context.new_cdp_session(p)
+        p.add_init_script("""window.pulses = [];
+            navigator.vibrate = ms => { pulses.push(ms); return false; };""")
+        p.reload()
+        toggle = p.locator('#vibration')
+        expect(toggle).to_be_checked()
+        cells = p.locator('#board button')
+        cells.nth(1).tap()
+
+        def swipe(row):
+            p.locator('#board').scroll_into_view_if_needed()
+            for kind, index in [('Start', 0), ('Move', 4), ('End', None)]:
+                points = []
+                if index is not None:
+                    box = cells.nth(row*5 + index).bounding_box()
+                    points.append({'x': box['x'] + box['width']/2, 'y': box['y'] + box['height']/2})
+                client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind, 'touchPoints': points})
+            p.wait_for_timeout(100)
+
+        swipe(0)
+        expect(p.locator('#board .cap')).to_have_count(1)
+        expect(p.locator('#board button', has_text='×')).to_have_count(4)
+        self.assertEqual(p.evaluate('pulses'), [10])
+        swipe(0)
+        self.assertEqual(p.evaluate('pulses'), [10])
+        swipe(1)
+        self.assertEqual(p.evaluate('pulses'), [10, 10])
+        toggle.uncheck()
+        p.reload()
+        expect(toggle).not_to_be_checked()
+        swipe(2)
+        self.assertEqual(p.evaluate('pulses'), [])
+        toggle.check()
+        p.evaluate('navigator.vibrate = () => { throw Error("denied"); }')
+        swipe(3)
+        p.add_init_script('Object.defineProperty(navigator,"vibrate",{value:undefined})')
+        p.reload()
+        expect(toggle).to_be_hidden()
+        swipe(4)
+        expect(p.locator('#board button', has_text='×')).to_have_count(24)
 
     def test_hold(self):
         for width, code in [(320, '5-1'), (390, 'trio-51'), (1280, 'trio-51')]:

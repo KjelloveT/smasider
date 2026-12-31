@@ -210,3 +210,36 @@ for (const width of [320, 390]) {
     assert.equal(open().canUndo, false);
   });
 }
+
+for (const pointerType of ['mouse', 'pen', 'touch']) {
+  test('Kapy ved slepp, straks kryss ved sveip – ' + pointerType, () => {
+    const board = { children: Array.from({ length: 25 }, () => ({})), setPointerCapture() {},
+      classList: { add() {}, remove() {} },
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 250, height: 250 }) };
+    const down = { pointerType, pointerId: 1, button: 0, isPrimary: true, target: board.children[0],
+      clientX: 25, clientY: 25, preventDefault() {} };
+    const taps = [], strokes = [], previews = [];
+    CappyDrag(board, () => false, (i, touch) => {
+      assert.equal(touch, pointerType === 'touch');
+      previews.push(i);
+    }, (visited, first, paintOnly) => {
+      assert.ok(paintOnly);
+      strokes.push([...visited]);
+    }, () => {}, undefined, () => i => taps.push(i));
+    board.onpointerdown(down);
+    assert.deepEqual(taps, []);
+    board.onpointerup({ ...down, clientX: 30 });
+    board.onpointerdown(down);
+    board.onpointermove({ ...down, clientX: 225 });
+    assert.deepEqual(previews, [0, 1, 2, 3, 4]);
+    board.onpointerup(down);
+    board.onpointerdown(down);
+    board.onpointerup({ ...down, clientY: 225 });
+    board.onpointerdown(down);
+    board.onpointermove({ ...down, clientX: 225 });
+    board.onpointercancel(down);
+    board.onpointerup(down);
+    assert.deepEqual(taps, [0]);
+    assert.deepEqual(strokes, [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]]);
+  });
+}
