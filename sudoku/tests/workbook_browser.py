@@ -192,11 +192,12 @@ class Workbook(unittest.TestCase):
                 p.evaluate("""() => {
                   const board = document.querySelector('#board'), v = visualViewport;
                   const bar = document.querySelector('.tools');
+                  const tools = bar.querySelectorAll('[data-tool]:not([hidden])');
                   window.motion = [];
                   window.sample = name => {
                     const bg = getComputedStyle(document.body,'::before');
                     const value = JSON.stringify([scrollY,board.getBoundingClientRect().top,
-                      bar.getBoundingClientRect().top, kapy.getBoundingClientRect().top,
+                      bar.getBoundingClientRect().top, ...Array.from(tools, b => b.getBoundingClientRect().top),
                       getComputedStyle(document.documentElement).overflowY, v.offsetTop, v.height, v.pageTop,
                       bg.height, bg.transform, bg.backgroundPosition]);
                     if (motion.at(-1)?.[1] !== value) motion.push([name,value]);
@@ -228,6 +229,7 @@ class Workbook(unittest.TestCase):
                         tap(button)
                         expect(button).to_have_attribute('aria-pressed', 'true')
                         expect(button.locator('.vp-selection-mark')).to_be_visible()
+                        expect(tools.locator('[aria-pressed="true"]')).to_have_count(1)
                         tap(cells.nth(index), delay, drift)
                         p.wait_for_timeout(120)
                         label = cells.nth(index).get_attribute('aria-label')
