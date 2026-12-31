@@ -7,7 +7,7 @@
     '#ffd7e3', '#a5c28b', '#f3d4a4', '#a6a5d8', '#84c2b7', '#ffd0f8'];
   const tools = document.querySelectorAll('[data-tool]');
   const levels = Array.from($('level').options);
-  let session, mode, clues, total, otherWins, levelSize;
+  let session, mode, clues, total, levelSize;
   const variantKey = () => mode === 'classic' ? n : mode;
   let n, number, logic, state, cells, hint;
   const PAN = 3;
@@ -21,18 +21,90 @@
     return cell;
   }
 
-  function select(i) {
-    for (const cell of cells) cell.tabIndex = -1;
-    cells[i].tabIndex = 0;
-    cells[i].focus({ preventScroll: true });
-    if ($('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // An embedded browser can resize its view as its controls appear. Keep
+  // the landscape scaled to the screen across height-only changes.
+  let landscapeWidth;
+  function sizeLandscape() {
+    if (landscapeWidth === innerWidth) return;
+    landscapeWidth = innerWidth;
+    const height = matchMedia('(pointer: coarse)').matches ? Math.max(screen.height, innerHeight) : 0;
+    document.body.style.setProperty('--cappy-screen-height', height + 'px');
+  }
+  sizeLandscape();
+  window.addEventListener('resize', sizeLandscape);
+
+  let touchId = null;
+  function releaseTouch(event) {
+    if (event.pointerId === touchId) touchId = null;
+  }
+  board.addEventListener('pointerdown', e => {
+    if (e.isPrimary && e.pointerType === 'touch') touchId = e.pointerId;
+  }, true);
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    window.addEventListener(name, releaseTouch);
+  }
+  function interrupt() {
+    if (touchId === null) return;
+    touchId = null;
+    clearStroke();
+    if (session) render();
+  }
+  window.addEventListener('blur', interrupt);
+  window.addEventListener('pagehide', interrupt);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) interrupt(); });
+
+  // Native touch events retain their initial target. Keep these listeners
+  // off the rest of the page.
+  function boardTouch(event) {
+    if (event.cancelable) event.preventDefault();
+  }
+  for (const name of ['touchstart', 'touchmove']) {
+    board.addEventListener(name, boardTouch, { capture: true, passive: false });
   }
 
-  const clearStroke = CappyDrag(board, () => tool === 2, i => {
-    if (!state[i] && !clues[i]) cells[i].textContent = '×';
-  }, (visited, first, held) => {
-    if (!held && visited.size === 1) return play(first, 2);
-    session.cross(visited);
+  function select(i, reveal = false) {
+    for (const cell of cells) cell.tabIndex = -1;
+    cells[i].tabIndex = 0;
+    // Touch updates the keyboard entry point without asking Android to reveal it.
+    if (touchId !== null && !reveal) return;
+    cells[i].focus({ preventScroll: true });
+    if (reveal && $('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  function savePreference(name, value) {
+    const data = VyrdepilStorage.getGameState('cappydoku');
+    if (!data || data.version === 1) {
+      VyrdepilStorage.setGameState('cappydoku', { version: 1, boards: {}, ...data, [name]: value });
+    }
+  }
+
+  const vibration = $('vibration');
+  let lastPulse = -Infinity;
+  if (typeof navigator.vibrate === 'function') {
+    vibration.parentElement.hidden = false;
+    vibration.checked = VyrdepilStorage.getGameState('cappydoku')?.vibration !== false;
+    vibration.onchange = () => savePreference('vibration', vibration.checked);
+  }
+
+  const strokeAction = () => tool === 0 ? 'erase' : tool === 2 ? 'cross' : null;
+  const clearStroke = CappyDrag(board, strokeAction, (i, touch, erase) => {
+    if (clues[i]) return;
+    if (erase) {
+      cells[i].classList.remove('cap', 'bad');
+      cells[i].textContent = '';
+      return;
+    }
+    if (state[i]) return;
+    cells[i].textContent = '×';
+    if (!touch || !vibration.checked || typeof navigator.vibrate !== 'function') return;
+    const now = performance.now();
+    if (now - lastPulse < 65) return;
+    lastPulse = now;
+    try { navigator.vibrate(10); } catch {}
+  }, (visited, first, paintOnly, erase) => {
+    if (erase) session.erase(visited);
+    else if (!paintOnly && visited.size === 1) return play(first, 2);
+    else session.cross(visited);
     render();
     select(first);
   }, render, () => tool === PAN ? $('viewport') : null, () => tool === 1 ? i => play(i, 1) : null);
@@ -40,8 +112,7 @@
   const queue = CappyQueue(VyrdepilStorage, (text, running) => {
     $('generation').textContent = text;
     $('generator').textContent = running ? 'Stopp' : 'Prøv att';
-    $('fixed').hidden = running || text !== 'Nytt brett klart';
-    $('generator').hidden = !$('fixed').hidden;
+    $('generator').hidden = !running && text === 'Neste brett er klart';
   });
   $('generator').onclick = queue.toggle;
   window.addEventListener('pagehide', queue.stop);
@@ -49,11 +120,23 @@
 
   $('retry').onclick = openBoard;
   const victory = $('victory');
+  // A mobile browser may retarget the click after the winning pointerup
+  // to the newly opened dialog, including its Next button. Only accept a
+  // pointer click that started here. Keyboard / assistive clicks have detail 0.
+  let pressedInVictory = false;
+  victory.addEventListener('pointerdown', () => { pressedInVictory = true; }, true);
+  victory.addEventListener('click', event => {
+    if (event.detail && !pressedInVictory) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+    pressedInVictory = false;
+  }, true);
   Vy.bindOverlayClose(victory);
   $('look').onclick = () => Vy.closeModal(victory);
   $('again').onclick = () => {
     Vy.closeModal(victory);
-    nextBoard(true);
+    nextBoard();
   };
 
   function positionVictory() {
@@ -66,6 +149,7 @@
   }
   window.addEventListener('resize', positionVictory);
   window.addEventListener('scroll', positionVictory);
+  document.body.addEventListener('scroll', positionVictory);
 
   function openBoard() {
     if (victory.open) Vy.closeModal(victory);
@@ -74,22 +158,41 @@
     $('workbook').hidden = $('png').hidden = $('print').hidden = true;
     $('paper-code').textContent = '';
     const code = location.hash.slice(1);
-    if (code.includes('-v')) {
-      $('resume').hidden = true;
-      $('viewport').hidden = true;
-      document.querySelector('.tools').hidden = true;
-      document.querySelector('.feedback').hidden = true;
-      $('mode').disabled = $('level').disabled = true;
-      $('next').disabled = $('zoom').disabled = $('restart').disabled = true;
-      if (queue.load(code, (result, id, level) => {
-        if (location.hash.slice(1) !== code) return;
-        if (result) display(result);
-        else invalid(id, level);
-      })) return;
-      invalid();
+    const fixed = /^([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(code);
+    if (fixed && +fixed[2] > 0 && +fixed[2] <= (CappyBank[fixed[1]] || CappyFamilyBank[fixed[1]]).length) {
+      display();
       return;
     }
-    display();
+    queue.stop();
+    $('resume').hidden = true;
+    $('viewport').hidden = true;
+    document.querySelector('.tools').hidden = true;
+    document.querySelector('.feedback').hidden = true;
+    $('mode').disabled = $('level').disabled = true;
+    $('next').disabled = $('zoom').disabled = $('restart').disabled = true;
+    if (queue.load(code, (result, id, level) => {
+      if (location.hash.slice(1) !== code) return;
+      if (result) display(result);
+      else invalid(id, level);
+    })) return;
+
+    // Replace this entry so Back/Forward and reload restore exactly this puzzle.
+    queue.start('5', 0, result => {
+      if (location.hash.slice(1) !== code) return;
+      const chosen = result?.code || randomFixed();
+      history.replaceState(history.state, '', '#' + chosen);
+      display(result);
+    });
+  }
+
+  function randomFixed() {
+    const { boards: saved, lastFixed: previous } = VyrdepilStorage.getGameState('cappydoku') || {};
+    const all = CappyBank[5].map((_, i) => '5-' + (i + 1));
+    const fresh = all.filter(code => code !== previous && !saved?.[code]);
+    const choices = fresh.length ? fresh : all.filter(code => code !== previous);
+    const chosen = choices[Math.floor(Math.random() * choices.length)];
+    savePreference('lastFixed', chosen);
+    return chosen;
   }
 
   function showLevel(id, level) {
@@ -104,16 +207,12 @@
 
   function invalid(id, level) {
     queue.stop();
-    $('generator').hidden = $('fixed').hidden = true;
-    $('retry').hidden = !id;
-    $('generation').textContent = id
-      ? 'Det delte brettet kunne ikkje opnast. Reservebrettet er ei anna oppgåve på same nivå.'
-      : 'Ukjend brettlenkje. Du kan opne eit fast brett i Klassisk.';
-    const variant = id || '5';
-    const band = level || 0;
-    showLevel(variant, band);
+    $('generator').hidden = true;
+    $('retry').hidden = false;
+    $('generation').textContent = 'Det delte brettet kunne ikkje opnast. Du kan prøve att eller velje ei anna oppgåve på same nivå.';
+    showLevel(id, level);
     $('reserve').hidden = false;
-    $('reserve').onclick = () => { location.hash = variant + '-' + (1 + 25 * band); };
+    $('reserve').onclick = () => { location.hash = id + '-' + (1 + 25 * level); };
   }
 
   function display(result) {
@@ -153,11 +252,10 @@
     session = CappySession(VyrdepilStorage, n, number, mode, clues);
     showLevel(id, level);
     queue.start(id, level);
-    const last = result ? null : session.latest(id + '-v1-' + level + '-');
-    $('resume').hidden = !last;
+    const last = session.latest(id + '-v1-' + level + '-');
+    $('resume').hidden = !last || last === code;
     $('resume').onclick = () => { if (last) location.hash = last; };
     levelSize = classic ? bank.length : 25;
-    otherWins = session.countOtherWins(bank, classic ? 1 : +$('level').value, levelSize, total);
     $('extremeHelp').hidden = !classic;
     $('familyHelp').hidden = classic;
     setZoom(false);
@@ -175,13 +273,13 @@
       cell.tabIndex = i ? -1 : 0;
       // Pointer capture sends the release click to the board. Keep keyboard clicks.
       cell.onclick = e => {
-        if (tool !== PAN && (!e.detail || tool === 0)) play(i, tool);
+        if (tool !== PAN && !e.detail) play(i, tool);
       };
       cell.onkeydown = e => {
         const shift = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
         if (shift) {
           e.preventDefault();
-          if (cells[i + shift] && (Math.abs(shift) === n || Math.floor((i + shift) / n) === Math.floor(i / n))) select(i + shift);
+          if (cells[i + shift] && (Math.abs(shift) === n || Math.floor((i + shift) / n) === Math.floor(i / n))) select(i + shift, true);
         } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
           const value = { k: 1, x: 2, delete: 0, backspace: 0 }[e.key.toLowerCase()];
           if (value !== undefined) { e.preventDefault(); play(i, value); }
@@ -201,6 +299,7 @@
     render();
     if (complete && !wasWon) {
       $('victory-text').textContent = 'Alle ' + total + ' kapybaraane er på rett plass.';
+      pressedInVictory = false;
       Vy.openModal(victory);
       positionVictory();
     }
@@ -220,13 +319,12 @@
     const count = state.filter(v => v === 1).length;
     const { conflict, reason, remaining } = logic.inspect(state);
     const won = !conflict && count === total;
-    $('progress').textContent = (typeof number === 'string' ? 'Nylaga brett' : 'Brett ' + number) + ' · ' + count + ' av ' + total + ' kapybaraar';
-    $('wins').textContent = 'Løyste faste brett på nivået – ' + (otherWins + Number(won && typeof number === 'number')) + ' av ' + levelSize;
+    $('progress').textContent = count + ' av ' + total + ' kapybaraar';
     $('hint').disabled = !!conflict || won;
     $('message').textContent = conflict ? 'Sjå over markeringane (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
       : remaining[0].options.length < (remaining[0].need || 1) ? 'For få ledige ruter i ' + remaining[0].name + '. Sjå over trekka dine.'
-      : state.some(Boolean) ? '' : 'Trykk med Kapy for eit dyr. Hald inne og dra for kryss.';
+      : state.some(Boolean) ? '' : 'Med Kapy kan du trykkje for eit dyr eller sveipe for kryss.';
     cells.forEach((cell, i) => {
       cell.classList.remove('source', 'target', 'partner', 'paired', 'shared');
       cell.classList.toggle('cap', state[i] === 1);
@@ -350,8 +448,7 @@
     }
   };
   function chooseTool(value) {
-    if (board.classList.contains('holding')) render();
-    else clearStroke();
+    if (clearStroke()) render();
     tool = value;
     board.classList.toggle('tapping', tool === 1);
     if (tool !== PAN) lastMarkTool = tool;
@@ -363,13 +460,23 @@
   $('restart').onclick = () => {
     session.restart();
     render();
-    select(0);
+    select(0, true);
     $('message').textContent = 'Brettet er tømt. Angre hentar trekka tilbake.';
   };
-  $('undo').onclick = () => {
+  $('undo').onclick = event => {
     const i = session.undo();
     render();
-    if (i >= 0) select(i);
+    if (i < 0) return;
+    // Pointer undo must never bring the whole page along. Keep the normal
+    // keyboard reveal for Ctrl+Z and activation with Enter or Space.
+    select(i, !event.detail);
+    const viewport = $('viewport');
+    if (event.detail && viewport.classList.contains('zoomed')) {
+      const cell = cells[i].getBoundingClientRect(), view = viewport.getBoundingClientRect();
+      const dx = Math.min(0, cell.left - view.left) + Math.max(0, cell.right - view.right);
+      const dy = Math.min(0, cell.top - view.top) + Math.max(0, cell.bottom - view.bottom);
+      viewport.scrollBy(dx, dy);
+    }
   };
   document.addEventListener('keydown', e => {
     if ($('viewport').hidden || victory.open) return;
@@ -381,17 +488,16 @@
   $('mode').onchange = () => location.hash = ($('mode').value === 'classic' ? 5 : $('mode').value) + '-1';
   $('level').onchange = () => location.hash = $('mode').value === 'classic' ? $('level').value + '-1' : mode + '-' + $('level').value;
   const cursors = new Map();
-  function nextBoard(preferGenerated) {
+  function nextBoard() {
     const start = mode === 'classic' ? 1 : +$('level').value;
     const key = variantKey() + '-' + start;
     const last = typeof number === 'number' ? number : cursors.get(key) || start;
-    const generated = preferGenerated && queue.take();
+    const generated = queue.take();
     const next = start + (last - start + 1) % levelSize;
     cursors.set(key, generated ? last : next);
     location.hash = generated || variantKey() + '-' + next;
   }
-  $('next').onclick = () => nextBoard(true);
-  $('fixed').onclick = () => nextBoard(false);
+  $('next').onclick = () => nextBoard();
   function setZoom(large) {
     $('viewport').classList.toggle('zoomed', large);
     $('zoom').textContent = large ? 'Vis heile' : 'Forstørr';

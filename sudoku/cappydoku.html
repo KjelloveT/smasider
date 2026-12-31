@@ -60,11 +60,10 @@
           <button class="vp-button vp-button--tool vp-button--compact" id="zoom">Forstørr</button>
           <div class="generation">
             <span role="status" id="generation"></span>
-            <button id="fixed" class="vp-button vp-button--compact vp-button--quiet" hidden>Fast brett</button>
             <button id="generator" class="vp-button vp-button--compact vp-button--quiet" hidden>Stopp</button>
           </div>
           <button id="retry" class="vp-button vp-button--compact vp-button--primary" hidden>Prøv same brett att</button>
-          <button id="reserve" class="vp-button vp-button--compact vp-button--tool" hidden>Opne eit anna, fast brett</button>
+          <button id="reserve" class="vp-button vp-button--compact vp-button--tool" hidden>Opne ei anna oppgåve</button>
         </div>
         <div id="viewport">
           <div class="tapping" id="board" role="group" aria-label="Cappydoku, bruk piltastane til å flytte deg"></div>
@@ -80,7 +79,6 @@
         </div>
         <div role="status" class="feedback vp-panel vp-panel--plain vp-panel--compact">
           <strong id="progress"></strong>
-          <div id="wins"></div>
           <div id="message"></div>
           <button id="pair" class="vp-button vp-button--tool vp-button--compact" hidden>Neste par</button>
           <details id="why" hidden>
@@ -89,7 +87,8 @@
           </details>
           <input class="vp-input" id="link" aria-label="Kopier lenkja" readonly hidden>
         </div>
-        <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med siste nylaga brett</button>
+        <label hidden><input type="checkbox" id="vibration" checked> Vibrasjon</label>
+        <button id="resume" class="vp-button vp-button--compact vp-button--tool" hidden>Hald fram med tidlegare brett</button>
         <button class="vp-button vp-button--compact vp-button--quiet" id="restart">Start brettet om att</button>
         <a class="vp-button vp-button--compact" id="workbook">Legg brettet i arbeidshefte</a>
         <button class="vp-button vp-button--compact" id="png">Last ned PNG</button>
@@ -98,12 +97,12 @@
           <div class="vp-accordion-body">
             <div id="examples"></div>
             <p>I hinta tyder R2K3 rad 2, kolonne 3. Ei stipla ramme viser kvar du skal leite. Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
-            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Med Kapy kan du trykkje kort for å setje eller fjerne eit dyr. Hald inne til krysset kjem, og dra for å setje fleire kryss. Du kan òg velje Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Angre fjernar heile strøket.</p>
+            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Med Kapy kan du trykkje kort for å setje eller fjerne eit dyr. Sveip direkte over rutene for å setje kryss, eller hald inne for eitt kryss. Du kan òg velje Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Med Visk ut kan du trykkje på eitt merke eller sveipe over fleire. Angre gjer om heile strøket.</p>
             <p id="extremeHelp">På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
             <p id="familyHelp">På Ekstrem må du kombinere to grupper. Samanlikn måtane du kan fylle kvar gruppe på. Val som er usamde om ei felles rute, lagar naboar eller gir for mange dyr, fell bort. Bla gjennom dei lovlege kombinasjonane med Neste val. Ei rute som alltid er med, må ha dyr. Ei rute i gruppa som aldri er med, kan få kryss.</p>
             <p>Vel Forstørr og så Flytt brettet. Dra med fingeren eller musa for å sjå eit anna utsnitt. Vel Kryss eller Kapy for å spele vidare der du er.</p>
-            <p>Nytt brett hentar ei ny oppgåve laga på eininga di. Når inga er klar, får du straks eit fast brett på same nivå. Du kan stoppe generatoren og spele vidare. Lagre lenkja om du vil finne att eit nylaga brett.</p>
-            <p>Denne eininga hugsar trekka dine på dei faste bretta og på dei siste 64 nylaga bretta du har endra. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettkoden. Den som opnar lenkja, ser sin eigen framgang.</p>
+            <p>Vel Nytt brett for ei anna oppgåve på same nivå. Lagre lenkja om du vil finne att brettet.</p>
+            <p>Trekka på dei siste bretta blir lagra på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettkoden. Den som opnar lenkja, ser sin eigen framgang.</p>
             <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
           </div>
         </details>

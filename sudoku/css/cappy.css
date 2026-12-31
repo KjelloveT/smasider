@@ -10,7 +10,7 @@
 .choose select { flex: 1; min-width: 0; padding-inline: 5px; }
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
 #pan { grid-column: 1 / -1; }
-#board.panning, #board.panning .cell { touch-action: none; cursor: grab; }
+#board.panning, #board.panning .cell { cursor: grab; }
 #board.panning:active, #board.panning:active .cell { cursor: grabbing; }
 .tools button { padding-inline: 2px; gap: 2px; }
 .feedback { overflow-wrap: anywhere; }
@@ -28,7 +28,11 @@
 #viewport { grid-column: 1; grid-row: 1 / span 8; width: 100%; min-width: 0; overflow: auto; }
 #board { width: 100%; }
 @media screen {
-  #viewport.zoomed { max-height: 64vh; overscroll-behavior: contain; }
+  /* Pan uses scrollTo. Suppress native momentum and edge bounce while marking. */
+  #viewport {
+    overflow: hidden; overscroll-behavior: none; overflow-anchor: none;
+  }
+  #viewport.zoomed { max-height: 64vh; }
   #viewport.zoomed #board { width: max(140%, calc(54px * var(--n))); }
 }
 .cell.arrow span {
@@ -39,7 +43,6 @@
   position: absolute; content: '↑→'; background: white; font: bold 13px/1 sans-serif;
   border-radius: 3px; z-index: 1;
 }
-#wins { font-size: .88rem; }
 .cell.arrow:before { z-index: 1; }
 
 .dir-0 { top: 0; left: 50%; transform: translateX(-50%); }
@@ -60,7 +63,7 @@
   position: relative; display: grid; place-items: center; min-width: 0; padding: 0;
   color: black; background: var(--area); border: 1px solid #14282035;
   font: bold calc(48cqw / var(--n)) / 1 var(--vp-font);
-  cursor: pointer; touch-action: manipulation;
+  cursor: pointer;
 }
 .cell::before { content: attr(data-letter); position: absolute; top: 3%; left: 5%; font-size: clamp(9px, 2.8cqw, 14px); }
 .cell.cap::after { content: ''; position: absolute; inset: 10% 2% 1% 9%; background: url(../capy.webp) center / contain no-repeat; }
@@ -86,6 +89,10 @@
   .cappy .vp-panel--compact { padding: 8px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .choose, #viewport { grid-column: auto; grid-row: auto; }
+  /* Neither an asynchronous generator update nor the first mark should
+     collapse a line and shift the board under a finger. */
+  .choose .generation { min-height: max(44px, 2lh); }
+  .feedback #message { margin-top: 5px; min-height: 2lh; }
   .choose select { font-size: clamp(.74rem, 3.7vw, .95rem); }
 }
 @media screen { #paper-code { display: none; } }
@@ -104,9 +111,39 @@
 }
 
 #board { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-#board.tapping { touch-action: pinch-zoom; }
+/* Declare the gesture policy before hit testing, including child elements. */
+#viewport, #board, #board * { touch-action: none; }
+@media screen and (pointer: coarse), screen and (max-width: 740px) {
+  .tools [data-tool] { touch-action: manipulation; }
+  .tools [data-tool]:active:not(:disabled) { transform: none; }
+  /* The document never scrolls on mobile. The body scrolls independently,
+     including the site header and footer. Do not change overflow mid-swipe. */
+  html { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body.vp-page > * { flex-shrink: 0; }
+  body.vp-page[data-vp-design][data-vp-app][data-vp-open-shell] {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    overflow-anchor: none;
+    background-image: none !important;
+    isolation: isolate;
+  }
+  body.vp-page::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: max(100lvh, var(--cappy-screen-height, 0px));
+    background: var(--vp-landscape) center top / cover no-repeat;
+    pointer-events: none;
+    z-index: -1;
+    transform: translateZ(0);
+  }
+}
 #board.holding { outline: 3px solid #8b4700; cursor: crosshair; }
-#board.crossing, #board.crossing .cell { touch-action: none; cursor: crosshair; }
+#board.crossing, #board.crossing .cell { cursor: crosshair; }
 .cell.shared { outline: 4px double black; outline-offset: -5px; }
 .cell.partner { outline: 3px dotted black; outline-offset: -5px; }
 .cell.partner::before { top: 7px; left: 8px; }
