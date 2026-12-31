@@ -39,15 +39,19 @@
   board.addEventListener('touchstart', boardTouch, { passive: false });
   board.addEventListener('touchmove', boardTouch, { passive: false });
 
+  function savePreference(name, value) {
+    const data = VyrdepilStorage.getGameState('cappydoku');
+    if (!data || data.version === 1) {
+      VyrdepilStorage.setGameState('cappydoku', { version: 1, boards: {}, ...data, [name]: value });
+    }
+  }
+
   const vibration = $('vibration');
-  const vibrationKey = 'cappydoku.vibration';
   let lastPulse = -Infinity;
   if (typeof navigator.vibrate === 'function') {
     vibration.parentElement.hidden = false;
-    try { vibration.checked = localStorage.getItem(vibrationKey) !== 'off'; } catch {}
-    vibration.onchange = () => {
-      try { localStorage.setItem(vibrationKey, vibration.checked ? 'on' : 'off'); } catch {}
-    };
+    vibration.checked = VyrdepilStorage.getGameState('cappydoku')?.vibration !== false;
+    vibration.onchange = () => savePreference('vibration', vibration.checked);
   }
 
   const clearStroke = CappyDrag(board, () => tool === 2, (i, touch) => {
@@ -141,14 +145,12 @@
   }
 
   function randomFixed() {
-    const saved = VyrdepilStorage.getGameState('cappydoku')?.boards;
+    const { boards: saved, lastFixed: previous } = VyrdepilStorage.getGameState('cappydoku') || {};
     const all = CappyBank[5].map((_, i) => '5-' + (i + 1));
-    let previous;
-    try { previous = localStorage.getItem('cappydoku.lastFixed'); } catch {}
     const fresh = all.filter(code => code !== previous && !saved?.[code]);
     const choices = fresh.length ? fresh : all.filter(code => code !== previous);
     const chosen = choices[Math.floor(Math.random() * choices.length)];
-    try { localStorage.setItem('cappydoku.lastFixed', chosen); } catch {}
+    savePreference('lastFixed', chosen);
     return chosen;
   }
 

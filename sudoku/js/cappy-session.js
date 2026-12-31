@@ -25,8 +25,8 @@ globalThis.CappySession = function (store, n, number, mode = 'classic', clues = 
     if (marks !== empty || history.length) boards[key] = { marks, history: history.slice() };
     const generated = Object.keys(boards).filter(k => k.includes('-v1-'));
     for (const k of generated.slice(0, -64)) delete boards[k];
-    const recent = store.getGameState('cappydoku')?.recent;
-    store.setGameState('cappydoku', { version: 1, boards, recent });
+    const { recent, vibration, lastFixed } = store.getGameState('cappydoku') || {};
+    store.setGameState('cappydoku', { version: 1, boards, recent, vibration, lastFixed });
   }
 
   function change(next) {
