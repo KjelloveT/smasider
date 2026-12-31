@@ -180,6 +180,76 @@ class Workbook(unittest.TestCase):
                 expect(p.locator('#board .cap')).to_have_count(0)
                 expect(p.locator('#level')).to_have_value('5')
 
+    def test_stroke_frames(self):
+        for width, zoom in [(320, False), (390, False), (320, True), (390, True)]:
+            with self.subTest(width=width, zoom=zoom):
+                p = self.open(width, 'cappydoku.html#trio-51')
+                p.set_viewport_size({'width': width, 'height': 710 if zoom else 840})
+                if zoom:
+                    p.tap('#zoom')
+                p.wait_for_function('document.fonts.status === "loaded"')
+                board = p.locator('#board')
+                client = p.context.new_cdp_session(p)
+                p.evaluate("""() => {
+                  const board = document.getElementById('board'), v = visualViewport;
+                  let prev;
+                  window.samples = [];
+                  window.record = phase => {
+                    const b = board.getBoundingClientRect();
+                    const a = [scrollY, b.top, b.left, b.height, v.offsetTop, v.offsetLeft, v.height,
+                               board.parentNode.scrollTop, board.parentNode.scrollLeft];
+                    if (!samples.length || a.some((x,i)=>x!==prev[i])) samples.push([phase,...a]);
+                    prev = a;
+                  };
+                  for (const name of ['pointerdown','pointermove','pointerup','pointercancel','focusin',
+                                      'touchstart','touchend','touchcancel','scroll','click'])
+                    document.addEventListener(name, () => record(name), true);
+                  v.addEventListener('scroll', () => record('visual scroll'));
+                  v.addEventListener('resize', () => record('visual resize'));
+                  function frame() { record('frame'); requestAnimationFrame(frame); }
+                  frame();
+                }""")
+
+                def touch(kind, x=0, y=0):
+                    client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind,
+                                'touchPoints': [] if kind in ('Cancel', 'End') else [{'x': x, 'y': y}]})
+
+                changes = []
+                for tool in ('1', '2'):
+                    p.tap('[data-tool="' + tool + '"]')
+                    board.evaluate('''(e,zoom)=>window.scrollBy(0,e.getBoundingClientRect().top +
+                                      (zoom ? 14 : -50))''', zoom)
+                    for start, end, cancel in [(0, 28, False), (43, 15, False),
+                                               (56, 59, False), (73, 70, True)]:
+                        a, b = [p.locator('#board button').nth(i).bounding_box() for i in (start, end)]
+                        p.evaluate('samples.length=0; record("start")')
+                        def point(t):
+                            return (a['x'] + a['width']/2 + (b['x'] - a['x'])*t,
+                                    a['y'] + a['height']/2 + (b['y'] - a['y'])*t)
+                        touch('Start', *point(0))
+                        if tool == '1':
+                            expect(p.locator('#board.holding')).to_be_visible()
+                        for step in range(1, 6):
+                            p.wait_for_timeout(45)
+                            touch('Move', *point(step/5))
+                        touch('Cancel' if cancel else 'End')
+                        p.wait_for_timeout(350)
+                        trace = p.evaluate('record("settled"); samples.slice()')
+                        if len(trace) > 1:
+                            changes.append([tool, start, trace[:4]])
+                        if changes:
+                            print('trace', width, zoom, changes[-1], flush=True)
+                    expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(10)
+                    for count in (6, 3, 0):
+                        p.evaluate('samples.length=0; record("before undo")')
+                        p.tap('#undo')
+                        expect(p.locator('#board button[aria-label$=", kryss"]')).to_have_count(count)
+                        trace = p.evaluate('record("after undo"); samples.slice()')
+                        if len(trace) > 1:
+                            print('trace undo', width, zoom, trace[:4], flush=True)
+                            changes.append([tool, 'undo', trace[:4]])
+                self.assertEqual(changes, [])
+
     def test_touch_scroll(self):
         for tool in ('1', '2'):
             with self.subTest(tool=tool):
