@@ -93,7 +93,12 @@
   .layout { display: block; }
   #viewport { overflow: visible; }
   #board { width: 155mm; print-color-adjust: exact; }
-  #board .cell.arrow span { print-color-adjust: exact; }
+  /* Print the actual direction glyphs even when all backgrounds are suppressed. */
+  #board .cell.arrow { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; }
+  #board .cell.arrow span {
+    position: static; width: auto; height: auto; transform: none; clip-path: none;
+    background: none; color: black; font: bold 17pt/1 sans-serif;
+  }
   #board .cell { font-size: 0; outline: none; box-shadow: none; border-color: black; }
 }
 
