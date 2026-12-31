@@ -197,11 +197,6 @@ class Workbook(unittest.TestCase):
                     client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind,
                                 'touchPoints': [] if y is None else [{'x': x, 'y': y}]})
 
-                p.evaluate('''() => {
-                  window.events = [];
-                  for (const name of ['pointerdown','pointerup','touchstart','touchend','pointercancel','click'])
-                    document.addEventListener(name, e => events.push([e.type, e.target.id || e.target.tagName]), true);
-                }''')
                 start = p.evaluate('scrollY')
                 self.assertGreater(start, 0)
                 touch('Start', y)
@@ -209,6 +204,8 @@ class Workbook(unittest.TestCase):
                     expect(p.locator('#board.holding')).to_be_visible()
                 positions = []
                 for offset in (24, 60, 90, 115):
+                    # Spread the four movements over a realistic finger stroke.
+                    p.wait_for_timeout(60)
                     touch('Move', y + offset)
                     positions.append(p.evaluate('scrollY'))
                 touch('End')
@@ -219,8 +216,11 @@ class Workbook(unittest.TestCase):
                 positions.append(p.evaluate('scrollY'))
                 print('scrollY', tool, start, positions, flush=True)
                 self.assertEqual(set(positions), {start})
+                # Allow time to lift the finger and reach the toolbar. Chrome
+                # can suppress the click on an immediate post-swipe touchend.
+                p.wait_for_timeout(350)
+                self.assertEqual(p.evaluate('scrollY'), start)
                 p.tap('#undo')
-                print('events', p.evaluate('events'), flush=True)
                 expect(marked).to_have_count(0)
                 p.evaluate('window.scrollTo(0,0)')
                 touch('Start', 148)
