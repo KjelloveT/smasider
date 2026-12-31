@@ -172,3 +172,41 @@ for (const type of ['touch', 'mouse', 'pen', 'right']) {
     assert.equal(open().state[0], 2);
   });
 }
+
+for (const width of [320, 390]) {
+  test('Flytt brettet og kryssdrag på Trio ved ' + width + ' px', () => {
+    let raw;
+    const disk = { getItem: () => raw ?? null, setItem: (_, s) => { raw = s; } };
+    const open = () => CappySession(load(disk), 14, 12, 'trio');
+    const viewport = {
+      scrollLeft: 0, scrollTop: 0,
+      scrollTo(x, y) {
+        this.scrollLeft = Math.max(0, Math.min(756 - width, x));
+        this.scrollTop = Math.max(0, Math.min(756 - 400, y));
+      }
+    };
+    const board = {
+      children: Array.from({ length: 196 }, () => ({})), setPointerCapture() {},
+      getBoundingClientRect: () => ({ left: -viewport.scrollLeft, top: -viewport.scrollTop, width: 756, height: 756 })
+    };
+    let pan = true;
+    CappyDrag(board, () => !pan, () => assert.ok(!pan), set => open().cross(set),
+      () => {}, () => pan ? viewport : null);
+    const event = (clientX, clientY) => ({ pointerId: 1, pointerType: 'touch', button: 0,
+      target: board.children[193], isPrimary: true, clientX, clientY, preventDefault() {} });
+    for (let i = 0; i < 2; i++) {
+      board.onpointerdown(event(width - 10, 395));
+      board.onpointermove(event(30, 20));
+      board.onpointerup(event(10, 10));
+    }
+    assert.equal(raw, undefined);
+    assert.deepEqual([viewport.scrollLeft, viewport.scrollTop], [756 - width, 356]);
+    pan = false;
+    board.onpointerdown(event(width - 135, 373));
+    board.onpointerup(event(width - 27, 373));
+    assert.deepEqual(open().state.slice(-3), [2, 2, 2]);
+    open().undo();
+    assert.ok(open().state.every(v => !v));
+    assert.equal(open().canUndo, false);
+  });
+}

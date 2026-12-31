@@ -9,6 +9,9 @@
 .choose { display: grid; grid-template-columns: 45fr 55fr; gap: 8px; align-items: center; grid-column: 2; }
 .choose select { flex: 1; min-width: 0; padding-inline: 5px; }
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
+#pan { grid-column: 1 / -1; }
+#board.panning, #board.panning .cell { touch-action: none; cursor: grab; }
+#board.panning:active, #board.panning:active .cell { cursor: grabbing; }
 .tools button { padding-inline: 2px; gap: 2px; }
 .feedback { overflow-wrap: anywhere; }
 #why { margin-top: 8px; }

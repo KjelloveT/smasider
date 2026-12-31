@@ -1,9 +1,13 @@
 // Keep a stroke provisional until release. One call to commit = one undo step.
-globalThis.CappyDrag = function (board, enabled, preview, commit, cancel) {
+globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panViewport = () => null) {
   let stroke;
 
   function extend(e) {
     const s = stroke;
+    if (s.viewport) {
+      s.viewport.scrollTo(s.left + s.x - e.clientX, s.top + s.y - e.clientY);
+      return;
+    }
     const { left, top, width, height } = s.bounds;
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
     // Sample between events too, so a fast swipe cannot skip whole cells.
@@ -23,8 +27,18 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel) {
   }
 
   board.onpointerdown = e => {
+    if (stroke || !e.isPrimary) return;
+    const viewport = panViewport();
+    if (viewport) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      board.setPointerCapture(e.pointerId);
+      stroke = { id: e.pointerId, viewport, x: e.clientX, y: e.clientY,
+        left: viewport.scrollLeft, top: viewport.scrollTop };
+      return;
+    }
     const right = e.pointerType === 'mouse' && e.button === 2;
-    if (stroke || !e.isPrimary || (!right && (e.button !== 0 || !enabled()))) return;
+    if (!right && (e.button !== 0 || !enabled())) return;
     const first = Array.prototype.indexOf.call(board.children, e.target);
     if (first < 0) return;
     e.preventDefault();
@@ -40,7 +54,7 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel) {
     extend(e);
     const { visited, first } = stroke;
     stroke = null;
-    commit(visited, first);
+    if (visited) commit(visited, first);
   };
   board.onpointercancel = board.onlostpointercapture = e => {
     if (stroke?.id !== e.pointerId) return;

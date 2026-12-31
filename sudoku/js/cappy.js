@@ -10,7 +10,8 @@
   let session, mode, clues, total, otherWins, levelSize;
   const variantKey = () => mode === 'classic' ? n : mode;
   let n, number, logic, state, cells, hint;
-  let tool = 1;
+  const PAN = 3;
+  let tool = 1, lastMarkTool = 1;
 
   function tile(map, size, i, tag) {
     const cell = Vy.el(tag, 'cell');
@@ -34,7 +35,7 @@
     session.cross(visited);
     render();
     select(first);
-  }, render);
+  }, render, () => tool === PAN ? $('viewport') : null);
 
   function openBoard() {
     clearStroke();
@@ -61,8 +62,7 @@
     otherWins = session.countOtherWins(bank, classic ? 1 : +$('level').value, levelSize, total);
     $('extremeHelp').hidden = !classic;
     $('familyHelp').hidden = classic;
-    $('viewport').classList.remove('zoomed');
-    $('zoom').textContent = 'Forstørr';
+    setZoom(false);
     $('hovudinnhald').classList.toggle('family', !classic);
     CappyGuide.draw(mode, tile);
     board.style.setProperty('--n', n);
@@ -77,7 +77,7 @@
       cell.tabIndex = i ? -1 : 0;
       // Pointer capture sends the release click to the board. Keep keyboard clicks.
       cell.onclick = e => {
-        if (!e.detail || tool !== 2) play(i, tool);
+        if (tool !== PAN && (!e.detail || tool !== 2)) play(i, tool);
       };
       cell.onkeydown = e => {
         const shift = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
@@ -244,11 +244,14 @@
       hint = null;
     }
   };
-  tools.forEach(button => button.onclick = () => {
-    tool = +button.dataset.tool;
+  function chooseTool(value) {
+    tool = value;
+    if (tool !== PAN) lastMarkTool = tool;
+    board.classList.toggle('panning', tool === PAN);
     board.classList.toggle('crossing', tool === 2);
-    tools.forEach(b => b.setAttribute('aria-pressed', b === button));
-  });
+    tools.forEach(b => b.setAttribute('aria-pressed', +b.dataset.tool === tool));
+  }
+  tools.forEach(button => button.onclick = () => chooseTool(+button.dataset.tool));
   $('restart').onclick = () => {
     session.restart();
     render();
@@ -272,11 +275,16 @@
     const start = mode === 'classic' ? 1 : +$('level').value;
     location.hash = variantKey() + '-' + (start + (number - start + 1) % levelSize);
   };
-  $('zoom').onclick = () => {
-    const large = $('viewport').classList.toggle('zoomed');
+  function setZoom(large) {
+    $('viewport').classList.toggle('zoomed', large);
     $('zoom').textContent = large ? 'Vis heile' : 'Forstørr';
-    if (!large) $('viewport').scrollTo(0, 0);
-  };
+    $('pan').hidden = !large;
+    if (!large) {
+      if (tool === PAN) chooseTool(lastMarkTool);
+      $('viewport').scrollTo(0, 0);
+    }
+  }
+  $('zoom').onclick = () => setZoom(!$('viewport').classList.contains('zoomed'));
   $('print').onclick = () => window.print();
   $('share').onclick = async () => {
     const url = new URL(location.href);
