@@ -29,7 +29,8 @@ class Workbook(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
 
     def open(self, width=1280, path=''):
-        page = self.browser.new_page(viewport={'width': width, 'height': 880}, has_touch=width < 500)
+        page = self.browser.new_page(viewport={'width': width, 'height': 880}, has_touch=width < 500,
+                                     is_mobile=width < 500)
         self.addCleanup(page.close)
         errors = []
         page.on('pageerror', lambda e: errors.append(e.stack))
@@ -149,6 +150,82 @@ class Workbook(unittest.TestCase):
         p.click('[data-work-preview]')
         expect(p.locator('.sdk-sheet-puzzle')).to_have_count(existing + 40)
         self.assertEqual(p.evaluate('document.documentElement.scrollWidth'), 390)
+
+    def test_mobile_finish(self):
+        for width, height, last in [(390, 750, 0), (320, 640, 4), (390, 780, 3)]:
+            with self.subTest(width=width, last=last):
+                p = self.open(width, 'cappydoku.html#5-1')
+                p.set_viewport_size({'width': width, 'height': height})
+                p.evaluate("""() => {
+                  window.events = [];
+                  for (const name of ['pointerup','click','close']) document.addEventListener(name,
+                    e => events.push([e.type, e.target.id || e.target.tagName]), true);
+                }""")
+                cells = p.locator('#board button')
+                moves = [0, 7, 14, 16, 23]
+                final = moves.pop(last)
+                for i in moves:
+                    cells.nth(i).tap()
+                expect(p.locator('#board .cap')).to_have_count(4)
+                p.reload()
+                expect(p.locator('#board .cap')).to_have_count(4)
+                p.evaluate("""() => {
+                  window.events = [];
+                  for (const name of ['pointerup','click','close']) document.addEventListener(name,
+                    e => events.push([e.type, e.target.id || e.target.tagName]), true);
+                }""")
+                cells.nth(final).tap()
+                dialog = p.locator('#victory')
+                p.wait_for_function('document.readyState === "complete"')
+                print('finish', width, last, p.locator('#progress').inner_text(),
+                      p.evaluate('events'), dialog.bounding_box(), flush=True)
+                expect(dialog).to_be_visible(timeout=1500)
+                expect(dialog.locator('img')).to_be_visible()
+                p.wait_for_function('document.querySelector("#victory img").naturalWidth > 0')
+                self.assertEqual(dialog.locator('img').evaluate('e=>getComputedStyle(e).animationName'), 'cappy-dance')
+                p.locator('#look').tap()
+                expect(dialog).to_be_hidden()
+                expect(p.locator('#board .cap')).to_have_count(5)
+
+    def test_touch_scroll(self):
+        for tool in ('1', '2'):
+            with self.subTest(tool=tool):
+                p = self.open(390, 'cappydoku.html#trio-51')
+                p.set_viewport_size({'width': 390, 'height': 710})
+                p.tap('#zoom')
+                p.tap('[data-tool="' + tool + '"]')
+                board = p.locator('#board')
+                board.evaluate('e=>window.scrollBy(0,e.getBoundingClientRect().top+14)')
+                a = p.locator('#board button').first.bounding_box()
+                x, y = a['x']+a['width']/2, a['y']+a['height']/2
+                client = p.context.new_cdp_session(p)
+
+                def touch(kind, y=None):
+                    client.send('Input.dispatchTouchEvent', {'type': 'touch' + kind,
+                                'touchPoints': [] if y is None else [{'x': x, 'y': y}]})
+
+                start = p.evaluate('scrollY')
+                self.assertGreater(start, 0)
+                touch('Start', y)
+                if tool == '1':
+                    expect(p.locator('#board.holding')).to_be_visible()
+                positions = []
+                for offset in (24, 60, 90, 115):
+                    touch('Move', y + offset)
+                    positions.append(p.evaluate('scrollY'))
+                touch('End')
+                expect(p.locator('#board button', has_text='×')).to_have_count(3)
+                positions.append(p.evaluate('scrollY'))
+                print('scrollY', tool, start, positions, flush=True)
+                self.assertEqual(set(positions), {start})
+                p.tap('#undo')
+                expect(p.locator('#board button', has_text='×')).to_have_count(0)
+                p.evaluate('window.scrollTo(0,0)')
+                touch('Start', 148)
+                for pos in (132, 110, 90, 65):
+                    touch('Move', pos)
+                touch('End')
+                p.wait_for_function('scrollY > 10', timeout=2000)
 
     def test_victory(self):
         for width, code in [(320, '5-1'), (390, 'trio-51'), (1280, 'compass-51'),
