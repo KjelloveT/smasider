@@ -58,3 +58,14 @@
   #board { width: 155mm; print-color-adjust: exact; }
   #board .cell { font-size: 0; outline: none; box-shadow: none; border-color: black; }
 }
+
+#board { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#board.crossing, #board.crossing .cell { touch-action: none; cursor: crosshair; }
+.cell.partner { outline: 3px dotted black; outline-offset: -5px; }
+.cell.partner::before { top: 7px; left: 8px; }
+.cell.paired:not(.cap)::after {
+  content: ''; position: absolute; inset: 24%; border: 3px solid black;
+  border-radius: 50%; box-shadow: 0 0 0 2px white; pointer-events: none;
+}
+#pair { margin-top: 8px; }
+@media print { .cell.paired::after { display: none; } }

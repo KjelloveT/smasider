@@ -17,6 +17,7 @@
   <script src="js/cappy-bank.js" defer></script>
   <script src="js/cappy-logic.js" defer></script>
   <script src="js/cappy-session.js" defer></script>
+  <script src="js/cappy-drag.js" defer></script>
   <script src="js/cappy.js" defer></script>
 </head>
 <body class="vp-page" data-vp-design data-vp-app="sudoku" data-vp-layout="medium" data-vp-open-shell data-vp-site-footer>
@@ -35,6 +36,7 @@
             <option value="5">5×5 · Lett</option>
             <option value="6">6×6 · Middels</option>
             <option value="7">7×7 · Vanskeleg</option>
+            <option value="8">8×8 · Ekstrem</option>
           </select>
           <button class="vp-button vp-button--primary vp-button--compact" id="next">Nytt brett</button>
         </div>
@@ -50,6 +52,7 @@
         <div role="status" class="feedback vp-panel vp-panel--plain vp-panel--compact">
           <strong id="progress"></strong>
           <div id="message"></div>
+          <button id="pair" class="vp-button vp-button--tool vp-button--compact" hidden>Neste par</button>
           <details id="why" hidden>
             <summary>Kvifor er dei andre rutene sperra?</summary>
             <ul id="reasons"></ul>
@@ -62,7 +65,8 @@
           <div class="vp-accordion-body">
             <div id="examples"></div>
             <p>I hinta tyder R2K3 rad 2, kolonne 3. Ei stipla ramme viser kvar du skal leite. Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
-            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Høgreklikk set kryss.</p>
+            <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Vel Kryss og dra med fingeren eller musa for å merke fleire ruter. Du kan òg dra med høgre museknapp. Angre fjernar heile strøket.</p>
+            <p>På Ekstrem kan du måtte sjå to grupper i lag. Vel éi stipla og éi prikka rute. Stryk alle par som bryt ein regel. Ei rute som blir sperra av kvart lovlege par, kan få kryss.</p>
             <p>Trekka blir lagra automatisk på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettnummer og storleik. Den som opnar lenkja, ser sin eigen framgang.</p>
             <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
           </div>

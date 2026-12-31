@@ -36,13 +36,30 @@ globalThis.CappyLogic = function (map) {
   }
 
   // Every possible placement in one group excludes the same outside cells.
-  function step(state) {
+  function step(state, allowPairs = n >= 8) {
     const { open, remaining } = inspect(state);
     if (!remaining?.length || !remaining[0].options.length) return null;
     for (const { name, options } of remaining) {
       if (options.length === 1) return { name, options, targets: options, value: 1 };
       const targets = open.filter(i => !options.includes(i) && options.every(j => clash(i, j)));
       if (targets.length) return { name, options, targets, value: 2 };
+    }
+    if (!allowPairs) return null;
+    // Two distinct groups with disjoint options need two compatible animals.
+    // Limit the list so the player can check every pair by hand.
+    for (const [a, first] of remaining.entries()) {
+      if (first.options.length > 4) break;
+      for (const second of remaining.slice(a + 1)) {
+        if (second.options.length > 4) break;
+        if (first.options.some(i => second.options.includes(i))) continue;
+        const pairs = first.options.flatMap(i => second.options.filter(j => !clash(i, j)).map(j => [i, j]));
+        if (!pairs.length || pairs.length > 6) continue;
+        const options = [...first.options, ...second.options];
+        const targets = open.filter(i => !options.includes(i) &&
+          pairs.every(([x, y]) => clash(i, x) || clash(i, y)));
+        if (targets.length) return { name: first.name + ' og ' + second.name,
+          options, groups: [first, second], pairs, targets, value: 2 };
+      }
     }
     return null;
   }
@@ -55,8 +72,9 @@ globalThis.CappyLogic = function (map) {
     for (let move; (move = step(proof));) {
       const targets = move.targets.filter(i => move.value === 1 ? state[i] !== 1 : state[i] === 1 || open.includes(i));
       if (targets.length) {
-        const group = groups.find(g => g.name === move.name);
-        const excluded = group.cells.filter(i => !move.options.includes(i));
+        const names = (move.groups || [move]).map(g => g.name);
+        const excluded = [...new Set(groups.filter(g => names.includes(g.name))
+          .flatMap(g => g.cells).filter(i => !move.options.includes(i)))];
         // Explain just the prior steps that removed alternatives in this group.
         const reasons = [];
         for (const prev of prior) {

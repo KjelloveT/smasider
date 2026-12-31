@@ -31,7 +31,7 @@ test('Søket skil mellom null, éi og fleire løysingar uavhengig av samanheng',
   }
 });
 
-for (const [n, min, max] of [[5, 0, 2], [6, 3, 5], [7, 6, Infinity]]) {
+for (const [n, min, max] of [[5, 0, 2], [6, 3, 5], [7, 6, Infinity], [8, 9, Infinity]]) {
   test(n + ' × ' + n + ' har 100 unike logiske brett og trygge hint', () => {
     for (let seed = 1; seed <= 1000; seed++) assert.ok(connected(grow(n, seed)));
     assert.equal(new Set(CappyBank[n]).size, 100);
@@ -40,7 +40,9 @@ for (const [n, min, max] of [[5, 0, 2], [6, 3, 5], [7, 6, Infinity]]) {
       assert.ok(connected(map));
       const answers = solutions(map);
       assert.equal(answers.length, 1);
-      const score = grade(map);
+      const stats = {};
+      const score = grade(map, stats);
+      if (n === 8) assert.ok(stats.pairs >= 2);
       assert.ok(score >= min && score <= max);
       const state = Array(n * n).fill(0);
       const logic = CappyLogic(map);
@@ -124,8 +126,8 @@ test('Forklaringane viser reelle sperrer og hint fører fram på alle bretta', (
     const state = Array(map.length).fill(0);
     const [answer] = solutions(map);
     for (let h; (h = logic.nextHint(state));) {
-      for (const { options, blocked } of h.reasons) {
-        for (const i of blocked) assert.ok(options.every(j => logic.clash(i, j)));
+      for (const { options, blocked, pairs } of h.reasons) {
+        for (const i of blocked) assert.ok(pairs ? pairs.every(pair => pair.some(j => logic.clash(i, j))) : options.every(j => logic.clash(i, j)));
       }
       for (const i of h.targets) {
         assert.equal(state[i], 0);
@@ -136,3 +138,37 @@ test('Forklaringane viser reelle sperrer og hint fører fram på alle bretta', (
     assert.deepEqual(logic.inspect(state).remaining, []);
   }
 });
+
+require('../js/cappy-drag.js');
+for (const type of ['touch', 'mouse', 'pen', 'right']) {
+  test('Eitt kryssdrag med angre etter omlasting – ' + type, () => {
+    const board = { children: Array.from({ length: 25 }, () => ({})), setPointerCapture() {},
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 250, height: 250 }) };
+    let raw;
+    const disk = { getItem: () => raw ?? null, setItem: (_, s) => { raw = s; } };
+    const open = () => CappySession(load(disk), 5, 1);
+    open().play(1, 1);
+    open().play(2, 2);
+    const before = open().state;
+    CappyDrag(board, () => type !== 'right', () => {}, (visited, first) => {
+      if (visited.size > 1) open().cross(visited);
+      else open().play(first, 2);
+    }, () => {});
+    const down = { isPrimary: true, pointerType: type === 'right' ? 'mouse' : type,
+      button: type === 'right' ? 2 : 0, pointerId: 1, target: board.children[0],
+      preventDefault() {}, clientX: 25, clientY: 25 };
+    board.onpointerdown(down);
+    board.onpointermove({ ...down, clientX: 225 });
+    board.onpointerup(down);
+    assert.deepEqual(open().state.slice(0, 5), [2, 1, 2, 2, 2]);
+    open().undo();
+    assert.deepEqual(open().state, before);
+    board.onpointerdown(down);
+    board.onpointercancel(down);
+    board.onpointerup(down);
+    assert.deepEqual(open().state, before);
+    board.onpointerdown(down);
+    board.onpointerup(down);
+    assert.equal(open().state[0], 2);
+  });
+}

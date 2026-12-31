@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const board = $('board');
-  const colors = ['#ffe09b', '#b3dfec', '#ffc1ae', '#c5e5a5', '#ddc5f2', '#91dac9', '#f8bbd4'];
+  const colors = ['#ffe09b', '#b3dfec', '#ffc1ae', '#c5e5a5', '#ddc5f2', '#91dac9', '#f8bbd4', '#c1c9fa'];
   const tools = document.querySelectorAll('[data-tool]');
   let session;
   let n, number, logic, state, cells, hint;
@@ -43,8 +43,18 @@
     cells[i].focus({ preventScroll: true });
   }
 
+  const clearStroke = CappyDrag(board, () => tool === 2, i => {
+    if (!state[i]) cells[i].textContent = '×';
+  }, (visited, first) => {
+    if (visited.size === 1) return play(first, 2);
+    session.cross(visited);
+    render();
+    select(first);
+  }, render);
+
   function openBoard() {
-    const match = /^#([567])-(\d{1,3})$/.exec(location.hash);
+    clearStroke();
+    const match = /^#([5678])-(\d{1,3})$/.exec(location.hash);
     n = match ? +match[1] : 5;
     number = +match?.[2] || 1;
     if (number > CappyBank[n].length) number = 1;
@@ -57,8 +67,10 @@
       const cell = tile(map, n, i, 'button');
       cell.dataset.letter = String.fromCharCode(65 + +area);
       cell.tabIndex = i ? -1 : 0;
-      cell.onclick = () => play(i, tool);
-      cell.oncontextmenu = e => { e.preventDefault(); play(i, 2); };
+      // Pointer capture sends the release click to the board. Keep keyboard clicks.
+      cell.onclick = e => {
+        if (!e.detail || tool !== 2) play(i, tool);
+      };
       cell.onkeydown = e => {
         const shift = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
         if (shift) {
@@ -83,7 +95,9 @@
   }
 
   function render() {
+    clearStroke();
     state = session.state;
+    $('pair').hidden = true;
     $('why').hidden = true;
     $('why').open = false;
     $('restart').disabled = !state.some(Boolean);
@@ -99,9 +113,9 @@
     $('message').textContent = conflict ? 'To kapybaraar er i konflikt (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
       : !remaining[0].options.length ? 'Ingen ledig plass i ' + remaining[0].name + '. Sjå over trekka dine.'
-      : state.some(Boolean) ? '' : 'Vel Kapy eller Kryss og trykk på ei rute.';
+      : state.some(Boolean) ? '' : 'Trykk med Kapy, eller vel Kryss og dra over fleire ruter.';
     cells.forEach((cell, i) => {
-      cell.classList.remove('source', 'target');
+      cell.classList.remove('source', 'target', 'partner', 'paired');
       cell.classList.toggle('cap', state[i] === 1);
       cell.classList.toggle('bad', !!conflict?.includes(i));
       cell.textContent = state[i] === 2 ? '×' : '';
@@ -117,38 +131,63 @@
   function explain(hint) {
     $('why').hidden = !hint.reasons.length;
     $('reasons').replaceChildren();
-    for (const { value, options, name, blocked } of hint.reasons) {
-      const cause = value === 1
+    for (const { value, options, name, blocked, pairs } of hint.reasons) {
+      const cause = pairs
+        ? 'Kvart lovleg par i ' + name + ' (' + pairs.map(coordinates).join(' / ') + ')'
+        : value === 1
         ? 'Kapybaraen i ' + coordinates(options)
         : 'Kvart av dei moglege vala i ' + name + ' (' + coordinates(options) + ')';
       $('reasons').append(Vy.el('li', '', cause + ' sperrar ' + coordinates(blocked) + '.'));
     }
   }
 
+  function showPair({ pairs, targets }, index) {
+    const pair = pairs[index];
+    const blocker = pair.find(i => logic.clash(i, targets[0]));
+    cells.forEach((cell, i) => cell.classList.toggle('paired', pair.includes(i)));
+    $('message').textContent = 'Par ' + (index + 1) + ' av ' + pairs.length + ' (ringar) – ' +
+      coordinates(pair) + '. ' + coordinates([blocker]) + ' sperrar ' + coordinates([targets[0]]) +
+      ' (' + logic.clash(blocker, targets[0]) + '). Alle lovlege par sperrar kvar rute med lilla ramme. Set kryss der.';
+    $('pair').hidden = pairs.length === 1;
+    $('pair').onclick = () => showPair({ pairs, targets }, (index + 1) % pairs.length);
+  }
+
   $('hint').onclick = () => {
     if (!hint) {
+      render();
       hint = logic.nextHint(state);
       if (!hint) return;
       explain(hint);
       for (const i of hint.options) cells[i].classList.add('source');
-      $('message').textContent = 'Sjå på ' + hint.name + '. ' + (hint.value === 1
-        ? 'Berre éi rute står att. Kvar må dyret stå?'
-        : 'Kva ruter blir sperra same kva for ei av dei stipla rutene du vel?');
+      if (hint.pairs) {
+        const [a, b] = hint.groups;
+        for (const i of b.options) cells[i].classList.replace('source', 'partner');
+        $('message').textContent = 'Finn eitt dyr i ' + a.name + ' (stipla) og eitt i ' + b.name +
+          ' (prikka). Hopp over par som deler rad, kolonne eller område, eller er naboar. Kva sperrar alle para som står att?';
+      } else {
+        $('message').textContent = 'Sjå på ' + hint.name + '. ' + (hint.value === 1
+          ? 'Berre éi rute står att. Kvar må dyret stå?'
+          : 'Kva ruter blir sperra same kva for ei av dei stipla rutene du vel?');
+      }
       $('hint').textContent = 'Vis steg';
     } else {
       const { targets, value, name } = hint;
       for (const i of targets) cells[i].classList.add('target');
-      const example = hint.options.map(i => coordinates([i]) + ' (' + logic.clash(i, targets[0]) + ')');
-      $('message').textContent = value === 1
-        ? 'Einaste moglege plass i ' + name + ' er ' + logic.position(targets[0]) + '.'
-        : 'Set kryss i rutene med heil lilla ramme. ' + coordinates([targets[0]]) +
-          ' kolliderer med alle vala i ' + name + ' – ' + example.join(', ') + '.';
+      if (hint.pairs) showPair(hint, 0);
+      else {
+        const example = hint.options.map(i => coordinates([i]) + ' (' + logic.clash(i, targets[0]) + ')');
+        $('message').textContent = value === 1
+          ? 'Einaste moglege plass i ' + name + ' er ' + logic.position(targets[0]) + '.'
+          : 'Set kryss i rutene med heil lilla ramme. ' + coordinates([targets[0]]) +
+            ' kolliderer med alle vala i ' + name + ' – ' + example.join(', ') + '.';
+      }
       $('hint').textContent = 'Hint';
       hint = null;
     }
   };
   tools.forEach(button => button.onclick = () => {
     tool = +button.dataset.tool;
+    board.classList.toggle('crossing', tool === 2);
     tools.forEach(b => b.setAttribute('aria-pressed', b === button));
   });
   $('restart').onclick = () => {

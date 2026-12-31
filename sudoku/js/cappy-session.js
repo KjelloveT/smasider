@@ -40,6 +40,9 @@ globalThis.CappySession = function (store, n, number) {
       const next = +marks[i] === value ? 0 : value;
       change(marks.slice(0, i) + next + marks.slice(i + 1));
     },
+    cross(indices) {
+      change(Array.from(marks, (v, i) => v === '0' && indices.has(i) ? '2' : v).join(''));
+    },
     restart() { change(empty); },
     undo() {
       if (!history.length) return;
