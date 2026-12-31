@@ -265,6 +265,38 @@ class Workbook(unittest.TestCase):
                             'es=>es.flatMap((e,i)=>e.getAttribute("aria-label").endsWith(", kryss")?[i]:[])')
                         self.assertEqual(actual, sorted(expected))
                         self.assertEqual(p.locator('#board .cap').count(), int(classic))
+                    if tool == '1':
+                        # Erase a full mixed column, including the cap at one end.
+                        cells = p.locator('#board button')
+                        if not classic:
+                            cells.nth(42).tap()
+                        p.tap('[data-tool="0"]')
+                        board.evaluate('e=>window.scrollBy(0,e.getBoundingClientRect().top+14)')
+                        line = [2, 7, 12, 17, 22] if classic else [42, 28, 14, 0]
+                        a, b = [cells.nth(i).bounding_box() for i in (line[0], line[-1])]
+                        for abort in (True, False):
+                            p.evaluate('samples.length=0; record("erase")')
+                            touch('Start', *point(0))
+                            self.assertTrue(p.evaluate(locked))
+                            touch('Move', *point(1))
+                            p.wait_for_timeout(90)
+                            expect(p.locator('#board .cap')).to_have_count(0)
+                            expect(p.locator('#board button', has_text='×')).to_have_count(10)
+                            touch('Cancel' if abort else 'End')
+                            p.wait_for_timeout(350)
+                            self.assertFalse(p.evaluate(locked))
+                            trace = p.evaluate('record("erase settled"); samples.slice()')
+                            if len(trace) > 1:
+                                changes.append(['erase', abort, trace[:4]])
+                            if not abort:
+                                p.tap('#undo')
+                            expect(p.locator('#board .cap')).to_have_count(1)
+                            restored = cells.evaluate_all(
+                                'es=>es.flatMap((e,i)=>e.textContent==="×"?[i]:[])')
+                            self.assertEqual(restored, sorted(expected))
+                        if not classic:
+                            p.tap('#undo')
+                            expect(p.locator('#board .cap')).to_have_count(0)
                     for count in ((10, 5, 0) if classic else (10, 6, 3, 0)):
                         p.evaluate('samples.length=0; record("before undo")')
                         p.tap('#undo')
@@ -428,6 +460,33 @@ class Workbook(unittest.TestCase):
         self.assertTrue(p.url.endswith('#trio-51'))
         expect(p.locator('#progress')).to_have_text('0 av 42 kapybaraar')
 
+    def test_erase_compass(self):
+        p = self.open(1280, 'cappydoku.html#compass-51')
+        cells = p.locator('#board button')
+        arrows = p.locator('#board .arrow')
+        before = arrows.all_text_contents()
+        self.assertEqual(len(before), 11)
+        cells.nth(15).click()
+        p.click('[data-tool="2"]')
+        cells.nth(17).click()
+        p.click('[data-tool="0"]')
+        p.locator('#board').scroll_into_view_if_needed()
+        a, b = [cells.nth(i).bounding_box() for i in (15, 18)]
+        y = a['y'] + a['height']/2
+        p.mouse.move(a['x'] + a['width']/2, y)
+        p.mouse.down()
+        p.mouse.move(b['x'] + b['width']/2, y)
+        p.mouse.up()
+        expect(p.locator('#board .cap')).to_have_count(0)
+        expect(p.locator('#board button', has_text='×')).to_have_count(0)
+        self.assertEqual(arrows.all_text_contents(), before)
+        p.keyboard.press('Control+z')
+        expect(p.locator('#board .cap')).to_have_count(1)
+        expect(p.locator('#board button', has_text='×')).to_have_count(1)
+        cells.nth(15).press('Space')
+        expect(p.locator('#board .cap')).to_have_count(0)
+        self.assertEqual(arrows.all_text_contents(), before)
+
     def test_vibration(self):
         p = self.open(390, 'cappydoku.html#5-1')
         client = p.context.new_cdp_session(p)
@@ -455,8 +514,21 @@ class Workbook(unittest.TestCase):
         self.assertEqual(p.evaluate('pulses'), [10])
         swipe(0)
         self.assertEqual(p.evaluate('pulses'), [10])
+        p.tap('[data-tool="0"]')
+        cells.first.tap()
+        expect(p.locator('#board button', has_text='×')).to_have_count(3)
+        expect(p.locator('#board .cap')).to_have_count(1)
+        swipe(0)
+        swipe(0)  # No change, so a single undo must restore the mixed row.
+        self.assertEqual(p.evaluate('pulses'), [10])
+        p.reload()
+        p.tap('#undo')
+        expect(p.locator('#board button', has_text='×')).to_have_count(3)
+        expect(p.locator('#board .cap')).to_have_count(1)
+        p.tap('#undo')
+        expect(p.locator('#board button', has_text='×')).to_have_count(4)
         swipe(1)
-        self.assertEqual(p.evaluate('pulses'), [10, 10])
+        self.assertEqual(p.evaluate('pulses'), [10])
         toggle.uncheck()
         p.reload()
         expect(toggle).not_to_be_checked()

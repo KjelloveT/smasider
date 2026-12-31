@@ -49,9 +49,9 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) interrupt(); });
 
   // Native touch events retain their initial target. Keep these listeners
-  // off the rest of the page and preserve the eraser's native click.
+  // off the rest of the page.
   function boardTouch(event) {
-    if (event.cancelable && (tool !== 0 || event.type === 'touchmove')) event.preventDefault();
+    if (event.cancelable) event.preventDefault();
   }
   for (const name of ['touchstart', 'touchmove']) {
     board.addEventListener(name, boardTouch, { capture: true, passive: false });
@@ -81,17 +81,25 @@
     vibration.onchange = () => savePreference('vibration', vibration.checked);
   }
 
-  const clearStroke = CappyDrag(board, () => tool === 2, (i, touch) => {
-    if (state[i] || clues[i]) return;
+  const strokeAction = () => tool === 0 ? 'erase' : tool === 2 ? 'cross' : null;
+  const clearStroke = CappyDrag(board, strokeAction, (i, touch, erase) => {
+    if (clues[i]) return;
+    if (erase) {
+      cells[i].classList.remove('cap', 'bad');
+      cells[i].textContent = '';
+      return;
+    }
+    if (state[i]) return;
     cells[i].textContent = '×';
     if (!touch || !vibration.checked || typeof navigator.vibrate !== 'function') return;
     const now = performance.now();
     if (now - lastPulse < 65) return;
     lastPulse = now;
     try { navigator.vibrate(10); } catch {}
-  }, (visited, first, paintOnly) => {
-    if (!paintOnly && visited.size === 1) return play(first, 2);
-    session.cross(visited);
+  }, (visited, first, paintOnly, erase) => {
+    if (erase) session.erase(visited);
+    else if (!paintOnly && visited.size === 1) return play(first, 2);
+    else session.cross(visited);
     render();
     select(first);
   }, render, () => tool === PAN ? $('viewport') : null, () => tool === 1 ? i => play(i, 1) : null);
@@ -259,7 +267,7 @@
       cell.tabIndex = i ? -1 : 0;
       // Pointer capture sends the release click to the board. Keep keyboard clicks.
       cell.onclick = e => {
-        if (tool !== PAN && (!e.detail || tool === 0)) play(i, tool);
+        if (tool !== PAN && !e.detail) play(i, tool);
       };
       cell.onkeydown = e => {
         const shift = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
@@ -434,8 +442,7 @@
     }
   };
   function chooseTool(value) {
-    if (board.classList.contains('holding')) render();
-    else clearStroke();
+    if (clearStroke()) render();
     tool = value;
     board.classList.toggle('tapping', tool === 1);
     if (tool !== PAN) lastMarkTool = tool;

@@ -29,7 +29,7 @@
 #board { width: 100%; }
 @media screen {
   /* Pan uses scrollTo. Suppress native momentum and edge bounce while marking. */
-  #viewport:has(#board:is(.tapping, .crossing, .panning)) {
+  #viewport {
     overflow: hidden; overscroll-behavior: none; overflow-anchor: none;
   }
   #viewport.zoomed { max-height: 64vh; }

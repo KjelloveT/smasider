@@ -1,13 +1,15 @@
 // Keep a stroke provisional until release. One call to commit = one undo step.
-globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panViewport = () => null, tap = () => null) {
+globalThis.CappyDrag = function (board, getAction, preview, commit, cancel, panViewport = () => null, tap = () => null) {
   let stroke;
 
   function clear() {
+    const active = !!stroke;
     if (stroke?.shortPress) {
       clearTimeout(stroke.timer);
       board.classList.remove('holding');
     }
     stroke = null;
+    return active;
   }
 
   function startPainting(s) {
@@ -43,8 +45,8 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
       const i = y * s.n + x;
       if (s.visited.has(i)) continue;
       s.visited.add(i);
-      if (s.visited.size === 2 && !s.painting) preview(s.first, s.touch);
-      preview(i, s.touch);
+      if (s.visited.size === 2 && !s.painting && !s.erase) preview(s.first, s.touch);
+      preview(i, s.touch, s.erase);
     }
     s.x = e.clientX;
     s.y = e.clientY;
@@ -62,15 +64,17 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
       return;
     }
     const right = e.pointerType === 'mouse' && e.button === 2;
-    const shortPress = right || enabled() ? null : tap();
-    if (!right && (e.button !== 0 || (!enabled() && !shortPress))) return;
+    const action = right ? 'cross' : getAction();
+    const shortPress = action ? null : tap();
+    if (!right && (e.button !== 0 || (!action && !shortPress))) return;
     const cell = e.target.closest?.('.cell') || e.target;
     const first = Array.prototype.indexOf.call(board.children, cell);
     if (first < 0) return;
     e.preventDefault();
     board.setPointerCapture(e.pointerId);
-    stroke = { id: e.pointerId, first, touch: e.pointerType === 'touch', visited: new Set([first]), n: Math.sqrt(board.children.length),
+    stroke = { id: e.pointerId, first, erase: action === 'erase', touch: e.pointerType === 'touch', visited: new Set([first]), n: Math.sqrt(board.children.length),
       bounds: board.getBoundingClientRect(), x: e.clientX, y: e.clientY };
+    if (stroke.erase) preview(first, stroke.touch, true);
     if (shortPress) {
       const s = stroke;
       s.shortPress = shortPress;
@@ -83,7 +87,7 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
   };
   board.onpointerup = e => {
     if (stroke?.id !== e.pointerId) return;
-    const { visited, first, shortPress } = stroke;
+    const { visited, first, shortPress, erase } = stroke;
     if (pendingTap(e)) {
       clear();
       shortPress(first);
@@ -91,7 +95,7 @@ globalThis.CappyDrag = function (board, enabled, preview, commit, cancel, panVie
     }
     extend(e);
     clear();
-    if (visited) commit(visited, first, !!shortPress);
+    if (visited) commit(visited, first, !!shortPress, erase);
   };
   board.onpointercancel = board.onlostpointercapture = e => {
     if (stroke?.id !== e.pointerId) return;

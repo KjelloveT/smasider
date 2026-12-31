@@ -70,6 +70,9 @@ globalThis.CappySession = function (store, n, number, mode = 'classic', clues = 
     cross(indices) {
       change(Array.from(marks, (v, i) => v === '0' && !clues[i] && indices.has(i) ? '2' : v).join(''));
     },
+    erase(indices) {
+      change(Array.from(marks, (v, i) => !clues[i] && indices.has(i) ? '0' : v).join(''));
+    },
     restart() { change(empty); },
     undo() {
       if (!history.length) return;
