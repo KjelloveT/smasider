@@ -7,6 +7,7 @@
   <link rel="icon" href="capy.webp">
   <link rel="stylesheet" href="../css/vyrdepil-design.css">
   <link rel="stylesheet" href="css/cappy.css">
+  <script src="../js/vyrdepil-storage.js?v=5" defer></script>
   <script src="../js/vyrdepil-icons.js" defer></script>
   <script src="../js/vyrdepil-util.js" defer></script>
   <script src="../js/vyrdepil-design.js" defer></script>
@@ -15,6 +16,7 @@
   <script src="../js/vyrdepil-footer.js" defer></script>
   <script src="js/cappy-bank.js" defer></script>
   <script src="js/cappy-logic.js" defer></script>
+  <script src="js/cappy-session.js" defer></script>
   <script src="js/cappy.js" defer></script>
 </head>
 <body class="vp-page" data-vp-design data-vp-app="sudoku" data-vp-layout="medium" data-vp-open-shell data-vp-site-footer>
@@ -48,15 +50,20 @@
         <div role="status" class="feedback vp-panel vp-panel--plain vp-panel--compact">
           <strong id="progress"></strong>
           <div id="message"></div>
+          <details id="why" hidden>
+            <summary>Kvifor er dei andre rutene sperra?</summary>
+            <ul id="reasons"></ul>
+          </details>
           <input class="vp-input" id="link" aria-label="Kopier lenkja" readonly hidden>
         </div>
+        <button class="vp-button vp-button--compact vp-button--quiet" id="restart">Start brettet om att</button>
         <details class="vp-accordion">
           <summary>Slik spelar du</summary>
           <div class="vp-accordion-body">
             <div id="examples"></div>
-            <p>Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
+            <p>I hinta tyder R2K3 rad 2, kolonne 3. Ei stipla ramme viser kvar du skal leite. Kryss viser kvar du meiner det ikkje kan stå ein kapybara. Du treng berre plassere dyra for å vinne. Trykk ein gong til for å fjerne eit merke.</p>
             <p>Bruk piltastane og mellomrom, K for kapybara, X for kryss, Delete for å viske ut og Ctrl + Z for å angre. Høgreklikk set kryss.</p>
-            <p>Del kopierer ei lenkje til det tomme brettet. Trekka dine blir berre hugsa medan sida er open.</p>
+            <p>Trekka blir lagra automatisk på denne eininga. Du kan angre dei siste 50 stega, også ein omstart. Del kopierer berre brettnummer og storleik. Den som opnar lenkja, ser sin eigen framgang.</p>
             <button id="print" class="vp-button vp-button--compact">Skriv ut tomt brett</button>
           </div>
         </details>

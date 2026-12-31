@@ -46,5 +46,32 @@ globalThis.CappyLogic = function (map) {
     }
     return null;
   }
-  return { inspect, step, position, clash };
+  // Replay proven deductions only. A speculative mark must never become a premise.
+  function nextHint(state) {
+    const proof = state.map(() => 0);
+    const { open } = inspect(state);
+    if (!open) return null;
+    const prior = [];
+    for (let move; (move = step(proof));) {
+      const targets = move.targets.filter(i => move.value === 1 ? state[i] !== 1 : state[i] === 1 || open.includes(i));
+      if (targets.length) {
+        const group = groups.find(g => g.name === move.name);
+        const excluded = group.cells.filter(i => !move.options.includes(i));
+        // Explain just the prior steps that removed alternatives in this group.
+        const reasons = [];
+        for (const prev of prior) {
+          const blocked = excluded.filter(i => prev.value === 1
+            ? clash(i, prev.targets[0]) && !proof[i]
+            : prev.targets.includes(i));
+          if (blocked.length) reasons.push({ ...prev, blocked });
+        }
+        return { ...move, targets, reasons };
+      }
+      for (const i of move.targets) proof[i] = move.value;
+      prior.push(move);
+    }
+    return null;
+  }
+
+  return { inspect, step, position, clash, nextHint };
 };

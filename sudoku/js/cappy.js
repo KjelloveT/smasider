@@ -4,8 +4,8 @@
   const board = $('board');
   const colors = ['#ffe09b', '#b3dfec', '#ffc1ae', '#c5e5a5', '#ddc5f2', '#91dac9', '#f8bbd4'];
   const tools = document.querySelectorAll('[data-tool]');
-  const sessions = new Map();
-  let n, number, logic, state, moves, cells, hint;
+  let session;
+  let n, number, logic, state, cells, hint;
   let tool = 1;
 
   function tile(map, size, i, tag) {
@@ -51,8 +51,7 @@
     $('level').value = n;
     const map = CappyBank[n][number - 1];
     logic = CappyLogic(map);
-    if (!sessions.has(map)) sessions.set(map, { state: Array(map.length).fill(0), moves: [] });
-    ({ state, moves } = sessions.get(map));
+    session = CappySession(VyrdepilStorage, n, number);
     board.style.setProperty('--n', n);
     cells = Array.from(map, (area, i) => {
       const cell = tile(map, n, i, 'button');
@@ -79,16 +78,19 @@
   function play(i, value) {
     select(i);
     if (!value && !state[i]) return;
-    moves.push([i, state[i]]);
-    state[i] = state[i] === value ? 0 : value;
+    session.play(i, value);
     render();
   }
 
   function render() {
+    state = session.state;
+    $('why').hidden = true;
+    $('why').open = false;
+    $('restart').disabled = !state.some(Boolean);
     hint = null;
     $('link').hidden = true;
     $('hint').textContent = 'Hint';
-    $('undo').disabled = !moves.length;
+    $('undo').disabled = !session.canUndo;
     const count = state.filter(v => v === 1).length;
     const { conflict, reason, remaining } = logic.inspect(state);
     const won = !conflict && count === n;
@@ -97,7 +99,7 @@
     $('message').textContent = conflict ? 'To kapybaraar er i konflikt (' + reason + ').'
       : won ? 'Du greidde det! Alle har fått kvar sin plass.'
       : !remaining[0].options.length ? 'Ingen ledig plass i ' + remaining[0].name + '. Sjå over trekka dine.'
-      : moves.length ? '' : 'Vel Kapy eller Kryss og trykk på ei rute.';
+      : state.some(Boolean) ? '' : 'Vel Kapy eller Kryss og trykk på ei rute.';
     cells.forEach((cell, i) => {
       cell.classList.remove('source', 'target');
       cell.classList.toggle('cap', state[i] === 1);
@@ -108,21 +110,26 @@
     });
   }
 
-  // Replay proven deductions only. A speculative mark must never become a premise.
-  function nextHint() {
-    const proof = state.map(() => 0);
-    const { open } = logic.inspect(state);
-    for (let move; (move = logic.step(proof));) {
-      const targets = move.targets.filter(i => move.value === 1 ? state[i] !== 1 : state[i] === 1 || open.includes(i));
-      if (targets.length) return { ...move, targets };
-      for (const i of move.targets) proof[i] = move.value;
+  function coordinates(indices) {
+    return indices.map(i => 'R' + (Math.floor(i / n) + 1) + 'K' + (i % n + 1)).join(', ');
+  }
+
+  function explain(hint) {
+    $('why').hidden = !hint.reasons.length;
+    $('reasons').replaceChildren();
+    for (const { value, options, name, blocked } of hint.reasons) {
+      const cause = value === 1
+        ? 'Kapybaraen i ' + coordinates(options)
+        : 'Kvart av dei moglege vala i ' + name + ' (' + coordinates(options) + ')';
+      $('reasons').append(Vy.el('li', '', cause + ' sperrar ' + coordinates(blocked) + '.'));
     }
   }
 
   $('hint').onclick = () => {
     if (!hint) {
-      hint = nextHint();
+      hint = logic.nextHint(state);
       if (!hint) return;
+      explain(hint);
       for (const i of hint.options) cells[i].classList.add('source');
       $('message').textContent = 'Sjå på ' + hint.name + '. ' + (hint.value === 1
         ? 'Berre éi rute står att. Kvar må dyret stå?'
@@ -131,11 +138,11 @@
     } else {
       const { targets, value, name } = hint;
       for (const i of targets) cells[i].classList.add('target');
-      const positions = targets.map(i => 'R' + (Math.floor(i / n) + 1) + 'K' + (i % n + 1));
+      const example = hint.options.map(i => coordinates([i]) + ' (' + logic.clash(i, targets[0]) + ')');
       $('message').textContent = value === 1
         ? 'Einaste moglege plass i ' + name + ' er ' + logic.position(targets[0]) + '.'
-        : 'Uansett kva du vel i ' + name + ', blir dei innramma rutene sperra. Set kryss her (' +
-          positions.join(', ') + ').';
+        : 'Set kryss i rutene med heil lilla ramme. ' + coordinates([targets[0]]) +
+          ' kolliderer med alle vala i ' + name + ' – ' + example.join(', ') + '.';
       $('hint').textContent = 'Hint';
       hint = null;
     }
@@ -144,14 +151,19 @@
     tool = +button.dataset.tool;
     tools.forEach(b => b.setAttribute('aria-pressed', b === button));
   });
-  $('undo').onclick = () => {
-    const [i, old] = moves.pop();
-    state[i] = old;
+  $('restart').onclick = () => {
+    session.restart();
     render();
-    select(i);
+    select(0);
+    $('message').textContent = 'Brettet er tømt. Angre hentar trekka tilbake.';
+  };
+  $('undo').onclick = () => {
+    const i = session.undo();
+    render();
+    if (i >= 0) select(i);
   };
   document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && moves.length) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && session.canUndo) {
       e.preventDefault();
       $('undo').click();
     }
@@ -161,10 +173,11 @@
   $('print').onclick = () => window.print();
   $('share').onclick = async () => {
     const url = new URL(location.href);
+    url.search = '';
     url.hash = n + '-' + number;
     try {
       await navigator.clipboard.writeText(url.href);
-      $('message').textContent = 'Lenkja til det tomme brettet er kopiert.';
+      $('message').textContent = 'Brettlenkja er kopiert utan trekka dine.';
     } catch {
       $('link').hidden = false;
       $('link').value = url.href;

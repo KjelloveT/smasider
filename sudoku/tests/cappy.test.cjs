@@ -56,3 +56,83 @@ for (const [n, min, max] of [[5, 0, 2], [6, 3, 5], [7, 6, Infinity]]) {
     }
   });
 }
+
+require('../js/cappy-session.js');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const source = fs.readFileSync(require.resolve('../../js/vyrdepil-storage.js'), 'utf8');
+function load(localStorage) {
+  return vm.runInNewContext(source + '\nVyrdepilStorage;', { localStorage });
+}
+
+test('Framgang, angre og omstart overlever omlasting og brettbyte', () => {
+  let raw = '{"sudoku":{"state":{"version":1}}}';
+  const disk = { getItem: () => raw, setItem: (_, s) => { raw = s; } };
+  const open = (number = 1, n = 5) => CappySession(load(disk), n, number);
+  const board = open();
+  board.play(0, 1);
+  board.play(1, 2);
+  open(2).play(8, 2);
+  open(1, 6).play(4, 1);
+  assert.deepEqual(open().state.slice(0, 2), [1, 2]);
+  assert.equal(open().undo(), 1);
+  assert.deepEqual(open().state.slice(0, 2), [1, 0]);
+  const answer = solutions(CappyBank[5][0])[0];
+  for (const i of answer.slice(1)) open().play(i, 1);
+  const complete = open().state;
+  assert.deepEqual(CappyLogic(CappyBank[5][0]).inspect(complete).remaining, []);
+  open().restart();
+  assert.ok(open().state.every(v => !v));
+  assert.equal(open(2).state[8], 2);
+  assert.equal(open(1, 6).state[4], 1);
+  open().undo();
+  assert.deepEqual(open().state, complete);
+  assert.equal(JSON.parse(raw).sudoku.state.version, 1);
+  for (let i = 0; i < 55; i++) open().play(1, 2);
+  assert.equal(JSON.parse(raw).cappydoku.state.boards['5-1'].history.length, 50);
+});
+
+test('Blokkert, fullt eller øydelagt lager gir spel i minnet utan overskriving', () => {
+  const deny = () => { throw new Error('Denied'); };
+  for (const disk of [
+    { getItem: deny },
+    { getItem: () => null, setItem: deny },
+    { getItem: () => '{', setItem: () => assert.fail('Overskriving') }
+  ]) {
+    const store = load(disk);
+    const open = () => CappySession(store, 5, 1);
+    open().play(3, 2);
+    assert.equal(store.getStatus().mode, 'memory');
+    assert.equal(open().state[3], 2);
+    open().undo();
+    assert.ok(open().state.every(v => !v));
+  }
+});
+
+test('Ugyldige merke og angresteg blir forkasta', () => {
+  const data = { version: 1, boards: { '5-1': { marks: '9'.repeat(25), history: ['invalid'] } } };
+  const open = () => CappySession({ getGameState: () => data }, 5, 1);
+  assert.ok(open().state.every(v => !v));
+  data.boards['5-1'].marks = '2'.repeat(25);
+  assert.equal(open().canUndo, false);
+  assert.ok(open().state.every(v => v === 2));
+});
+
+test('Forklaringane viser reelle sperrer og hint fører fram på alle bretta', () => {
+  for (const map of Object.values(CappyBank).flat()) {
+    const logic = CappyLogic(map);
+    const state = Array(map.length).fill(0);
+    const [answer] = solutions(map);
+    for (let h; (h = logic.nextHint(state));) {
+      for (const { options, blocked } of h.reasons) {
+        for (const i of blocked) assert.ok(options.every(j => logic.clash(i, j)));
+      }
+      for (const i of h.targets) {
+        assert.equal(state[i], 0);
+        assert.equal(answer.includes(i), h.value === 1);
+        state[i] = h.value;
+      }
+    }
+    assert.deepEqual(logic.inspect(state).remaining, []);
+  }
+});
