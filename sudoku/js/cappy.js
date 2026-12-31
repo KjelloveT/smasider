@@ -21,11 +21,13 @@
     return cell;
   }
 
-  function select(i) {
+  // A finger may start on a partly visible cell. Revealing that cell on
+  // release would also move the page, even with touch-action disabled.
+  function select(i, reveal = false) {
     for (const cell of cells) cell.tabIndex = -1;
     cells[i].tabIndex = 0;
     cells[i].focus({ preventScroll: true });
-    if ($('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (reveal && $('viewport').classList.contains('zoomed')) cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   const clearStroke = CappyDrag(board, () => tool === 2, i => {
@@ -49,6 +51,18 @@
 
   $('retry').onclick = openBoard;
   const victory = $('victory');
+  // A mobile browser may retarget the click after the winning pointerup
+  // to the newly opened dialog, including its Next button. Only accept a
+  // pointer click that started here. Keyboard / assistive clicks have detail 0.
+  let pressedInVictory = false;
+  victory.addEventListener('pointerdown', () => { pressedInVictory = true; }, true);
+  victory.addEventListener('click', event => {
+    if (event.detail && !pressedInVictory) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+    pressedInVictory = false;
+  }, true);
   Vy.bindOverlayClose(victory);
   $('look').onclick = () => Vy.closeModal(victory);
   $('again').onclick = () => {
@@ -181,7 +195,7 @@
         const shift = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
         if (shift) {
           e.preventDefault();
-          if (cells[i + shift] && (Math.abs(shift) === n || Math.floor((i + shift) / n) === Math.floor(i / n))) select(i + shift);
+          if (cells[i + shift] && (Math.abs(shift) === n || Math.floor((i + shift) / n) === Math.floor(i / n))) select(i + shift, true);
         } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
           const value = { k: 1, x: 2, delete: 0, backspace: 0 }[e.key.toLowerCase()];
           if (value !== undefined) { e.preventDefault(); play(i, value); }
@@ -201,6 +215,7 @@
     render();
     if (complete && !wasWon) {
       $('victory-text').textContent = 'Alle ' + total + ' kapybaraane er på rett plass.';
+      pressedInVictory = false;
       Vy.openModal(victory);
       positionVictory();
     }
@@ -363,13 +378,13 @@
   $('restart').onclick = () => {
     session.restart();
     render();
-    select(0);
+    select(0, true);
     $('message').textContent = 'Brettet er tømt. Angre hentar trekka tilbake.';
   };
   $('undo').onclick = () => {
     const i = session.undo();
     render();
-    if (i >= 0) select(i);
+    if (i >= 0) select(i, true);
   };
   document.addEventListener('keydown', e => {
     if ($('viewport').hidden || victory.open) return;

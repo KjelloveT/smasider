@@ -156,11 +156,6 @@ class Workbook(unittest.TestCase):
             with self.subTest(width=width, last=last):
                 p = self.open(width, 'cappydoku.html#5-1')
                 p.set_viewport_size({'width': width, 'height': height})
-                p.evaluate("""() => {
-                  window.events = [];
-                  for (const name of ['pointerup','click','close']) document.addEventListener(name,
-                    e => events.push([e.type, e.target.id || e.target.tagName]), true);
-                }""")
                 cells = p.locator('#board button')
                 moves = [0, 7, 14, 16, 23]
                 final = moves.pop(last)
@@ -169,16 +164,8 @@ class Workbook(unittest.TestCase):
                 expect(p.locator('#board .cap')).to_have_count(4)
                 p.reload()
                 expect(p.locator('#board .cap')).to_have_count(4)
-                p.evaluate("""() => {
-                  window.events = [];
-                  for (const name of ['pointerup','click','close']) document.addEventListener(name,
-                    e => events.push([e.type, e.target.id || e.target.tagName]), true);
-                }""")
                 cells.nth(final).tap()
                 dialog = p.locator('#victory')
-                p.wait_for_function('document.readyState === "complete"')
-                print('finish', width, last, p.locator('#progress').inner_text(),
-                      p.evaluate('events'), dialog.bounding_box(), flush=True)
                 expect(dialog).to_be_visible(timeout=1500)
                 expect(dialog.locator('img')).to_be_visible()
                 p.wait_for_function('document.querySelector("#victory img").naturalWidth > 0')
@@ -186,6 +173,12 @@ class Workbook(unittest.TestCase):
                 p.locator('#look').tap()
                 expect(dialog).to_be_hidden()
                 expect(p.locator('#board .cap')).to_have_count(5)
+                p.tap('#undo')
+                cells.nth(final).tap()
+                p.tap('#again')
+                expect(dialog).to_be_hidden()
+                expect(p.locator('#board .cap')).to_have_count(0)
+                expect(p.locator('#level')).to_have_value('5')
 
     def test_touch_scroll(self):
         for tool in ('1', '2'):
@@ -244,7 +237,8 @@ class Workbook(unittest.TestCase):
             level = p.locator('#level').input_value()
             for i in indices:
                 expect(p.locator('#victory')).to_be_hidden()
-                p.locator('#board button').nth(i).click()
+                cell = p.locator('#board button').nth(i)
+                cell.tap() if width < 500 else cell.click()
             dialog = p.locator('#victory')
             expect(dialog).to_be_visible()
             box = dialog.bounding_box()
@@ -258,8 +252,9 @@ class Workbook(unittest.TestCase):
             expect(p.locator('#board .cap')).to_have_count(len(indices))
             expect(dialog).to_be_hidden()
             p.click('#undo')
-            p.locator('#board button').nth(indices[-1]).click()
-            p.click('#again')
+            last = p.locator('#board button').nth(indices[-1])
+            last.tap() if width < 500 else last.click()
+            p.tap('#again') if width < 500 else p.click('#again')
             expect(dialog).to_be_hidden()
             expect(p.locator('#board .cap')).to_have_count(0)
             expect(p.locator('#level')).to_have_value(level)

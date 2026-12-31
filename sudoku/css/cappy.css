@@ -104,7 +104,8 @@
 }
 
 #board { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-#board.tapping { touch-action: pinch-zoom; }
+/* Set this on the touched cell before pointerdown, including the hold delay. */
+#board.tapping, #board.tapping .cell { touch-action: none; }
 #board.holding { outline: 3px solid #8b4700; cursor: crosshair; }
 #board.crossing, #board.crossing .cell { touch-action: none; cursor: crosshair; }
 .cell.shared { outline: 4px double black; outline-offset: -5px; }
