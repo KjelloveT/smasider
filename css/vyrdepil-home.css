@@ -6,6 +6,7 @@ body.vp-home-page {
 
 .vp-home-main {
   display: grid;
+  --role-spacing: clamp(48px, 12vw, 160px);
   --home-gap: clamp(18px, 2.5vw, 28px);
   gap: var(--home-gap);
   padding-block: 8px 52px;
@@ -48,7 +49,7 @@ body.vp-home-page {
 .vp-home-updates {
   width: min(100%, 1024px);
   justify-self: center;
-  margin-block: clamp(80px, 12vw, 160px) 24px;
+  margin-block: var(--role-spacing) 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 2vw, 26px);
@@ -296,9 +297,10 @@ body.vp-home-page {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: .6rem;
-  margin: 0 0 clamp(18px, 2.4vw, 32px);
+  margin: 0 0 var(--role-spacing);
   padding: clamp(10px, 1.25vw, 16px);
 }
+.vp-home-main:has(.home-roles [aria-current]) .daily-hub { margin-bottom: clamp(18px, 2.4vw, 32px); }
 .vp-home-main :is(.daily-title, .daily-summary, .daily-presenter) { margin: 0; }
 .vp-home-main .daily-title { font-size: clamp(1.2rem, 2.35vw, 1.85rem); }
 .vp-home-main .daily-summary { justify-content: end; gap: 1rem; }
