@@ -67,6 +67,11 @@
       status.textContent = (board.testRun === true ? 'Prøvefrøde · Nyheiter frå ' : 'Nyheiter frå ') + label(board.period);
       bindQuizActions(FB.el('btn-start-weekly-news'), FB.el('btn-copy-weekly-news'), FB.el('btn-print-weekly-news'), () => quiz, status);
       FB.show('weekly-news-actions');
+      const collage = FB.Images.collage(quiz);
+      if (collage) {
+        collage.classList.add('fb-weekly-art');
+        document.querySelector('.fb-weekly-art').replaceWith(collage);
+      }
     } catch {
       status.textContent = 'Kunne ikkje laste nyheitsfrøda.';
     }
