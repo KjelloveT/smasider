@@ -121,38 +121,11 @@ const Game = (function() {
         return results;
     }
     function generateLetters(vowelCount = 4) {
-        currentLetters = [];
-        // Lag kopi av bunke for denne runden
-        let availablePool = [...LETTER_POOL];
-        
-        for (let i = 0; i < 9; i++) {
-            // Trekk tilfeldig fra pool
-            const idx = Math.floor(Math.random() * availablePool.length);
-            currentLetters.push(availablePool[idx]);
-            // Ikke fjern brikken - vi vil ha med-tilbake-ligging (som i ekte Countdown)
-        }
-        
-        // Sørg for at vi har nok vokaler
-        let vowelsInLetters = currentLetters.filter(isVowel).length;
-        
-        // Hvis for få vokaler, bytt ut nokre konsonanter
-        let attempts = 0;
-        while (vowelsInLetters < 3 && attempts < 50) {
-            const idx = Math.floor(Math.random() * 9);
-            if (!isVowel(currentLetters[idx])) {
-                // Bytt til en vokal
-                const vowelPool = ['e', 'e', 'e', 'a', 'a', 'i', 'i', 'o', 'u'];
-                currentLetters[idx] = vowelPool[Math.floor(Math.random() * vowelPool.length)];
-                vowelsInLetters++;
-            }
-            attempts++;
-        }
-        
-        // Stokk tilfeldig
-        currentLetters.sort(() => Math.random() - 0.5);
+        currentLetters = Vy.shuffle(Array.from({ length: 9 }, (_, i) =>
+            i < vowelCount ? drawVowel() : drawConsonant()));
         return [...currentLetters];
     }
-    
+
     // Sjekk om ord kan dannes fra bokstaver
     function canFormWord(word, letters) {
         word = word.toLowerCase().trim();

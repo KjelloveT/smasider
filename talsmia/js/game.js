@@ -64,11 +64,10 @@ const Game = (function () {
         return removed;
     }
 
-    function generateRound(largeCount = 2) {
+    function generateRound(largeCount = 2, chooseTarget = null) {
         resetNumbers();
-        generateTarget();
 
-        const safeLargeCount = Math.max(0, Math.min(6, largeCount));
+        const safeLargeCount = Math.max(0, Math.min(LARGE_POOL_BASE.length, largeCount));
         const smallCount = 6 - safeLargeCount;
 
         for (let i = 0; i < safeLargeCount; i++) {
@@ -79,6 +78,7 @@ const Game = (function () {
         }
 
         currentNumbers.sort((a, b) => a - b);
+        currentTarget = chooseTarget ? chooseTarget(currentNumbers) : generateTarget();
 
         return {
             numbers: [...currentNumbers],

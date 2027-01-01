@@ -11,15 +11,14 @@
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
     <link rel="stylesheet" href="../css/dagens-samling.css?v=8">
+    <link rel="stylesheet" href="../css/smiene.css?v=4">
 </head>
-<body data-daily-game="talsmia" data-vp-app="talsmia" data-vp-layout="medium" data-vp-site-footer>
+<body data-vp-open-shell data-vp-hide-mascot="true" data-daily-game="talsmia" data-vp-app="talsmia" data-vp-layout="medium" data-vp-site-footer>
 <div class="page-wrapper talsmia-app">
     <main class="main-content">
     <div class="container">
-        
-        <div class="help-bar" style="margin-bottom: 24px;">
-            <button id="openHelpBtn" class="btn">Korleis spele talsmia</button>
-        </div>
+
+
 
         <div id="helpModal" class="help-modal vp-modal-backdrop" aria-hidden="true">
             <div class="help-modal-content vp-modal-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -29,7 +28,8 @@
                     <li>Du kan bruke tala du har fått med operasjonane +, −, × og ÷.</li>
                     <li>Kvart tal kan brukast maks éin gong.</li>
                     <li>Du treng ikkje bruke alle tala.</li>
-                    <li>Mellomrekningar kan ikkje gi negative tal eller desimaltal.</li>
+                    <li>Alle mellomrekningar må gi positive heiltal.</li>
+                    <li>I «Dra og slepp» skal du treffe nøyaktig. Vanskegrada viser kor få tal du kan klare det med. Du kan alltid bruke fleire.</li>
                     <li>Jo nærare du kjem målet, di fleire poeng får du.</li>
                 </ul>
                 <div class="help-modal-actions">
@@ -40,69 +40,103 @@
 
         <div id="screen-menu" class="screen active">
             <!-- Game Hero Header -->
-            <div class="box2 hero-box" style="display: flex; align-items: center; gap: 24px; padding: 24px; margin-bottom: 24px; background: var(--accent); color: var(--text-on-accent);">
-                <img src="../_resources/talsmia.png" alt="Talsmia Logo" style="height: 120px; width: auto; object-fit: contain; filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.5));">
-                <div style="flex: 1;">
-                    <h1 style="font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin-bottom: 8px; line-height: 1; text-shadow: 2px 2px 0 rgba(0,0,0,0.3);">Talsmia</h1>
-                    <p style="font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 600; margin: 0; opacity: 0.9;">Hovudrekning: kom nærast måltalet med rekneartane + − × ÷</p>
+            <div class="hero-box">
+                <img src="../_resources/vyrdepil-design/logos/talsmia-number-forge.png" alt="">
+                <div>
+                    <h1>Talsmia</h1>
+                    <p>Bruk tala til å lage eit reknestykke.</p>
+                </div>
+                <img class="sm-mascot" data-vp-mascot src="../_resources/vyrdepil-design/vyrde.png" alt="">
+            </div>
+
+            <section class="sm-demo vp-panel vp-panel--plain" aria-labelledby="demoTitle">
+                <div>
+                    <h2 id="demoTitle">Kan du lage 100?</h2>
+                    <p role="status">Dra to tal og eit rekneteikn inn i rutene, eller trykk på brikkene.</p>
+                    <button id="openHelpBtn" class="vp-button vp-button--compact vp-button--tool">Korleis spele Talsmia</button>
+                </div>
+                <div class="sm-puzzle">
+                    <div class="sm-example" role="group" aria-label="Prøv å lage 100">
+                        <div class="sm-sum"></div><b>=</b><strong>100</strong>
+                    </div>
+                    <div class="sm-choices"></div>
+                </div>
+            </section>
+
+            <div class="sm-setup vp-panel">
+                <div class="vp-decor vp-decor--grain"></div>
+                <div class="vp-content sm-options">
+                    <div class="sm-row" role="group" aria-label="Spelemåte">
+                        <button class="vp-button" data-mode="quick" data-description="Flytt brikkene til du treff talet. Det finst alltid ei nøyaktig løysing."><span data-icon="check"></span>Dra og slepp</button>
+                        <button class="vp-button" data-mode="write" data-description="Skriv eit reknestykke og kom så nær talet som råd."><span data-icon="check"></span>Skriv sjølv</button>
+                        <button class="vp-button" data-mode="manual" data-description="Trekk eitt stort eller lite tal om gongen. Skriv svaret sjølv."><span data-icon="check"></span>Trekk sjølv</button>
+                        <button class="vp-button" data-mode="classroom" data-description="Trekk tal på tavla og sjekk fleire elevsvar i lag."><span data-icon="check"></span>Klasserom</button>
+                    </div>
+                    <p id="modeDescription"></p>
+                    <fieldset id="levels">
+                        <legend>Vanskegrad · tal i den kortaste løysinga</legend>
+                        <div class="sm-levels">
+                            <label class="vp-choice"><input type="radio" name="level" value="0" checked><span>Lett<small>2–3 tal</small></span></label>
+                            <label class="vp-choice"><input type="radio" name="level" value="1"><span>Middels<small>3–4 tal</small></span></label>
+                            <label class="vp-choice"><input type="radio" name="level" value="2"><span>Vanskeleg<small>5 tal</small></span></label>
+                            <label class="vp-choice"><input type="radio" name="level" value="3"><span>Meister<small>6 tal</small></span></label>
+                        </div>
+                    </fieldset>
+                    <div class="sm-fields">
+                        <label id="countField" class="vp-field">Seks tal
+                            <select id="tileCount" class="vp-input">
+                                <option value="0">6 små</option>
+                                <option value="1" selected>1 stort og 5 små</option>
+                                <option value="2">2 store og 4 små</option>
+                                <option value="3">3 store og 3 små</option>
+                                <option value="4">4 store og 2 små</option>
+                                <option value="5">5 store og 1 lite</option>
+                            </select>
+                        </label>
+                        <label class="vp-field">Tid
+                            <select id="roundTime" class="vp-input">
+                                <option value="30">30 sekund</option>
+                                <option value="45">45 sekund</option>
+                                <option value="60" selected>60 sekund</option>
+                                <option value="90">90 sekund</option>
+                                <option value="120">120 sekund</option>
+                                <option value="inf">Utan tid</option>
+                            </select>
+                        </label>
+                        <button id="startBtn" class="vp-button vp-button--primary"><span data-icon="play"></span><span id="startText">Start spel</span></button>
+                    </div>
+                    <p id="startError" role="status"></p>
                 </div>
             </div>
-
-            <h2>Vel spelemodus</h2>
-            <div class="mode-selector">
-                <button class="btn mode-btn selected" data-mode="quick"><svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Rask start</button>
-                <button class="btn mode-btn" data-mode="manual"><svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg> Vel sjølv</button>
-                <button class="btn mode-btn" data-mode="classroom"><svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"/><path d="M18 5v17"/><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg> Klasserom</button>
-            </div>
-
-            <div id="time-section">
-                <h3>Vel tidsavgrensing</h3>
-                <div class="time-selector">
-                    <button class="btn btn-time" data-time="30">30s</button>
-                    <button class="btn btn-time" data-time="45">45s</button>
-                    <button class="btn btn-time selected" data-time="60">60s</button>
-                    <button class="btn btn-time" data-time="90">90s</button>
-                    <button class="btn btn-time" data-time="120">120s</button>
-                    <button class="btn btn-time" data-time="inf">Ubegrensa</button>
+            <details class="vp-accordion">
+                <summary>Mine resultat</summary>
+                <div class="vp-accordion-body">
+                    <p>Beste poengsum <strong id="stat-highscore">0</strong></p>
+                    <div id="history-list" class="history-list"></div>
                 </div>
-            </div>
-
-            <div style="text-align:center; margin: 26px 0;">
-                <button id="startBtn" class="btn" style="font-size:1.2rem; padding:16px 34px;">START SPEL</button>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <span id="stat-highscore" class="stat-value">0</span>
-                    <span class="stat-label">Toppscore</span>
-                </div>
-            </div>
-
-            <h3 style="margin-top: 30px;">Dine beste rundar</h3>
-            <div id="history-list" class="history-list">
-                <p style="text-align:center;color:#666">Ingen rundar lagra enno</p>
-            </div>
+            </details>
         </div>
 
         <div id="screen-game" class="screen">
-            <div class="timer-container">
-                <div id="timer">60</div>
-            </div>
-
-            <div class="target-box">
-                <div class="target-label">MÅL</div>
-                <div id="target-game" class="target-value">---</div>
-            </div>
-
-            <div id="numbers-container-game" class="numbers-container"></div>
-
-            <div class="expr-input">
-                <input type="text" id="exprInput" placeholder="Døme: (100+8)*7" autocomplete="off">
-                <button id="submitBtn" class="btn">SJEKK</button>
-            </div>
-
-            <div style="text-align:center; margin-top: 14px;">
-                <button id="giveUpBtn" class="btn" style="background: var(--accent-pink);">GJE OPP</button>
+            <div id="target-game" class="vp-panel vp-panel--raised" aria-label="Måltal"></div>
+            <div class="vp-panel sm-board">
+                <div id="timer"></div>
+                <div id="numbers-container-game" class="sm-bank"></div>
+                <input type="text" class="vp-input" id="exprInput" aria-label="Reknestykket ditt" placeholder="Skriv reknestykket her" maxlength="80" autocomplete="off">
+                <div class="sm-zone" id="expression"></div>
+                <div class="sm-row" id="operators"></div>
+                <div>
+                    <p id="boardNotice" role="status"></p>
+                    <strong id="keyLegend">* = ×<br>/ = ÷</strong>
+                </div>
+                <div class="sm-row">
+                    <button class="vp-button" id="undoMove">Angre</button>
+                    <button class="vp-button" id="clearMove">Tøm</button>
+                    <button class="vp-button vp-button--primary" id="submitBtn">Lever svar</button>
+                    <button class="vp-button" id="giveUpBtn">Gje opp</button>
+                    <button class="vp-button" id="nextRound">Ny runde</button>
+                    <button class="vp-button vp-button--tool" data-sm-home><span data-icon="arrowLeft"></span>Til start</button>
+                </div>
             </div>
         </div>
 
@@ -133,6 +167,7 @@
             <div style="text-align:center; margin-top: 14px;">
                 <button id="startTimerBtn" class="btn" style="background: var(--accent-green);">START TID <svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></button>
                 <button id="giveUpBtnManual" class="btn" style="background: var(--accent-pink);">GJE OPP</button>
+                <button class="vp-button vp-button--tool" data-sm-home><span data-icon="arrowLeft"></span>Til start</button>
             </div>
         </div>
 
@@ -152,7 +187,7 @@
                     <option value="60" selected>60s</option>
                     <option value="90">90s</option>
                     <option value="120">120s</option>
-                    <option value="inf">Ubegrensa</option>
+                    <option value="inf">Utan tid</option>
                 </select>
                 <button id="startClassTimerBtn" class="btn" style="background: var(--accent-green);">START NEDTELLING</button>
                 <button id="stopClassTimerBtn" class="btn" style="background: var(--accent-pink);">STOPP</button>
@@ -255,8 +290,13 @@
 
     <script src="../js/vyrdepil-storage.js?v=6"></script>
     <script src="js/storage.js"></script>
-    <script src="js/game.js"></script>
+    <script src="js/game.js?v=2"></script>
     <script src="js/ui.js"></script>
+    <script src="../js/smiene-start.js"></script>
+    <script src="../js/smiene-brikker.js?v=2"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/demo.js"></script>
     <script>
         let selectedTime = 60;
         let currentMode = 'quick';
@@ -308,24 +348,12 @@
         }
 
         function wireEvents() {
-            document.querySelectorAll('.mode-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('selected'));
-                    btn.classList.add('selected');
-                    currentMode = btn.dataset.mode;
-                    const timeSection = document.getElementById('time-section');
-                    timeSection.style.display = currentMode === 'classroom' ? 'none' : 'block';
-                });
-            });
-
-            document.querySelectorAll('.btn-time').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.btn-time').forEach((b) => b.classList.remove('selected'));
-                    btn.classList.add('selected');
-                    selectedTime = parseTimeValue(btn.dataset.time);
-                    document.getElementById('classroom-time').value = btn.dataset.time;
-                    updateClassroomTimerVisual(selectedTime);
-                });
+            SmiaStart.init((mode, time) => {
+                currentMode = mode;
+                selectedTime = parseTimeValue(time);
+            }, () => {
+                Game.stopGame();
+                UI.showScreen('menu');
             });
 
             document.getElementById('startBtn').addEventListener('click', () => {
@@ -334,8 +362,10 @@
                 else startQuickMode();
             });
 
+            document.getElementById('nextRound').addEventListener('click', startQuickMode);
             document.getElementById('submitBtn').addEventListener('click', () => {
-                playerExpression = document.getElementById('exprInput').value.trim();
+                if (!TalBoard.submit()) return;
+                playerExpression = TalBoard.normalize(document.getElementById('exprInput').value.trim());
                 endGame('game');
             });
             document.getElementById('giveUpBtn').addEventListener('click', () => {
@@ -436,20 +466,28 @@
         }
 
         function startQuickMode() {
-            const round = Game.generateRound(2);
+            const count = Number(document.getElementById('tileCount').value);
+            const level = Number(document.querySelector('[name="level"]:checked').value);
+            const round = currentMode === 'quick' ? TalLevels.generate(count, level) : Game.generateRound(count);
+            document.getElementById('startError').textContent = round ? '' : 'Fann inga passande oppgåve. Prøv igjen.';
+            if (!round) {
+                Game.stopGame();
+                UI.showScreen('menu');
+                return;
+            }
             currentNumbers = round.numbers;
             currentTarget = round.target;
             playerExpression = '';
 
             UI.setTarget('target-game', currentTarget);
-            UI.showNumbers('numbers-container-game', currentNumbers);
-            document.getElementById('exprInput').value = '';
+            TalBoard.start(currentNumbers, currentTarget, currentMode === 'write');
 
             Game.setOnTimeUpdate(UI.updateTimer);
             Game.setOnGameEnd(() => endGame('game'));
             Game.startTimer(selectedTime);
 
             UI.showScreen('game');
+            if (currentMode === 'write') document.getElementById('exprInput').focus({ preventScroll: true });
         }
 
         function startManualMode() {
@@ -473,7 +511,7 @@
             document.getElementById('number-count').textContent = String(currentNumbers.length);
 
             const canAdd = currentNumbers.length < 6;
-            document.getElementById('btnLarge').disabled = !canAdd;
+            document.getElementById('btnLarge').disabled = !canAdd || currentNumbers.filter(n => n > 10).length === 5;
             document.getElementById('btnSmall').disabled = !canAdd;
             document.getElementById('btnUndo').disabled = currentNumbers.length === 0;
             document.getElementById('startTimerBtn').disabled = currentNumbers.length !== 6 || timerStarted;
@@ -502,7 +540,7 @@
             document.getElementById('number-count-class').textContent = String(currentNumbers.length);
 
             const canAdd = currentNumbers.length < 6;
-            document.getElementById('btnLargeClass').disabled = !canAdd;
+            document.getElementById('btnLargeClass').disabled = !canAdd || currentNumbers.filter(n => n > 10).length === 5;
             document.getElementById('btnSmallClass').disabled = !canAdd;
             document.getElementById('btnUndoClass').disabled = currentNumbers.length === 0;
         }
@@ -594,8 +632,8 @@
             if (mode === 'game') inputEl = document.getElementById('exprInput');
             if (mode === 'manual') inputEl = document.getElementById('exprInputManual');
 
-            const expression = playerExpression || (inputEl ? inputEl.value.trim() : '');
-            const validation = Game.validateExpression(expression, currentTarget);
+            const expression = TalBoard.normalize(playerExpression || (inputEl ? inputEl.value.trim() : ''));
+            const validation = /\d\s+\d/.test(expression) ? { valid: false } : Game.validateExpression(expression, currentTarget);
             const solver = Game.solveRound(currentTarget, 10);
             lastSolver = solver;
 
