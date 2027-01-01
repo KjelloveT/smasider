@@ -83,7 +83,16 @@ body[data-vp-game-active] #main .vp-migrated-intro-board { padding-block: 4px; }
     background: var(--vp-sky); font: 900 clamp(1.2rem, 2.1vw, 1.55rem) var(--vp-heading-font);
 }
 .sm-example strong { background: var(--vp-honey); }
-[data-vp-app="ordsmia"] .sm-example > [data-slot] { width: 52px; height: 54px; min-width: 0; min-height: 0; }
+.sm-example [data-slot] { width: 52px; height: 54px; min-width: 0; min-height: 0; }
+.sm-sum { display: flex; gap: 8px; }
+.sm-sum .sm-blank { border: 2px dashed var(--vp-frame); border-radius: 8px; background: var(--vp-sky); }
+.sm-sum .sm-blank:nth-child(2) { background: var(--vp-heather); }
+.sm-sum + b { font-size: 1.4rem; }
+.sm-sum ~ strong { background: var(--vp-honey); }
+.sm-example:has(.sm-sum) + .sm-choices { display: grid; grid-template-columns: repeat(4, 46px); }
+@media (min-width: 950px) {
+    .sm-example:has(.sm-sum) + .sm-choices { grid-template-columns: repeat(8, 46px); gap: 6px; }
+}
 .sm-example .sm-over { outline: 4px solid var(--vp-focus); }
 .sm-demo[data-result="success"] [data-slot] { background: var(--vp-success); }
 .sm-demo[data-result="retry"] [data-slot] { background: var(--vp-warning); }
@@ -92,8 +101,6 @@ body[data-vp-game-active] #main .vp-migrated-intro-board { padding-block: 4px; }
     .sm-demo .sm-choices button.sm-tile { min-width: 42px; }
 }
 .sm-example > span.sm-blank { border-style: dashed; background: var(--vp-paper); }
-[data-result="retry"] .sm-example .sm-blank { background: var(--vp-warning); }
-[data-result="success"] .sm-example .sm-blank { background: var(--vp-success); border-style: solid; }
 @media (max-width: 650px) {
     #main .hero-box { --side: clamp(40px, 12vw, 58px); gap: 6px; }
     #main .hero-box > div { display: contents; }
