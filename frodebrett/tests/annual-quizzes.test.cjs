@@ -11,7 +11,7 @@ const points = [100, 200, 300, 400, 500, 1000];
 
 test('Årsfrøarkivet har ni ulike brett med 36 ruter og finale kvar', () => {
   assert.equal(manifest.year, 2026);
-  assert.equal(manifest.through, '2026-12-27');
+  assert.equal(manifest.through, '2026-12-31');
   assert.equal(manifest.boards.length, 9);
   assert.equal(new Set(manifest.boards.map(x => x.file)).size, 9);
   for (const entry of manifest.boards) {

@@ -3,7 +3,7 @@
   "version": 1,
   "period": {
     "from": "2026-01-01",
-    "through": "2026-12-27",
+    "through": "2026-12-31",
     "edition": "2026-12-27"
   },
   "quiz": {
@@ -242,24 +242,25 @@
             "points": 200
           },
           {
-            "question": "Kva amerikansk by var vertskap for G20-møtet 14.–15. desember?",
-            "answer": "Miami",
+            "question": "Kva heiter hovudstaden i Cuba, landet norsk UD gjeninnførte reiseåtvaring for heilt på slutten av 2026?",
+            "answer": "Havanna",
             "options": [
-              "New York",
-              "Miami",
-              "Los Angeles",
-              "Chicago"
+              "Santo Domingo",
+              "Havanna",
+              "Kingston",
+              "Port-au-Prince"
             ],
             "source": {
-              "title": "G20-møtet i desember",
-              "publisher": "EU-rådet",
-              "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
-              "published": "2026-12-15",
-              "eventDate": "2026-12-15",
-              "story": "g20",
+              "title": "Reiseåtvaring for Cuba gjeninnført",
+              "publisher": "Utenriksdepartementet",
+              "url": "https://www.regjeringen.no/no/aktuelt/utenriksdepartementet-innforer-reiseadvarsel-for-cuba/id3198602/",
+              "published": "2026-12-28",
+              "eventDate": "2026-12-28",
+              "story": "cuba-reiseaatvaring-2026",
               "importance": "major"
             },
-            "points": 300
+            "points": 300,
+            "hint": "Byen ligg på nordkysten av Cuba."
           },
           {
             "question": "Kva var historisk då Catherine Pollard vart vald til mellombels generalsekretær i FN i desember?",
@@ -998,12 +999,13 @@
     "https://data.ipu.org/parliament/JP/JP-LC01/election/JP-LC01-E20260208/",
     "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
     "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red",
+    "https://main.un.org/securitycouncil/en/events/2026/12/29/1000/10314th-meeting-threats-international-peace-and-security",
     "https://news.nationalgeographic.org/photos-new-wild-cat-species/",
     "https://sn56.scholastic.com/issues/2026-27/122126/2026-year-in-review.html",
+    "https://snl.no/Havanna",
     "https://www.ap.org/news-highlights/spotlights/2026/despite-stormy-weather-america-marks-250-years-of-independence-in-photos/",
     "https://www.consilium.europa.eu/en/documents/treaties-agreements/agreement/?docLanguage=en&id=2025033&ut=",
     "https://www.consilium.europa.eu/en/meetings/international-summit/2026/06/15-17/",
-    "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
     "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html",
     "https://www.eurovision.com/eurovision-song-contest/vienna-2026/",
     "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
@@ -1014,6 +1016,7 @@
     "https://www.nsf.gov/mps/updates/2026-nobel-prize-physics-awarded-nsf-icecube-neutrino",
     "https://www.prnewswire.com/news-releases/sagrada-familia-crowned-with-cross-at-172-5-meters-in-gaudi-centenary-year-302693780.html",
     "https://www.regjeringen.no/contentassets/4cf5ae2fbedd4683b3a5a7e040cff29b/nn-no/pdfs/stm202520260005000dddpdfs.pdf#page=20",
+    "https://www.regjeringen.no/no/aktuelt/utenriksdepartementet-innforer-reiseadvarsel-for-cuba/id3198602/",
     "https://www.reuters.com/legal/litigation/french-lawmakers-vote-social-media-ban-children-2026-07-21/",
     "https://www.reuters.com/world/europe/denmark-discuss-arctic-security-seeks-respect-territorial-integrity-2026-01-22/",
     "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",

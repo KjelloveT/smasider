@@ -3,7 +3,7 @@
   "version": 1,
   "period": {
     "from": "2026-01-01",
-    "through": "2026-12-27",
+    "through": "2026-12-31",
     "edition": "2026-12-27"
   },
   "quiz": {
@@ -953,25 +953,25 @@
       }
     ],
     "final": {
-      "question": "Kva land representerte Praggnanandhaa, som vann Norway Chess i Oslo framfor mellom andre Magnus Carlsen?",
-      "answer": "India",
+      "question": "Magnus Carlsen vann sitt tiande VM-gull i lynsjakk heilt på slutten av 2026. I kva by vart meisterskapen arrangert?",
+      "answer": "Istanbul",
       "options": [
-        "Kina",
-        "Nederland",
-        "India",
-        "USA"
+        "Ankara",
+        "Budapest",
+        "Istanbul",
+        "Doha"
       ],
       "source": {
-        "title": "Norway Chess",
+        "title": "Carlsen vann sitt tiande VM i lynsjakk",
         "publisher": "FIDE",
-        "url": "https://www.fide.com/norway-chess-2026-praggnanandhaa-r-and-bibisara-assaubayeva-win-titles/",
-        "published": "2026-06-05",
-        "eventDate": "2026-06-05",
-        "story": "chess",
+        "url": "https://www.fide.com/fide-world-blitz-championship-2026-magnus-carlsen-makes-it-ten-as-bodhana-sivanandan-reaches-the-womens-world-blitz-final-at-just-11/",
+        "published": "2026-12-30",
+        "eventDate": "2026-12-30",
+        "story": "chess-blitz-2026",
         "importance": "major"
       },
       "category": "Idrettsåret 2026",
-      "hint": "Landet ligg i Sør-Asia og har fått fleire unge stormeistrar."
+      "hint": "Byen ligg på begge sider av Bosporos."
     }
   },
   "sources": [
@@ -982,8 +982,9 @@
     "https://kommunikasjon.ntb.no/pressemelding/18907663/historisk-vm-gull-til-pia-dahl-andersen-og-nora-edland?lang=no&publisherId=17847026",
     "https://oca.asia/news/7763-koreas-an-wins-second-world-badminton-title.html",
     "https://results.isu.org/results/season2526/owg2026/CAT002RS.htm",
+    "https://www.aftenposten.no/sport/i/2v3rBv/magnus-carlsen-vant-lynsjakk-vm-for-tiende-gang",
     "https://www.birmingham26.com/news/womens-400m-report-brilliant-jaeger-storms-to-gold-in-national-record-of-49-04",
-    "https://www.fide.com/norway-chess-2026-praggnanandhaa-r-and-bibisara-assaubayeva-win-titles/",
+    "https://www.fide.com/fide-world-blitz-championship-2026-magnus-carlsen-makes-it-ten-as-bodhana-sivanandan-reaches-the-womens-world-blitz-final-at-just-11/",
     "https://www.fifa.com/en/articles/haaland-voted-best-goal-round-of-16-hyundai",
     "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
     "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/adidas-golden-boot-race-top-scorer",
