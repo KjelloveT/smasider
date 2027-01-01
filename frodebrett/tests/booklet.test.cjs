@@ -109,3 +109,23 @@ test('kollasjen følgjer brettet og vel ulike lokale motiv frå ulike kategoriar
   assert.deepEqual(sources([['https://example.org/img.jpg', paths[1], paths[1]]]), [paths[1]]);
   assert.equal(engine.window.FB.Images.collage(board([[]])), null);
 });
+
+test('Word knyter bilete til rett spørsmål og finale utan å endre kopiert tekst', () => {
+  const { paragraphs, plain, caption } = engine.window.FB.BookletText;
+  const data = collect({
+    title: 'Dyr', categories: [{ name: 'Skog', questions: [
+      { points: 100, question: 'Kva dyr?', answer: 'Elg', options: ['Rev', 'Elg', 'Ulv', 'Gaupe'] },
+      { points: 200, question: 'Kva spor?', answer: 'Rev', image, imageCredit: { author: 'A & B', license: 'CC BY' } }
+    ] }],
+    final: { image, imageAlt: 'Eit tre', answer: 'Furu' }
+  });
+  const withPhotos = paragraphs(data, { images: true, choices: true });
+  const noPhotos = paragraphs(data, { images: false, choices: true });
+  assert.equal(noPhotos.pictures.size, 0);
+  assert.equal(plain(withPhotos), plain(noPhotos));
+  assert.deepEqual(Array.from(withPhotos.pictures, ([i, q]) => [withPhotos.questions[i], q.number]), [
+    ['2. Kva spor?', 2], ['3. [Bilete: Eit tre]', 3]
+  ]);
+  assert.equal(caption(data.groups[0].questions[1]), 'Foto: A & B · CC BY');
+  assert.equal(caption(data.groups[1].questions[0]), '');
+});
