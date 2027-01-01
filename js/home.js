@@ -161,18 +161,68 @@
   }
   showLatestSummary();
 
+  function updateAnnualQuiz() {
+    const today = DagensCalendar.today();
+    document.getElementById('homeAnnual').hidden = today < '2027-01-01' || today >= '2027-01-22';
+  }
+  updateAnnualQuiz();
+  document.addEventListener('visibilitychange', updateAnnualQuiz);
+
+  function showQuizPeriod(period) {
+    if (!period?.edition || !period.from || !period.through) return;
+    // Torsdagen avgjer kva ISO-år utgjevingsveka høyrer til.
+    const thursday = new Date(period.edition);
+    thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
+    const first = Date.UTC(thursday.getUTCFullYear(), 0, 1);
+    const week = 1 + Math.floor((thursday - first) / (7 * 86400000));
+    const formatter = new Intl.DateTimeFormat('nn-NO', {
+      timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric'
+    });
+    const range = formatter.formatRange(new Date(period.from), new Date(period.through));
+    const label = document.getElementById('quizPeriod');
+    label.textContent = 'Veke ' + week + ' (' + range + ')';
+    label.hidden = false;
+  }
+
+  function showQuizCollage(quiz) {
+    const published = item => /^json\/weekly-media\/[a-f0-9]{24}\.(jpg|png|webp)$/.test(item?.image);
+    const groups = quiz.categories.map(category => (category.questions || []).filter(published));
+    const pictures = new Map();
+    for (const item of [...groups.map(group => group[0]), ...groups.flat(), quiz.final]) {
+      if (published(item)) pictures.set(item.image, item);
+      if (pictures.size === 3) break;
+    }
+    if (!pictures.size) return;
+    const fallback = document.querySelector('.vp-home-news-art');
+    const grid = Vy.el('div', 'home-collage');
+    for (const item of pictures.values()) {
+      const image = Vy.el('img');
+      image.loading = 'lazy';
+      image.alt = item.imageAlt || '';
+      const credit = item.imageCredit;
+      image.title = [image.alt, credit?.author, credit?.publisher, credit?.license, 'Utsnitt'].filter(Boolean).join(' · ');
+      image.onerror = () => {
+        image.remove();
+        if (!grid.childElementCount) grid.replaceWith(fallback);
+      };
+      image.src = 'frodebrett/' + item.image;
+      grid.append(image);
+    }
+    fallback.replaceWith(grid);
+  }
+
   async function showQuizTeaser() {
     try {
       const response = await fetch('frodebrett/json/weekly-news.json', { cache: 'no-cache' });
       if (!response.ok) return;
-      const { quiz, testRun } = await response.json();
+      const { quiz, testRun, period } = await response.json();
       if (testRun || !quiz?.title || !Array.isArray(quiz.categories)) return;
       const sample = quiz.categories.flatMap(category => category.questions || [])
         .find(item => typeof item.question === 'string' && item.question.endsWith('?') &&
           item.question.length <= 110 && !item.image);
-      if (!sample) return;
-      document.getElementById('quizTitle').textContent = quiz.title;
-      document.getElementById('quizTeaser').textContent = sample.question;
+      if (sample) document.getElementById('quizTeaser').textContent = sample.question;
+      showQuizPeriod(period);
+      showQuizCollage(quiz);
     } catch {
       // Den faste omtalen og lenkja er tilgjengelege òg utan nett.
     }
