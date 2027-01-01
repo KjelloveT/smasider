@@ -1,4 +1,16 @@
 .lab.trail-mode { max-width:1200px; margin-inline:auto; gap:14px; }
+.vp-shell.lab { padding-block-start:clamp(12px,1.4vw,20px); }
+.lab-brand { display:inline-flex; gap:9px; align-items:center; min-height:44px; color:var(--vp-ink); text-decoration:none; }
+.lab-brand img { width:46px; height:46px; object-fit:contain; }
+.lab-brand strong { font-size:clamp(1rem,1.55vw,1.3rem); }
+.lab-brand:hover { text-decoration:underline; }
+.lab-brand:focus-visible,.lab-shortcut:focus-visible { outline:4px solid var(--vp-focus); outline-offset:2px; }
+@media (max-width:530px){
+ .lab-brand { gap:4px; }
+ .lab-brand img { width:38px; height:38px; }
+ .lab-brand strong { font-size:.89rem; }
+}
+.lab #tabs { scroll-margin-block-start:16px; }
 .trail-mode .vp-app-intro, .lab #notice:empty { display:none; }
 .trail-mode #lab { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 .trail-mode #tabs { padding:6px 12px; }
@@ -11,16 +23,19 @@
 .edge { stroke:#513a21; stroke-width:22; }
 .sand { stroke:#fbe2a7; stroke-width:17; }
 .dashes { stroke:#81532c; stroke-width:4; stroke-dasharray:1 12; }
+.edge.spur { stroke-width:17; }
+.sand.spur { stroke-width:12; }
+.dashes.spur { stroke-width:3; stroke-dasharray:1 10; }
 .atlas .edge { stroke-width:14; }
 .atlas .sand { stroke-width:11; }
 .atlas .dashes { stroke-width:3; stroke-dasharray:1 9; }
-.waypoint,.vyrde-walk { position:absolute; transform:translate(-50%,-50%); }
+.waypoint,.vyrde-walk,.trail-sign { position:absolute; transform:translate(-50%,-50%); }
 .waypoint { text-decoration:none; color:var(--vp-ink); display:grid; place-items:center; }
-.waypoint:focus-visible { outline:4px solid var(--vp-focus); outline-offset:4px; z-index:5; }
-.waypoint b,.atlas .waypoint,.map-name { background:var(--vp-wood); border:3px solid var(--vp-frame); border-radius:9px; box-shadow:0 3px var(--vp-frame); }
+.waypoint:focus-visible,.trail-sign:focus-visible { outline:4px solid var(--vp-focus); outline-offset:4px; z-index:5; }
+.waypoint b,.atlas .waypoint,.map-name,.trail-sign { background:var(--vp-wood); border:3px solid var(--vp-frame); border-radius:9px; box-shadow:0 3px var(--vp-frame); }
 .waypoint b { position:absolute; top:calc(100% + 11px); white-space:nowrap; padding:5px 10px; font-size:clamp(.875rem,1.45vw,1.1rem); }
 .forest-map:not(.vertical) .waypoint:nth-of-type(6) b { width:11em; white-space:normal; text-wrap:balance; line-height:1.2; }
-.forest-map:not(.vertical) .waypoint:last-of-type b { top:auto; bottom:calc(100% + 11px); }
+.forest-map:not(.vertical) .waypoint.exit b { top:auto; bottom:calc(100% + 11px); }
 .stone,.step-dot { width:clamp(44px,5vw,64px); aspect-ratio:1; background:var(--vp-paper); border:3px solid var(--vp-frame); border-radius:50%; font-weight:900; font-size:1.4rem; box-shadow:0 4px var(--vp-frame); }
 .stone.past,.step-dot.past { background:var(--vp-moss); }
 .lab .waypoint:is(:hover,[aria-current]) :is(b,.stone),.atlas .waypoint:is(:hover,[aria-current]) { background:var(--vp-honey); }
@@ -28,6 +43,13 @@
 .atlas .waypoint { display:flex; gap:8px; padding:6px 12px 6px 6px; }
 .atlas .waypoint b { position:static; border:0; box-shadow:none; background:transparent; padding:0; font-size:clamp(.9rem,1.65vw,1.3rem); }
 .atlas .waypoint .stone,.step-dot { width:34px; box-shadow:none; border-width:2px; font-size:1rem; outline:0; }
+.lab .trail-sign { display:flex; align-items:center; text-align:left; gap:8px; color:var(--vp-ink); text-decoration:none; padding:6px 12px 6px 6px; white-space:nowrap; background:var(--vp-moss); }
+.lab .trail-sign.advanced { background:var(--vp-sky); }
+.lab .trail-sign.walk { background:var(--vp-wood); }
+.trail-sign .stone { width:clamp(32px,3vw,42px); border-width:2px; box-shadow:none; }
+.sign-text { display:grid; font-size:clamp(.875rem,1.42vw,1.1rem); line-height:1.25; }
+.sign-text span { font-size:max(.78rem,.86em); }
+.lab .trail-sign:is(:hover,[aria-current]) { background:var(--vp-honey); }
 .atlas .visited b::after { content:' ✓'; }
 .map-head { position:absolute; top:12px; left:12px; right:12px; display:flex; gap:10px; align-items:start; pointer-events:none; }
 .map-head a,.map-head .map-name { pointer-events:auto; }
@@ -36,6 +58,7 @@
 .viewport .skip-walk { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); }
 .vyrde-walk { pointer-events:none; width:8%; aspect-ratio:384/368; transform:translate(-50%,-132%) scaleX(var(--dir,1)); filter:drop-shadow(0 3px 2px #14282099); }
 .atlas .vyrde-walk { width:7%; transform:translate(-50%,calc(-100% - 25px)) scaleX(var(--dir,1)); }
+.land:not(.vertical) .trail-sign[aria-current]~.vyrde-walk { transform:translate(-50%,calc(-100% - 35px)); }
 .vyrde-walk img { position:absolute; width:100%; height:100%; inset:0; }
 .vyrde-body { clip-path:inset(0 0 14% 0); }
 .vyrde-left { clip-path:inset(85% 50% 0 0); transform-origin:32% 85%; }
@@ -59,10 +82,6 @@
 .story h2,.question h2 { font-size:clamp(1.7rem,3vw,2.45rem); }
 .story h3 { margin:0; }
 .story p,.prompt p { font-size:clamp(1rem,1.5vw,1.25rem); }
-.islands { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
-.lab .island { text-decoration:none; color:#000; padding:0 0 8px; display:grid; gap:4px; overflow:hidden; border-width:2px; }
-.island:is(:hover,:focus-visible){ background:var(--vp-honey); outline:3px solid var(--vp-focus); }
-.thumb { aspect-ratio:1.45; }
 .pass { display:flex; position:relative; }
 .pass>.land { width:50%; aspect-ratio:1.6; }
 .pass .vyrde-walk { width:13%; }
@@ -80,7 +99,6 @@
 .lab :is(.mission-grid,.pair-grid) button[aria-pressed=true]{ border-style:dashed; }
 .lab .mission>.lab-row:first-child { justify-content:space-between; }
 @media(max-width:990px){
- .islands { grid-template-columns:repeat(3,1fr); }
  .atlas .waypoint { padding:4px; gap:4px; }
  .map-head .map-name { padding:5px 8px; }
  .map-head a.vp-button { font-size:.9rem; padding:6px; }
@@ -92,20 +110,25 @@
  .trail-mode #tabs .vp-button { padding:6px; font-size:.9rem; gap:3px; min-height:40px; }
  .lab .challenge { grid-template-columns:minmax(0,1fr); }
  .story { gap:10px; }
- .islands { grid-template-columns:repeat(2,1fr); gap:7px; }
- .viewport .vertical { aspect-ratio:390/612; background-size:cover; }
+ .viewport .vertical { background-size:cover; }
  .trail-mode .viewport:has(.vertical),.viewport:has(.vertical)+.dock { width:min(100%,410px); margin:auto; }
- .vertical .vyrde-walk { width:14%; transform:translate(-50%,-135%) scaleX(var(--dir,1)); }
+ .vertical .vyrde-walk { width:11%; transform:translate(-50%,calc(-100% - 21px)) scaleX(var(--dir,1)); }
  .vertical .stone { width:42px; height:42px; font-size:18px; }
  .vertical .waypoint b { width:max-content; max-width:min(42vw,170px); white-space:normal; text-align:center; font-size:clamp(.76rem,3.5vw,.9rem); border-width:2px; padding:5px; top:50%; transform:translateY(-50%); left:calc(100% + 8px); }
  .vertical .waypoint:nth-of-type(3) b { max-width:min(36vw,145px); }
  .vertical .waypoint:is(:nth-of-type(2),:nth-of-type(5),:nth-of-type(6)) b { left:auto;right:calc(100% + 8px); }
- .viewport .vertical.forest-map { aspect-ratio:390/776; }
- .vertical.forest-map .vyrde-walk { width:11.5%; transform:translate(-50%,calc(-100% - 21px)) scaleX(var(--dir,1)); }
+ .vertical .trail-sign { display:grid; justify-items:center; gap:4px; padding:5px; min-width:clamp(112px,34vw,135px); border-width:2px; }
+ .vertical .trail-sign .stone { width:32px; height:32px; }
+ .vertical .trail-sign .sign-text { text-align:center; font-size:clamp(.8rem,3.5vw,.9rem); }
+ .vertical .trail-sign.walk { display:flex; justify-content:center; }
+ .vertical .waypoint.exit { display:flex; gap:7px; }
+ .vertical .waypoint.exit b { position:static; transform:none; max-width:none; }
+ .vertical.mountain-map .waypoint:nth-of-type(4) b { left:auto; right:calc(100% + 8px); }
+ .vertical.mountain-map .waypoint:nth-of-type(5) b { left:calc(100% + 8px); right:auto; }
+ .vertical .trail-sign[aria-current]~.vyrde-walk { transform:translate(-50%,calc(-100% - 47px)); }
  .vertical.forest-map .waypoint:nth-of-type(4) b { max-width:min(35vw,138px); }
  .vertical.forest-map .waypoint:nth-of-type(5) b { left:calc(100% + 8px); right:auto; }
- .vertical.forest-map .waypoint:nth-of-type(8) b { left:auto; right:calc(100% + 8px); }
- .viewport:has(.vertical.forest-map) .skip-walk { left:10px; transform:none; }
+ .viewport:has(.vertical) .skip-walk { left:8px; bottom:auto; top:54px; transform:none; }
  .map-head { justify-content:space-between; top:6px; right:6px; left:6px; }
  .map-name>strong { display:none; }
  .map-head .map-name h2 { font-size:1rem; }
@@ -138,5 +161,4 @@
  .map-head { gap:4px; }
  .map-head .map-name { padding:5px; }
  .map-head .vp-button .lab-icon { display:none; }
- .lab .island { font-size:.9rem; }
 }

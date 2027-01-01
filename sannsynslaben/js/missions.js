@@ -59,14 +59,18 @@
   worldSteps.forEach((ids,world)=>ids.forEach((id,i)=>{
     Object.assign(missions[id],{world,number:i+1});
   }));
+  // Øv på sannsyn har framleis lenkjene #verd-1-7 og #steg-32 og same lagra ID.
+  // Som øvingane i dei andre verdene er ho utanfor den nummererte hovudstien.
+  const forestPracticeId=31;
+  const mainSteps=worldSteps.map(ids=>ids.filter(id=>id!==forestPracticeId));
   function nextMission(done,world){
-    const ids=world===undefined?worldSteps.flat():worldSteps[world];
+    const ids=world===undefined?mainSteps.flat():mainSteps[world];
     return ids.find(id=>!done.has(id))??ids[0];
   }
   function afterMission(id){
     const {world,number}=missions[id];
-    if(number<worldSteps[world].length)return 'verd-'+(world+1)+'-'+(number+1);
+    if(number<mainSteps[world].length)return 'verd-'+(world+1)+'-'+(number+1);
     return world===worlds.length-1?'sti':'overgang-'+(world+1);
   }
-  Object.assign(L,{missions,worlds,worldSteps,nextMission,afterMission});
+  Object.assign(L,{missions,worlds,worldSteps,mainSteps,forestPracticeId,nextMission,afterMission});
 })(Lab);

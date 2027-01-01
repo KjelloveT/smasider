@@ -35,12 +35,12 @@
       }
       if(last){
         const dice=L.scene({id,v,data:{last}});
-        dice.querySelectorAll('.die-face + strong').forEach((label,i)=>{
+        dice.querySelectorAll('.lab-solid + strong').forEach((label,i)=>{
           label.textContent=(i?'Andre':'Første')+' · '+last.cards[i];
         });
-        return group(dice,bold(last.cards.join(' + ')+' = '+last.bin));
+        return group(dice,L.solids.result(bold(last.cards.join(' + ')+' = '+last.bin)));
       }
-      return group(art('dice'),P.tiles(range(a).map(i=>i+1),a),p('Sidene på den andre terningen'));
+      return group(a===8?L.scene({id,v,data:{}}):art('dice'),P.tiles(range(a).map(i=>i+1),a),p('Sidene på den andre terningen'));
     }
     if(id==='walk'){
       const turns=last?.turns??[];
@@ -167,6 +167,7 @@
         trial.run(rest);
         if(s.data.n===v.n)level=0;
         render('run');
+        if(!rest&&s.id==='dice')L.solids.animate(host);
       };
       const status=group(bold(fmt(data.n)+' av '+fmt(v.n)+' rundar'),
         data.n?bold('Treff · '+observed(data)):p('Ingen rundar enno.'));

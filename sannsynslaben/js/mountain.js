@@ -58,7 +58,8 @@
         'A viser 2 og B viser 5. Då skriv vi (2, 5). Byter vi om tala, får vi eit anna par, (5, 2).':
         index===8?'To terningar har seks sider kvar. Tenk på kor mange par som gir kvar sum.':
           'Terning A har framleis seks sider. Sjå etter summar som finst i alle radene.',
-        [art('dice')],mission.choices),
+        [L.row(box('lab-panel',L.solids.die(2),bold('A · 2')),
+          box('lab-panel',L.solids.die(5,'blue',sides),bold('B · 5')))],mission.choices),
       s=>{
         const selected=s.pairs??[];
         const goalSet=new Set(goal);
@@ -105,8 +106,10 @@
       return token;
     }));
     const hits=values=>values.filter(value=>value===(coin?true:6)).length;
-    const scene=(values=[])=>box('mountain-scene',art(coin?'coin':'die'),result(values),
-      note('Kasta dine',values.length+' av '+limit+' kast · '+hits(values)+' '+(coin?'kron':hits(values)===1?'seksar':'seksarar')));
+    let stage;
+    const scene=(values=[])=>stage=box('mountain-scene',
+      values.length?(coin?L.solids.coin(values.at(-1)):L.solids.die(values.at(-1),'ivory')):art(coin?'coin':'die'),result(values),
+      L.solids.result(note('Kasta dine',values.length+' av '+limit+' kast · '+hits(values)+' '+(coin?'kron':hits(values)===1?'seksar':'seksarar'))));
     return [
       s=>question(s,'gjett','Gjett',mission.guess,
         coin?'Mynten er rettferdig. K er kron, og M er mynt.':'Ein vanleg terning har seks sider. Vi tel kor ofte vi får seks.',
@@ -119,6 +122,12 @@
             return coin?t.hit:t.bin;
           });
           api.update({values:values.concat(batch)});
+          if(L.reduced.matches)return;
+          const ms=n===1?760:270;
+          L.solids.animate(stage,ms,batch);
+          const tokens=stage.querySelectorAll('.mountain-token');
+          batch.forEach((_,i)=>tokens[values.length+i].animate([{opacity:0},{opacity:1}],
+            {delay:ms*(i+.76),duration:ms*.2,fill:'backwards'}));
         };
         const single=api.action('Kast '+(values.length+1)+' av '+limit,()=>cast(1));
         single.dataset.control='cast';

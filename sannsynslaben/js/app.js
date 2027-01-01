@@ -17,14 +17,14 @@
   function nav(){
     tabs.replaceChildren();
     for(const title of ['Utforsk','Lær','Utfordringar','Undervisning']){
-      const b=button(title,()=>home(title),'tool');
+      const b=button(title,()=>{if(title==='Undervisning')location.hash='undervisning';else home(title);},'tool');
       b.setAttribute('aria-pressed',!s&&page===title);
       tabs.append(b);
     }
     const toggle=button(board?'Vanleg storleik':'Forstørr',()=>{
       board=!board;main.classList.toggle('board',board);nav();tabs.scrollIntoView();tabs.lastChild.focus({preventScroll:true});
     },'positive');
-    tabs.prepend(L.navButton("Sannsynsstien","sti","map"),L.navButton("Open tavle","tavle","presentation"));tabs.append(toggle);VyrdepilDesign.initSelections(tabs);
+    tabs.prepend(L.homeLink(),L.navButton('Open tavle','tavle-fri','presentation'));tabs.append(toggle);VyrdepilDesign.initSelections(tabs);
   }
   function home(title){
     stop();s=null;page=title;nav();note('');
@@ -110,6 +110,7 @@
       s.remaining--;
     }while(s.remaining&&performance.now()<limit&&(s.remaining>1000||s.remaining%100!==0));
     s.running=s.remaining>0;
+    if(!s.running&&['die','dice','coin','wheel','shuffle','cards','numbers','monty'].includes(s.id))s.animate=true;
     render();
     s.animate=false;
     if(s.running)timer=setTimeout(tick,45);

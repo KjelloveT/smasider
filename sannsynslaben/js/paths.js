@@ -13,28 +13,39 @@
     VyrdepilStorage.setGameState(key,{version:1,done:Array.isArray(data?.done)?data.done:[],paths:[...paths]});
   }
   const idFor=(r,num)=>'tur-'+r.key+'-'+num;
-  function next(r){
-    const done=completed();
+  function next(r,done=completed()){
     return (range(r.count).find(i=>!done.has(idFor(r,i+1)))??0)+1;
   }
-  function practiceLink(w){
-    const route=P.routes.find(r=>r.w===w&&r.practice);
-    return route?idFor(route,next(route)):'steg-32';
+  function detours(w,missionsDone,done=completed()){
+    const routes=P.routes.filter(r=>r.w===w);
+    const practice=routes.find(r=>r.practice);
+    const count=r=>range(r.count).filter(i=>done.has(idFor(r,i+1))).length;
+    const advanced=routes.filter(r=>!r.practice);
+    const total=advanced.reduce((n,r)=>n+r.count,0);
+    const finished=advanced.reduce((n,r)=>n+count(r),0);
+    const n=practice?count(practice):0;
+    const stops=[
+      {key:'practice',icon:'footprints',name:practice?'Øv meir':L.missions[L.forestPracticeId].name,
+        detail:practice?(n?n+' av '+practice.count:practice.count+' øvingar'):'16 øvingar',
+        url:practice?idFor(practice,next(practice,done)):'steg-'+(L.forestPracticeId+1),
+        passed:practice?n===practice.count:missionsDone.has(L.forestPracticeId)},
+      {key:'advanced',icon:'compass',name:'Fordjuping',detail:finished?finished+' av '+total:'Meir krevjande',
+        url:'veg-'+(w+1),passed:finished===total}
+    ];
+    if(w===1)stops.push({key:'walk',icon:'footprints',name:'Vandring',detail:'Utforsk sjølv',url:'vandring'});
+    return stops;
+  }
+  function picker(r,teacher=false){
+    const done=completed();
+    const links=range(r.count).map(i=>nav((r.practice?'Øving ':'Oppdrag ')+(i+1)+(done.has(idFor(r,i+1))?' ✓':''),
+      teacher?'vis-'+r.key+'-'+(i+1):idFor(r,i+1),null,'compact'));
+    return L.fold(r.practice?'Vel øving':'Vel oppdrag',row(...links));
   }
   function info(r){
-    const done=completed();
-    const nums=range(r.count).map(i=>i+1);
     const first=next(r);
-    const links=nums.map(n=>{
-      const a=nav((r.practice?'Øving ':'Oppdrag ')+n+(done.has(idFor(r,n))?' ✓':''),
-        idFor(r,n),null,'compact');
-      return a;
-    });
-    const group=panel(row(art(r.practice?P.routes.find(other=>other.w===r.w).art:r.art),h(r.name)),
-      bold(r.practice?'Hovudsti · åtte øvingar':level),r.practice?null:p(r.about),
-      r.practice?null:p('Før turen er det nyttig å kunne '+r.before+'.'),
-      nav(first===1?'Start':'Hald fram',idFor(r,first),'arrowRight','primary'),
-      L.fold('Vel oppdrag',row(...links)));
+    const group=panel(row(art(r.art),h(r.name)),
+      bold(level),p(r.about),p('Før turen er det nyttig å kunne '+r.before+'.'),
+      nav(first===1?'Start':'Hald fram',idFor(r,first),'arrowRight','primary'),picker(r));
     group.classList.add('path-info');
     return group;
   }
@@ -87,8 +98,6 @@
     const strip=panel(row(h(L.worlds[w][0]),nav('Til hovudstien','verd-'+(w+1),'arrowLeft')),
       bold(level),p('A og B er frivillige avstikkarar. Du kan byte veg når du vil.'),field);
     host.append(strip,box('path-pair',...routes.map(r=>info(r))));
-    const practice=P.routes.find(r=>r.practice&&r.w===w);
-    host.append(practice?info(practice):nav('Øv i Trekkjeskogen · 16 øvingar','steg-32','arrowRight'));
   }
   function lesson(host,{route:r,num,teacher}){
     const id=idFor(r,num),url=(teacher?'vis-':'tur-')+r.key+'-'+num;
@@ -99,7 +108,7 @@
     const live=el('div','path-live');live.setAttribute('role','status');
     const outer=panel();
     outer.classList.add('path-lab');host.append(outer,live);
-    const back='veg-'+(r.w+1);
+    const back=(r.practice?'verd-':'veg-')+(r.w+1);
     function reset(){
       records.delete(slot);host.replaceChildren();lesson(host,{route:r,num,teacher});
     }
@@ -116,8 +125,8 @@
       outer.dataset.textId=id+'-'+['gjett','prov',s.solved?'forklaring':'forsta'][s.stage];
       const title=el('h3','',task.title);
       title.tabIndex=-1;
-      const heading=box('path-caption',bold((r.practice?'Hovudsti · øving ':level+' · ')+num+' av '+r.count+' · '+phase),title);
-      const start=nav('Til stivalet',back,'arrowLeft');
+      const heading=box('path-caption',bold((r.practice?'Valfri øving ':level+' · ')+num+' av '+r.count+' · '+phase),title);
+      const start=nav(r.practice?'Til stien':'Til stivalet',back,'arrowLeft');
       const share=button('Del oppdraget',()=>L.copyRoute(url),'quiet');
       const controls=row(start,share,
         nav(teacher?'Elevvising':'Vis på tavla',(teacher?'tur-':'vis-')+r.key+'-'+num,'presentation'));
@@ -193,6 +202,7 @@
       const footer=row(s.solved?null:nav('Hovudstien','verd-'+(r.w+1),'arrowLeft'),s.solved?null:button('Start på nytt',reset,'quiet'));
       if(num>1)footer.append(nav(r.practice?'Førre øving':'Førre oppdrag',(teacher?'vis-':'tur-')+r.key+'-'+(num-1),'arrowLeft'));
       outer.replaceChildren(controls,h(r.name),heading,box('path-layout',visual,work),footer);
+      if(r.practice)outer.append(picker(r,teacher));
       if(move){
         title.focus({preventScroll:true});
         if(heading.getBoundingClientRect().top<0)heading.scrollIntoView({block:'start'});
@@ -208,5 +218,5 @@
     }
     render(true);
   }
-  Object.assign(P,{lesson,fork,completed,practiceLink,clear:()=>records.clear()});
+  Object.assign(P,{lesson,fork,completed,detours,clear:()=>records.clear()});
 })(Lab);
