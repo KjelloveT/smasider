@@ -109,7 +109,7 @@
     let stage;
     const scene=(values=[])=>stage=box('mountain-scene',
       values.length?(coin?L.solids.coin(values.at(-1)):L.solids.die(values.at(-1),'ivory')):art(coin?'coin':'die'),result(values),
-      note('Kasta dine',values.length+' av '+limit+' kast · '+hits(values)+' '+(coin?'kron':hits(values)===1?'seksar':'seksarar')));
+      L.solids.result(note('Kasta dine',values.length+' av '+limit+' kast · '+hits(values)+' '+(coin?'kron':hits(values)===1?'seksar':'seksarar'))));
     return [
       s=>question(s,'gjett','Gjett',mission.guess,
         coin?'Mynten er rettferdig. K er kron, og M er mynt.':'Ein vanleg terning har seks sider. Vi tel kor ofte vi får seks.',

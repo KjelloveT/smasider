@@ -108,7 +108,7 @@
     return face;
   }
   function die(n,i,sides){
-    return box('lab-panel',L.solids.die(n,i?'blue':'red',sides),bold((i?'B':'A')+' · '+n));
+    return box('lab-panel',L.solids.die(n,i?'blue':'red',sides),L.solids.result(bold((i?'B':'A')+' · '+n)));
   }
   function matrix(s){
     const [a,b]=s.v;
@@ -155,7 +155,7 @@
     }
     if(id==='coin'){
       const coin=L.solids.coin(t?.hit??true);
-      stage.append(coin,bold(t?(t.hit?'Kron':'Mynt'):'Kron eller mynt?'));
+      stage.append(coin,L.solids.result(bold(t?(t.hit?'Kron':'Mynt'):'Kron eller mynt?')));
     }
     if(id==='die'||id==='dice'){
       if(t)stage.append(row(...t.cards.map((n,i)=>die(n,i,i?a:6))));

@@ -30,7 +30,7 @@
     else faces.append(art(s.id));
     const result=cards?cards.join(' + ')+(two?' = '+(cards[0]+cards[1]):''):'';
     const surface=area('wood',cards?bold(s.built?'Laga av dykk · tel ikkje i serien':'Siste kast · les av toppen'):null,faces,
-      cards?subtitle(result):bold(two?'Raud har 6 sider · Blå har '+sides:'Seks like sannsynlege sider'),
+      cards?L.solids.result(subtitle(result)):bold(two?'Raud har 6 sider · Blå har '+sides:'Seks like sannsynlege sider'),
       manual&&!m.job?s.built?line(action('Tilbake til kasta',()=>{s.built=null;m.refresh();},'quiet','undo'),
         two?action('Finn paret',()=>{s.explore(cards[0]+cards[1]);},'tool'):null):
         action(two?'Lag eit terningpar':'Vel ei side',()=>{s.built=[...(cards||start)];m.refresh();},'quiet','grid3x3'):null,

@@ -159,27 +159,36 @@
   }
   const die=(n,colour='red',sides=6)=>solid({die:n,colour,sides});
   const coin=heads=>solid({coin:heads?'kron':'mynt'});
+  function result(node){
+    node.classList.add('cast-result');
+    return node;
+  }
   function animate(root,ms=760,batch=null){
     if(L.reduced.matches||!ms)return;
-    for(const canvas of root.querySelectorAll('.lab-solid')){
-      const win=canvas.ownerDocument.defaultView;
-      const flip=!!canvas.dataset.coin,dir=canvas.dataset.colour==='blue'?-1:1;
-      const count=batch?.length??1;
-      draw(canvas,0,batch?.[0]);
-      let start;
-      function frame(now){
-        if(!canvas.isConnected||win.closed)return;
-        start??=now;
-        const progress=L.reduced.matches?count:Math.min(count,(now-start)/ms);
-        const i=Math.min(count-1,Math.floor(progress)),t=progress-i;
-        const bounce=t<.76?Math.sin(t*pi/.76):.19*Math.sin((t-.76)*pi/.24);
+    const pieces=[...root.querySelectorAll('.lab-solid')];
+    if(!pieces.length)return;
+    // Dei to terningane skal lande samstundes. Vent med svaret under dei.
+    const win=pieces[0].ownerDocument.defaultView,labels=root.querySelectorAll('.cast-result');
+    const count=batch?.length??1;
+    for(const label of labels)label.style.visibility='hidden';
+    for(const canvas of pieces)draw(canvas,0,batch?.[0]);
+    let start;
+    function frame(now){
+      if(win.closed||!pieces[0].isConnected)return;
+      start??=now;
+      const progress=L.reduced.matches?count:Math.min(count,(now-start)/ms);
+      const i=Math.min(count-1,Math.floor(progress)),t=progress-i;
+      const bounce=t<.76?Math.sin(t*pi/.76):.19*Math.sin((t-.76)*pi/.24);
+      for(const canvas of pieces){
+        const flip=!!canvas.dataset.coin,dir=canvas.dataset.colour==='blue'?-1:1;
         const x=flip?0:dir*13*(t-1),y=(flip?23:12)*bounce;
         canvas.style.transform=t<1?'translate('+x+'%,'+-y+'%)':'';
         draw(canvas,t,batch?.[i]);
-        if(t<1)win.requestAnimationFrame(frame);
       }
-      win.requestAnimationFrame(frame);
+      if(t<1)win.requestAnimationFrame(frame);
+      else for(const label of labels)label.style.removeProperty('visibility');
     }
+    win.requestAnimationFrame(frame);
   }
-  L.solids={six,eight,pose,pips,die,coin,animate};
+  L.solids={six,eight,pose,pips,die,coin,result,animate};
 })(Lab);

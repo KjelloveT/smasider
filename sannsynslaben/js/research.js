@@ -38,7 +38,7 @@
         dice.querySelectorAll('.lab-solid + strong').forEach((label,i)=>{
           label.textContent=(i?'Andre':'Første')+' · '+last.cards[i];
         });
-        return group(dice,bold(last.cards.join(' + ')+' = '+last.bin));
+        return group(dice,L.solids.result(bold(last.cards.join(' + ')+' = '+last.bin)));
       }
       return group(a===8?L.scene({id,v,data:{}}):art('dice'),P.tiles(range(a).map(i=>i+1),a),p('Sidene på den andre terningen'));
     }
