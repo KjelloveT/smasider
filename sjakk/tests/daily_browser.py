@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 root = Path(sys.argv[1]).resolve()
 worker_path = "/dagens-cache.js"
-daily_asset = "/js/dagens-samling.js?v=3"
+daily_asset = "/js/dagens-samling.js?v=4"
 faults = {}
 
 

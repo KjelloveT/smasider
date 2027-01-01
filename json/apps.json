@@ -140,7 +140,7 @@
       "href": "duldord/index.html",
       "cat": "spraak_ord",
       "btn": "Spel no →",
-      "img": "_resources/duldord.png",
+      "img": "_resources/vyrdepil-design/logos/duldord-mala.png",
       "added": "2026-08-04",
       "audience": ["Alle elevgrupper"],
       "desc": [
@@ -154,7 +154,7 @@
       "href": "vidfaren/index.html",
       "cat": "geografi_natur",
       "btn": "Spel no →",
-      "img": "_resources/vidfaren.png",
+      "img": "_resources/vyrdepil-design/logos/vidfaren-mala.png",
       "updated": "2026-07-03",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
@@ -181,7 +181,7 @@
       "href": "reknedaesj/index.html",
       "cat": "matematikk_programmering",
       "btn": "Spel no →",
-      "img": "_resources/reknedæsj.png",
+      "img": "_resources/vyrdepil-design/logos/reknedaesj-mala.png",
       "audience": ["Småtrinn", "Mellomtrinn"],
       "desc": [
         "Eit løpespel der eleven spring, hoppar og svarar på reknestykke undervegs. Rett svar gjev poeng og bonusar som doblar eller triplar poengsummen ei lita stund, feil svar bremsar farten.",
@@ -194,7 +194,7 @@
       "href": "rettslause_raud/index.html",
       "cat": "matematikk_programmering",
       "btn": "Spel no →",
-      "img": "_resources/rettslause raud.png",
+      "img": "_resources/vyrdepil-design/logos/rettslause-raad-mala.png",
       "audience": ["Småtrinn", "Mellomtrinn"],
       "desc": [
         "Eit plattformspel der du hoppar deg gjennom banen på jakt etter rett tal, mens lava og romvesen står i vegen. Rekninga er sjølve nøkkelen til å kome vidare.",
@@ -207,7 +207,7 @@
       "href": "kludre_klodrian/index.html",
       "cat": "matematikk_programmering",
       "btn": "Spel no →",
-      "img": "_resources/kludre klodrian.png",
+      "img": "_resources/vyrdepil-design/logos/kludre-klodrian-mala.png",
       "updated": "2026-08-26",
       "audience": ["Småtrinn", "Mellomtrinn"],
       "desc": [
@@ -221,7 +221,7 @@
       "href": "baretevling/index.html",
       "cat": "geografi_natur",
       "btn": "Spel no →",
-      "img": "_resources/baretevling.png",
+      "img": "_resources/vyrdepil-design/logos/baretevling-mala.png",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
         "Slagskip med koordinatsystem — elevane må skrive A1, B7 og velje himmelretning for å plassere og skyte. Det gjer at koordinatar og retningar blir øvde inn heilt utan at det kjennest som pugging.",
@@ -234,7 +234,7 @@
       "href": "frodebrett/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/frødebrett.png",
+      "img": "_resources/vyrdepil-design/logos/frodebrett-question-grid.png",
       "audience": ["Lærar"],
       "desc": [
         "Bygg ditt eige Jeopardy-brett med kategoriar, poengverdiar, daglegdobbel og finalerunde. Lag konkurrerer om å velje rute, og du styrer poenga frå tavla.",
@@ -247,7 +247,7 @@
       "href": "ordaklok/index.html",
       "cat": "spraak_ord",
       "btn": "Opne →",
-      "img": "_resources/ordaklok.png",
+      "img": "_resources/vyrdepil-design/logos/ordaklok-mala.png",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
         "Øv omgrep og gloser i fire ulike modusar: skriv svaret sjølv, vel mellom alternativ, bruk hugsekort eller køyr tevling der orda hamnar i ringen. Same lista kan brukast om att på fire måtar.",
@@ -260,7 +260,7 @@
       "href": "tidvis/index.html",
       "cat": "matematikk_programmering",
       "btn": "Spel no →",
-      "img": "_resources/tidvis.png",
+      "img": "_resources/vyrdepil-design/logos/tidvis-mala.png",
       "audience": ["Småtrinn", "Mellomtrinn"],
       "desc": [
         "Tren på klokka i alle formene ho har: analog urskive, digital tid på 12- og 24-timarsform, og klokkeslett skrivne som tekst på nynorsk. Elevane les av, stiller viseren sjølve og parar saman ulike framstillingar av same tidspunkt.",
@@ -273,7 +273,7 @@
       "href": "heite_stavrim/index.html",
       "cat": "spraak_ord",
       "btn": "Spel no →",
-      "img": "_resources/heite_stavrim.png",
+      "img": "_resources/vyrdepil-design/logos/heite-stavrim-mala.png",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
         "Kategorispelet mange kjenner som «by og land» — du trekkjer bokstavar og kategoriar, og laga kappast om å finne ord som passar. Unike svar gjev full utteljing, og har eit anna lag skrive det same, blir det færre poeng.",
@@ -286,7 +286,7 @@
       "href": "ordsmia/index.html",
       "cat": "spraak_ord",
       "btn": "Spel no →",
-      "img": "_resources/ordsmia.png",
+      "img": "_resources/vyrdepil-design/logos/ordsmia-mala.png",
       "audience": ["Ungdomstrinn"],
       "desc": [
         "Ni bokstavar på tavla, og oppgåva er å smi det lengste gyldige norske ordet du klarer. Lengre ord gjev fleire poeng, og tida tikkar.",
@@ -299,7 +299,7 @@
       "href": "talsmia/index.html",
       "cat": "matematikk_programmering",
       "btn": "Spel no →",
-      "img": "_resources/talsmia.png",
+      "img": "_resources/vyrdepil-design/logos/talsmia-number-forge.png",
       "audience": ["Ungdomstrinn"],
       "desc": [
         "Seks tal og eitt måltal: kom så nær du kan med pluss, minus, gonging og deling. Kvart tal kan brukast éin gong, og du treng ikkje bruke alle. Jo nærare målet, di fleire poeng.",
@@ -325,7 +325,7 @@
       "href": "frodekapp/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/frødekapp.png",
+      "img": "_resources/vyrdepil-design/logos/frodekapp-mala.png",
       "updated": "2026-07-03",
       "broken": true,
       "audience": ["Lærar"],
@@ -340,7 +340,7 @@
       "href": "bolkestokk/index.html",
       "cat": "matematikk_programmering",
       "btn": "Opne →",
-      "img": "_resources/bolkestokk.png",
+      "img": "_resources/vyrdepil-design/logos/bolkestokk-mala.png",
       "added": "2026-08-21",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
@@ -354,7 +354,7 @@
       "href": "ormritaren/index.html",
       "cat": "matematikk_programmering",
       "btn": "Opne →",
-      "img": "_resources/ormritaren.png",
+      "img": "_resources/vyrdepil-design/logos/ormritaren-mala.png",
       "added": "2026-08-14",
       "updated": "2026-08-16",
       "audience": ["Ungdomstrinn"],
@@ -369,7 +369,7 @@
       "href": "bildebehandling/index.html",
       "cat": "skaping_media",
       "btn": "Opne →",
-      "img": "_resources/bilethandsaming.png",
+      "img": "_resources/vyrdepil-design/logos/bildebehandling-mala.png",
       "updated": "2026-08-20",
       "audience": ["Mellomtrinn", "Ungdomstrinn", "Lærar"],
       "desc": [
@@ -384,7 +384,7 @@
       "href": "biletflett/index.html",
       "cat": "skaping_media",
       "btn": "Opne →",
-      "img": "_resources/biletflett.png",
+      "img": "_resources/vyrdepil-design/logos/biletflett-mala.png",
       "updated": "2026-07-03",
       "audience": ["Lærar"],
       "desc": [
@@ -398,7 +398,7 @@
       "href": "lydskurd/index.html",
       "cat": "skaping_media",
       "btn": "Opne →",
-      "img": "_resources/lydskurd.png",
+      "img": "_resources/vyrdepil-design/logos/lydskurd-mala.png",
       "added": "2026-07-30",
       "audience": ["Mellomtrinn", "Ungdomstrinn", "Lærar"],
       "desc": [
@@ -426,7 +426,7 @@
       "href": "boksmakaren/index.html",
       "cat": "skaping_media",
       "btn": "Opne →",
-      "img": "_resources/vyrdepil-design/vyrde.png",
+      "img": "_resources/vyrdepil-design/logos/boksmakaren-mala.png",
       "audience": [
         "Ungdomstrinn",
         "Lærar"
@@ -441,7 +441,7 @@
       "href": "rissverk/index.html",
       "cat": "skaping_media",
       "btn": "Opne →",
-      "img": "_resources/rissverk.png",
+      "img": "_resources/vyrdepil-design/logos/rissverk-mala.png",
       "added": "2026-08-02",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
@@ -467,7 +467,7 @@
       "href": "klassekart/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/klassekart.png",
+      "img": "_resources/vyrdepil-design/logos/klassekart-mala.png",
       "audience": ["Lærar"],
       "desc": [
         "Sett opp klasserommet med drag-and-drop: plasser pultar etter ferdige møbleringsmalar eller heilt fritt, og fordel elevane der du vil ha dei. Ei tilfeldig plassering er eitt klikk unna når det trengst.",
@@ -480,7 +480,7 @@
       "href": "flokkdeilar/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/flokkdeilar.png",
+      "img": "_resources/vyrdepil-design/logos/flokkdeilar-mala.png",
       "audience": ["Lærar"],
       "desc": [
         "Del klassen i tilfeldige grupper og vis trekninga på storskjerm saman med elevane — det blir tydeleg at inndelinga er tilfeldig, og diskusjonen etterpå blir kortare. Du vel sjølv talet på grupper eller storleiken på kvar gruppe.",
@@ -493,7 +493,7 @@
       "href": "eikekveik/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/eikekveik.png",
+      "img": "_resources/vyrdepil-design/logos/eikekveik-mala.png",
       "audience": ["Alle elevgrupper", "Lærar"],
       "desc": [
         "Eit enkelt verktøy for idémyldring, kategorisering, kartlegging av forforståing og flytskjema. Klikk for å leggje til nye greiner, dobbeltklikk for å skrive, og dra nodane dit du vil — koplingane teiknar seg sjølve. Gje nodane form, ikon eller emoji, og zoom ut når kartet veks.",
@@ -506,7 +506,7 @@
       "href": "ordskodde/index.html",
       "cat": "spraak_ord",
       "btn": "Opne →",
-      "img": "_resources/ordskodde.png",
+      "img": "_resources/vyrdepil-design/logos/ordskodde-mala.png",
       "audience": ["Lærar"],
       "desc": [
         "Lim inn ein tekst, så byggjer Ordskodde ei ordsky der dei mest brukte orda blir størst. Du vel form, fargar og skrifttype, og kan laste ned eller skrive ut resultatet.",
@@ -519,7 +519,7 @@
       "href": "ordkryss/index.html",
       "cat": "spraak_ord",
       "btn": "Opne →",
-      "img": "_resources/ordkryss.png",
+      "img": "_resources/vyrdepil-design/logos/ordkryss-mala.png",
       "added": "2026-07-26",
       "audience": ["Lærar"],
       "desc": [
@@ -547,7 +547,7 @@
       "href": "vitjingsruta/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/vitjingsruta.png",
+      "img": "_resources/vyrdepil-design/logos/vitjingsruta-mala.png",
       "added": "2026-09-06",
       "audience": ["Lærar"],
       "desc": [
@@ -562,7 +562,7 @@
       "href": "dagsvegen/index.html",
       "cat": "klasseverktoy",
       "btn": "Opne →",
-      "img": "_resources/dagsvegen.png",
+      "img": "_resources/vyrdepil-design/logos/dagsvegen-mala.png",
       "audience": ["Lærar"],
       "desc": [
         "Dagsplan med fag, friminutt, nedteljing og aktivitetar for timen.",

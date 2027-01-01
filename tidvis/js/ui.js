@@ -129,7 +129,7 @@
       const titleRow = el('tv-game-title-row');
 
       const logo = document.createElement('img');
-      logo.src = '../_resources/tidvis.png';
+      logo.src = '../_resources/vyrdepil-design/logos/tidvis-mala.png';
       logo.alt = 'Tidvis';
       logo.className = 'tv-hero__logo';
       titleRow.appendChild(logo);
