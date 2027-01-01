@@ -64,11 +64,12 @@
     img.width = img.height = 54;
     emblem.append(img);
     if (id === 'mathdoku') emblem.append(make('b', 'daily-card-plus', '+'));
-    top.append(make('span', 'daily-tag', String(cards.size + 1)), emblem);
+    top.append(emblem);
     const title = make('h3', '', name);
     const status = make('p', 'daily-card-status');
     const action = make('a', 'daily-action');
-    card.append(top, title, status, action);
+    action.append(top, title, status);
+    card.append(action);
     hub.querySelector('.daily-cards').append(card);
     cards.set(id, { status, action });
   }
@@ -148,7 +149,7 @@
         status.hidden = !entry;
         const label = entry?.status > 1 ? 'Resultat' : entry ? 'Hald fram' : 'Start';
         action.href = daily.href(id, path, date);
-        action.textContent = label;
+        action.title = label + ' ' + name;
         action.setAttribute('aria-label', label + ' ' + name);
       }
       daily.summary(hub.querySelector('.daily-summary'), progress);

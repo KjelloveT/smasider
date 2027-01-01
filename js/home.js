@@ -213,44 +213,48 @@
         hub.hidden = teacher;
         host.replaceChildren();
         if (!teacher) window.dispatchEvent(new Event('daily-visible'));
-        if (pupil) {
-          const grid = document.createElement('div');
-          grid.className = 'card-grid';
-          const apps = visible.filter(forPupil).sort((a, b) => a.name.localeCompare(b.name, 'nn'));
-          for (const app of apps) {
-            const subject = ['ormritaren', 'bolkestokk'].includes(app.id) ? 'Programmering'
-              : app.cat === 'matematikk_programmering' ? 'Matematikk'
-              : app.id === 'eikekveik' ? 'Tankekart' : categories.get(app.cat).label;
-            grid.append(card(app, logos, subject));
-          }
-          host.append(grid);
-          if (hash === '#dagens-utfordringar') hub.scrollIntoView();
-        }
-        if (!teacher) return;
-        const ordered = [...categories.values()].sort((a, b) =>
+        if (!pupil && !teacher) return;
+        const exercises = new Set(['ljodstigen', 'ordaklok', 'tidvis', 'sannsynslaben', 'bolkestokk', 'ormritaren']);
+        const tools = new Set(['bildebehandling', 'lydskurd', 'boksmakaren', 'rissverk', 'eikekveik', 'vegamot']);
+        const kind = app => exercises.has(app.id) ? 'ovingar' : tools.has(app.id) ? 'verktoy' : 'spel';
+        const groups = pupil ? [
+          { id: 'spel', label: 'Spel' },
+          { id: 'ovingar', label: 'Øvingar' },
+          { id: 'verktoy', label: 'Verktøy' }
+        ] : [...categories.values()].sort((a, b) =>
           Number(b.id === 'klasseverktoy') - Number(a.id === 'klasseverktoy'));
-        ordered.forEach(cat => {
-          const apps = visible.filter(a => a.cat === cat.id && forTeacher(a));
+        if (hash === '#dagens-utfordringar') hub.scrollIntoView();
+        groups.forEach(cat => {
+          const apps = pupil
+            ? visible.filter(a => forPupil(a) && kind(a) === cat.id).sort((a, b) => a.name.localeCompare(b.name, 'nn'))
+            : visible.filter(a => a.cat === cat.id && forTeacher(a));
           if (!apps.length) return;
 
           const sec = document.createElement('section');
           sec.className = 'vp-home-category';
 
-          const ic = document.createElement('span');
-          ic.className = 'vp-home-category-icon';
-          ic.setAttribute('aria-hidden', 'true');
-          ic.innerHTML = svg(cat.icon, 28).replace(' style="vertical-align:-5px;"', '');
           const h2 = document.createElement('h2');
           h2.className = 'vp-heading vp-home-section-heading vp-home-category-heading';
           h2.textContent = cat.label;
           h2.id = 'home-category-' + cat.id;
-          if (cat.icon) h2.prepend(ic);
+          if (cat.icon) {
+            const ic = document.createElement('span');
+            ic.className = 'vp-home-category-icon';
+            ic.setAttribute('aria-hidden', 'true');
+            ic.innerHTML = svg(cat.icon, 28).replace(' style="vertical-align:-5px;"', '');
+            h2.prepend(ic);
+          }
           sec.setAttribute('aria-labelledby', h2.id);
           sec.appendChild(h2);
 
           const grid = document.createElement('div');
           grid.className = 'card-grid';
-          apps.forEach(a => grid.appendChild(card(a, logos)));
+          for (const app of apps) {
+            const subject = ['ormritaren', 'bolkestokk'].includes(app.id) ? 'Programmering'
+              : app.cat === 'matematikk_programmering' ? 'Matematikk'
+              : app.id === 'eikekveik' ? 'Tankekart' : categories.get(app.cat).label;
+            grid.append(card(app, logos, pupil ? subject : null));
+          }
           sec.appendChild(grid);
 
           host.appendChild(sec);

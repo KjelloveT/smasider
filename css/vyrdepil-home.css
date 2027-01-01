@@ -260,14 +260,10 @@ body.vp-home-page {
 .vp-home-main .daily-title { font-size: clamp(1.2rem, 2.35vw, 1.85rem); }
 .vp-home-main .daily-summary { justify-content: end; gap: 1rem; }
 .vp-home-main .daily-cards { grid-column: 1 / -1; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .4rem; }
-.vp-home-main .daily-card { position: relative; grid-template-rows: auto 1fr auto; }
 .vp-home-main .daily-card-art { padding: .25rem; gap: .25rem; }
 .vp-home-main .daily-card-logo { width: 38px; }
-.vp-home-main .daily-tag { font-size: .8rem; }
 .vp-home-main .daily-card h3 { font-size: min(.93rem, 14cqi); padding: .4rem .1rem; }
 .vp-home-main .daily-card-status { padding: 0 .1rem .3rem; }
-.vp-home-main .daily-action { position: absolute; inset: 0; margin: 0; background: transparent; font-size: 0; }
-.vp-home-main .daily-action:hover { box-shadow: inset 0 0 0 2px var(--vp-frame); }
 @media (max-width: 960px) {
   .vp-home-main .daily-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .vp-home-main .daily-hub { grid-template-columns: minmax(0, 1fr); }
@@ -279,12 +275,10 @@ body.vp-home-page {
   .vp-home-updates { grid-template-columns: 1fr; }
   .vp-home-main .daily-card-art { gap: .12rem; padding-inline: 0; min-height: 46px; }
   .vp-home-main .daily-card-logo { width: min(60%, 36px); }
-  .vp-home-main .daily-tag { font-size: .7rem; }
   .vp-home-main .daily-summary { font-size: .88rem; }
 }
 @media (max-width: 520px) {
   .vp-home-main:not(:has(.home-roles [aria-current])) .daily-card h3 { display: none; }
   .vp-home-main:has(.home-roles [aria-current]) .daily-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vp-home-main:has(.home-roles [aria-current]) .daily-card { text-align: center; }
   .vp-home-main .daily-card-status { font-size: .7rem; overflow-wrap: anywhere; }
 }

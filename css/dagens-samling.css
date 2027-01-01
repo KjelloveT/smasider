@@ -44,7 +44,7 @@
 .daily-celebration p { margin: 0 0 .85rem; }
 .daily-celebration button { min-height: 44px; }
 .daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; }
-.daily-card { container-type: inline-size; --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
+.daily-card { container-type: inline-size; --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
 .daily-card--peach { --daily-card-color: var(--daily-peach); }
 .daily-card--green { --daily-card-color: var(--daily-green); }
 .daily-card--blue { --daily-card-color: var(--daily-blue); }
@@ -54,7 +54,6 @@
 .daily-card-logo { position: relative; display: block; flex: none; width: 46px; }
 .daily-card-logo img { display: block; width: 100%; height: auto; object-fit: contain; }
 .daily-card-plus { position: absolute; bottom: 0; right: 0; line-height: 1; background: var(--daily-card-band); padding: 0 .12rem; }
-.daily-tag { background: #fffdf4; font-size: .95rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .16rem; white-space: nowrap; }
 .daily-card h3 {
   /* Gje plass til det lengste namnet når fem kort står på ei rad. */
   font-size: min(clamp(1.0625rem, calc(.85rem + .68vw), 1.285rem), calc((100cqi - .5rem) / 6.6));
@@ -63,10 +62,24 @@
   padding: .23rem .25rem 0;
 }
 .daily-card-status { font-size: .76rem; padding: .2rem .45rem 0; }
-.daily-card .daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .5rem; font-weight: 800; font-size: .85rem; color: #000; background: var(--daily-card-band); margin-top: .3rem; text-decoration: none; }
-.daily-action::after { content: '›' / ''; font-size: 1.1em; }
-.daily-card .daily-action:hover { text-decoration: underline; }
-.daily-card .daily-action:focus-visible { background: var(--daily-card-band); outline-offset: -3px; outline: 2px solid #6b3f24; text-decoration: underline; }
+.daily-card .daily-action {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  min-height: 44px;
+  color: #000;
+  text-decoration: none;
+  border-radius: inherit;
+}
+.daily-card .daily-action:is(:hover, :focus-visible),
+.daily-trail li a:is(:hover, :focus-visible) {
+  outline: 3px solid var(--vp-focus, #8a5b25);
+  outline-offset: -3px;
+}
+.daily-trail li a:hover img, .daily-action:hover .daily-card-logo { transform: scale(1.12); }
+@media (prefers-reduced-motion: no-preference) {
+  .daily-trail img, .daily-card-logo { transition: transform .15s ease; }
+}
 .daily-return { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 .8rem; }
 .daily-return p, .daily-return h2 { flex-basis: 100%; margin: 0; }
 .daily-return [hidden], .daily-empty[hidden] { display: none; }
@@ -82,7 +95,6 @@
 }
 @media (max-width: 740px) {
   .daily-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .daily-card { text-align: left; }
   .daily-medals { max-width: 100%; }
 }
 
@@ -97,7 +109,7 @@
 .daily-geography :is(img,svg) { display: block; max-width: 100%; height: auto; max-height: 17rem; }
 .daily-geography-choices { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .65rem; }
 
-.daily-active > :not(.daily-game) { display: none; }
+main.daily-active > :not(.daily-game) { display: none !important; }
 
 
 .daily-expired > :not(.daily-return) { display: none; }
@@ -108,7 +120,7 @@
 .daily-trail li { min-width: 0; }
 .daily-trail li a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .15rem; height: 100%; min-height: 44px; background: #d5e5c5; color: #000; border-radius: .5rem; font-weight: 700; text-decoration: none; }
 .daily-trail li a[aria-current] { background: #f5dfaa; box-shadow: inset 0 0 0 2px #142820; }
-.daily-trail img { width: 1.65rem; height: 1.65rem; object-fit: contain; }
+.daily-trail img { width: 2rem; height: 2rem; object-fit: contain; }
 @media (max-width: 760px) {
   .daily-trail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

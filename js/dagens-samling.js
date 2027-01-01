@@ -169,7 +169,7 @@
     if (!current) return;
     const trail = document.createElement('ol');
     trail.className = 'daily-trail';
-    games.forEach(([id, name, path, logo], index) => {
+    games.forEach(([id, name, path, logo]) => {
       const entry = day?.[id];
       const step = document.createElement('li');
       const link = document.createElement('a');
@@ -183,7 +183,9 @@
       const img = document.createElement('img');
       img.alt = '';
       img.src = logo.startsWith('../') ? logo : '../_resources/' + logo;
-      link.append(img, done ? '✓ ' + (entry.score?.points ?? '') : String(index + 1));
+      link.append(img);
+      if (id === 'mathdoku') link.append('+');
+      if (done) link.append('✓ ' + (entry.score?.points ?? ''));
       step.append(link);
       trail.append(step);
     });
@@ -235,8 +237,7 @@
       const progress = document.createElement('div');
       progress.className = 'daily-summary';
       const title = document.createElement('strong');
-      const index = games.findIndex(([id]) => id === launch.id);
-      title.textContent = 'Dagens utfordringar · ' + (index + 1) + '. ' + games[index][1];
+      title.textContent = 'Dagens utfordringar · ' + games.find(([id]) => id === launch.id)[1];
       nav.prepend(title, progress);
       const result = document.createElement('div');
       result.className = 'daily-game-result';
