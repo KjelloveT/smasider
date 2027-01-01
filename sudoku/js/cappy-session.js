@@ -21,6 +21,11 @@ globalThis.CappySession = function (store, n, number, mode = 'classic', clues = 
     // Read again so a change to another board in another tab is kept.
     const boards = readBoards();
     // Keep the fixed bank intact while bounding new undo histories.
+    if (key.includes('-daily-')) {
+      for (const old of Object.keys(boards)) {
+        if (old.includes('-daily-') && old.slice(-10) < key.slice(-10)) delete boards[old];
+      }
+    }
     delete boards[key];
     if (marks !== empty || history.length) boards[key] = { marks, history: history.slice() };
     const generated = Object.keys(boards).filter(k => k.includes('-v1-'));

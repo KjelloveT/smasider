@@ -116,7 +116,7 @@ body[data-vp-site-footer] {
 .vp-button--icon { width: 48px; padding-inline: 8px; }
 .vp-button--block { width: 100%; }
 /* A button remains truly centred when an optional, unrecognised icon stays empty. */
-.vp-button > [data-icon]:empty { display: none; }
+[data-icon]:empty, [data-icon]:has(> svg:only-child:empty), svg.lucide:empty { display: none !important; }
 .vp-button:hover:not(:disabled) { background: color-mix(in srgb,var(--vp-button-fill) 70%,white); }
 .vp-button:active:not(:disabled) { transform: translateY(2px); --vp-button-shadow: 0 1px 0 var(--vp-shadow); }
 .vp-button[aria-pressed="true"] { --vp-button-fill: var(--vp-honey); background: var(--vp-button-fill); }

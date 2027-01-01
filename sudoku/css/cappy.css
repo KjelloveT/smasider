@@ -127,6 +127,7 @@
     overflow-y: auto;
     overscroll-behavior: none;
     overflow-anchor: none;
+    --vp-landscape: url('../../_resources/vyrdepil-design/landscapes/sommar-dag.jpg');
     background-image: none !important;
     isolation: isolate;
   }

@@ -11,6 +11,7 @@ body.vp-home-page {
 }
 
 .vp-home-lead {
+  width: min(100%, 760px);
   display: grid;
   gap: clamp(25px, 4vw, 39px);
   min-width: 0;
@@ -29,7 +30,7 @@ body.vp-home-page {
 
 .vp-home-hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, .9fr);
+  justify-items: center;
   align-items: start;
   gap: clamp(18px, 3vw, 36px);
 }
@@ -42,14 +43,9 @@ body.vp-home-page {
 }
 .vp-home-hero .vp-title { margin: 0 0 4px; font-size: clamp(1.45rem, 4vw, 3rem); }
 .vp-home-hero p { font-size: clamp(.75rem, 1.2vw, 1rem); }
-.vp-home-note { width: min(100%, 350px); justify-self: center; }
-.vp-home-note > .vp-panel { height: 100%; }
-.vp-home-updates > .vp-accordion-body { padding: 0; }
-@media (min-width: 821px) {
-  .vp-home-hero-layout { padding-inline-end: 12px; }
-  .vp-home-updates > summary { display: none; }
-  .vp-home-note { margin-block: clamp(40px, 7vw, 86px) 44px; }
-}
+.vp-home-note { width: min(100%, 620px); justify-self: center; }
+.vp-home-note > .vp-home-updates { padding: 0; }
+.vp-home-updates > .vp-accordion-body { padding: 14px; }
 .vp-home-note .vp-home-kicker { margin-bottom: 12px; }
 .vp-home-news-art { display: block; width: min(100%, 188px); height: auto; margin: 0 auto 8px; }
 .vp-home-news-title { margin: 0 0 6px; font-size: 1.25rem; }
@@ -195,11 +191,6 @@ body.vp-home-page {
 
 @media (max-width: 820px) {
   .vp-home-hero-layout { grid-template-columns: minmax(0, 1fr); }
-  .vp-home-note { width: min(100%, 620px); }
-  .vp-home-note > .vp-home-updates { padding: 0; }
-  .vp-home-updates > .vp-accordion-body { padding: 14px; }
-  .vp-home-note.vp-sign--grounded::before,
-  .vp-home-note.vp-sign--grounded::after { display: none; }
   .vp-home-lower-layout { grid-template-columns: minmax(0, 1fr); }
   .vp-home-policy-mascot { display: none; }
 }
@@ -208,20 +199,18 @@ body.vp-home-page {
   .vp-home-main { width: calc(100% - 16px); gap: 14px; }
   .vp-home-hero-layout { gap: 18px; }
   #appSections { margin-top: 0; }
-  .vp-home-note.vp-sign--grounded::before { left: -8px; }
-  .vp-home-note.vp-sign--grounded::after { right: -8px; }
   .vp-home-hero .vp-hero-content { inset: 39% 8% 13% 8%; gap: 7px; }
   .vp-home-hero .vp-hero-logo { width: clamp(52px, 15vw, 82px); height: clamp(58px, 17vw, 92px); }
-  .vp-home-main .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .vp-home-main .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .vp-home-category { gap: 18px; }
   .vp-home-category-heading { padding: 8px 10px; font-size: 1.08rem; }
   .vp-home-category-icon svg { width: 22px; height: 22px; }
   .vp-home-main .vp-home-app { grid-template-rows: auto auto auto; align-content: start; gap: 5px; min-height: 142px; padding: 7px 3px 6px; border-width: 2px; }
   .vp-home-app-logo { width: clamp(42px, 13vw, 58px); height: clamp(42px, 13vw, 58px); }
-  .vp-home-main .card-title { align-self: start; font-size: clamp(.62rem, 2.8vw, .76rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .vp-home-main .card-title { align-self: start; font-size: clamp(.85rem, 3.6vw, 1rem); line-height: 1.15; overflow-wrap: anywhere; }
   .vp-home-main .vp-home-audience { gap: 3px; }
-  .vp-home-main .vp-home-audience-badge { padding: 2px 4px; border-width: 1px; font-size: .58rem; line-height: 1.1; }
-  .vp-home-main :is(.card-desc, .card-btn, .coming-tag, .card-flag) { display: none; }
+  .vp-home-main .vp-home-audience-badge { padding: 2px 4px; border-width: 1px; font-size: .72rem; line-height: 1.1; }
+  .vp-home-main :is(.card-desc, .card-flag) { display: none; }
   .vp-home-policy { padding: 16px; }
   .vp-home-policy .privacy-header { align-items: flex-start; }
 }
@@ -234,4 +223,15 @@ body.vp-home-page {
 
 @media (prefers-reduced-motion: reduce) {
   .vp-home-main .vp-home-app { transition: none; }
+}
+
+.home-roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.home-roles a { flex: 1 1 8rem; max-width: 16rem; }
+.home-roles .vp-button[aria-current] { --vp-button-fill: var(--vp-honey); background: var(--vp-honey); }
+.home-roles a[aria-current]::before { content: '✓' / ''; }
+.teacher-tip p { margin: .25rem 0 0; }
+.vp-home-main .vp-home-subject { background: var(--vp-moss, #d5e5c5); }
+.vp-home-main > [hidden], #appSections:empty { display: none; }
+@media (max-width: 380px) {
+  .home-roles .vp-button { padding-inline: .3rem; font-size: 1rem; }
 }

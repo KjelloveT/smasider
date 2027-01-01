@@ -131,7 +131,7 @@
       "audience": ["Alle elevgrupper"],
       "desc": [
         "Fyk gjennom måla barokksalar med åtte ulike farkostar. Vel vegen med rett svar på korte spørsmål, og start raskt på nytt ved feil eller krasj.",
-        "Øv på gangetabellen, hovudrekning og gloser, eller lag eigne spørsmål. Lærarar kan importere Ordaklok-lister og dele sett med tilrådde spelval."
+        "Øv på gangetabellen, hovudrekning og gloser, eller lag eigne spørsmål. Lærarar kan importere Gloseklok-lister og dele sett med tilrådde spelval."
       ]
     },
     {
@@ -243,11 +243,11 @@
     },
     {
       "id": "ordaklok",
-      "name": "Ordaklok",
+      "name": "Gloseklok",
       "href": "ordaklok/index.html",
       "cat": "spraak_ord",
       "btn": "Opne →",
-      "img": "_resources/ordaklok.png",
+      "img": "_resources/vyrdepil-design/logos/ordaklok-mala.png",
       "audience": ["Mellomtrinn", "Ungdomstrinn"],
       "desc": [
         "Øv omgrep og gloser i fire ulike modusar: skriv svaret sjølv, vel mellom alternativ, bruk hugsekort eller køyr tevling der orda hamnar i ringen. Same lista kan brukast om att på fire måtar.",
@@ -506,7 +506,7 @@
       "href": "ordskodde/index.html",
       "cat": "spraak_ord",
       "btn": "Opne →",
-      "img": "_resources/ordskodde.png",
+      "img": "_resources/vyrdepil-design/logos/ordskodde-mala.png",
       "audience": ["Lærar"],
       "desc": [
         "Lim inn ein tekst, så byggjer Ordskodde ei ordsky der dei mest brukte orda blir størst. Du vel form, fargar og skrifttype, og kan laste ned eller skrive ut resultatet.",
@@ -533,7 +533,7 @@
       "href": "leitekryss/index.html",
       "cat": "spraak_ord",
       "btn": "Opne →",
-      "img": "_resources/leitekryss.svg",
+      "img": "_resources/vyrdepil-design/logos/leitekryss-mala.png",
       "added": "2026-07-28",
       "audience": ["Lærar"],
       "desc": [

@@ -5,7 +5,7 @@
   --daily-peach: #efb29b;
   --daily-blue: #d3e8f2;
   --daily-yellow: #f5dfa7;
-  color: #142820;
+  color: #000;
   background: var(--daily-paper);
   border: 3px solid var(--daily-ink);
   border-radius: .8rem;
@@ -27,7 +27,7 @@
 .daily-medals[hidden], .daily-card-status[hidden] { display: none; }
 .daily-medal { --daily-medal-width: clamp(44px, 5vw, 62px); display: inline-grid; position: relative; flex: none; width: var(--daily-medal-width); line-height: 1; }
 .daily-medal img { display: block; width: 100%; height: auto; }
-.daily-medal-code { position: absolute; inset: 62% 0 auto; transform: translateY(-50%); text-align: center; color: #142820; font-size: calc(var(--daily-medal-width) * .22); line-height: .93; }
+.daily-medal-code { position: absolute; inset: 62% 0 auto; transform: translateY(-50%); text-align: center; color: #000; font-size: calc(var(--daily-medal-width) * .22); line-height: .93; }
 /* Arket har to kolonnar og to rader. Midtfelt og stoffbit er opne for tekst. */
 .daily-medal--points { aspect-ratio: 1; background: url('../_resources/dagens-utfordringar/Dagsmerke-poeng.webp') 0 0 / 200% 200% no-repeat; --medal-x: 53%; --medal-y: 56%; }
 .daily-medal--solv { background-position: 100% 0; --medal-x: 47%; }
@@ -35,7 +35,7 @@
 .daily-medal--diamant { background-position: 100% 100%; --medal-x: 46%; --medal-y: 57%; }
 .daily-medal--points .daily-medal-code, .daily-medal-points { left: var(--medal-x); right: auto; width: max-content; transform: translate(-50%, -50%); }
 .daily-medal--points .daily-medal-code { top: var(--medal-y); font-size: calc(var(--daily-medal-width) * .19); }
-.daily-medal-points { position: absolute; top: 10%; color: #142820; font-size: max(8px, calc(var(--daily-medal-width) * .19)); font-weight: 850; }
+.daily-medal-points { position: absolute; top: 10%; color: #000; font-size: max(8px, calc(var(--daily-medal-width) * .19)); font-weight: 850; }
 .daily-medal-code b { display: block; }
 .daily-medal-code b + b { margin-top: .08em; font-size: .75em; }
 .daily-celebration { width: min(24rem, calc(100% - 2rem)); padding: 1.25rem; text-align: center; }
@@ -43,44 +43,44 @@
 .daily-celebration h2 { margin: .55rem 0 .3rem; }
 .daily-celebration p { margin: 0 0 .85rem; }
 .daily-celebration button { min-height: 44px; }
-.daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .55rem; }
+.daily-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; }
 .daily-card { container-type: inline-size; --daily-card-band: color-mix(in srgb, var(--daily-card-color), #142820 5%); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; background: var(--daily-card-color); border-radius: .5rem; overflow: hidden; text-align: center; }
 .daily-card--peach { --daily-card-color: var(--daily-peach); }
 .daily-card--green { --daily-card-color: var(--daily-green); }
 .daily-card--blue { --daily-card-color: var(--daily-blue); }
 .daily-card--lilac { --daily-card-color: #e6dcef; }
 .daily-card--yellow { --daily-card-color: var(--daily-yellow); }
-.daily-card-art { display: flex; align-items: center; justify-content: flex-start; gap: .2rem; padding: .25rem .3rem .55rem; background: var(--daily-card-band); }
+.daily-card-art { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .25rem .3rem .55rem; background: var(--daily-card-band); }
 .daily-card-logo { position: relative; display: block; flex: none; width: 46px; }
 .daily-card-logo img { display: block; width: 100%; height: auto; object-fit: contain; }
 .daily-card-plus { position: absolute; bottom: 0; right: 0; line-height: 1; background: var(--daily-card-band); padding: 0 .12rem; }
-.daily-tag { background: #fffdf4; font-size: .61rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .16rem; white-space: nowrap; }
+.daily-tag { background: #fffdf4; font-size: .95rem; font-weight: 850; text-transform: uppercase; border-radius: .2rem; padding: 0 .16rem; white-space: nowrap; }
 .daily-card h3 {
-  /* Gje plass til det lengste namnet når alle ni korta står på ei rad. */
+  /* Gje plass til det lengste namnet når fem kort står på ei rad. */
   font-size: min(clamp(1.0625rem, calc(.85rem + .68vw), 1.285rem), calc((100cqi - .5rem) / 6.6));
   line-height: 1.2;
   overflow-wrap: anywhere;
   padding: .23rem .25rem 0;
 }
 .daily-card-status { font-size: .76rem; padding: .2rem .45rem 0; }
-.daily-card .daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .5rem; font-weight: 800; font-size: .85rem; color: #142820; background: var(--daily-card-band); margin-top: .3rem; text-decoration: none; }
+.daily-card .daily-action { grid-row: 4; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .15rem; padding: .25rem .5rem; font-weight: 800; font-size: .85rem; color: #000; background: var(--daily-card-band); margin-top: .3rem; text-decoration: none; }
 .daily-action::after { content: '›' / ''; font-size: 1.1em; }
 .daily-card .daily-action:hover { text-decoration: underline; }
 .daily-card .daily-action:focus-visible { background: var(--daily-card-band); outline-offset: -3px; outline: 2px solid #6b3f24; text-decoration: underline; }
 .daily-return { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 .8rem; }
 .daily-return p, .daily-return h2 { flex-basis: 100%; margin: 0; }
 .daily-return [hidden], .daily-empty[hidden] { display: none; }
-.daily-game-result { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; margin-block: .45rem 1rem; padding: .6rem .75rem; background: #eaf0e5; border-radius: .4rem; color: #142820; }
+.daily-game-result { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; margin-block: .45rem 1rem; padding: .6rem .75rem; background: #eaf0e5; border-radius: .4rem; color: #000; }
 .daily-game-result[hidden] { display: none; }
 .daily-game-result ul { margin: .25rem 0 0; padding: 0; list-style: none; }
 .daily-game-result a { min-height: 44px; }
 .daily-history { display: flex; flex-wrap: wrap; gap: 1.2rem; list-style: none; padding: 0; }
 .daily-history li { display: grid; justify-items: center; text-align: center; }
 @media (max-width: 1100px) {
-  .daily-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .daily-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .daily-card h3 { padding-inline: .45rem; }
 }
-@media (max-width: 580px) {
+@media (max-width: 740px) {
   .daily-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .daily-card { text-align: left; }
   .daily-medals { max-width: 100%; }
@@ -90,7 +90,7 @@
 .daily-game-content > :is(p, h1, ul, form) { margin-block: .75rem; }
 .daily-target { font-size: 1.4rem; font-weight: 800; }
 .daily-tiles { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; }
-.daily-tiles li { display: grid; min-width: 2.2rem; min-height: 2.2rem; place-content: center; background: #f5dfa7; color: #142820; font-weight: 800; padding-inline: .3rem; border-radius: .3rem; }
+.daily-tiles li { display: grid; min-width: 2.2rem; min-height: 2.2rem; place-content: center; background: #f5dfa7; color: #000; font-weight: 800; padding-inline: .3rem; border-radius: .3rem; }
 .daily-answer { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
 .daily-answer label { display: grid; gap: .25rem; width: min(100%, 24rem); }
 .daily-geography { width: min(100%, 30rem); min-height: 2rem; }
@@ -101,3 +101,19 @@
 
 
 .daily-expired > :not(.daily-return) { display: none; }
+
+.daily-summary { display: flex; flex-wrap: wrap; flex: 1 0 100%; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0; }
+.daily-hub .daily-summary { margin-bottom: .8rem; }
+.daily-trail { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .3rem; flex: 1 1 40rem; margin: 0; padding: 0; list-style: none; }
+.daily-trail li { min-width: 0; }
+.daily-trail li a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .15rem; height: 100%; min-height: 44px; background: #d5e5c5; color: #000; border-radius: .5rem; font-weight: 700; text-decoration: none; }
+.daily-trail li a[aria-current] { background: #f5dfaa; box-shadow: inset 0 0 0 2px #142820; }
+.daily-trail img { width: 1.65rem; height: 1.65rem; object-fit: contain; }
+@media (max-width: 760px) {
+  .daily-trail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.daily-return { overflow-wrap: anywhere; }
+.daily-trail li a:not([aria-current]):not([data-done]) { background: #d6e8f1; }
+.daily-return .vp-button { max-width: 100%; }
+@media print { .daily-return, .daily-game-result { display: none; } }

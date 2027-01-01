@@ -1,6 +1,18 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const daily = globalThis.DagensSamling;
+  const launch = daily?.route('cappydoku');
+  let dailyCode;
+  if (launch) {
+    daily.navigation(launch, $('hovudinnhald'));
+    if (!launch.current) return;
+    const size = [5, 5, 6, 6, 7, 7, 8][daily.info(launch.date).level];
+    const ordinal = DagensCalendar.ordinal(launch.date);
+    dailyCode = size + '-' + (1 + ordinal % CappyBank[size].length);
+    for (const id of ['mode', 'level', 'next', 'share']) $(id).hidden = true;
+    daily.store(launch.id, launch.date, 'started');
+  }
   const board = $('board');
   const colors = ['#ffe09b', '#b3dfec', '#ffc1ae', '#c5e5a5', '#ddc5f2', '#91dac9', '#f8bbd4', '#c1c9fa',
     '#f7ae82', '#91c2f5', '#ede58a', '#d3d7bf', '#eba5df', '#b5f3dd',
@@ -157,7 +169,7 @@
     clearStroke();
     $('workbook').hidden = $('png').hidden = $('print').hidden = true;
     $('paper-code').textContent = '';
-    const code = location.hash.slice(1);
+    const code = dailyCode || location.hash.slice(1);
     const fixed = /^([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(code);
     if (fixed && +fixed[2] > 0 && +fixed[2] <= (CappyBank[fixed[1]] || CappyFamilyBank[fixed[1]]).length) {
       display();
@@ -222,7 +234,7 @@
     $('mode').disabled = $('level').disabled = false;
     $('next').disabled = $('zoom').disabled = false;
     clearStroke();
-    const match = /^#([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(location.hash);
+    const match = /^#([5678]|duo|trio|small|compass)-(\d{1,3})$/.exec(dailyCode ? '#' + dailyCode : location.hash);
     const id = result?.code.split('-')[0] || match?.[1] || '5';
     mode = CappyBank[id] ? 'classic' : id;
     const classic = mode === 'classic';
@@ -249,11 +261,11 @@
     clues = data.clues || {};
     logic = classic ? CappyLogic(map) : CappyFamily(mode, data);
     total = n * (logic.quota || 1);
-    session = CappySession(VyrdepilStorage, n, number, mode, clues);
+    session = CappySession(VyrdepilStorage, n, launch ? 'daily-' + launch.date : number, mode, clues);
     showLevel(id, level);
-    queue.start(id, level);
+    if (!launch) queue.start(id, level);
     const last = session.latest(id + '-v1-' + level + '-');
-    $('resume').hidden = !last || last === code;
+    $('resume').hidden = !!launch || !last || last === code;
     $('resume').onclick = () => { if (last) location.hash = last; };
     levelSize = classic ? bank.length : 25;
     $('extremeHelp').hidden = !classic;
@@ -334,6 +346,17 @@
         (clues[i] ? 'tom pilrute, ' + CappyGuide.directions(clues[i]) : ['tom', 'kapybara', 'kryss'][state[i]]) + (conflict?.includes(i) ? ', konflikt' : ''));
     });
     complete = won;
+    if (won && launch) {
+      if (launch.date !== daily.today()) {
+        $('again').textContent = 'Til Dagens utfordringar';
+        $('again').onclick = () => location.assign('../#dagens-utfordringar');
+        return;
+      }
+      daily.store(launch.id, launch.date, 'solved', null, daily.attemptScore(launch.id, launch.date));
+      const next = document.querySelector('.daily-game-result a');
+      $('again').textContent = next.textContent;
+      $('again').onclick = () => location.assign(next.href);
+    }
   }
 
   function coordinates(indices) {
@@ -416,6 +439,7 @@
       render();
       hint = logic.nextHint(state);
       if (!hint) return;
+      if (launch) daily.track(launch.id, launch.date, 'hint', state.join(''));
       explain(hint);
       for (const i of hint.options) cells[i].classList.add('source');
       if (mode !== 'classic') familyHint(hint, false);
@@ -522,7 +546,10 @@
       $('link').select();
     }
   };
-  window.addEventListener('hashchange', openBoard);
+  window.addEventListener('hashchange', () => {
+    if (launch || daily?.route('cappydoku')) location.reload();
+    else openBoard();
+  });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('../dagens-cache.js').catch(() => {});
   }

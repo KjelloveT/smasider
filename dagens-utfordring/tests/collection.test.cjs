@@ -107,7 +107,7 @@ test('Lokale merke oppgraderer éin gong per spel og gammal dato gir ingen nye m
     assert.equal(results.length, index + 1);
     assert.ok(results.every(result => result.status === 2));
     assert.equal(daily.tier(index + 1)[1],
-      ['Bronse', 'Bronse', 'Sølv', 'Sølv', 'Gull', 'Gull', 'Gull', 'Gull', 'Diamant'][index]);
+      ['Bronse', 'Bronse', 'Sølv', 'Sølv', 'Gull', 'Gull', 'Gull', 'Gull', 'Gull', 'Diamant'][index]);
   });
   assert.equal(daily.streaks(['2026-12-31', now], now).current, 2);
   assert.equal(daily.streaks([now, '2027-01-04'], '2027-01-04', true).current, 2);
@@ -135,7 +135,13 @@ test('Poeng blir lagra éin gong, med trekk, og neste oppgåve må vere uferdig'
   assert.equal(daily.nextTask('sudoku', day)[0], 'mathdoku');
   assert.equal(daily.nextTask('talsmia', day)[0], 'uvissaord');
   assert.equal(daily.tier(8)[2], 'gull');
-  assert.equal(daily.tier(9)[2], 'diamant');
+  assert.equal(daily.tier(9)[2], 'gull');
+  assert.equal(daily.tier(9, 9)[2], 'diamant');
+  assert.equal(daily.goal('2026-12-31', day), 10);
+  assert.equal(daily.goal('2026-12-31', { sjakknott: {} }), 9);
+  assert.equal(daily.games.at(-1)[0], 'vyrderunden');
+  assert.equal(daily.nextTask('sjakknott', day)[0], 'duldord');
+  assert.equal(daily.href('cappydoku', 'sudoku/cappydoku.html', now), 'sudoku/cappydoku.html#dagens=' + now + '/cappydoku');
   assert.equal(daily.tier(8, daily.goal('2026-12-31', {}))[2], 'diamant');
 });
 
