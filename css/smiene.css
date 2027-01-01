@@ -49,6 +49,50 @@
 .sm-board #timer { margin: 0; }
 .container .sm-options .vp-field { max-width: 100%; }
 .hero-box h1 { text-transform: none; }
+
+/* The sign, practice round and settings share a centre line. */
+#main .vp-migrated-intro {
+    width: min(100%, 960px); grid-template-columns: minmax(0, 1fr); margin: 4px auto 18px;
+}
+#main .vp-migrated-intro-board { padding: 10px 20px; min-height: 0; }
+#main .hero-box {
+    --side: clamp(64px, 10vw, 112px);
+    grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+    gap: 14px; text-align: center;
+}
+#main .sm-mascot { width: 100%; height: auto; object-fit: contain; }
+#main .hero-box p, #modeDescription, .sm-demo p {
+    font-size: clamp(1.125rem, 1.9vw, 1.35rem); line-height: 1.35; margin: 0;
+}
+#main .hero-box h1 { margin: 0 0 4px; }
+body[data-vp-game-active] #main .hero-box { --side: 54px; }
+body[data-vp-game-active] #main .vp-migrated-intro-board { padding-block: 4px; }
+.container .sm-status { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 750; line-height: 1.35; }
+.container .sm-demo {
+    display: grid; align-items: center; grid-template-columns: 1fr 1fr;
+    gap: 12px; padding-block: 16px;
+}
+.sm-demo h2 { margin: 0 0 8px; }
+.sm-example, .sm-choices { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.sm-choices { margin-top: 12px; min-height: 48px; }
+.sm-choices button.sm-tile { min-height: 46px; min-width: 46px; font-size: 1.4rem; }
+.sm-example > :is(span,strong) {
+    display: grid; place-items: center; min-width: 2em; min-height: 2em;
+    padding: 2px 6px; border: 2px solid var(--vp-frame); border-radius: 8px;
+    background: var(--vp-sky); font: 900 clamp(1.2rem, 2.1vw, 1.55rem) var(--vp-heading-font);
+}
+[data-vp-app="ordsmia"] .sm-example span, .sm-example strong { background: var(--vp-honey); }
+.sm-example > span.sm-blank { border-style: dashed; background: var(--vp-paper); }
+[data-result="retry"] .sm-example .sm-blank { background: var(--vp-warning); }
+[data-result="success"] .sm-example .sm-blank { background: var(--vp-success); border-style: solid; }
+@media (max-width: 650px) {
+    #main .hero-box { --side: clamp(40px, 12vw, 58px); gap: 6px; }
+    #main .hero-box > div { display: contents; }
+    #main .hero-box p { grid-row: 2; grid-column: 1 / -1; }
+    #main .vp-migrated-intro-board { padding: 6px; }
+    .container .sm-demo { grid-template-columns: minmax(0, 1fr); text-align: center; padding: 12px; }
+    .sm-demo h2 { margin-bottom: 4px; }
+}
 button.sm-tile, button.sm-slot, .sm-answer {
     display: inline-grid; place-items: center; min-width: 1.8em; padding: 0 .25em; min-height: 1.95em;
     font: 900 clamp(1.3rem, 3vw, 1.9rem)/1 var(--vp-heading-font);
