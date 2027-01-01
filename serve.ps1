@@ -7,6 +7,7 @@ $listener.Start()
 Write-Host 'Server running on http://localhost:8081'
 $mimeTypes = @{
   '.html' = 'text/html; charset=utf-8'
+  '.mjs'  = 'text/javascript; charset=utf-8'
   '.js'   = 'application/javascript'
   '.css'  = 'text/css'
   '.json' = 'application/json; charset=utf-8'

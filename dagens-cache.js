@@ -5,10 +5,11 @@ const apps = /^(?:dagens-utfordring|duldord|sudoku|talsmia|vidfaren|uvissaord|or
 const otherAssets = /^(?:js|css|_resources|_libs|json)\//;
 const pages = /^(?:index\.html|merke(?:\.html)?)?$/;
 const homeAssets = [
-  './', 'js/vyrdepil-storage.js?v=5', 'dagens-utfordring/js/calendar.js?v=2',
-  'js/dagens-samling.js?v=3', 'js/dagens-samling-ui.js?v=4', 'css/dagens-samling.css?v=5',
+  './', 'js/vyrdepil-storage.js?v=6', 'dagens-utfordring/js/calendar.js?v=2',
+  'js/dagens-samling.js?v=6', 'js/dagens-samling-ui.js?v=6', 'css/dagens-samling.css?v=8',
   '_resources/dagens-utfordringar/Dagsmerke-poeng.webp',
-  'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=15'
+  '_resources/vyrdepil-design/mascot/vyrde-04.png',
+  'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=18'
 ];
 
 const htmlType = /^(?:text\/html|application\/xhtml\+xml)$/;

@@ -23,7 +23,7 @@
 }
 
 /* Header */
-header {
+header:not(.vp-header) {
     background: var(--card-bg);
     border: 3px solid var(--border);
     box-shadow: var(--box-shadow-base);

@@ -9,32 +9,39 @@
   const BADGE_DAYS = 45;
 
   const HOME_SUMMARIES = Object.freeze({
-    duldord: 'Gjet eit nytt nynorsk fembokstavsord på seks forsøk kvar dag.',
+    duldord: 'Ein nynorsk versjon av Wordle. Finn dagens løynde ord.',
+    ordvett: 'Finn fem ulike ord. Du kan kjøpe hint i hintbutikken. Klarer du å finne alle fem før du går tom for myntar?',
+    ljodstigen: 'Øv på bokstavlydar, ord og setningar.',
+    sjakk: 'Lær sjakk steg for steg, spel mot Stockfish eller ein ven og løys sjakknøtter.',
+    sannsynslaben: 'Lær om sannsyn ved å prøve deg fram.',
+    sudoku: 'Her kan du spele mange variantar av sudoku! Som lærar kan du lage fleire brett om gongen og laste dei ned som PDF eller bilete.',
+    fykefuga: 'Løys oppgåver medan du flyg gjennom ei bane med ulike farkostar.',
+    tevlingstreet: 'Set opp dine eigne turneringar. Vis rundane og oppsettet på storskjerm eller skriv ut oppsettet på papir.',
     vidfaren: 'Utforsk land med spørsmål om geografi, kart og kjenneteikn.',
-    heimsank: 'Løys matteoppgåver, vinn samlekort og bygg samlinga di.',
+    heimsank: 'Løys matteoppgåver for å samle flest mogleg kort.',
     reknedaesj: 'Spring, hopp og rekn deg gjennom eit fartfylt mattespel.',
     rettslause_raud: 'Hopp gjennom banar og bruk rekning for å kome vidare.',
     kludre_klodrian: 'Rekn med Kludre og saml perler til ditt eige rev.',
-    baretevling: 'Spel slagskip og øv på koordinatar og himmelretningar.',
-    frodebrett: 'Lag Jeopardy-brett med eigne kategoriar og poeng.',
+    baretevling: 'Spel slagskip og øv på koordinatar og himmelretningar. Dette er ein variant av det populære spelet «Battleships».',
+    frodebrett: 'Lag Jeopardy-brett med eigne kategoriar og poeng. Kvar veke kjem det ein ny nyheitsquiz. Du finn òg hundrevis av quizar for alle skulefag.',
     ordaklok: 'Øv på gloser med fire ulike måtar å spele på.',
-    tidvis: 'Øv på analoge og digitale klokkeslett.',
-    heite_stavrim: 'Finn ord frå bokstavar og kategoriar i lagspel.',
-    ordsmia: 'Smi det lengste norske ordet du finn av ni bokstavar.',
+    tidvis: 'Øv på analoge og digitale klokkeslett. Lærarar kan lage arbeidsark og øvingsoppgåver.',
+    heite_stavrim: 'Ein enkel måte å spele «By og land» på. Finn ord som passar til bokstaven og kategoriane, saman med laget ditt.',
+    ordsmia: 'Du får ni tilfeldige bokstavar. Kva er det lengste ordet du klarer å lage av dei? Ein nynorsk versjon av det populære spelet «Countdown».',
     talsmia: 'Bruk seks tal og rekneartar for å nå eit måltal.',
     frodekapp: 'Lag quiz og spel solo medan tevlingstenesta blir sett opp att.',
-    bolkestokk: 'Dra kodeblokker på plass og la ei skilpadde teikne.',
-    ormritaren: 'Skriv og køyr Python i nettlesaren utan oppsett.',
+    bolkestokk: 'Lær blokkprogrammering steg for steg langs ein enkel læringssti.',
+    ormritaren: 'Lær tekstprogrammering i Python. Samstundes lærer du å bruke programmering til å løyse matteoppgåver.',
     bildebehandling: 'Skjer, roter og endre storleik på bilete lokalt.',
     biletflett: 'Lag collagar ved å dra bilete inn i ferdige oppsett.',
     lydskurd: 'Klipp, bland og lagre lydspor på ei tidslinje.',
     rissverk: 'Teikn og set saman eigne logoar, ikon og diagram.',
-    klassekart: 'Møbler klasserommet og fordel elevar med drag og slepp.',
-    flokkdeilar: 'Trekk tilfeldige grupper og vis dei på storskjerm.',
-    eikekveik: 'Bygg idé- og flytkart med greiner og koplingar.',
+    klassekart: 'Lag dine eigne klassekart på ein enkel måte.',
+    flokkdeilar: 'Eit verktøy for å dele elevar inn i grupper.',
+    eikekveik: 'Lag dine eigne tankekart.',
     ordskodde: 'Lag ei fargerik ordsky av ein tekst.',
     ordkryss: 'Lag kryssord automatisk frå ord og forklaringar.',
-    leitekryss: 'Gøym ord i eit bokstavrutenett på skjerm eller ark.',
+    leitekryss: 'Her lagar du enkelt dine eigne leitekryss til elevane dine.',
     vitjingsruta: 'Lag og tilpass QR-kodar for lenkjer, nett og kontaktar.',
     dagsvegen: 'Vis dagsplanen og tel ned pågåande undervisningsøkter.',
     vegamot: 'Bygg interaktive forteljingar med vegval og der slutten ikkje alltid vert den same.',
@@ -64,7 +71,7 @@
     return null;
   }
 
-  function card(app, logos) {
+  function card(app, logos, subject) {
     const el = document.createElement(app.disabled ? 'div' : 'a');
     el.className = 'card vp-home-app' + (app.disabled ? ' disabled' : '');
     if (!app.disabled && app.href) el.href = app.href;
@@ -101,8 +108,9 @@
     el.appendChild(h);
 
     const audience = Array.isArray(app.audience)
-      ? app.audience.filter(label => typeof label === 'string' && label.trim())
+      ? app.audience.filter(label => typeof label === 'string' && label.trim() && (!subject || !label.startsWith('Lærar')))
       : [];
+    if (subject) audience.unshift(subject);
     if (audience.length) {
       const list = document.createElement('ul');
       list.className = 'vp-home-audience';
@@ -110,6 +118,7 @@
       audience.forEach(label => {
         const item = document.createElement('li');
         item.className = 'vp-home-audience-badge';
+        if (label === subject) item.classList.add('vp-home-subject');
         item.textContent = label;
         list.appendChild(item);
       });
@@ -130,11 +139,45 @@
       tag.textContent = app.comingTag || 'Kjem snart';
     } else {
       tag.className = 'card-btn';
-      tag.textContent = app.btn || 'Opne →';
+      tag.textContent = 'Opne';
     }
     el.appendChild(tag);
     return el;
   }
+
+  async function showLatestSummary() {
+    try {
+      const response = await fetch('json/endringslogg.json');
+      if (!response.ok) return;
+      const { versjonar } = await response.json();
+      const latest = versjonar?.[0];
+      const summary = document.getElementById('latestSummary');
+      if (!latest?.samandrag || !document.querySelector('.vp-home-kicker').textContent.endsWith(' ' + latest.versjon)) return;
+      summary.textContent = latest.samandrag;
+      summary.hidden = false;
+    } catch {
+      // Versjonsnummeret og lenkja står i sjølve sida.
+    }
+  }
+  showLatestSummary();
+
+  async function showQuizTeaser() {
+    try {
+      const response = await fetch('frodebrett/json/weekly-news.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const { quiz, testRun } = await response.json();
+      if (testRun || !quiz?.title || !Array.isArray(quiz.categories)) return;
+      const sample = quiz.categories.flatMap(category => category.questions || [])
+        .find(item => typeof item.question === 'string' && item.question.endsWith('?') &&
+          item.question.length <= 110 && !item.image);
+      if (!sample) return;
+      document.getElementById('quizTitle').textContent = quiz.title;
+      document.getElementById('quizTeaser').textContent = sample.question;
+    } catch {
+      // Den faste omtalen og lenkja er tilgjengelege òg utan nett.
+    }
+  }
+  showQuizTeaser();
 
   Promise.all([
     fetch('json/apps.json').then(response => {
@@ -147,33 +190,83 @@
       const host = document.getElementById('appSections');
       if (!host) return;
       const logos = registry && registry.logo && registry.logo.files || {};
-      (data.categories || []).forEach(cat => {
-        /* hidden = appen finst framleis, men skal berre nåast med direktelenkje. */
-        const apps = (data.apps || []).filter(a => a.cat === cat.id && !a.hidden);
-        if (!apps.length) return;
+      const categories = new Map(data.categories.map(cat => [cat.id, cat]));
+      const visible = data.apps.filter(app => !app.hidden && app.id !== 'dagens-utfordring');
+      const shared = new Set(['ordaklok', 'tidvis', 'fykefuga']);
+      const teacherOnly = new Set(['heite_stavrim', 'baretevling']);
+      const forTeacher = app => shared.has(app.id) || teacherOnly.has(app.id) ||
+        app.audience.some(label => label.startsWith('Lærar'));
+      const forPupil = app => !teacherOnly.has(app.id) &&
+        app.audience.some(label => !label.startsWith('Lærar'));
 
-        const sec = document.createElement('section');
-        sec.className = 'vp-home-category';
+      function showRole() {
+        const hash = location.hash;
+        const pupil = hash === '#elev' || hash === '#dagens-utfordringar';
+        const teacher = hash === '#laerar';
+        document.querySelectorAll('.home-roles a').forEach(link => {
+          const active = link.hash === (pupil ? '#elev' : hash);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        document.querySelector('.teacher-tip').hidden = !teacher;
+        const hub = document.querySelector('.daily-hub');
+        hub.hidden = teacher;
+        host.replaceChildren();
+        if (!teacher) window.dispatchEvent(new Event('daily-visible'));
+        if (!pupil && !teacher) return;
+        const exercises = new Set(['ljodstigen', 'ordaklok', 'tidvis', 'sannsynslaben', 'bolkestokk', 'ormritaren']);
+        const tools = new Set(['bildebehandling', 'lydskurd', 'boksmakaren', 'rissverk', 'eikekveik', 'vegamot']);
+        const kind = app => exercises.has(app.id) ? 'ovingar' : tools.has(app.id) ? 'verktoy' : 'spel';
+        const groups = pupil ? [
+          { id: 'spel', label: 'Spel' },
+          { id: 'ovingar', label: 'Øvingar' },
+          { id: 'verktoy', label: 'Verktøy' }
+        ] : [...categories.values()].sort((a, b) =>
+          Number(b.id === 'klasseverktoy') - Number(a.id === 'klasseverktoy'));
+        if (hash === '#dagens-utfordringar') hub.scrollIntoView();
+        groups.forEach(cat => {
+          const apps = pupil
+            ? visible.filter(a => forPupil(a) && kind(a) === cat.id).sort((a, b) => a.name.localeCompare(b.name, 'nn'))
+            : visible.filter(a => a.cat === cat.id && forTeacher(a));
+          if (!apps.length) return;
 
-        const ic = document.createElement('span');
-        ic.className = 'vp-home-category-icon';
-        ic.setAttribute('aria-hidden', 'true');
-        ic.innerHTML = svg(cat.icon, 28).replace(' style="vertical-align:-5px;"', '');
-        const h2 = document.createElement('h2');
-        h2.className = 'vp-heading vp-home-section-heading vp-home-category-heading';
-        h2.textContent = cat.label;
-        h2.id = 'home-category-' + cat.id;
-        h2.prepend(ic);
-        sec.setAttribute('aria-labelledby', h2.id);
-        sec.appendChild(h2);
+          const sec = document.createElement('section');
+          sec.className = 'vp-home-category';
 
-        const grid = document.createElement('div');
-        grid.className = 'card-grid';
-        apps.forEach(a => grid.appendChild(card(a, logos)));
-        sec.appendChild(grid);
+          const h2 = document.createElement('h2');
+          h2.className = 'vp-heading vp-home-section-heading vp-home-category-heading';
+          h2.textContent = cat.label;
+          h2.id = 'home-category-' + cat.id;
+          if (cat.icon) {
+            const ic = document.createElement('span');
+            ic.className = 'vp-home-category-icon';
+            ic.setAttribute('aria-hidden', 'true');
+            ic.innerHTML = svg(cat.icon, 28).replace(' style="vertical-align:-5px;"', '');
+            h2.prepend(ic);
+          }
+          sec.setAttribute('aria-labelledby', h2.id);
+          sec.appendChild(h2);
 
-        host.appendChild(sec);
+          const grid = document.createElement('div');
+          grid.className = 'card-grid';
+          for (const app of apps) {
+            const subject = ['ormritaren', 'bolkestokk'].includes(app.id) ? 'Programmering'
+              : app.cat === 'matematikk_programmering' ? 'Matematikk'
+              : app.id === 'eikekveik' ? 'Tankekart' : categories.get(app.cat).label;
+            grid.append(card(app, logos, pupil ? subject : null));
+          }
+          sec.appendChild(grid);
+
+          host.appendChild(sec);
+        });
+      }
+      window.addEventListener('hashchange', () => {
+        showRole();
+        if (['#elev', '#laerar'].includes(location.hash)) {
+          document.querySelector('.home-roles').scrollIntoView();
+        }
       });
+      showRole();
     })
     .catch(e => console.error('Klarte ikkje laste json/apps.json:', e));
 })();

@@ -107,7 +107,7 @@ test('Lokale merke oppgraderer éin gong per spel og gammal dato gir ingen nye m
     assert.equal(results.length, index + 1);
     assert.ok(results.every(result => result.status === 2));
     assert.equal(daily.tier(index + 1)[1],
-      ['Bronse', 'Bronse', 'Sølv', 'Sølv', 'Gull', 'Gull', 'Gull', 'Gull', 'Diamant'][index]);
+      ['Bronse', 'Bronse', 'Sølv', 'Sølv', 'Gull', 'Gull', 'Gull', 'Gull', 'Gull', 'Diamant'][index]);
   });
   assert.equal(daily.streaks(['2026-12-31', now], now).current, 2);
   assert.equal(daily.streaks([now, '2027-01-04'], '2027-01-04', true).current, 2);
@@ -135,7 +135,13 @@ test('Poeng blir lagra éin gong, med trekk, og neste oppgåve må vere uferdig'
   assert.equal(daily.nextTask('sudoku', day)[0], 'mathdoku');
   assert.equal(daily.nextTask('talsmia', day)[0], 'uvissaord');
   assert.equal(daily.tier(8)[2], 'gull');
-  assert.equal(daily.tier(9)[2], 'diamant');
+  assert.equal(daily.tier(9)[2], 'gull');
+  assert.equal(daily.tier(9, 9)[2], 'diamant');
+  assert.equal(daily.goal('2026-12-31', day), 10);
+  assert.equal(daily.goal('2026-12-31', { sjakknott: {} }), 9);
+  assert.equal(daily.games.at(-1)[0], 'vyrderunden');
+  assert.equal(daily.nextTask('sjakknott', day)[0], 'duldord');
+  assert.equal(daily.href('cappydoku', 'sudoku/cappydoku.html', now), 'sudoku/cappydoku.html#dagens=' + now + '/cappydoku');
   assert.equal(daily.tier(8, daily.goal('2026-12-31', {}))[2], 'diamant');
 });
 
@@ -163,4 +169,26 @@ test('Eitt år med faste, lovlege sjakkoppgåver og mattløysingar', async () =>
     assert.ok(exercise.done && exercise.game.chess.isCheckmate(), id);
   }
   assert.ok(validated.size > 290);
+});
+
+test('Duldord gjev full pott til og med tredje forsøk og to poeng for fullført', () => {
+  [10, 10, 10, 8, 6, 4].forEach((points, index) => {
+    const score = daily.duldordScore(true, index + 1);
+    assert.equal(score.points, points);
+    assert.equal(score.reasons.length, points === 10 ? 0 : 1);
+  });
+  assert.equal(daily.duldordScore(false, 6).points, 2);
+});
+
+test('Duldord viser ny poengsum for lagra forsøk utan å skrive over historikken', () => {
+  values.clear();
+  const store = vm.runInContext('VyrdepilStorage', context);
+  const old = daily.score([3, '3 feil ord']);
+  for (const date of ['2026-12-31', '2027-01-01']) {
+    store.recordDailyChallenge(date, 'duldord', daily.rank.solved, 4, old);
+  }
+  const days = daily.records();
+  assert.equal(daily.points(days['2026-12-31']), 7);
+  assert.equal(daily.points(days['2027-01-01']), 8);
+  assert.ok(store.getDailyChallenges().every(entry => entry.score.points === 7));
 });

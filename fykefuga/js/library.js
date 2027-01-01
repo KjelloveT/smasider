@@ -105,15 +105,15 @@
       }, body, 'positive');
     }
     function ordaklok() {
-      const body = ui.dialog('Hent frå Ordaklok');
-      body.appendChild(Vy.el('p', '', 'Vel ei lokalt lagra Ordaklok-liste, eller lim inn ei eksisterande Ordaklok-lenkje. Importen lagar ein kopi.'));
+      const body = ui.dialog('Hent frå Gloseklok');
+      body.appendChild(Vy.el('p', '', 'Vel ei lokalt lagra Gloseklok-liste, eller lim inn ei eksisterande Gloseklok-lenkje. Importen lagar ein kopi.'));
       const lists = F.Storage.ordaklok();
       lists.forEach(list => button(list.title || 'Utan namn', () => { try { const pack = F.Questions.fromOrdaklok(list); Vy.closeModal($('utility-dialog')); edit(pack); } catch (error) { Vy.toast(error.message); } }, body));
-      if (!lists.length) body.appendChild(Vy.el('p', '', 'Ingen Ordaklok-lister er lagra i denne nettlesaren.'));
-      const f = field('Ordaklok-lenkje', ''); body.appendChild(f.node);
+      if (!lists.length) body.appendChild(Vy.el('p', '', 'Ingen Gloseklok-lister er lagra i denne nettlesaren.'));
+      const f = field('Gloseklok-lenkje', ''); body.appendChild(f.node);
       button('Importer lenkja', async () => {
         try { const url = new URL(f.input.value); const params = new URLSearchParams(url.hash.slice(1) || url.search.slice(1)); const list = await VyrdepilShare.decodeFromParams(params); const pack = F.Questions.fromOrdaklok(list); Vy.closeModal($('utility-dialog')); edit(pack); }
-        catch (error) { Vy.toast(error instanceof TypeError ? 'Skriv inn ei gyldig Ordaklok-lenkje.' : 'Lenkja kunne ikkje lesast: ' + error.message); }
+        catch (error) { Vy.toast(error instanceof TypeError ? 'Skriv inn ei gyldig Gloseklok-lenkje.' : 'Lenkja kunne ikkje lesast: ' + error.message); }
       }, body, 'positive');
     }
     async function importFile(file) {
