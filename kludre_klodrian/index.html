@@ -21,26 +21,33 @@
 <button class="vp-button shop"><i class="sprite coral"></i>Revet mitt</button>
 </div>
 <div class="vp-panel setup">
-<strong>Vel spelmåte</strong>
+<div class="vp-panel vp-panel--soft group"><strong>Vel spelmåte</strong>
 <div class="row" id="modes"><button class="vp-button" aria-pressed="true">På oppdagingsferd</button><button class="vp-button" aria-pressed="false">I havstraumen</button></div>
 <div id="info" aria-live="polite"></div>
-<strong>Vel rekneart</strong>
+</div>
+<div class="vp-panel vp-panel--plain group"><strong>Vel rekneart</strong>
 <div class="row" id="ops">
 <button class="vp-button" aria-label="Pluss" aria-pressed="true">+</button>
 <button class="vp-button" aria-label="Minus" aria-pressed="false">−</button>
 <button class="vp-button" aria-label="Gonge" aria-pressed="false">×</button>
 <button class="vp-button" aria-label="Deling" aria-pressed="false">÷</button>
 </div>
-<strong>Vel nivå</strong>
+</div>
+<div class="vp-panel vp-panel--soft group level"><strong>Vel nivå</strong>
 <div class="row"><button class="vp-button" id="prev" aria-label="Lettare nivå" data-symbol="arrowLeft"></button>
 <div id="level" aria-live="polite"></div>
 <button class="vp-button" id="next" aria-label="Vanskelegare nivå" data-symbol="arrowRight"></button></div>
 <div id="example"></div>
+</div>
 <button class="vp-button" id="start">Start ferda <span data-symbol="arrowRight"></span></button>
 </div>
 </section>
 <section id="play" hidden>
 <div class="vp-panel status" id="status"></div>
+<div id="clock" class="vp-panel" hidden>
+<span data-symbol="timer"></span><b id="seconds"></b>
+<div id="track" aria-hidden="true"><div id="flow"></div></div>
+</div>
 <div class="vp-panel" id="question" role="heading" aria-level="2" tabindex="-1"></div>
 <button class="vp-button" id="pause" data-symbol="pause" aria-label="Pause"></button>
 <div id="answers"><button class="vp-button"></button><button class="vp-button"></button><button class="vp-button"></button></div>
@@ -72,7 +79,7 @@
 <button class="vp-button back">Til menyen</button>
 <details class="vp-accordion"><summary>Sjå svara dine</summary><div class="vp-accordion-body" id="review"></div></details>
 </section>
-<div id="tools"><button class="vp-button vp-button--compact" id="motion" data-symbol="waves" aria-label="Slå av rørsle"></button>
+<div id="tools"><button class="vp-button vp-button--compact" id="sound" aria-label="Slå av lyd" data-symbol="volume"></button><button class="vp-button vp-button--compact" id="motion" data-symbol="waves" aria-label="Slå av rørsle"></button>
 <button class="vp-button vp-button--compact" id="full" data-symbol="maximize" aria-label="Fullskjerm"></button></div>
 </div>
 </div>
@@ -90,6 +97,7 @@ Bruk perlene i Revet mitt. Nettlesaren hugsar perlene, kjøpa og kva du har sett
 <script src="../js/vyrdepil-menu.js"></script>
 <script src="js/maths.js"></script>
 <script src="js/sea.js"></script>
+<script src="js/reward.js"></script>
 <script src="js/shop.js"></script>
 <script src="js/game.js"></script>
 </body>

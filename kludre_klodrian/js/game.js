@@ -12,7 +12,10 @@
     node.innerHTML = ICON(node.dataset.symbol,24);
   });
   function screen(view) {
+    sea.querySelectorAll('.reward').forEach(icon=>icon.remove());
     sea.dataset.view = view;
+    sea.style.setProperty('--aim','51%');
+    get('clock').hidden = !fast;
     for (const id of ['menu','play','rest','home','end']) get(id).hidden = view!==id;
     VyrdepilAppShell.setGameActive(view!=='menu');
     sea.classList.toggle('fast',fast && ['play','rest','end'].includes(view));
@@ -38,19 +41,29 @@
   get('prev').onclick = () => {level--;setup();};
   get('next').onclick = () => {level++;setup();};
   function start(tasks) {
+    KludreReward.unlock();
     round = {history:[],tasks,earned:0,combo:0,best:0};
     remaining = 60000;
     bag = [];
     screen('play');
     next();
   }
+  function showTime() {
+    const secs = Math.ceil(remaining/1000);
+    const label = secs+' s';
+    if (get('seconds').textContent!==label) get('seconds').textContent = label;
+    get('clock').classList.toggle('urgent',secs<=10);
+    get('flow').style.transform = 'scaleX('+(remaining/60000)+')';
+  }
   function update() {
     const title = fast ? 'Havstraumen' : 'Korallrevet';
-    const line = fast ? Math.ceil(remaining/1000)+' s'+' · Kombo '+round.combo
+    if (fast) showTime();
+    const line = fast ? 'Kombo '+round.combo
       : Math.min(round.history.length+1,round.tasks?.length || 10)+' av '+(round.tasks?.length || 10);
-    get('status').replaceChildren(Vy.el('b','',title),Vy.el('span','',line),Vy.el('span','pearls',round.earned));
+    get('status').replaceChildren(Vy.el('b','',title),Vy.el('span','',line),KludreReward.amount(round.earned));
   }
   function next() {
+    sea.querySelectorAll('.reward').forEach(icon=>icon.remove());
     const index = round.history.length;
     if ((!fast && index>=(round.tasks?.length || 10)) || remaining<=0) return finish();
     if (round.tasks) {
@@ -65,6 +78,7 @@
       }
     }
     previous = question.text;
+    sea.style.setProperty('--aim','51%');
     pending = null;
     missed = null;
     get('question').textContent = question.text+' = ?';
@@ -92,7 +106,7 @@
     const answer = question.choices[i];
     const ok = question.answer===answer;
     const fish = get('fish');
-    fish.style.setProperty('--lane', ['25%','51%','78%'][i]);
+    fish.style.setProperty('--lane',buttons[i].offsetTop+'px');
     fish.className = ok ? 'swim' : 'puff';
     buttons[i].classList.add(ok ? 'good' : 'bad');
     buttons[i].disabled = true;
@@ -111,8 +125,8 @@
     round.best = Math.max(round.best,round.combo);
     const correct = buttons[question.choices.indexOf(question.answer)];
     correct.classList.add('good');
+    const gain = fast && round.combo%3===0 ? 2 : 1;
     if (ok) {
-      const gain = fast && round.combo%3===0 ? 2 : 1;
       round.earned += gain;
       KludreShop.earn(gain);
       tell(gain===2 ? 'Bonus! +2 perler' : missed===null ? 'Rett! +1 perle' : 'Der sat han! +1 perle');
@@ -120,8 +134,22 @@
     pending = 'next';
     delay = ok ? (fast ? 480 : 950) : 1250;
     update();
+    if (ok) KludreReward.fly(buttons[i],gain,fast);
   }
-  buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+  function aim(i) {
+    if (!playing() || pending || buttons[i].disabled) return;
+    sea.style.setProperty('--aim',['37%','51%','65%'][i]);
+  }
+  buttons.forEach((b,i)=>{
+    b.onpointerenter = b.onfocus = b.onpointerdown = () => aim(i);
+    b.onclick = () => choose(i);
+  });
+  get('play').onpointermove = e => {
+    if (e.pointerType!=='mouse' || e.target.closest('button')) return;
+    const rect = sea.getBoundingClientRect();
+    const y = (e.clientY-rect.top)/rect.height;
+    aim(y<.38 ? 0 : y>.645 ? 2 : 1);
+  };
   function pause() {
     if (!playing()) return;
     screen('rest');
@@ -144,10 +172,9 @@
         else { pending = null; get('fish').className = ''; }
       }
     } else if (fast) {
-      const before = Math.ceil(remaining/1000);
       remaining = Math.max(0,remaining-elapsed);
       if (!remaining) finish();
-      else if (before!==Math.ceil(remaining/1000)) update();
+      else showTime();
     }
   }
   function finish() {

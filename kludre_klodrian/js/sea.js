@@ -77,10 +77,31 @@
       ctx.fillRect(x-b.r*.5,y-b.r*.6,1.6,1.6);
     }
     if (sea.dataset.view === 'play' && sea.classList.contains('fast')) {
+      // Follow the fish and carry streaks and foam from right to left.
+      const aim = parseFloat(sea.style.getPropertyValue('--aim'))/100 || .51;
+      const urgent = document.getElementById('clock').classList.contains('urgent');
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (let i=0;i<48;i++) {
+        const u = (time*(.28 + (i%7)*.038)+i*.618)%1.22;
+        const x = (1.15-u)*w;
+        const y = h*(.50+.15*Math.sin(i*87)+.045*Math.sin(x/w*9+time*2+i*.13));
+        const length = w*(.025+.018*(i%5));
+        const glow = ctx.createLinearGradient(x,y,x+length,y);
+        glow.addColorStop(0,urgent?'#ffea9cd9':'#b9ffffcc');
+        glow.addColorStop(1,'#86ffff00');
+        ctx.strokeStyle = glow;
+        ctx.lineWidth = 1+i%3;
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.quadraticCurveTo(x+length*.5,y+Math.cos(i+time)*7,x+length,y+Math.sin(i+time)*8);
+        ctx.stroke();
+      }
+      ctx.restore();
       for (let i=0;i<66;i++) {
         const t = (time*1.5+i*.618)%1;
         ctx.fillStyle = 'rgba(255,220,99,'+(1-t)+')';
-        ctx.fillRect(w*(.2-t*.23),h*(.51+.065*t*Math.sin(i*3+time*3)),6,3);
+        ctx.fillRect(w*(.2-t*.23),h*(aim+.065*t*Math.sin(i*3+time*3)),6,3);
       }
     }
   }

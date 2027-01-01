@@ -50,7 +50,7 @@
     const data = read();
     const count = get('sea').clientWidth < 620 ? 2 : 4;
     offset = Math.max(0,Math.min(offset, stock.length-count));
-    get('balance').textContent = data.pearls + (data.pearls===1 ? ' perle' : ' perler');
+    get('balance').replaceChildren(KludreReward.amount(data.pearls));
     get('garden').replaceChildren();
     get('items').replaceChildren();
     get('left').disabled = !offset;
@@ -69,7 +69,7 @@
       const button = Vy.el('button','vp-button');
       button.dataset.key = key;
       const action = owned ? placed ? 'Ta bort' : 'Set fram' : 'Kjøp · '+cost;
-      button.append(sprite(key),Vy.el('b','',name),Vy.el('small','',action));
+      button.append(sprite(key),Vy.el('b','',name),owned ? Vy.el('small','',action) : KludreReward.amount(cost));
       button.classList.toggle('vp-button--positive',placed);
       button.setAttribute('aria-label',name+', '+action+(owned ? '' : ' perler'));
       button.onclick = () => select(item);
