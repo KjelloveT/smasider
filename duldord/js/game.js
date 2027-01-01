@@ -180,11 +180,9 @@
     const done = won || state.guesses.length >= S.MAX_GUESSES;
     state.status = won ? 'won' : (done ? 'lost' : 'playing');
     Store.saveDay(state.dayIndex, state.guesses, state.status);
-    const misses = state.guesses.length - 1;
-    const score = won ? DagensSamling.score([misses, misses === 1 ? 'Eitt feil ord' : misses + ' feil ord'])
-      : DagensSamling.score([10, 'Ordet vart ikkje funne på seks forsøk']);
+    const score = done ? DagensSamling.duldordScore(won, state.guesses.length) : undefined;
     DagensSamling.store('duldord', S.dateKeyForIndex(state.dayIndex),
-      won ? 'solved' : done ? 'complete' : 'started', state.guesses.length, done ? score : undefined);
+      won ? 'solved' : done ? 'complete' : 'started', state.guesses.length, score);
 
     Board.reveal(rowIndex, guess, state.answer).then(() => {
       Keyboard.paint(S.letterStates(state.guesses, state.answer));
@@ -200,7 +198,10 @@
       if (done) {
         el.shareWrap.hidden = false;
         updateHeader();
-        setTimeout(() => showStats(), 1400);
+        // I dagsstien står resultatet og vegen vidare alt synleg.
+        if (!DagensSamling.route('duldord') || state.dayIndex !== state.todayIndex) {
+          setTimeout(showStats, 1400);
+        }
       }
     });
   }

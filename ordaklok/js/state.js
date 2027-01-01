@@ -1,4 +1,4 @@
-/* Ordaklok — felles app-state og hjelparar */
+/* Gloseklok — felles app-state og hjelparar */
 (function (root) {
   'use strict';
 
@@ -50,7 +50,7 @@
   // Lett-validering av lista (returnerer { ok, error, list })
   function validateList(obj) {
     if (!obj || typeof obj !== 'object') return { ok: false, error: 'Ikkje eit objekt.' };
-    if (obj.app && obj.app !== 'ordaklok') return { ok: false, error: 'Lista er for "' + obj.app + '", ikkje Ordaklok.' };
+    if (obj.app && obj.app !== 'ordaklok') return { ok: false, error: 'Lista er for "' + obj.app + '", ikkje Gloseklok.' };
     if (!Array.isArray(obj.pairs)) return { ok: false, error: 'Manglar feltet "pairs".' };
     const cleaned = {
       app: 'ordaklok',

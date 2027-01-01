@@ -34,7 +34,7 @@ body {
     padding: 24px;
 }
 
-header {
+header:not(.vp-header) {
     background: var(--card-bg);
     border: 3px solid var(--border);
     box-shadow: var(--ts-shadow);

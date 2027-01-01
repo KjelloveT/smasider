@@ -73,10 +73,11 @@ class CollectionTest(unittest.TestCase):
         expect(page.get_by_role('link', name='Til Dagens utfordringar', exact=True)).to_be_visible()
 
     def home(self, page, count):
+        expect(page.locator('.daily-result-mascot')).to_be_visible()
         page.get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
         expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(count)
         tiers = {1: ('bronse', '2 utfordringar att til sølv.'), 3: ('sølv', '2 utfordringar att til gull.'),
-                 5: ('gull', '4 utfordringar att til diamant.'), 9: ('diamant', 'Du fullførte alle ni utfordringane.')}
+                 5: ('gull', '5 utfordringar att til diamant.'), 10: ('diamant', 'Du fullførte alle ti utfordringane.')}
         if count not in tiers:
             expect(page.get_by_role('dialog')).to_have_count(0)
             return
@@ -129,42 +130,26 @@ class CollectionTest(unittest.TestCase):
             cell.press(str(value))
 
     def test_responsive_and_routes(self):
-        for width, columns in [(320, 2), (390, 2), (900, 3), (1020, 3), (1101, 9), (1280, 9)]:
+        for width, columns in [(320, 5), (390, 5), (900, 5), (1020, 10), (1101, 10), (1280, 10)]:
             page = self.player(width=width, zone='America/Los_Angeles')
-            self.assertEqual(page.locator('.daily-card').count(), 9)
+            self.assertEqual(page.locator('.daily-card').count(), 10)
             self.assertEqual(page.locator('.daily-cards').evaluate(
                 'el => getComputedStyle(el).gridTemplateColumns.split(" ").length'), columns)
             self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+            expect(page.locator('.daily-tag')).to_have_count(0)
             for card in page.locator('.daily-card').all():
-                layout = card.evaluate("""card => {
-                  const band = card.querySelector('.daily-card-art');
+                self.assertTrue(card.evaluate("""card => {
                   const action = card.querySelector('.daily-action');
-                  const tag = band.querySelector('.daily-tag').getBoundingClientRect();
-                  const logo = band.querySelector('.daily-card-logo').getBoundingClientRect();
-                  const title = card.querySelector('h3');
-                  const name = title.getBoundingClientRect();
-                  const range = new Range();
-                  range.selectNodeContents(title);
-                  const text = range.getBoundingClientRect();
                   const frame = card.getBoundingClientRect();
                   const target = action.getBoundingClientRect();
-                  return {
-                    order: tag.right <= logo.left && tag.top < logo.bottom && tag.bottom > logo.top,
-                    fits: logo.right <= frame.right && tag.left >= frame.left,
-                    gap: name.top - logo.bottom,
-                    titleSize: parseFloat(getComputedStyle(title).fontSize),
-                    titleFits: range.getClientRects().length === 1 && text.left >= frame.left && text.right <= frame.right,
-                    fullWidth: target.left === frame.left && target.right === frame.right,
-                    sameColour: getComputedStyle(band).backgroundColor === getComputedStyle(action).backgroundColor,
-                    radius: getComputedStyle(action).borderRadius,
-                  };
-                }""")
-                self.assertTrue(layout['order'] and layout['fits'] and layout['fullWidth'] and layout['sameColour'])
-                self.assertGreaterEqual(layout['gap'], 8)
-                self.assertTrue(layout['titleFits'], (width, card.locator('h3').inner_text()))
-                if width == 1020:
-                    self.assertAlmostEqual(layout['titleSize'], 20.56, delta=0.10)
-                self.assertEqual(layout['radius'], '0px')
+                  const logo = action.querySelector('.daily-card-logo').getBoundingClientRect();
+                  return target.left === frame.left && target.right === frame.right &&
+                    target.top === frame.top && target.bottom === frame.bottom &&
+                    logo.left >= frame.left && logo.right <= frame.right;
+                }"""))
+                if width > 520:
+                    expect(card.locator('h3')).to_be_visible()
+                    self.assertTrue(card.locator('h3').evaluate('el => el.scrollWidth <= el.clientWidth'))
             self.assertGreaterEqual(page.locator('.daily-action').first.bounding_box()['height'], 44)
             for link in page.locator('.daily-card a').all():
                 link.focus()
@@ -227,7 +212,7 @@ class CollectionTest(unittest.TestCase):
         expect(page.get_by_text('Denne lenkja gjeld ein annan dag.', exact=False)).to_be_visible()
         expect(page.get_by_label('Rekneuttrykket ditt')).to_have_count(0)
 
-    def test_play_all_nine_and_advance_medal(self):
+    def test_play_all_ten_and_advance_medal(self):
         page = self.player(width=390, zone='America/Los_Angeles')
         self.capture(page, 'Mobil – før første dagsmerke.png')
         self.open(page, 'Duldord')
@@ -253,6 +238,7 @@ class CollectionTest(unittest.TestCase):
         expect(page.get_by_text('Ordet var', exact=False).first).to_be_visible()
         page.wait_for_timeout(1400)
         page.keyboard.press('Escape')
+        expect(page.locator('.daily-game-result')).to_contain_text('2 av 10 poeng')
         self.home(page, 1)
         expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Bronse'))
 
@@ -273,7 +259,7 @@ class CollectionTest(unittest.TestCase):
 
         self.grid(page, 'Sudoku')
         expect(page.locator('.daily-game-result')).to_contain_text('10 av 10 poeng')
-        page.get_by_role('link', name='Prøv Mathdoku', exact=True).click()
+        page.get_by_role('link', name='Neste oppgåve · Mathdoku', exact=True).click()
         page.wait_for_load_state('domcontentloaded')
         expect(page.locator('#sdk-date-caption')).to_contain_text('Dagens Mathdoku')
         self.home(page, 4)
@@ -301,6 +287,32 @@ class CollectionTest(unittest.TestCase):
             page.locator('#nextButton').click()
         self.home(page, 7)
 
+        self.open(page, 'Cappydoku')
+        cells = page.locator('#board button')
+        expect(cells.first).to_be_visible()
+        # The fixed date has one animal per row, column and region.
+        areas = cells.evaluate_all('items => items.map(cell => cell.dataset.letter)')
+        n = int(len(areas) ** .5)
+
+        def solve(path):
+            if len(path) == n:
+                return path
+            for col in range(n):
+                index = len(path) * n + col
+                if any(i % n == col or areas[i] == areas[index] for i in path):
+                    continue
+                if path and abs(path[-1] % n - col) <= 1:
+                    continue
+                result = solve(path + [index])
+                if result:
+                    return result
+
+        for index in solve([]):
+            cells.nth(index).press('k')
+        expect(page.locator('#victory')).to_be_visible()
+        page.keyboard.press('Escape')
+        self.home(page, 8)
+
         self.open(page, 'Vyrderunden')
         for step in range(6):
             page.get_by_role('button', name='Vis oppgåva', exact=True).click()
@@ -313,8 +325,8 @@ class CollectionTest(unittest.TestCase):
                 while skips.count():
                     skips.first.click()
             page.get_by_role('button', name='Sjå resultat' if step == 5 else 'Neste steg', exact=False).click()
-        expect(page.get_by_role('link', name='Prøv Sjakknøtta', exact=True)).to_be_visible()
-        self.home(page, 8)
+        expect(page.get_by_role('link', name='Neste oppgåve · Sjakknøtta', exact=True)).to_be_visible()
+        self.home(page, 9)
         expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Gull'))
         self.open(page, 'Sjakknøtta')
         self.chess(page)
@@ -323,12 +335,12 @@ class CollectionTest(unittest.TestCase):
         expect(page.locator('.daily-game-result')).to_contain_text('Eitt hint')
         page.reload(wait_until='domcontentloaded')
         expect(page.locator('.daily-game-result')).to_contain_text('7 av 10 poeng')
-        # Both the result box and the navigation link return to the collection after the ninth puzzle.
+        # Both the result box and the navigation link return to the collection after the tenth puzzle.
         page.locator('.daily-return').get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
-        expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(9)
+        expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(10)
         dialog = page.get_by_role('dialog', name='Gratulerer med diamant!')
         expect(dialog).to_be_visible()
-        expect(dialog.locator('#daily-award-copy')).to_have_text('Du fullførte alle ni utfordringane.')
+        expect(dialog.locator('#daily-award-copy')).to_have_text('Du fullførte alle ti utfordringane.')
         page.keyboard.press('Escape')
         expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Diamant'))
         page.get_by_role('link', name='Merkesamlinga mi').click()

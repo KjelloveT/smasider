@@ -75,12 +75,12 @@
     });
   }
   function fromOrdaklok(list) {
-    if (!list || (list.app && list.app !== 'ordaklok') || !Array.isArray(list.pairs) || list.pairs.length > 500) throw new Error('Dette er ikkje ei gyldig Ordaklok-liste.');
-    if (list.version != null && list.version !== 1) throw new Error('Denne Ordaklok-versjonen er ikkje støtta.');
+    if (!list || (list.app && list.app !== 'ordaklok') || !Array.isArray(list.pairs) || list.pairs.length > 500) throw new Error('Dette er ikkje ei gyldig Gloseklok-liste.');
+    if (list.version != null && list.version !== 1) throw new Error('Denne Gloseklok-versjonen er ikkje støtta.');
     const result = newPack();
-    result.title = String(list.title || 'Frå Ordaklok');
+    result.title = String(list.title || 'Frå Gloseklok');
     result.questions = list.pairs.map(pair => {
-      if (!pair || typeof pair.a !== 'string' || typeof pair.b !== 'string' || pair.alts != null && !Array.isArray(pair.alts)) throw new Error('Ordaklok-lista har ei ugyldig rad.');
+      if (!pair || typeof pair.a !== 'string' || typeof pair.b !== 'string' || pair.alts != null && !Array.isArray(pair.alts)) throw new Error('Gloseklok-lista har ei ugyldig rad.');
       return { id: Vy.uuid(), prompt: pair.a, correct: pair.b, accepted: pair.alts || [], wrong: [] };
     });
     return normalizePack(result);

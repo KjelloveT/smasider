@@ -116,7 +116,7 @@ body[data-vp-site-footer] {
 .vp-button--icon { width: 48px; padding-inline: 8px; }
 .vp-button--block { width: 100%; }
 /* A button remains truly centred when an optional, unrecognised icon stays empty. */
-.vp-button > [data-icon]:empty { display: none; }
+[data-icon]:empty, [data-icon]:has(> svg:only-child:empty), svg.lucide:empty { display: none !important; }
 .vp-button:hover:not(:disabled) { background: color-mix(in srgb,var(--vp-button-fill) 70%,white); }
 .vp-button:active:not(:disabled) { transform: translateY(2px); --vp-button-shadow: 0 1px 0 var(--vp-shadow); }
 .vp-button[aria-pressed="true"] { --vp-button-fill: var(--vp-honey); background: var(--vp-button-fill); }
@@ -372,6 +372,9 @@ textarea.vp-input { min-height: 110px; resize: vertical; }
 
 /* Felles navigasjonsframlegg: lys toppmeny og ein roleg, avgrensa menyflate. */
 .vp-header { background: var(--vp-wood); border-bottom: 3px solid var(--vp-frame); }
+/* Hald av luft under toppmenyen. Canvas har eiga høgdeutrekning. */
+body:not([data-vp-layout="canvas"]) > .vp-header--sky,
+body:has(.daily-return) > .vp-header--sky { margin-block-end: clamp(16px, 2vw, 24px); }
 .vp-header--sky { position: relative; isolation: isolate; overflow: hidden; background: var(--vp-sky); }
 .vp-header--sky::before, .vp-header--sky::after { content: ''; position: absolute; z-index: -1; width: clamp(220px,28vw,380px); height: 64px; background: var(--vp-wood); pointer-events: none; clip-path: polygon(0 92%,14%54%,30%54%,42%10%,62%10%,79%70%,92%70%,100%92%); }
 .vp-header--sky::before { left: 24%; top: 4px; }

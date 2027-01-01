@@ -64,11 +64,12 @@
     img.width = img.height = 54;
     emblem.append(img);
     if (id === 'mathdoku') emblem.append(make('b', 'daily-card-plus', '+'));
-    top.append(make('span', 'daily-tag', 'Dagens'), emblem);
+    top.append(emblem);
     const title = make('h3', '', name);
     const status = make('p', 'daily-card-status');
     const action = make('a', 'daily-action');
-    card.append(top, title, status, action);
+    action.append(top, title, status);
+    card.append(action);
     hub.querySelector('.daily-cards').append(card);
     cards.set(id, { status, action });
   }
@@ -107,7 +108,7 @@
       const steps = next && next[0] - currentCount;
       const title = next ? 'Gratulerer med ' + tier[1].toLowerCase() + '!' : 'Gratulerer med diamant!';
       const message = next ? steps + (steps === 1 ? ' utfordring' : ' utfordringar') + ' att til ' + next[1].toLowerCase() + '.'
-        : 'Du fullførte alle ni utfordringane.';
+        : 'Du fullførte alle ti utfordringane.';
       awardDate = date;
       dialog.querySelector('.daily-award-art').replaceChildren(badge(date, tier, daily.points(day)));
       dialog.querySelector('#daily-award-title').textContent = title;
@@ -143,14 +144,16 @@
       for (const [id, name, path] of daily.games) {
         const { status, action } = cards.get(id);
         const entry = progress?.[id];
-        status.textContent = resultText(id, entry);
+        status.textContent = (entry?.status > 1 ? '✓ ' : '') + resultText(id, entry) +
+          (entry?.score ? ' · ' + entry.score.points + ' p' : '');
         status.hidden = !entry;
         const label = entry?.status > 1 ? 'Resultat' : entry ? 'Hald fram' : 'Start';
         action.href = daily.href(id, path, date);
-        action.textContent = label;
+        action.title = label + ' ' + name;
         action.setAttribute('aria-label', label + ' ' + name);
       }
-      congratulate(date, count);
+      daily.summary(hub.querySelector('.daily-summary'), progress);
+      if (!hub.hidden) congratulate(date, count);
     }
     if (history) {
       const streak = daily.streaks(days, date);
@@ -180,6 +183,7 @@
     const date = daily.today();
     if (date !== current) { current = date; render(); }
   }, 1000);
+  window.addEventListener('daily-visible', render);
   window.addEventListener('storage', render);
   window.addEventListener('pageshow', render);
   window.addEventListener('focus', render);

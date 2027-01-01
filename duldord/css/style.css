@@ -8,7 +8,7 @@
   --dd-gap: clamp(3px, .9vw, 7px);
 }
 
-.vp-page { overflow-x: clip; }
+.vp-page, main:has(.daily-return) { overflow-x: clip; }
 .dd-menu-trigger { margin-left: auto; }
 .dd-standard { padding-block: 16px 52px; }
 
