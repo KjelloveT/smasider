@@ -11,6 +11,15 @@
     return dateFormat.formatRange(new Date(period.from), new Date(period.through));
   }
 
+  // Perioden går frå laurdag til fredag. Torsdagen avgjer ISO-veka og vekeåret.
+  function weekLabel(through) {
+    const thursday = new Date(through);
+    thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
+    const year = thursday.getUTCFullYear();
+    const week = 1 + Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / (7 * 86400000));
+    return 'veke ' + week + ' i ' + year;
+  }
+
   async function readJson(path) {
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw Error('Kunne ikkje laste nyheitsfrøda.');
@@ -65,6 +74,7 @@
       const quiz = readQuiz(board);
       if (!quiz || !board.period) return;
       status.textContent = (board.testRun === true ? 'Prøvefrøde · Nyheiter frå ' : 'Nyheiter frå ') + label(board.period);
+      FB.el('weekly-news-heading').textContent = 'Vekas nyheitsfrøde – ' + weekLabel(board.period.through);
       bindQuizActions(FB.el('btn-start-weekly-news'), FB.el('btn-copy-weekly-news'), FB.el('btn-print-weekly-news'), () => quiz, status);
       FB.show('weekly-news-actions');
       const collage = FB.Images.collage(quiz);
