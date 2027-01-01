@@ -69,6 +69,7 @@ def game(page, is_touch):
     expect(page.locator("#balance")).to_have_text("0")
     expect(page.locator("#balance img")).to_be_visible()
     tap("#bays button:last-child")
+    expect(page.locator("#garden .placed")).to_have_count(1)
     tap('[data-key="12"]')
     expect(page.locator("#receipt")).to_contain_text("manglar 25")
     expect(page.locator("#balance")).to_have_text("0")

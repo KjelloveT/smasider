@@ -2,19 +2,21 @@
   'use strict';
   const id = 'kludre_klodrian';
   const get = name => document.getElementById(name);
-  // Sprite index, name, cost, centre x/y and width relative to the reef.
+  // Rooted objects use the point where their base meets sand or rock.
+  // Swimming animals use a centre point. Depth controls stacking within the garden.
   const stock = [
-    [6,'Tare',2,14,64,15], [4,'Korall',4,32,52,16],
-    [2,'Krabbe',5,41,72,12], [7,'Krukke',6,25,68,11],
-    [5,'Vifte',8,46,34,17], [10,'Gullfisk',10,83,29,12],
-    [8,'Musling',12,62,70,12], [3,'Sjøhest',14,71,40,12],
-    [9,'Krystall',16,60,36,13], [11,'Lykt',20,50,53,7],
-    [12,'Sjøstjerne',25,25,71,9], [13,'Blekksprut',40,43,57,12],
-    [14,'Blå vase',60,15,65,10], [15,'Lyskorall',90,83,62,15],
-    [16,'Skjelpadde',125,67,44,13], [17,'Skattekiste',200,54,68,13],
-    [18,'Manet',350,9,42,10], [19,'Delfin',500,84,26,17],
-    [22,'Gullkrone',750,30,36,7], [21,'Blåkval',1000,49,32,19],
-    [23,'Havperle',1500,68,68,12], [20,'Havslott',2500,28,55,16]
+    // id, name, cost, x, y, width, depth, motion
+    [6,'Tare',2,14,66,15,2,'sway'], [4,'Korall',4,33,49,13,3,'sway'],
+    [2,'Krabbe',5,39,76,10,8,'walk'], [7,'Krukke',6,22,68,9,5],
+    [5,'Vifte',8,44,41,11,2,'sway'], [10,'Gullfisk',10,68,23,8,1,'swim'],
+    [8,'Musling',12,60,71,9,6], [3,'Sjøhest',14,68,39,8,4,'float'],
+    [9,'Krystall',16,60,40,10,3], [11,'Lykt',20,52,45,5,2,'glow'],
+    [12,'Sjøstjerne',25,29,74,7,8], [13,'Blekksprut',40,80,64,10,6,'float'],
+    [14,'Blå vase',60,87,64,9,4], [15,'Lyskorall',90,74,58,13,3,'sway'],
+    [16,'Skjelpadde',125,31,55,11,6,'swim'], [17,'Skattekiste',200,68,75,12,7],
+    [18,'Manet',350,9,36,9,1,'float'], [19,'Delfin',500,84,31,14,1,'swim'],
+    [22,'Gullkrone',750,51,62,6,5], [21,'Blåkval',1000,35,22,14,0,'swim'],
+    [23,'Havperle',1500,92,73,10,7], [20,'Havslott',2500,53,36,13,1]
   ];
   const read = () => {
     const data = VyrdepilStorage.getGameState(id);
@@ -22,24 +24,23 @@
       owned:stock.filter(([key]) => Array.isArray(data?.owned) && data.owned.includes(key)).map(x=>x[0]),
       hidden:Array.isArray(data?.hidden) ? data.hidden : []};
   };
-  let offset = 0, timeout, bay = 0, confirmKey, confirmTimer;
+  let offset = 0, timeout, shelf = 0, confirmKey, confirmTimer;
   const confirmMs = 10000;
   const tabs = [...get('bays').children];
-  const goods = () => stock.filter(([key]) => (key>=12)===Boolean(bay));
+  const goods = () => stock.filter(([key]) => (key>=12)===Boolean(shelf));
   function cancelPurchase() {
     clearTimeout(confirmTimer);
     confirmKey = undefined;
   }
-  function changeBay(index) {
+  function changeShelf(index) {
     cancelPurchase();
-    bay = index;
+    shelf = index;
     offset = 0;
-    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===bay)));
-    get('sea').classList.toggle('treasure',!!bay);
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===shelf)));
     render();
-    message(bay ? 'Skattvika · 12 skattar frå 25 til 2 500 perler' : 'Kjøp pynt med perler. Du kan setje ho fram att gratis.');
+    message(shelf ? '12 skattar frå 25 til 2 500 perler' : 'Kjøp pynt med perler. Du kan setje ho fram att gratis.');
   }
-  tabs.forEach((tab,i)=>tab.onclick=()=>changeBay(i));
+  tabs.forEach((tab,i)=>tab.onclick=()=>changeShelf(i));
   function message(text, duration = 3200) {
     clearTimeout(timeout);
     get('receipt').textContent = text;
@@ -60,6 +61,7 @@
     cancelPurchase();
     if (!owned && cost > data.pearls) {
       render();
+      get('items').querySelector('[data-key="'+key+'"]').focus({preventScroll:true});
       message('Du manglar '+(cost-data.pearls)+' til '+name.toLowerCase()+'.');
       return;
     }
@@ -82,26 +84,38 @@
     message(name + (!owned ? ' er kjøpt!' : hidden ? ' er på revet.' : ' er pakka bort.'));
     get('items').querySelector('[data-key="'+key+'"]').focus({preventScroll:true});
   }
+  function arrange(data) {
+    const garden = get('garden');
+    stock.forEach(([key,,,x,y,w,depth,motion])=>{
+      const existing = garden.querySelector('[data-piece="'+key+'"]');
+      if (!data.owned.includes(key) || data.hidden.includes(key)) {
+        existing?.remove();
+        return;
+      }
+      if (existing) return;
+      const icon = sprite(key);
+      icon.dataset.piece = key;
+      icon.style.setProperty('--size',w+'%');
+      icon.classList.add('placed',motion || 'anchored');
+      Object.assign(icon.style,{left:x+'%',top:y+'%',width:w+'%',zIndex:depth,
+        animationDelay:-(key*.83)+'s'});
+      garden.append(icon);
+    });
+  }
   function render() {
     const data = read();
     const count = get('sea').clientWidth < 620 ? 2 : 4;
     const list = goods();
     offset = Math.max(0,Math.min(offset, list.length-count));
     get('balance').replaceChildren(KludreReward.amount(data.pearls));
-    get('garden').replaceChildren();
+    arrange(data);
     get('items').replaceChildren();
     get('left').disabled = !offset;
     get('right').disabled = offset+count >= list.length;
     list.forEach((item,i)=>{
-      const [key,name,cost,x,y,w] = item;
+      const [key,name,cost] = item;
       const owned = data.owned.includes(key);
       const placed = owned && !data.hidden.includes(key);
-      if (placed) {
-        const icon = sprite(key);
-        icon.classList.add('placed','item'+key);
-        Object.assign(icon.style,{left:x+'%',top:y+'%',width:w+'%'});
-        get('garden').append(icon);
-      }
       if (i<offset || i>=offset+count) return;
       const button = Vy.el('button','vp-button');
       button.dataset.key = key;
@@ -134,7 +148,7 @@
       VyrdepilStorage.setGameState(id,data);
     },
     open() {
-      changeBay(0);
+      changeShelf(0);
     }
   };
 })();

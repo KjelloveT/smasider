@@ -82,12 +82,31 @@
 #receipt:empty{display:none}
 #sea #answers button:focus-visible{outline-color:#ffcb3f}
 #sea #answers button:focus-visible::after{content:"";position:absolute;inset:4px;border:3px solid #653019;border-radius:50%}
-.placed{transform-origin:bottom;animation:sway 3s ease-in-out infinite alternate}
-@keyframes sway{to{transform:translate(-50%,-50%) skewX(5deg)}}
-.item7,.item8,.item9{animation:none}
-.item11{animation:shimmer 1.7s infinite alternate}
-.item2,.item10,.item3{animation:drift 4s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(-80%,-55%)}}
+#garden{isolation:isolate}
+#sea[data-view=home]::before{animation:none}
+.placed{transform-origin:50% 92%}
+.placed:is(.anchored,.sway,.walk){transform:translate(-50%,-92%);filter:drop-shadow(0 .28cqw .2cqw #082e3788)}
+.placed.sway{animation:sway 4s ease-in-out infinite alternate}
+.placed.glow{animation:shimmer 2s ease-in-out infinite alternate}
+.placed.float{animation:drift 4.8s ease-in-out infinite alternate}
+.placed.walk{animation:walk 6s ease-in-out infinite alternate}
+.placed.swim{animation:swim 8s ease-in-out infinite alternate;transform-origin:center}
+.placed[data-piece="19"]{--travel:5cqw}
+.placed[data-piece="16"]{--travel:4cqw}
+.placed[data-piece="21"]{opacity:.78;animation-duration:13s}
+.placed[data-piece="10"]{animation-duration:5s}
+.placed[data-piece="16"]{animation-duration:9s}
+.placed[data-piece="18"]{opacity:.86}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes drift{from{translate:-1cqw -1.2cqh}to{translate:1cqw 2cqh}}
+@keyframes walk{from{translate:-2cqw 0}to{translate:3cqw 0}}
+@keyframes swim{
+  0%{transform:translate(-50%,-50%) scaleX(1);translate:calc(-1 * var(--travel,6cqw)) 0}
+  4%{transform:translate(-50%,-50%) scaleX(-1)}
+  45%{translate:0 -1.3cqh}
+  96%{transform:translate(-50%,-50%) scaleX(-1)}
+  100%{transform:translate(-50%,-50%) scaleX(1);translate:var(--travel,6cqw) 0}
+}
 #tray{bottom:1%;padding:.6cqw;width:74%;gap:1cqw}
 #items{flex:1}
 #items button{flex:1;flex-direction:column;padding:.2cqw;gap:0;font-size:max(14px,1.48cqw)}
@@ -117,6 +136,10 @@
   #sea{height:100svh;aspect-ratio:auto}
   #main{margin:0 auto}
   #sea[data-view=home] #garden{height:89%}
+  .placed[data-piece="20"]{width:9%!important}
+  .placed[data-piece="21"]{width:12%!important;top:26%!important}
+  .placed[data-piece="11"]{width:4%!important}
+  #sea[data-view=home]::before{background-size:100% 89%;background-position:top}
 }
 @media(max-width:920px) and (orientation:landscape){
   #main{width:100%;margin:0}
@@ -163,8 +186,13 @@
   #sea #answers button.wide{font-size:min(5.5cqw,4.5cqh)}
   #hint,#feedback{bottom:12%;left:31%;max-width:51%}
   #home h2{font-size:5cqw;top:11%}
-  #sea[data-view=home]::before{background-size:130% 78%;background-position:center top;background-color:#057d91;background-repeat:no-repeat}
-  #garden{height:75%}
+  #sea[data-view=home]::before{background-size:100% 78%;background-position:center top;background-color:#057d91;background-repeat:no-repeat}
+  #garden{height:78%}
+  #sea[data-view=home] #fish{width:22%;left:20%;top:28%}
+  .placed[data-piece="21"]{top:34%!important}
+  .placed[data-piece="19"]{top:36%!important}
+  .placed:is(.anchored,.sway,.walk){width:calc(1.18 * var(--size))!important}
+  .placed[data-piece="10"]{top:33%!important}
   #tray{width:98%;bottom:11%;padding:1cqw}
   #items .sprite{width:min(15cqw,10cqh)}
   #receipt{bottom:33%;width:90%}
@@ -207,21 +235,14 @@
 }
 #bays{width:max-content;max-width:96%;top:2%;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:6px}
 #bays button{white-space:nowrap;font-size:max(14px,1.7cqw)}
-#sea.treasure[data-view=home]::before{background-image:url(../resources/lagoon.jpg)}
+
 .sprite.rare{background-image:url(../resources/treasures.png)}
-.item16,.item18,.item19,.item21{animation:drift 5s ease-in-out infinite alternate}
-.item15,.item23{animation:shimmer 2.2s infinite alternate}
-.item14,.item17,.item20,.item22{animation:none}
-.item13{animation:drift 4s ease-in-out infinite alternate-reverse}
-#sea .item22{animation:shimmer 3s ease-in-out infinite alternate}
 #items button.vp-button--purchase{--vp-button-fill:var(--vp-honey)}
 #items button{min-width:0}
 #items b{max-width:100%;font-size:min(1em,1.45cqw)}
 #status b{font-size:.93em}
 @media(max-aspect-ratio:6/5){
   #bays{top:11%;padding:4px}
-  #sea.treasure[data-view=home] #garden{top:12%;height:71%}
-  #sea.treasure[data-view=home] #fish{top:30%;width:23%;left:19%}
   #bays button{min-height:40px;padding:4px 8px}
   #items b{font-size:clamp(12px,3.3cqw,16px)}
 }
