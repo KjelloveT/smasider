@@ -43,22 +43,38 @@
   const waters = {
     reef:'Korallrevet', kelp:'Tareskogen', wreck:'Skipsvraket', crystal:'Krystallgrotta', deep:'Djuphavet'
   };
+  // Choose from the playing surface, which can change shape in fullscreen.
+  function portrait() {
+    return sea.clientWidth <= sea.clientHeight * .82;
+  }
+  function sceneUrl(area) {
+    return new URL('resources/'+area+(portrait() ? '-mobile' : '')+'.jpg',document.baseURI).href;
+  }
+  function paintScene() {
+    if (round?.stage===undefined) return;
+    sea.classList.toggle('portrait-water',portrait());
+    sea.style.setProperty('--water','url("'+sceneUrl(round.route[round.stage])+'")');
+    const nextArea = round.route[round.stage+1];
+    if (nextArea) new Image().src = sceneUrl(nextArea);
+  }
+  new ResizeObserver(()=>{
+    if (sea.classList.contains('portrait-water')===portrait()) return;
+    sea.querySelector('.departing')?.remove();
+    paintScene();
+  }).observe(sea);
   function travel(stage) {
     if (stage===round.stage) return;
     const area = round.route[stage];
-    const backdrop = name => 'url("'+new URL('resources/'+name+'.jpg',document.baseURI).href+'")';
     if (round.stage!==undefined && !sea.classList.contains('still')) {
       const old = Vy.el('div','departing');
-      old.style.backgroundImage = backdrop(round.route[round.stage]);
+      old.style.backgroundImage = sea.style.getPropertyValue('--water');
       sea.append(old);
       const fade = old.animate([{opacity:1},{opacity:0}],{duration:650});
       fade.onfinish = fade.oncancel = () => old.remove();
     }
     round.stage = stage;
     sea.dataset.area = area;
-    sea.style.setProperty('--water',backdrop(area));
-    const nextArea = round.route[stage+1];
-    if (nextArea) new Image().src = 'resources/'+nextArea+'.jpg';
+    paintScene();
   }
   function start(tasks) {
     KludreReward.unlock();

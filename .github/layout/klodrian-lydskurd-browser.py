@@ -52,6 +52,10 @@ def game(page, is_touch):
     expect(page.locator("#menu")).to_be_hidden()
     expect(page.locator("#water")).to_be_visible()
     expect(page.locator("#answers button")).to_have_count(3)
+    portrait = page.viewport_size["height"] > page.viewport_size["width"]
+    image = "reef-mobile.jpg" if portrait else "reef.jpg"
+    page.wait_for_function("""file => getComputedStyle(document.querySelector('#sea'), '::before')
+        .backgroundImage.includes(file)""", arg=image)
     solve()
     expect(page.locator("#feedback")).to_be_hidden()
     solve()
