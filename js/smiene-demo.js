@@ -1,13 +1,12 @@
 // A practice move only. It never touches the active round, clock or history.
 (() => {
     const demo = document.querySelector('.sm-demo');
-    const numbers = document.body.dataset.vpApp === 'talsmia';
     const choices = demo.querySelector('.sm-choices');
     const example = demo.querySelector('.sm-example');
     const blank = demo.querySelector('.sm-blank');
     const message = demo.querySelector('[role="status"]');
     const instruction = message.textContent;
-    const answers = numbers ? ['+', '−', '×', '÷'] : ['A', 'E', 'O', 'I'];
+    const answers = ['+', '−', '×', '÷'];
     const hints = {
         '+': '25 + 4 blir 29. Prøv eit anna teikn.',
         '−': '25 − 4 blir 21. Prøv eit anna teikn.',
@@ -20,7 +19,7 @@
         demo.removeAttribute('data-result');
         choices.replaceChildren(...answers.map(token => {
             const button = SmiaTiles.button(token);
-            if (numbers) button.classList.add('sm-op');
+            button.classList.add('sm-op');
             return button;
         }));
     }
@@ -28,17 +27,13 @@
     function tryTile(button) {
         const token = button.dataset.token;
         blank.textContent = token;
-        const correct = token === (numbers ? '×' : 'O');
+        const correct = token === '×';
         demo.dataset.result = correct ? 'success' : 'retry';
         if (!correct) {
-            message.textContent = numbers
-                ? hints[token]
-                : 'Du laga S' + token + 'L. Kva bokstav treng du for å lage SOL?';
+            message.textContent = hints[token];
             return;
         }
-        message.textContent = numbers
-            ? 'Rett! 25 × 4 blir 100. I spelet får du seks tal å velje mellom.'
-            : 'Du laga SOL! I spelet får du ni bokstavar. Lengre ord gir fleire poeng.';
+        message.textContent = 'Rett! 25 × 4 blir 100. I spelet får du seks tal å velje mellom.';
         const again = document.createElement('button');
         again.className = 'vp-button vp-button--compact';
         again.textContent = 'Prøv på nytt';

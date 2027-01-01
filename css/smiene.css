@@ -73,6 +73,7 @@ body[data-vp-game-active] #main .vp-migrated-intro-board { padding-block: 4px; }
     gap: 12px; padding-block: 16px;
 }
 .sm-demo h2 { margin: 0 0 8px; }
+.sm-demo #openHelpBtn { margin-top: 12px; }
 .sm-example, .sm-choices { display: flex; align-items: center; justify-content: center; gap: 9px; }
 .sm-choices { margin-top: 12px; min-height: 48px; }
 .sm-choices button.sm-tile { min-height: 46px; min-width: 46px; font-size: 1.4rem; }
@@ -81,7 +82,15 @@ body[data-vp-game-active] #main .vp-migrated-intro-board { padding-block: 4px; }
     padding: 2px 6px; border: 2px solid var(--vp-frame); border-radius: 8px;
     background: var(--vp-sky); font: 900 clamp(1.2rem, 2.1vw, 1.55rem) var(--vp-heading-font);
 }
-[data-vp-app="ordsmia"] .sm-example span, .sm-example strong { background: var(--vp-honey); }
+.sm-example strong { background: var(--vp-honey); }
+[data-vp-app="ordsmia"] .sm-example > [data-slot] { width: 52px; height: 54px; min-width: 0; min-height: 0; }
+.sm-example .sm-over { outline: 4px solid var(--vp-focus); }
+.sm-demo[data-result="success"] [data-slot] { background: var(--vp-success); }
+.sm-demo[data-result="retry"] [data-slot] { background: var(--vp-warning); }
+@media (max-width: 390px) {
+    .sm-demo .sm-choices { gap: 5px; }
+    .sm-demo .sm-choices button.sm-tile { min-width: 42px; }
+}
 .sm-example > span.sm-blank { border-style: dashed; background: var(--vp-paper); }
 [data-result="retry"] .sm-example .sm-blank { background: var(--vp-warning); }
 [data-result="success"] .sm-example .sm-blank { background: var(--vp-success); border-style: solid; }

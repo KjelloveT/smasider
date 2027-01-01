@@ -1,6 +1,6 @@
 // Shared by the two Smia boards. Positions are boundaries in the original row.
 const SmiaTiles = (() => {
-    function bind(root, zone, bank, move, select) {
+    function bind(root, zone, bank, move, select, fixedSlots = false) {
         let drag, ghost, suppressed;
         const source = '[data-token],[data-position]';
 
@@ -11,15 +11,17 @@ const SmiaTiles = (() => {
             const hole = hit.closest('[data-slot]');
             if (hole) return { at: Number(hole.dataset.slot), el: hole, mark: 'sm-over' };
             let best = { distance: Infinity, at: 0 };
-            for (const el of zone.querySelectorAll('[data-position]')) {
+            for (const el of zone.querySelectorAll(fixedSlots ? '[data-slot]' : '[data-position]')) {
                 const rect = el.getBoundingClientRect();
                 const after = event.clientX >= rect.left + rect.width / 2;
                 const dx = Math.max(0, rect.left - event.clientX, event.clientX - rect.right);
                 const dy = Math.max(0, rect.top - event.clientY, event.clientY - rect.bottom);
                 const distance = dx + 4 * dy;
                 if (distance < best.distance) {
-                    best = { distance, el, at: Number(el.dataset.position) + Number(after),
-                        mark: after ? 'sm-after' : 'sm-before' };
+                    best = fixedSlots
+                        ? { distance, el, at: Number(el.dataset.slot), mark: 'sm-over' }
+                        : { distance, el, at: Number(el.dataset.position) + Number(after),
+                            mark: after ? 'sm-after' : 'sm-before' };
                 }
             }
             return best;
@@ -77,9 +79,10 @@ const SmiaTiles = (() => {
             event.preventDefault();
             const index = Number(el.dataset.position);
             const next = index + (event.key === 'ArrowLeft' ? -1 : 1);
-            if (next < 0 || next >= zone.querySelectorAll('[data-position]').length) return;
-            move(el, next > index ? next + 1 : next);
-            zone.querySelectorAll('[data-position]')[next]?.focus();
+            const selector = fixedSlots ? '[data-slot]' : '[data-position]';
+            if (next < 0 || next >= zone.querySelectorAll(selector).length) return;
+            move(el, !fixedSlots && next > index ? next + 1 : next);
+            zone.querySelectorAll(selector)[next]?.focus();
         });
     }
 

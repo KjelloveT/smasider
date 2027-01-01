@@ -173,7 +173,7 @@
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
     <link rel="stylesheet" href="../css/dagens-samling.css?v=8">
-    <link rel="stylesheet" href="../css/smiene.css?v=2">
+    <link rel="stylesheet" href="../css/smiene.css?v=3">
 </head>
 <body data-vp-open-shell data-vp-hide-mascot="true" data-daily-game="ordsmia" data-vp-app="ordsmia" data-vp-layout="medium" data-vp-site-footer>
 <div class="page-wrapper">
@@ -213,13 +213,12 @@
 
             <section class="sm-demo vp-panel vp-panel--plain" aria-labelledby="demoTitle">
                 <div>
-                    <h2 id="demoTitle">Kan du lage SOL?</h2>
-                    <p role="status">Dra bokstaven som manglar inn i ruta, eller trykk på han.</p>
+                    <h2 id="demoTitle">Kan du lage eit ord?</h2>
+                    <p role="status">Dra tre bokstavar inn i rutene, eller trykk på dei.</p>
+                    <button id="openHelpBtn" class="vp-button vp-button--compact vp-button--tool">Korleis spele Ordsmia</button>
                 </div>
                 <div class="sm-puzzle">
-                    <div class="sm-example">
-                        <span>S</span><span class="sm-blank">?</span><span>L</span>
-                    </div>
+                    <div class="sm-example" role="group" aria-label="Ordet ditt"></div>
                     <div class="sm-choices"></div>
                 </div>
             </section>
@@ -264,9 +263,6 @@
                     <p id="startError" role="status"></p>
                 </div>
             </div>
-            <div class="help-bar">
-            <button id="openHelpBtn" class="btn">Korleis spele Ordsmia</button>
-        </div>
             <details class="vp-accordion">
                 <summary>Mine resultat</summary>
                 <div class="vp-accordion-body">
@@ -428,8 +424,8 @@
     <script src="js/game.js?v=3"></script>
     <script src="js/ui.js"></script>
     <script src="../js/smiene-start.js"></script>
-    <script src="../js/smiene-brikker.js"></script>
-    <script src="../js/smiene-demo.js"></script>
+    <script src="../js/smiene-brikker.js?v=2"></script>
+    <script src="js/demo.js"></script>
 
     <script src="js/board.js?v=2"></script>
     <script>
@@ -452,6 +448,7 @@
             document.getElementById('loading').style.display = 'block';
             const loaded = await Game.loadWordList();
             document.getElementById('loading').style.display = 'none';
+            if (loaded) WordDemo.init();
 
             if (!loaded) {
                 const detail = window._ordsmiaLoadError ? '\n\nFeilmelding: ' + window._ordsmiaLoadError : '';
