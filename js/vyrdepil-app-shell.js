@@ -37,6 +37,14 @@
     '<img src="' + new URL('_resources/vyrdepil-design/vyrde.png', project).href + '" width="48" height="46" alt="">Vyrdepil</a>' +
     '<button class="vp-button vp-menu-trigger" id="vpMenuTrigger" type="button" data-vp-menu="siteMenu" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu">' +
     '<span data-icon="menu" aria-hidden="true"></span>Meny</button></div>';
+  if (isHome) {
+    const badges = document.createElement('a');
+    badges.href = 'merke.html';
+    badges.className = 'vp-button vp-button--tool home-badges';
+    badges.setAttribute('aria-label', 'Vis bragder');
+    badges.innerHTML = '<span data-icon="trophy" aria-hidden="true"></span><span>Vis bragder</span>';
+    header.querySelector('.vp-menu-trigger').before(badges);
+  }
   const menu = document.createElement('dialog');
   menu.className = 'vp-dialog vp-site-menu vp-migrated-menu';
   menu.setAttribute('data-vp-design', '');

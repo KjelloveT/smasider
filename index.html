@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="/_resources/vyrdepil-design/vyrde.png" sizes="any">
     <link rel="apple-touch-icon" href="/_resources/vyrdepil-design/vyrde.png">
 <link rel="stylesheet" href="css/vyrdepil-design.css?v=1.9">
-    <link rel="stylesheet" href="css/vyrdepil-home.css?v=19">
+    <link rel="stylesheet" href="css/vyrdepil-home.css?v=20">
     <script src="js/vyrdepil-icons.js" defer></script>
     <script src="js/vyrdepil-storage.js?v=6" defer></script>
     <script src="js/vyrdepil-bragd.js?v=5" defer></script>
@@ -19,7 +19,7 @@
     <script src="js/vyrdepil-design.js?v=1.1" defer></script>
     <script src="js/home-background.js?v=2" defer></script>
     <script src="js/home.js?v=9" defer></script>
-    <script src="js/vyrdepil-app-shell.js?v=7" defer></script>
+    <script src="js/vyrdepil-app-shell.js?v=8" defer></script>
     <script src="js/vyrdepil-footer.js?v=2" defer></script>
     <script src="js/vyrdepil-menu.js?v=3" defer></script>
 </head>
@@ -90,7 +90,7 @@
                     <img src="_resources/vyrdepil-design/vyrde-nytt.png" width="108" height="108" loading="lazy" alt="">
                     <h2 id="homeNewsTitle" class="vp-heading">Nytt på Vyrdepil</h2>
                 </div>
-                <p>Vi publiserer store oppdateringar, nye verktøy og nye spel berre i skuleferiane. Før vi publiserer endringane, kan du prøve dei på <a href="https://vyrdepil.no/beta/">vyrdepil.no/beta/</a>.</p>
+                <p>Vi publiserer store oppdateringar, nye verktøy og nye spel berre i skuleferiane. Før vi publiserer endringane, kan du prøve dei på <a href="beta/">vyrdepil.no/beta/</a>.</p>
                 <!-- Oppdater ikkje teksten eller versjonen frå endringsloggen utan eksplisitt beskjed frå brukaren. -->
                 <p class="vp-home-kicker">Nyaste endring på Vyrdepil · Versjon 2.4.1</p>
                 <p id="latestSummary" hidden></p>
@@ -102,19 +102,22 @@
                     </div>
                 </section>
                 <p><a href="endringar.html">Sjå alle endringar <span aria-hidden="true">→</span></a></p>
-                <!-- Fast del av infoskiltet: Behald knappen ved manuell oppdatering av teksten ovanfor. -->
-                <p><a class="vp-button vp-button--tool vp-button--block" href="merke.html">Vis bragder</a></p>
             </section>
-            <section class="vp-panel vp-panel--plain home-quiz" aria-labelledby="quizTitle">
+            <section class="vp-panel vp-panel--plain home-quiz" aria-label="Frødebrett">
+                <section id="homeAnnual" aria-labelledby="annualTitle" hidden>
+                    <h2 class="vp-heading" id="annualTitle"><a href="frodebrett/#annual-heading">Årsfrødene for 2026</a></h2>
+                    <div class="home-collage">
+                        <img loading="lazy" src="frodebrett/json/annual-media/c233eff921224503e77ff5d7.jpg" alt="Spania feirar med VM-pokalen" title="FIFA · Utsnitt">
+                        <img loading="lazy" src="frodebrett/json/annual-media/a94c4a358eb02a0cafad88f1.jpg" alt="Frå Melodi Grand Prix-finalen" title="Geir Olsen / NTB · Utsnitt">
+                        <img loading="lazy" src="frodebrett/json/annual-media/7c419089b89b87ab2914662f.jpg" alt="Skiløpar med armane i vêret i målområdet" title="Julia Piatkowska / FIS · Utsnitt">
+                    </div>
+                    <p>Kva hugsar de frå 2026? Vel mellom ni frøder om mellom anna idrett, musikk, teknologi og Sunnmøre. Kvar frøde har 36 spørsmål og ein finale.</p>
+                </section>
                 <h2 id="quizTitle" class="vp-heading">Vekas nyheitsfrøde</h2>
                 <p id="quizPeriod" hidden></p>
                 <img class="vp-home-news-art" src="frodebrett/resources/vekanyheiter.webp" width="720" height="480" alt="" loading="lazy">
                 <p id="quizTeaser">Kva har hendt i Noreg og verda? Spel på lag og prøv dykk på nyheitsquizen i Frødebrett.</p>
                 <a class="vp-button vp-button--primary" href="frodebrett/#weekly-news-heading">Opne nyheitsquizen</a>
-                <section id="homeAnnual" aria-labelledby="annualTitle" hidden>
-                    <h3 class="vp-home-news-title" id="annualTitle"><a href="frodebrett/#annual-heading">Årsfrødene for 2026</a></h3>
-                    <p>Kva hugsar de frå 2026? Vel mellom ni frøder om mellom anna idrett, musikk, teknologi og Sunnmøre. Kvar frøde har 36 spørsmål og ein finale.</p>
-                </section>
             </section>
         </aside>
 
