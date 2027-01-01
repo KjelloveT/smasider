@@ -66,6 +66,11 @@
     return { points, reasons };
   }
 
+  function duldordScore(won, guesses) {
+    if (!won) return score([8, 'Fullført utan å finne ordet']);
+    return score([2 * Math.max(0, guesses - 3), 'Du fann ordet på forsøk ' + guesses]);
+  }
+
   function attempts(id, date) {
     const saved = VyrdepilStorage.getGameState('dagsforsok-' + id);
     return saved?.date === date ? saved : { date };
@@ -128,6 +133,12 @@
     const result = Object.create(null);
     for (const entry of VyrdepilStorage.getDailyChallenges()) {
       if (!ids.has(entry.id) || !valid(entry.date) || entry.date < start || entry.date > today()) continue;
+      // Vis òg forsøk frå den første førehandsvisinga med den nye skalaen.
+      // Tidlegare dagsmerke og sjølve lagringa blir ståande urørte.
+      if (entry.id === 'duldord' && entry.date >= '2027-01-01' && entry.score &&
+          entry.result >= 1 && entry.result <= 6) {
+        entry.score = duldordScore(entry.status === rank.solved, entry.result);
+      }
       (result[entry.date] ||= Object.create(null))[entry.id] = entry;
     }
     return result;
@@ -236,17 +247,23 @@
     if (launch.current) {
       const progress = document.createElement('div');
       progress.className = 'daily-summary';
-      const title = document.createElement('strong');
+      const title = document.createElement('h2');
+      title.className = 'vp-heading daily-game-title';
       title.textContent = 'Dagens utfordringar · ' + games.find(([id]) => id === launch.id)[1];
       nav.prepend(title, progress);
       const result = document.createElement('div');
-      result.className = 'daily-game-result';
+      result.className = 'daily-game-result vp-panel vp-panel--compact vp-panel--soft';
+      const mascot = document.createElement('img');
+      mascot.className = 'daily-result-mascot';
+      mascot.src = '../_resources/vyrdepil-design/mascot/vyrde-04.png';
+      mascot.alt = 'Vyrde heiar på deg';
+      mascot.width = mascot.height = 84;
       result.hidden = true;
       const detail = document.createElement('div');
       detail.setAttribute('aria-live', 'polite');
       const next = document.createElement('a');
       next.className = 'vp-button vp-button--tool';
-      result.append(detail, next);
+      result.append(mascot, detail, next);
       nav.after(result);
       let shown;
       updateResults = (justCompleted) => {
@@ -290,5 +307,5 @@
     return nav;
   }
 
-  global.DagensSamling = { games, tiers, rank, today, valid, info, tier, href, route, store, records, countCompleted, streaks, summary, navigation, start, goal, points, score, track, attemptScore, nextTask };
+  global.DagensSamling = { games, tiers, rank, today, valid, info, tier, href, route, store, records, countCompleted, streaks, summary, navigation, start, goal, points, score, duldordScore, track, attemptScore, nextTask };
 })(globalThis);

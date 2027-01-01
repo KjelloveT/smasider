@@ -6,8 +6,9 @@ const otherAssets = /^(?:js|css|_resources|_libs|json)\//;
 const pages = /^(?:index\.html|merke(?:\.html)?)?$/;
 const homeAssets = [
   './', 'js/vyrdepil-storage.js?v=6', 'dagens-utfordring/js/calendar.js?v=2',
-  'js/dagens-samling.js?v=5', 'js/dagens-samling-ui.js?v=6', 'css/dagens-samling.css?v=7',
+  'js/dagens-samling.js?v=6', 'js/dagens-samling-ui.js?v=6', 'css/dagens-samling.css?v=8',
   '_resources/dagens-utfordringar/Dagsmerke-poeng.webp',
+  '_resources/vyrdepil-design/mascot/vyrde-04.png',
   'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=18'
 ];
 

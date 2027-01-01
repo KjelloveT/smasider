@@ -83,7 +83,36 @@
 .daily-return { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 .8rem; }
 .daily-return p, .daily-return h2 { flex-basis: 100%; margin: 0; }
 .daily-return [hidden], .daily-empty[hidden] { display: none; }
-.daily-game-result { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; margin-block: .45rem 1rem; padding: .6rem .75rem; background: #eaf0e5; border-radius: .4rem; color: #000; }
+body.vp-migrated-page[data-daily-game][data-vp-open-shell] .page-wrapper { padding-top: 0; }
+.daily-return .daily-game-title {
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: normal;
+  border-bottom: 2px solid var(--vp-frame);
+  padding-bottom: .5rem;
+}
+.daily-game-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  margin-block: .45rem 1rem;
+  scroll-margin-block: 1rem;
+}
+.daily-result-mascot { width: clamp(64px, 8vw, 90px); height: auto; object-fit: contain; }
+.daily-game-result > div { flex: 1 1 10rem; min-width: 0; }
+.daily-game-result strong { font-size: 1.2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .daily-game-result:not([hidden]) .daily-result-mascot { animation: daily-cheer .55s ease-out; }
+  @keyframes daily-cheer {
+    35% { transform: translateY(-.5rem) rotate(-8deg); }
+    70% { transform: rotate(5deg); }
+  }
+}
+@media (max-width: 540px) {
+  .daily-game-result a { flex-basis: 100%; }
+}
 .daily-game-result[hidden] { display: none; }
 .daily-game-result ul { margin: .25rem 0 0; padding: 0; list-style: none; }
 .daily-game-result a { min-height: 44px; }
@@ -109,7 +138,7 @@
 .daily-geography :is(img,svg) { display: block; max-width: 100%; height: auto; max-height: 17rem; }
 .daily-geography-choices { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .65rem; }
 
-main.daily-active > :not(.daily-game) { display: none !important; }
+main.daily-active > :not(.daily-game, .daily-return, .daily-game-result) { display: none !important; }
 
 
 .daily-expired > :not(.daily-return) { display: none; }

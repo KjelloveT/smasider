@@ -170,3 +170,25 @@ test('Eitt år med faste, lovlege sjakkoppgåver og mattløysingar', async () =>
   }
   assert.ok(validated.size > 290);
 });
+
+test('Duldord gjev full pott til og med tredje forsøk og to poeng for fullført', () => {
+  [10, 10, 10, 8, 6, 4].forEach((points, index) => {
+    const score = daily.duldordScore(true, index + 1);
+    assert.equal(score.points, points);
+    assert.equal(score.reasons.length, points === 10 ? 0 : 1);
+  });
+  assert.equal(daily.duldordScore(false, 6).points, 2);
+});
+
+test('Duldord viser ny poengsum for lagra forsøk utan å skrive over historikken', () => {
+  values.clear();
+  const store = vm.runInContext('VyrdepilStorage', context);
+  const old = daily.score([3, '3 feil ord']);
+  for (const date of ['2026-12-31', '2027-01-01']) {
+    store.recordDailyChallenge(date, 'duldord', daily.rank.solved, 4, old);
+  }
+  const days = daily.records();
+  assert.equal(daily.points(days['2026-12-31']), 7);
+  assert.equal(daily.points(days['2027-01-01']), 8);
+  assert.ok(store.getDailyChallenges().every(entry => entry.score.points === 7));
+});

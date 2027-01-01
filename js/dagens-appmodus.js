@@ -11,6 +11,7 @@
   section.className = 'vp-panel vp-panel--plain daily-game';
   const content = document.createElement('div');
   content.className = 'vp-content daily-game-content';
+  document.body.setAttribute('data-vp-open-shell', '');
   main.classList.add('daily-active');
   for (const element of main.children) element.hidden = true;
   main.prepend(section);
@@ -19,7 +20,7 @@
   title.className = 'vp-heading';
   title.textContent = 'Dagens ' + daily.games.find(([id]) => id === app)[1];
   content.append(title);
-  daily.navigation(launch, content);
+  daily.navigation(launch, main);
   const free = document.createElement('a');
   free.className = 'vp-button vp-button--tool';
   free.href = './';

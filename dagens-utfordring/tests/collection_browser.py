@@ -73,6 +73,7 @@ class CollectionTest(unittest.TestCase):
         expect(page.get_by_role('link', name='Til Dagens utfordringar', exact=True)).to_be_visible()
 
     def home(self, page, count):
+        expect(page.locator('.daily-result-mascot')).to_be_visible()
         page.get_by_role('link', name='Til Dagens utfordringar', exact=True).click()
         expect(page.locator('.daily-action[aria-label^="Resultat "]')).to_have_count(count)
         tiers = {1: ('bronse', '2 utfordringar att til sølv.'), 3: ('sølv', '2 utfordringar att til gull.'),
@@ -211,7 +212,7 @@ class CollectionTest(unittest.TestCase):
         expect(page.get_by_text('Denne lenkja gjeld ein annan dag.', exact=False)).to_be_visible()
         expect(page.get_by_label('Rekneuttrykket ditt')).to_have_count(0)
 
-    def test_play_all_nine_and_advance_medal(self):
+    def test_play_all_ten_and_advance_medal(self):
         page = self.player(width=390, zone='America/Los_Angeles')
         self.capture(page, 'Mobil – før første dagsmerke.png')
         self.open(page, 'Duldord')
@@ -237,6 +238,7 @@ class CollectionTest(unittest.TestCase):
         expect(page.get_by_text('Ordet var', exact=False).first).to_be_visible()
         page.wait_for_timeout(1400)
         page.keyboard.press('Escape')
+        expect(page.locator('.daily-game-result')).to_contain_text('2 av 10 poeng')
         self.home(page, 1)
         expect(page.locator('.daily-medals .daily-medal')).to_have_attribute('aria-label', re.compile('^Bronse'))
 
