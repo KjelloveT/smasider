@@ -3,13 +3,57 @@
 Alle merkbare endringar i prosjektet blir dokumenterte her.
 Format: [Keep a Changelog](https://keepachangelog.com/), datoar i ISO 8601.
 
-## [I arbeid]
+## [2.5.0] — 2027-01-01
 
 ### Lagt til
-- **Dagens utfordringar.** Sjakknøtta er den niande oppgåva. Kvar dagsoppgåve gir opptil ti poeng, og resultatet viser eventuelle trekk og føreslår ei ny oppgåve. Datomerket viser poengsummen på stoffbiten. Diamant krev ni fullførte oppgåver.
+- **Sudoku.** Løys dagsoppgåver, lær reglane steg for steg og lag arbeidshefte med fasit. Vel mellom små og store brett, Mathdoku, Sum-sudoku og Samurai.
+- **Cappydoku.** Plasser kapybaraar i farga område. Vel mellom fem variantar, lag nye brett og ta dei med i arbeidshefta.
+- **Sjakkstien.** Lær sjakk steg for steg, spel mot ein ven eller Stockfish, løys sjakknøtter og vis same brett på tavla.
+- **Sannsynslaben.** Utforsk sannsyn med ti forsøk, fire undervisningsøkter og ei open tavle.
+- **Sannsynsstien.** Følg stega i kvar verd, prøv tolv frivillige avstikkarar og øv med førti oppgåver.
+- **Sannsynslaben.** I forskarverkstaden kan du endre éin faktor om gongen og samanlikne resultata.
+- **Boksmakaren.** Lag ein boks med fingerfuger, prøv lokk og mønster i 3D og last ned delane som PDF eller SVG.
+- **Boksmakaren.** Lag pokalar med eigne tekstar og dekor frå malbanken.
+- **Dagens utfordringar.** Ti oppgåver gir til saman opptil 100 poeng. Følg framgangen, sjå poengtrekk og gå rett til neste oppgåve. Fullfør alle ti for å få diamant.
+- **Vyrderunden.** Avslutt dagen med seks oppgåver på tid frå ulike spel. Klokka tek pause mellom oppgåvene.
+- **Frødebrett.** Spel vekas nyheitsfrøde eller vel ei tidlegare utgåve. Utgåvene omfattar 25. og 28. november og 5., 12., 19. og 26. desember.
+- **Frødebrett.** Ni årsfrøder tek for seg 2026. Kvar har 36 spørsmål og ein finale.
+- **Frødebrett.** Last ned quizheftet som Word-fil eller kopier teksten utan bilete. Vel om fasiten skal få ei eiga side. Nyheitsfrødene viser vekenummer, og biletkollasjar gjer det lettare å kjenne att frødene.
+- **Frødebrett.** Lag utskrivbare quizhefte og vel om de vil bruke svaralternativ eller teksthint.
+- **Frødebrett.** Legg inn eigne spørsmålsbilete, lag fleirvalsspørsmål og bruk ein JSON-mal. Du kan redigere ein kopi av ei nyheitsfrøde.
+- **SEB – Lærarens verkty.** Lag ei kryptert prøvefil for Safe Exam Browser med prøvelenkje, opningspassord og eigen mal eller standardmal.
+- **BiletFlett.** Samle bilete i ein biletbank og plasser dei fritt i eigne oppsett.
+- **BåreTevling.** Lærarrettleiinga ligg ved sida av spelereglane.
 
 ### Endra
-- **Sjakkstien.** Dronninggambit har stegvis teori med fem svar og 33 liner. Sluttspel og strategi har fått 12 fleirstegsplanar. Sjakknøttene held fram med valt tema, nivå og farge til utvalet er brukt.
+- **Framsida.** Vel elev eller lærar. Elevane finn spel og verktøy med fagmerke, og lærarane finn faggrupper og tips om å bruke elevlister frå Flokkdeilar om att.
+- **Framsida.** Nye illustrasjonar, kortare omtalar og knappen «Opne» gjer det lettare å velje. Ordaklok heiter no Gloseklok. Ordskodde og Leitekryss har fått nye logoar.
+- **Dagens utfordringar.** Vel ei oppgåve ved å trykkje kvar som helst på kortet. Sjå dagsmerke og poeng i samlinga. Vyrde dukkar opp etter kvar fullførte oppgåve.
+- **Duldord.** Du får ti dagspoeng om du finn ordet på dei tre første forsøka, deretter åtte, seks eller fire poeng. Du får to poeng om du bruker alle forsøka utan å finne ordet.
+- **Vyrderunden.** Fleire oppgåvetypar, større svarfelt, tydelegare tilbakemeldingar og skjermtastatur i Duldord gjer runden lettare å spele.
+- **Sudoku.** Del ei oppgåve med ei lenkje, vel talet på oppgåver per ark og last ned bilete eller hefte med Vyrde. Fleire variantar har fått nivået Ekstrem.
+- **Mathdoku.** Prøv brett på 9 × 9 ruter, skjult rekneart og minusbur med fleire ruter.
+- **Cappydoku.** Hald fingeren på ei rute for å setje kryss. Vyrde dansar når du løyser brettet.
+- **Sjakkstien.** Dronninggambit har 33 speleliner. Sluttspel og strategi har fått tolv fleirstegsplanar. Sjakknøttene held på valt tema, nivå og farge. Vyrde som dronning er ny logo.
+- **Sannsynslaben.** Samanlikn tilfeldig vandring og Galtonbrettet i Kastetind og på tavla. Prøv tre lotterioppsett. Laben har fått ny logo.
+- **Ormritaren.** Følg programmet steg for steg med programspor. Nye øvingar, meir presise hint med køyrbar kode og betre fasitkontroll hjelper deg vidare.
+- **Frødebrett.** Fagfrødene er fornya på tvers av klassestega. Biblioteket viser alle ferdige frøder med små bilete og filter. Nye tema omfattar mellom anna dyr, land og verdsdelar.
+- **Frødebrett.** Det er enklare å redigere, dele og setje opp lag. Poengtavla, fasiten og finalespørsmålet er tydelegare, og nyheitsfrødene har meir presise spørsmål og fleire lokale kjelder.
+- **Boksmakaren.** Fleire verkstadval, større tekstfelt og ei kortare eksportliste gjer det enklare å tilpasse boksar og pokalar.
+- **Klassekart.** Rediger, tilpass og skriv ut klassekart på ei større arbeidsflate. Utkast blir betre tekne vare på.
+- **UvissaOrd.** Nye spelarar får tips ved første besøk. Du kan opne resultatoversikta og gjette ein siste gong når myntane er brukte opp.
+
+### Fiksa
+- **Sudoku.** Retta plasseringa av tal i bur, firesifra måltal i Mathdoku og feil i tastaturstyring, hjelpetekst og ZIP-eksport.
+- **Cappydoku.** Trykk og strøk på berøringsskjerm er meir presise. Siste trykk lukkar ikkje feiringa.
+- **Ordsmia.** Y blir rekna som vokal.
+- **Vyrderunden.** Klokkeoppgåvene har eintydige svaralternativ.
+- **Frødebrett.** Retta kontrasten under spel, teljinga av bilete og margane ved utskrift på A4.
+- **Klassekart.** Retta feil ved import, bruk av malar, berøring og opning i nye faner.
+- **Kludre Klodrian, Rissverk og Banelagar.** Arbeidsflatene utnyttar plassen betre på små skjermar.
+- **Lydskurd.** Kontrollane for lydspora er lettare å nå.
+- **Boksmakaren.** Retta visinga av pokalpanelet og jamna ut kurvene i fleire malar.
+- **UvissaOrd.** Retta vidareføringa av lagra dagsdata.
 
 ## [2.4.1] — 2026-10-25
 

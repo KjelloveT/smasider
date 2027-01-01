@@ -2,6 +2,238 @@
   "_note": "Kort oppsummering av CHANGELOG.md, til sida endringar.html (js/endringar.js). Éi linje per punkt i loggen. t = type (nytt, endra, fiksa). merke: verktoy = nytt verktøy sleppt til sida, eksperiment = ikkje publisert på framsida.",
   "versjonar": [
     {
+      "versjon": "2.5.0",
+      "dato": "2027-01-01",
+      "samandrag": "Sidan 1. desember har framsida fått eigne inngangar for elevar og lærarar. Prøv dei ti dagsoppgåvene, frå Duldord til Vyrderunden.",
+      "punkt": [
+        {
+          "t": "nytt",
+          "kva": "Sudoku",
+          "tekst": "Løys dagsoppgåver, lær reglane steg for steg og lag arbeidshefte med fasit. Vel mellom små og store brett, Mathdoku, Sum-sudoku og Samurai.",
+          "merke": "verktoy"
+        },
+        {
+          "t": "nytt",
+          "kva": "Cappydoku",
+          "tekst": "Plasser kapybaraar i farga område. Vel mellom fem variantar, lag nye brett og ta dei med i arbeidshefta."
+        },
+        {
+          "t": "nytt",
+          "kva": "Sjakkstien",
+          "tekst": "Lær sjakk steg for steg, spel mot ein ven eller Stockfish, løys sjakknøtter og vis same brett på tavla.",
+          "merke": "verktoy"
+        },
+        {
+          "t": "nytt",
+          "kva": "Sannsynslaben",
+          "tekst": "Utforsk sannsyn med ti forsøk, fire undervisningsøkter og ei open tavle.",
+          "merke": "verktoy"
+        },
+        {
+          "t": "nytt",
+          "kva": "Sannsynsstien",
+          "tekst": "Følg stega i kvar verd, prøv tolv frivillige avstikkarar og øv med førti oppgåver."
+        },
+        {
+          "t": "nytt",
+          "kva": "Sannsynslaben",
+          "tekst": "I forskarverkstaden kan du endre éin faktor om gongen og samanlikne resultata."
+        },
+        {
+          "t": "nytt",
+          "kva": "Boksmakaren",
+          "tekst": "Lag ein boks med fingerfuger, prøv lokk og mønster i 3D og last ned delane som PDF eller SVG.",
+          "merke": "verktoy"
+        },
+        {
+          "t": "nytt",
+          "kva": "Boksmakaren",
+          "tekst": "Lag pokalar med eigne tekstar og dekor frå malbanken."
+        },
+        {
+          "t": "nytt",
+          "kva": "Dagens utfordringar",
+          "tekst": "Ti oppgåver gir til saman opptil 100 poeng. Følg framgangen, sjå poengtrekk og gå rett til neste oppgåve. Fullfør alle ti for å få diamant."
+        },
+        {
+          "t": "nytt",
+          "kva": "Vyrderunden",
+          "tekst": "Avslutt dagen med seks oppgåver på tid frå ulike spel. Klokka tek pause mellom oppgåvene."
+        },
+        {
+          "t": "nytt",
+          "kva": "Frødebrett",
+          "tekst": "Spel vekas nyheitsfrøde eller vel ei tidlegare utgåve. Utgåvene omfattar 25. og 28. november og 5., 12., 19. og 26. desember."
+        },
+        {
+          "t": "nytt",
+          "kva": "Frødebrett",
+          "tekst": "Ni årsfrøder tek for seg 2026. Kvar har 36 spørsmål og ein finale."
+        },
+        {
+          "t": "nytt",
+          "kva": "Frødebrett",
+          "tekst": "Last ned quizheftet som Word-fil eller kopier teksten utan bilete. Vel om fasiten skal få ei eiga side. Nyheitsfrødene viser vekenummer, og biletkollasjar gjer det lettare å kjenne att frødene."
+        },
+        {
+          "t": "nytt",
+          "kva": "Frødebrett",
+          "tekst": "Lag utskrivbare quizhefte og vel om de vil bruke svaralternativ eller teksthint."
+        },
+        {
+          "t": "nytt",
+          "kva": "Frødebrett",
+          "tekst": "Legg inn eigne spørsmålsbilete, lag fleirvalsspørsmål og bruk ein JSON-mal. Du kan redigere ein kopi av ei nyheitsfrøde."
+        },
+        {
+          "t": "nytt",
+          "kva": "SEB – Lærarens verkty",
+          "tekst": "Lag ei kryptert prøvefil for Safe Exam Browser med prøvelenkje, opningspassord og eigen mal eller standardmal.",
+          "merke": "verktoy"
+        },
+        {
+          "t": "nytt",
+          "kva": "BiletFlett",
+          "tekst": "Samle bilete i ein biletbank og plasser dei fritt i eigne oppsett."
+        },
+        {
+          "t": "nytt",
+          "kva": "BåreTevling",
+          "tekst": "Lærarrettleiinga ligg ved sida av spelereglane."
+        },
+        {
+          "t": "endra",
+          "kva": "Framsida",
+          "tekst": "Vel elev eller lærar. Elevane finn spel og verktøy med fagmerke, og lærarane finn faggrupper og tips om å bruke elevlister frå Flokkdeilar om att."
+        },
+        {
+          "t": "endra",
+          "kva": "Framsida",
+          "tekst": "Nye illustrasjonar, kortare omtalar og knappen «Opne» gjer det lettare å velje. Ordaklok heiter no Gloseklok. Ordskodde og Leitekryss har fått nye logoar."
+        },
+        {
+          "t": "endra",
+          "kva": "Dagens utfordringar",
+          "tekst": "Vel ei oppgåve ved å trykkje kvar som helst på kortet. Sjå dagsmerke og poeng i samlinga. Vyrde dukkar opp etter kvar fullførte oppgåve."
+        },
+        {
+          "t": "endra",
+          "kva": "Duldord",
+          "tekst": "Du får ti dagspoeng om du finn ordet på dei tre første forsøka, deretter åtte, seks eller fire poeng. Du får to poeng om du bruker alle forsøka utan å finne ordet."
+        },
+        {
+          "t": "endra",
+          "kva": "Vyrderunden",
+          "tekst": "Fleire oppgåvetypar, større svarfelt, tydelegare tilbakemeldingar og skjermtastatur i Duldord gjer runden lettare å spele."
+        },
+        {
+          "t": "endra",
+          "kva": "Sudoku",
+          "tekst": "Del ei oppgåve med ei lenkje, vel talet på oppgåver per ark og last ned bilete eller hefte med Vyrde. Fleire variantar har fått nivået Ekstrem."
+        },
+        {
+          "t": "endra",
+          "kva": "Mathdoku",
+          "tekst": "Prøv brett på 9 × 9 ruter, skjult rekneart og minusbur med fleire ruter."
+        },
+        {
+          "t": "endra",
+          "kva": "Cappydoku",
+          "tekst": "Hald fingeren på ei rute for å setje kryss. Vyrde dansar når du løyser brettet."
+        },
+        {
+          "t": "endra",
+          "kva": "Sjakkstien",
+          "tekst": "Dronninggambit har 33 speleliner. Sluttspel og strategi har fått tolv fleirstegsplanar. Sjakknøttene held på valt tema, nivå og farge. Vyrde som dronning er ny logo."
+        },
+        {
+          "t": "endra",
+          "kva": "Sannsynslaben",
+          "tekst": "Samanlikn tilfeldig vandring og Galtonbrettet i Kastetind og på tavla. Prøv tre lotterioppsett. Laben har fått ny logo."
+        },
+        {
+          "t": "endra",
+          "kva": "Ormritaren",
+          "tekst": "Følg programmet steg for steg med programspor. Nye øvingar, meir presise hint med køyrbar kode og betre fasitkontroll hjelper deg vidare."
+        },
+        {
+          "t": "endra",
+          "kva": "Frødebrett",
+          "tekst": "Fagfrødene er fornya på tvers av klassestega. Biblioteket viser alle ferdige frøder med små bilete og filter. Nye tema omfattar mellom anna dyr, land og verdsdelar."
+        },
+        {
+          "t": "endra",
+          "kva": "Frødebrett",
+          "tekst": "Det er enklare å redigere, dele og setje opp lag. Poengtavla, fasiten og finalespørsmålet er tydelegare, og nyheitsfrødene har meir presise spørsmål og fleire lokale kjelder."
+        },
+        {
+          "t": "endra",
+          "kva": "Boksmakaren",
+          "tekst": "Fleire verkstadval, større tekstfelt og ei kortare eksportliste gjer det enklare å tilpasse boksar og pokalar."
+        },
+        {
+          "t": "endra",
+          "kva": "Klassekart",
+          "tekst": "Rediger, tilpass og skriv ut klassekart på ei større arbeidsflate. Utkast blir betre tekne vare på."
+        },
+        {
+          "t": "endra",
+          "kva": "UvissaOrd",
+          "tekst": "Nye spelarar får tips ved første besøk. Du kan opne resultatoversikta og gjette ein siste gong når myntane er brukte opp."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Sudoku",
+          "tekst": "Retta plasseringa av tal i bur, firesifra måltal i Mathdoku og feil i tastaturstyring, hjelpetekst og ZIP-eksport."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Cappydoku",
+          "tekst": "Trykk og strøk på berøringsskjerm er meir presise. Siste trykk lukkar ikkje feiringa."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Ordsmia",
+          "tekst": "Y blir rekna som vokal."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Vyrderunden",
+          "tekst": "Klokkeoppgåvene har eintydige svaralternativ."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Frødebrett",
+          "tekst": "Retta kontrasten under spel, teljinga av bilete og margane ved utskrift på A4."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Klassekart",
+          "tekst": "Retta feil ved import, bruk av malar, berøring og opning i nye faner."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Kludre Klodrian, Rissverk og Banelagar",
+          "tekst": "Arbeidsflatene utnyttar plassen betre på små skjermar."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Lydskurd",
+          "tekst": "Kontrollane for lydspora er lettare å nå."
+        },
+        {
+          "t": "fiksa",
+          "kva": "Boksmakaren",
+          "tekst": "Retta visinga av pokalpanelet og jamna ut kurvene i fleire malar."
+        },
+        {
+          "t": "fiksa",
+          "kva": "UvissaOrd",
+          "tekst": "Retta vidareføringa av lagra dagsdata."
+        }
+      ]
+    },
+    {
       "versjon": "2.4.1",
       "dato": "2026-10-25",
       "samandrag": "Vitjingsruta bruker dei gjeldande applogoane i QR-kodar.",
