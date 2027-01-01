@@ -22,7 +22,6 @@
   }
 
   async function show() {
-    const section = FB.el('annual-section');
     const status = FB.el('annual-period');
     const list = FB.el('annual-list');
     try {
@@ -40,14 +39,17 @@
           });
           return pending;
         };
-        list.append(FB.Saved.makeCard(summary, true, loadQuiz));
+        const card = FB.Saved.makeCard(summary, true, loadQuiz);
+        list.append(card);
+        loadQuiz().then(quiz => {
+          const collage = FB.Images.collage(quiz);
+          if (collage) card.querySelector('.fb-quiz-summary').append(collage);
+        }).catch(() => { /* Kortet kan framleis prøvast på nytt. */ });
       }
       if (!list.childElementCount) throw Error('Ingen årsfrøder.');
       const date = new Date(manifest.through + 'T00:00:00Z');
       const through = new Intl.DateTimeFormat('nn-NO', {dateStyle: 'medium', timeZone: 'UTC'}).format(date);
       status.textContent = 'Kvar frøde har 36 spørsmål og finale. Hendingar fram til ' + through + '.';
-      FB.el('annual-summary').textContent = 'Vis årsfrødene (' + list.childElementCount + ')';
-      section.hidden = false;
     } catch {
       status.textContent = 'Kunne ikkje laste årsfrødene. Prøv å laste sida på nytt.';
     }

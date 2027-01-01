@@ -5,7 +5,6 @@
   const FB = root.FB;
   const el = (tag, className, text) => Vy.el(tag, className || '', text);
   const clean = value => typeof value === 'string' ? value.trim() : '';
-  const key = FB.Hints.answerKey;
 
   function collect(quiz) {
     const groups = [];
@@ -61,7 +60,7 @@
     return figure;
   }
 
-  function questionRow(question, withChoices, pending) {
+  function questionRow(question, withChoices, pending, images, compact) {
     const row = el('li', 'fb-booklet-question');
     row.value = question.number;
     const layout = el('div', 'fb-booklet-question-layout');
@@ -79,12 +78,12 @@
         choices.append(item);
       });
       content.append(choices);
-    } else {
+    } else if (!compact) {
       const box = el('div', 'fb-booklet-answer-box', 'Svar:');
       content.append(box);
     }
     layout.append(content);
-    if (question.image) {
+    if (question.image && (images || !question.prompt)) {
       layout.classList.add('fb-booklet-with-image');
       layout.append(imageFor(question, pending));
     }
@@ -94,10 +93,22 @@
 
   let booklet;
 
+  function settings() {
+    return {
+      choices: FB.el('fb-booklet-choice').checked,
+      includeKey: FB.el('fb-booklet-key').checked,
+      hints: FB.el('fb-booklet-hints').checked
+    };
+  }
+
   function render() {
-    const withChoices = FB.el('fb-booklet-choice').checked;
-    const withHints = FB.el('fb-booklet-hints').checked;
+    const { choices: withChoices, hints: withHints, includeKey } = settings();
+    const images = FB.el('fb-booklet-images').checked;
+    const layout = FB.el('fb-booklet-layout').value;
+    const compact = layout === 'compact';
+    FB.el('fb-booklet-hints').disabled = !includeKey || !booklet.groups.some(group => group.questions.some(q => q.hint || q.preClue));
     const body = FB.el('fb-booklet-pages');
+    body.dataset.layout = layout;
     const status = FB.el('fb-booklet-status');
     const print = FB.el('fb-booklet-print');
     const pending = [];
@@ -106,7 +117,7 @@
     intro.append(
       el('h1', '', booklet.title),
       el('p', 'fb-booklet-name', 'Namn: ____________________________________'),
-      el('p', 'fb-booklet-instructions', withChoices
+      el('p', 'fb-booklet-instructions', compact ? (withChoices ? 'Kryss av eller skriv svaret på eit eige ark.' : 'Skriv svara på eit eige ark.') : withChoices
         ? 'Set kryss ved eitt rett svar. Skriv svaret i ruta der du ikkje får alternativ.'
         : 'Skriv svaret i ruta under kvart spørsmål.')
     );
@@ -122,18 +133,20 @@
       const list = el('ol', 'fb-booklet-questions');
       list.start = group.questions[0].number;
       for (const question of group.questions) {
-        list.append(questionRow(question, withChoices, pending));
-        const letter = withChoices ? question.options.findIndex(option => key(option) === key(question.answer)) : -1;
-        const answer = el('li', '', (letter < 0 ? '' : 'ABCD'[letter] + '. ') + question.answer);
+        list.append(questionRow(question, withChoices, pending, images, compact));
+        if (!includeKey) continue;
+        const answer = el('li', '', FB.BookletText.answerText(question, withChoices));
         if (withHints && question.preClue) answer.append(el('p', 'fb-booklet-key-hint', 'Hint før innsats: ' + question.preClue));
         if (withHints && question.hint) answer.append(el('p', 'fb-booklet-key-hint', 'Hint: ' + question.hint));
         answers.append(answer);
       }
-      section.append(list, footer());
+      section.append(list);
+      if (!compact || index === booklet.groups.length - 1) section.append(footer());
       worksheet.append(section);
     }
     answerKey.append(answers, footer());
-    body.replaceChildren(worksheet, answerKey);
+    body.replaceChildren(worksheet);
+    if (includeKey) body.append(answerKey);
     body.scrollTop = 0;
     const brand = body.querySelector('.fb-booklet-brand img');
     pending.push(brand.decode().then(() => true, () => false));
@@ -153,9 +166,10 @@
       return;
     }
     FB.el('fb-booklet-written').checked = true;
-    const hintToggle = FB.el('fb-booklet-hints');
-    hintToggle.checked = false;
-    hintToggle.disabled = !booklet.groups.some(group => group.questions.some(q => q.hint || q.preClue));
+    FB.el('fb-booklet-hints').checked = false;
+    FB.el('fb-booklet-key').checked = true;
+    FB.el('fb-booklet-images').checked = true;
+    FB.el('fb-booklet-layout').value = 'double';
     render();
     FB.openOverlay('fb-booklet-dialog');
   }
@@ -164,8 +178,24 @@
     const dialog = FB.el('fb-booklet-dialog');
     Vy.bindOverlayClose(dialog);
     FB.el('fb-booklet-close').addEventListener('click', () => FB.closeOverlay(dialog.id));
-    FB.el('fb-booklet-modes').addEventListener('change', render);
-    FB.el('fb-booklet-hints').addEventListener('change', render);
+    dialog.querySelector('.fb-booklet-controls').addEventListener('change', render);
+    const textData = () => FB.BookletText.paragraphs(booklet, settings());
+    const status = FB.el('fb-booklet-status');
+    FB.el('fb-booklet-word').addEventListener('click', async () => {
+      try {
+        await FB.BookletText.download(textData(), booklet.title);
+      } catch {
+        status.textContent = 'Kunne ikkje lage Word-fila. Prøv å kopiere teksten.';
+      }
+    });
+    FB.el('fb-booklet-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(FB.BookletText.plain(textData()));
+        status.textContent = 'Teksten er kopiert.';
+      } catch {
+        status.textContent = 'Nettlesaren tillét ikkje kopiering. Prøv Word-fila.';
+      }
+    });
     FB.el('fb-booklet-print').addEventListener('click', () => root.print());
   }
 

@@ -127,3 +127,31 @@
     break-inside: avoid;
   }
 }
+
+#fb-booklet-dialog .modal-footer { flex-wrap: wrap; }
+#fb-booklet-dialog .fb-booklet-controls { gap: .5rem; }
+#fb-booklet-dialog .fb-booklet-controls p { margin: 0; }
+#fb-booklet-pages:not([data-layout="double"]) .fb-booklet-questions { display: block; }
+#fb-booklet-pages:not([data-layout="double"]) .fb-booklet-question + li { margin-top: 3mm; }
+[data-layout="compact"] .fb-booklet-question { border: 0; padding: 0; }
+[data-layout="compact"] .fb-booklet-options { display: flex; gap: .6em; flex-wrap: wrap; }
+[data-layout="compact"] .fb-booklet-question-content:empty { display: none; }
+@media screen and (max-width: 720px), screen and (max-height: 680px) {
+  #fb-booklet-dialog .vp-modal-panel { display: block; overflow: auto; }
+  #fb-booklet-dialog #fb-booklet-pages { max-height: 42vh; }
+  #fb-booklet-dialog .modal-footer { justify-content: center; }
+}
+@media print {
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-with-image {
+    grid-template-columns: minmax(0, 1fr) 42mm;
+  }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-with-image .fb-booklet-prompt { grid-column: 1; }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-figure { grid-area: 1 / 2 / 3; }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-brand { break-before: avoid; }
+  @page fb-list { size: A4 portrait; margin: 12mm; }
+  #fb-booklet-dialog.open #fb-booklet-pages:not([data-layout="double"]) { page: fb-list; }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-sheet {
+    display: block; padding: 0; min-height: 0;
+  }
+  #fb-booklet-pages[data-layout="compact"] .fb-booklet-category { break-before: auto; }
+}

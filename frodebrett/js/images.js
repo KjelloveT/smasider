@@ -10,6 +10,33 @@
     && /^json\/(weekly-media|standard-media|annual-media)\/[a-f0-9]{24}\.(jpg|png|webp)$/.test(value);
   Images.valid = value => embeddedImage(value) || Images.isPublished(value);
 
+  // Hent eitt motiv frå kvar kategori før vi fyller på med fleire.
+  Images.collage = quiz => {
+    const groups = quiz.categories.map(category =>
+      (category.questions || []).filter(q => Images.isPublished(q?.image)));
+    const pictures = new Map();
+    for (const q of [...groups.map(group => group[0]), ...groups.flat(), quiz.final]) {
+      if (Images.isPublished(q?.image)) pictures.set(q.image, q);
+      if (pictures.size === 3) break;
+    }
+    if (!pictures.size) return null;
+    const grid = Vy.el('div', 'fb-collage');
+    for (const q of pictures.values()) {
+      const image = Vy.el('img');
+      image.loading = 'lazy';
+      image.alt = q.imageAlt || '';
+      const credit = q.imageCredit;
+      image.title = [image.alt, credit?.author, credit?.publisher, credit?.license, 'Utsnitt'].filter(Boolean).join(' · ');
+      image.onerror = () => {
+        image.remove();
+        if (!grid.childElementCount) grid.remove();
+      };
+      image.src = q.image;
+      grid.append(image);
+    }
+    return grid;
+  };
+
   function creditLink(text, url) {
     const link = Vy.el('a', '', text);
     link.href = url;

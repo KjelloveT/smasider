@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const engine = vm.createContext({ window: {} });
-for (const script of ['state', 'hints', 'images', 'booklet']) {
+for (const script of ['state', 'hints', 'images', 'booklet-text', 'booklet']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', script + '.js'), 'utf8'),
     Object.assign(engine, { Vy: {} }));
 }
@@ -83,4 +83,29 @@ test('booklet keeps independent options, hint text and final pre-wager clue', ()
   ]);
   const final = booklet.groups[1].questions[0];
   assert.deepEqual([final.options.length, final.preClue, final.hint], [4, 'Månader', 'Før sommaren']);
+});
+
+test('tekst til Word og utklippstavla skil elevark frå lærarfasit', () => {
+  const { paragraphs, plain } = engine.window.FB.BookletText;
+  const data = collect({ title: 'Dyr & natur', categories: [{ name: 'Skog', questions: [
+    { points: 100, question: 'Kva dyr?', answer: 'Elg', options: ['Rev', 'Elg', 'Ulv', 'Gaupe'], hint: 'Gevir' },
+    { points: 200, image, imageAlt: 'Eit spor', answer: 'Bjørn' }
+  ] }], final: { question: 'Kva tre?', answer: 'Furu' } });
+  const student = plain(paragraphs(data, { choices: false, includeKey: false, hints: true }));
+  assert.match(student, /2. \[Bilete: Eit spor\]/);
+  assert.match(student, /3. Kva tre/);
+  assert.doesNotMatch(student, /Fasit|Elg|Furu|Gevir|Rev/);
+  const teacher = plain(paragraphs(data, { choices: true, includeKey: true, hints: true }));
+  assert.match(teacher, /A. Rev\nB. Elg/);
+  assert.match(teacher, /Fasit\n1. B. Elg\nHint: Gevir\n2. Bjørn\n3. Furu/);
+});
+
+test('kollasjen følgjer brettet og vel ulike lokale motiv frå ulike kategoriar', () => {
+  engine.Vy.el = () => ({ children: [], append(child) { this.children.push(child); } });
+  const paths = ['a', 'b', 'c', 'd'].map(id => 'json/weekly-media/' + id.repeat(24) + '.jpg');
+  const board = groups => ({ categories: groups.map(group => ({ questions: group.map(image => ({ image })) })) });
+  const sources = groups => engine.window.FB.Images.collage(board(groups)).children.map(img => img.src);
+  assert.deepEqual(sources([[paths[0], paths[1]], [paths[2]], [paths[3]]]), [paths[0], paths[2], paths[3]]);
+  assert.deepEqual(sources([['https://example.org/img.jpg', paths[1], paths[1]]]), [paths[1]]);
+  assert.equal(engine.window.FB.Images.collage(board([[]])), null);
 });
