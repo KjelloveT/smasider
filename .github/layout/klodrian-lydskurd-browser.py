@@ -29,69 +29,65 @@ def click_at_centre(page, locator, touch=False):
         locator.click()
 
 
-def swipe_up_on_canvas(page, canvas):
-    canvas.scroll_into_view_if_needed()
-    box = canvas.bounding_box()
-    dev = page.context.new_cdp_session(page)
-    x = box["x"] + box["width"] * 0.35
-    y = box["y"] + box["height"] * 0.65
-    dev.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
-    dev.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y - 36}]})
-    dev.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-    dev.detach()
-
-
 def game(page, is_touch):
-    menu = page.locator("#menuScreen")
-    start = page.locator("#btnStart")
-    canvas = page.locator("#gameCanvas")
-    expect(start).to_be_enabled()
-    page.locator(".menu-card").evaluate("e => Promise.all(e.getAnimations().map(a => a.finished))")
-    _, menu_h, _, menu_content = measure(menu)
-    assert menu_h >= 260 and menu_content <= menu_h + 1, (menu_h, menu_content)
-    assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth")
-    click_at_centre(page, page.locator('.dbtn[data-d="5"]'), is_touch)
-    click_at_centre(page, page.locator('.obtn[data-op="×"]'), is_touch)
-    click_at_centre(page, start, is_touch)
-    expect(menu).to_be_hidden()
-    expect(canvas).to_be_visible()
-    viewport = page.viewport_size
-    width, height, _, _ = measure(canvas)
-    assert height >= (155 if viewport["width"] <= 390 else 250), (width, height)
-    assert abs(width / height - 16 / 9) < 0.02, (width, height)
-    assert page.evaluate("() => G.diff === 5 && G.ops.includes('×') && G.targetLane === 1")
+    def tap(selector):
+        click_at_centre(page, page.locator(selector), is_touch)
 
-    def step(delta):
-        target = page.evaluate("() => G.targetLane") + delta
+    def solve():
+        text = page.locator("#question").inner_text()
+        a, _, b, *_ = text.split()
+        answer = str(int(a) + int(b))
+        choices = page.locator("#answers button").all_text_contents()
+        assert len(set(choices)) == 3 and answer in choices
         if is_touch:
-            click_at_centre(page, page.locator("#dUp" if delta < 0 else "#dDown"), is_touch)
+            tap(f"#answers button:nth-child({choices.index(answer)+1})")
         else:
-            page.keyboard.press("ArrowUp" if delta < 0 else "ArrowDown")
-        page.wait_for_function("lane => G.targetLane === lane", arg=target, timeout=3000)
+            page.keyboard.press(str(choices.index(answer)+1))
+        expect(page.locator("#feedback")).to_contain_text("Rett!")
 
-    if is_touch:
-        swipe_up_on_canvas(page, canvas)
-        assert page.evaluate("() => G.targetLane") == 0
-        step(1)
-    step(1)
-    assert page.evaluate("() => G.targetLane") == 2
-    right_lane = page.evaluate("() => G.gates.find(gate => gate.isCorrect).lane")
-    for _ in range(abs(right_lane - 2)):
-        step(1 if right_lane > 2 else -1)
-    page.wait_for_function("() => G.correct === 1 && G.timeLeft < 89", timeout=15000)
-    canvas.scroll_into_view_if_needed()
-    box = canvas.bounding_box()
-    point = (box["x"] + box["width"] * 35 / 800, box["y"] + box["height"] * 18 / 450)
-    if is_touch:
-        page.touchscreen.tap(*point)
-    else:
-        page.mouse.click(*point)
-    expect(menu).to_be_visible()
-    expect(canvas).to_be_hidden()
-    expect(page.locator('.dbtn.active')).to_have_attribute("data-d", "5")
-    expect(page.locator(".obtn.active")).to_have_count(3)
-    print(f"Kludre Klodrian {viewport['width']}×{viewport['height']}: meny {menu_h}px, "
-          f"spel {width}×{height}px, svar og retur OK", flush=True)
+    expect(page.locator("#start")).to_be_enabled()
+    assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth")
+    tap("#next")
+    tap("#start")
+    expect(page.locator("#menu")).to_be_hidden()
+    expect(page.locator("#water")).to_be_visible()
+    expect(page.locator("#answers button")).to_have_count(3)
+    portrait = page.viewport_size["height"] > page.viewport_size["width"]
+    image = "reef-mobile.jpg" if portrait else "reef.jpg"
+    page.wait_for_function("""file => getComputedStyle(document.querySelector('#sea'), '::before')
+        .backgroundImage.includes(file)""", arg=image)
+    solve()
+    expect(page.locator("#feedback")).to_be_hidden()
+    solve()
+    expect(page.locator("#feedback")).to_be_hidden()
+    expect(page.locator("#sea")).not_to_have_attribute("data-area", "reef")
+    tap("#pause")
+    tap("#rest .back")
+    expect(page.locator("#level")).to_contain_text("Ut frå land")
+    tap(".brand .shop")
+    tap('[data-key="6"]')
+    expect(page.locator("#garden .placed")).to_have_count(1)
+    page.reload()
+    tap(".brand .shop")
+    expect(page.locator("#garden .placed")).to_have_count(1)
+    expect(page.locator("#balance")).to_have_text("0")
+    expect(page.locator("#balance img")).to_be_visible()
+    tap("#bays button:last-child")
+    expect(page.locator("#garden .placed")).to_have_count(1)
+    tap('[data-key="12"]')
+    expect(page.locator("#receipt")).to_contain_text("manglar 25")
+    expect(page.locator("#balance")).to_have_text("0")
+    tap("#bays button:first-child")
+    expect(page.locator("#garden .placed")).to_have_count(1)
+    tap("#home .back")
+    tap("#modes button:last-child")
+    tap("#start")
+    expect(page.locator("#garden")).to_be_hidden()
+    expect(page.locator("#status")).to_contain_text("Djuphavet")
+    expect(page.locator("#clock")).to_be_visible()
+    tap("#motion")
+    solve()
+    print(f"Kludre Klodrian {page.viewport_size}: svar, butikk og begge spelmåtane OK", flush=True)
 
 
 def audio_state(page):

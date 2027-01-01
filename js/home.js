@@ -21,7 +21,7 @@
     heimsank: 'Løys matteoppgåver for å samle flest mogleg kort.',
     reknedaesj: 'Spring, hopp og rekn deg gjennom eit fartfylt mattespel.',
     rettslause_raud: 'Hopp gjennom banar og bruk rekning for å kome vidare.',
-    kludre_klodrian: 'Sym gjennom havet og vel porten med rett svar.',
+    kludre_klodrian: 'Rekn med Kludre og saml perler til ditt eige rev.',
     baretevling: 'Spel slagskip og øv på koordinatar og himmelretningar. Dette er ein variant av det populære spelet «Battleships».',
     frodebrett: 'Lag Jeopardy-brett med eigne kategoriar og poeng. Kvar veke kjem det ein ny nyheitsquiz. Du finn òg hundrevis av quizar for alle skulefag.',
     ordaklok: 'Øv på gloser med fire ulike måtar å spele på.',
