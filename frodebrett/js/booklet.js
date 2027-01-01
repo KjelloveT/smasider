@@ -51,12 +51,8 @@
     }));
     image.src = question.image;
     figure.append(image, fallback);
-    const credit = question.credit;
-    const byline = [credit?.author, credit?.publisher, credit?.license].map(clean).filter(Boolean);
-    if (byline.length) {
-      const caption = el('figcaption', '', (credit.illustration ? 'Illustrasjon: ' : 'Foto: ') + byline.join(' · '));
-      figure.append(caption);
-    }
+    const caption = FB.BookletText.caption(question);
+    if (caption) figure.append(el('figcaption', '', caption));
     return figure;
   }
 
@@ -66,7 +62,7 @@
     const layout = el('div', 'fb-booklet-question-layout');
     const content = el('div', 'fb-booklet-question-content');
     const prompt = el('p', 'fb-booklet-prompt');
-    prompt.append(el('strong', '', question.number + '. '), question.prompt || 'Sjå på biletet.');
+    prompt.append(el('strong', '', question.number + '. '), question.prompt || (images ? 'Sjå på biletet.' : '[Bilete: ' + question.alt + ']'));
     layout.append(prompt);
     if (withChoices && question.options.length) {
       const choices = el('ol', 'fb-booklet-options');
@@ -83,7 +79,7 @@
       content.append(box);
     }
     layout.append(content);
-    if (question.image && (images || !question.prompt)) {
+    if (question.image && images) {
       layout.classList.add('fb-booklet-with-image');
       layout.append(imageFor(question, pending));
     }
@@ -95,6 +91,7 @@
 
   function settings() {
     return {
+      images: FB.el('fb-booklet-images').checked,
       choices: FB.el('fb-booklet-choice').checked,
       includeKey: FB.el('fb-booklet-key').checked,
       hints: FB.el('fb-booklet-hints').checked
@@ -102,8 +99,7 @@
   }
 
   function render() {
-    const { choices: withChoices, hints: withHints, includeKey } = settings();
-    const images = FB.el('fb-booklet-images').checked;
+    const { choices: withChoices, hints: withHints, includeKey, images } = settings();
     const layout = FB.el('fb-booklet-layout').value;
     const compact = layout === 'compact';
     FB.el('fb-booklet-hints').disabled = !includeKey || !booklet.groups.some(group => group.questions.some(q => q.hint || q.preClue));
@@ -181,11 +177,17 @@
     dialog.querySelector('.fb-booklet-controls').addEventListener('change', render);
     const textData = () => FB.BookletText.paragraphs(booklet, settings());
     const status = FB.el('fb-booklet-status');
-    FB.el('fb-booklet-word').addEventListener('click', async () => {
+    const word = FB.el('fb-booklet-word');
+    word.addEventListener('click', async () => {
+      word.disabled = true;
+      status.textContent = 'Lagar Word-fila…';
       try {
-        await FB.BookletText.download(textData(), booklet.title);
+        const missing = await FB.BookletText.download(textData(), booklet.title);
+        status.textContent = missing ? 'Nokre bilete manglar i Word-fila. Sjå over spørsmåla.' : '';
       } catch {
         status.textContent = 'Kunne ikkje lage Word-fila. Prøv å kopiere teksten.';
+      } finally {
+        word.disabled = false;
       }
     });
     FB.el('fb-booklet-copy').addEventListener('click', async () => {
