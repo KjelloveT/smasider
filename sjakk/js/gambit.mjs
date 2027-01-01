@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { effect } from './progresjon.mjs';
 import { Game, nameMove, sideName } from './game.mjs';
 
 
@@ -104,6 +105,11 @@ export function frame(entry,line,ply) {
   for(const code of path.slice(0,ply)) if(!game.move(code,{study:true})) throw Error(code);
   const move=game.line.at(-1);
   const code=path[ply-1];
+  if(entry.id!=='dronninggambit') {
+    const info=effect(game);
+    return {game,ply,line,path,arrow:[move.from,move.to],marks:info.marks,title:sideName(move.color)+' · '+nameMove(move),
+      why:info.text+(ply===entry.start.length+1?' '+entry.idea:'')};
+  }
   const support=['c7c6','e7e6','c2c4'].includes(code) && game.chess.get('d5')?.type==='p';
   return {game,ply,line,path,arrow:[move.from,move.to],marks:support?['d5']:[],
     title:sideName(move.color)+' · '+nameMove(move),
@@ -112,6 +118,19 @@ export function frame(entry,line,ply) {
 
 export function choices(pilot,entry,go,{element,button,selectField}) {
   const box=element('div','','forks');
+  if(entry.id!=='dronninggambit') {
+    const lines=pilot.lines;
+    const variant=selectField('Vel framhald',lines.map((l,i)=>[String(i),l.name]));
+    variant.select.value=String(lines.indexOf(pilot.line));
+    variant.select.onchange=()=>{
+      const next=lines[Number(variant.select.value)];
+      const path=[...entry.start,...next.moves];
+      const fork=path.findIndex((m,i)=>pilot.path[i]!==m);
+      go(next, fork<0?path.length:fork+1);
+    };
+    box.append(variant.wrapper,element('p',pilot.game.turn==='w'?entry.white:entry.black,'vp-help'));
+    return box;
+  }
   if(pilot.ply<3) return box;
   box.append(element('strong','Korleis svarar svart?'));
   const grid=element('div','','fork-grid');

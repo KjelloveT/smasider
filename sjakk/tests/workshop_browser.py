@@ -13,7 +13,7 @@ def click_move(page, origin, target):
     page.locator(f'#board [data-square="{target}"]').click()
 
 def begin(page):
-    page.get_by_role('button',name='Start repetisjon').click()
+    page.get_by_role('button',name='Øv sjølv').click()
     expect(page.locator('#turn-text')).to_contain_text('trekkjer')
 
 with sync_playwright() as playwright:

@@ -49,12 +49,13 @@ export function chapter(w, state, go) {
     const l = lessons[i];
     const done = state.completed[l.id];
     const item = button('', () => go(i), !done && i === next ? 'positive' : 'quiet');
-    item.append(element('span', String(i-w.start+1),'number'),element('strong',l.title),
+    item.append(element('span', String(i-w.start+1),'number'),element('strong',l.title + (i===w.end-1?' · Verdsprøve':'')),
       element('small',done ? done.level === 2 ? '✓ Løyst' : '✓ Med hint' : i===next ? 'Start →' : ''));
     list.append(item);
   }
   const title = element('div','','goal');
   title.append(element('h3',w.name),element('p',w.goal));
+  title.append(element('p','Prøv først med støtte, så i ei ny stilling. I siste oppdrag forklarer du òg kvifor.'));
   panel.append(title,list);
   return panel;
 }
@@ -67,7 +68,7 @@ export function guide(ex, board) {
   const axis = coord && (hint || ex.done);
   const both = coord && l.squares.length === 1;
   const across = axis && (l.id === 'rad' || (both && (hint >= 3 || ex.done)));
-  const along = axis && (l.id === 'line' || (both && (hint >= 2 || ex.done)));
+  const along = axis && (l.id === 'line' || (l.id==='h8' && l.transfer) || (both && (hint >= 2 || ex.done)));
   const success = ex?.done;
   const paths = {
     'sjakk-flytt':['e8','e1'], 'sjakk-sla':['e2','e1'], 'sjakk-steng':['e8','e1'],
@@ -79,9 +80,8 @@ export function guide(ex, board) {
   for (const [sq,{cell}] of board.cells) {
     const col = along && sq[0] === target[0];
     const row = across && sq[1] === target[1];
-    const diag = axis && l.id === 'diagonal' && sq[0].charCodeAt(0)-96 === +sq[1];
-    const example = hint && !ex.attempt && (hint===1 ? paths[l.id]?.includes(sq) || sq === l.origin :
-      hint===2 && l.origin && l.id!=='springar-midten' && l.squares.includes(sq) && !ex.found.has(sq));
+    const diag = axis && l.id === 'diagonal' && (l.transfer ? sq[0].charCodeAt(0)-96 + Number(sq[1])===9 : sq[0].charCodeAt(0)-96 === +sq[1]);
+    const example = hint===1 && !ex.attempt && ((!l.transfer && paths[l.id]?.includes(sq)) || sq===l.origin);
     const found = ex?.found?.has(sq);
     const special = col && row ? 'meet' : col ? 'file' : row ? 'rank' : diag ? 'diagonal' : example ? 'example' : '';
     cell.dataset.guide = special;

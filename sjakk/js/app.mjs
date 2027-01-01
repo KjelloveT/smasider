@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Variations } from './variations.mjs';
 import { findTurningPoints } from './turning-points.mjs';
-import { scenarios, Practice } from './scenarios.mjs';
+import { scenarios, Practice, extend } from './scenarios.mjs';
 import { openingCourses, deeperPositions, OpeningExercise } from './training.mjs';
 import { frame, choices } from './gambit.mjs';
 import { workshopNotation, WorkshopRound } from './opening-workshop.mjs';
@@ -15,6 +15,7 @@ import { dailyPuzzleId } from './dagsnotter.mjs';
 import { puzzleSetup } from './puzzle-packs.mjs';
 import { landscape, chapter, worldOf, nextStep, guide } from './trail.mjs';
 import { portal } from './portal.mjs';
+import { course, example, checks, concept, defence, replay } from './progresjon.mjs';
 import { lessons } from './lessons.mjs';
 import { openingIndex, openingMatch, loadData, previewOpening } from './study.mjs';
 import { importForm, playForm, showSetup } from './forms.mjs';
@@ -63,8 +64,8 @@ const work = byId('work');
 const mainActions = byId('primary-actions');
 const moreActions = byId('secondary-actions');
 const structure = byId('activity');
-const getGame = () => session?.game || teacherPreview || exercise?.attempt || exercise?.game || review?.position;
-const getPlayable = () => session ? session.canMove : !exercise?.preview && (!exercise?.done || mode === 'teacher') && !exercise?.attempt && Boolean(getGame());
+const getGame = () => exercise?.demo?.game || session?.game || teacherPreview || exercise?.attempt || exercise?.game || review?.position;
+const getPlayable = () => session ? session.canMove : !exercise?.demo && !exercise?.preview && (!exercise?.done || mode === 'teacher') && !exercise?.attempt && Boolean(getGame());
 const note = (message, move) => {
   status = message || (move ? sideName(move.color) + ' · ' + nameMove(move) + '.' : '');
   render();
@@ -112,14 +113,14 @@ function boardsPage() {
   ]) choices.append(button(label,action,'tool'));
   showSetup(element('p','For alle. Vis ei stilling til klassa eller undersøk trekka i ro og mak.'),choices);
 }
-const practiceItems=[...deeperPositions,...scenarios];
+const practiceItems=[...deeperPositions.map(extend),...scenarios];
 function practicePage() {
   const cols = element('div','','more-paths');
   for (const theme of ['Sluttspel','Strategi']) {
     const col = element('section','','steps');
     col.append(element('h3',theme),element('p',theme==='Sluttspel' ? 'Få bonden i mål og bruk kongen aktivt.' : 'Sjå kva som er truga, og gjer brikkene klare.'));
     deeperPositions.forEach((item,i)=>{
-      if (item.theme === theme) col.append(button((local.state.completed[item.id] ? '✓ ' : '') + item.title,()=>open('practice',i+openingCourses.length),'quiet'));
+      if (item.theme === theme) col.append(button((local.state.completed[item.id] ? '✓ ' : '') + item.title+' · 2 steg',()=>open('practice',i+openingCourses.length),'quiet'));
     });
     col.append(element('h3','Prøv ein plan'),element('p','Spel fleire trekk. Sjå korleis motstandaren svarar.'));
     scenarios.forEach((item,i)=>{
@@ -412,7 +413,7 @@ function startWorkshop(preview = false) {
   workshop.pilot=null;
   byId('pilot').replaceChildren();
   flipped = settings.side === 'b';
-  if(preview && entry.id==='dronninggambit') return goTheory(entry.lines.find(l=>!settings.scope || l.group===settings.scope),1);
+  if(preview) return goTheory(entry.lines.find(l=>!settings.scope || l.group===settings.scope),1);
   activate();
   if (!preview) {
     const reply = exercise.replies.at(-1);
@@ -424,6 +425,7 @@ function goTheory(line,ply) {
   const focus=document.activeElement;
   const index=[...byId('pilot').querySelectorAll('button,select')].indexOf(focus);
   const pilot=workshop.pilot=frame(workshop.entry,line,ply);
+  pilot.lines=workshop.entry.lines.filter(l=>!workshop.settings.scope || l.group===workshop.settings.scope);
   Object.assign(exercise,{game:pilot.game,arrow:pilot.arrow,marks:pilot.marks});
   activate();
   byId('pilot').replaceChildren(choices(pilot,workshop.entry,goTheory,{element,button,selectField}));
@@ -437,14 +439,14 @@ function workshopActions() {
   if(workshop.pilot) {
     const {ply,path}=workshop.pilot;
     return [['Førre trekk',()=>shiftTheory(-1),'tool',ply===1],
-      ...(ply===3?[]:[['Neste trekk',()=>shiftTheory(1),'primary',ply===path.length]]),
+      ...(ply===3 && workshop.entry.id==='dronninggambit'?[]:[['Neste trekk',()=>shiftTheory(1),'primary',ply===path.length]]),
       ['Øv sjølv',()=>{startWorkshop();board.focus();},'positive']];
   }
-  if (exercise.preview) return [['Start repetisjon', () => { startWorkshop(); board.focus(); }, 'primary']];
+
   return [
     ...(exercise.done ? [['Neste repetisjon', () => { startWorkshop(); board.focus(); }, 'primary']]
       : [['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4', () => note(exercise.help()), 'tool']]),
-    [workshop.entry.id==='dronninggambit'?'Sjå teorien':'Les teorien', () => startWorkshop(true), 'tool'],
+    ['Sjå teorien', () => startWorkshop(true), 'tool'],
     ['Spør Stockfish Lite', workshopAdvice, 'tool']
   ];
 }
@@ -477,29 +479,17 @@ function renderWorkshop() {
     for(const item of exercise.book.refs.filter(l=>!workshop.settings.scope || l.group===workshop.settings.scope))
       list.append(element('li',item.name+' · '+item.reference.eco));
     refs.append(element('summary','Teoriliner frå opningsboka'),list);
-    byId('extra').replaceChildren(refs);
+    const plan=element('details','','opening-explanation');
+    plan.append(element('summary',workshop.entry.name+' · Kva vil dei to sidene?'),
+      element('p','Kvit · '+workshop.entry.white),element('p','Svart · '+workshop.entry.black));
+    byId('extra').replaceChildren(plan,refs);
     return;
   }
   const entry = workshop.entry;
   const records = local.state.completed[exercise.item.id];
   const explanation = element('section', '', 'opening-explanation');
   explanation.append(element('h3', entry.name + ' · ' + entry.eco));
-  if(exercise.preview) for (const [side, goal] of [['Kvit', entry.white], ['Svart', entry.black]]) {
-    const paragraph = element('p');
-    paragraph.append(element('strong', side + ' · '), document.createTextNode(goal));
-    explanation.append(paragraph);
-  }
-  if (exercise.preview) {
-    const start = element('p', 'Pila viser eit nøkkeltrekk: ' + entry.key.slice(0, 2) + '–' + entry.key.slice(2) + '.');
-    const variantList = element('ul');
-    for (const item of exercise.book.refs.filter(line => !workshop.settings.scope || line.group === workshop.settings.scope)) {
-      variantList.append(element('li', item.name + ' · ' + (item.reference?.eco || 'øving')));
-    }
-    const refs = element('details');
-    refs.append(element('summary', 'Teoriliner frå opningsboka'), variantList,
-      element('p', 'ECO-kodane viser kvar trekka er dokumenterte i den lokale Lichess-boka. Fleire trekk kan fungere i same stilling.'));
-    explanation.append(start, refs);
-  } else if (exercise.replies.length) {
+  if (exercise.replies.length) {
     const replies = exercise.replies.map(edge => workshopNotation(edge.san)).join(', ');
     explanation.append(element('p', 'Motspel i denne runden: ' + replies + '.'));
   }
@@ -567,7 +557,7 @@ function showPromotion(moves) {
 }
 
 function pick(square) {
-  if (exercise?.done && mode !== 'teacher') return;
+  if (exercise?.demo || (exercise?.done && mode !== 'teacher')) return;
   if (editor) { editor.put(square); return; }
   if (mode === 'teacher' && teacherMarking) {
     if (!teacherFrom) { teacherFrom = square; note('Vel ruta pila skal peike mot.'); return; }
@@ -602,7 +592,7 @@ function pick(square) {
 }
 
 function cancelSelection() {
-  if (exercise?.done) return;
+  if (exercise?.done || exercise?.demo) return;
   selected = null;
   teacherMarking = false;
   note('Valet er fjerna.');
@@ -614,7 +604,55 @@ function drag(from, to) {
   pick(to);
 }
 
+function transfer() {
+  const previous=exercise;
+  exercise=new Exercise(course(previous.item).task);
+  exercise.usedHint=previous.usedHint;
+  exercise.flipped=flipped=exercise.item.id==='snu'||exercise.game?.turn==='b';
+  activate();
+  board.focus();
+}
+function tryDefence() {
+  const assisted=exercise.usedHint;
+  exercise=new Exercise(defence);
+  exercise.usedHint=assisted;
+  flipped=true;
+  activate();
+  board.focus();
+}
+function showExample(step) {
+  selected=null;
+  exercise.demo=step?{...example(exercise,step),step}:null;
+  if(!step) { exercise.usedHint=true; board.focus(); }
+  note('');
+}
+function replayAt(step) {
+  selected=null;
+  exercise.demo=step?replay(exercise,step):null;
+  if(!exercise.done) exercise.usedHint=true;
+  note(step?'':exercise.completion || exercise.item.intro);
+}
+function checkWorld() {
+  exercise.quiz=true;
+  exercise.reverse=Math.random()<.5;
+  note('');
+}
+function answerWorld(correct) {
+  if(!correct) {
+    exercise.usedHint=true;
+    note('Sjå på stillinga ein gong til. '+exercise.item.reason);
+    return;
+  }
+  exercise.quiz=false;
+  exercise.checked=true;
+  complete(checks[exercise.item.id][3]);
+}
 function complete(message) {
+  if(mode==='learn' && exercise.done && (!exercise.item.transfer || (exercise.item.id==='gaffel' && !exercise.item.defence) || (checks[exercise.item.id] && !exercise.checked))) {
+    exercise.completion=message;
+    note(message);
+    return;
+  }
   if (mode === 'daily') {
     saveDailyPuzzle();
     note(message);
@@ -697,10 +735,31 @@ function claimDraw() {
 
 function exerciseActions() {
   const actions = [];
+  if(exercise.demo?.length) {
+    const {step,length}=exercise.demo;
+    return [['Førre trekk',()=>replayAt(exercise.demo.step-1),'tool',step===1],
+      ['Neste trekk',()=>replayAt(exercise.demo.step+1),'primary',step===length],
+      [exercise.done?'Til resultatet':'Øv sjølv',()=>replayAt(0),'positive']];
+  }
+  if(exercise.item.paths && !exercise.done && !exercise.attempt) actions.push(['Sjå planen',()=>replayAt(1),'tool']);
+  if(mode==='learn') {
+    if(exercise.demo) return [
+      exercise.demo.step===1?['Vis resultatet',()=>showExample(2),'primary']:['Sjå om att',()=>showExample(1),'tool'],
+      ['Prøv sjølv',()=>showExample(0),'positive']];
+    if(exercise.quiz) {
+      const [,right,wrong]=checks[exercise.item.id];
+      const choices=[[right,()=>answerWorld(true),'tool'],[wrong,()=>answerWorld(false),'tool']];
+      return exercise.reverse?choices.reverse():choices;
+    }
+    if(exercise.done && !exercise.item.transfer) return [['Prøv i ei ny stilling',transfer,'positive']];
+    if(exercise.done && exercise.item.id==='gaffel' && !exercise.item.defence) return [['Prøv motspelet',tryDefence,'positive']];
+    if(exercise.done && checks[exercise.item.id] && !exercise.checked) return [['Forklar kvifor',checkWorld,'positive']];
+    if(!exercise.item.transfer && !exercise.done && !exercise.attempt) actions.push(['Sjå døme',()=>showExample(1),'tool']);
+  }
   if (exercise.attempt) actions.push(['Prøv att', () => {
-    exercise.attempt = null; selected = null; note('Prøv eit nytt trekk.');
+    exercise.attempt = null; exercise.arrow=[]; selected = null; note('Prøv eit nytt trekk.');
   }, 'primary']);
-  if (!exercise.done) actions.push(['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4', () => {
+  if (!exercise.done) actions.push(['Hint ' + Math.min(4, exercise.hint + 1) + ' av 4' + (exercise.hint>=3?' · Vis eit forslag':''), () => {
     exercise.usedHint = true;
     exercise.showingHint = true;
     selected = null;
@@ -724,6 +783,7 @@ function exerciseActions() {
       actions.push(['Til framsida', () => open('home'), 'positive']);
     }
   }
+  if(exercise.done && (exercise.item.paths || mode==='puzzles')) actions.push(['Sjå trekka om att',()=>replayAt(1),'tool']);
   if(mode==='puzzles' && !exercise.done) actions.push(['Hopp over',advancePuzzle,'tool']);
   return actions;
 }
@@ -1026,11 +1086,13 @@ function render() {
   const last = game?.line.at(-1);
   const selection = game && getPlayable() && selected ? readMoves(game, selected) : [];
   const coordinates = local.state.coordinates || mode === 'learn';
-  const marks = [...(exercise?.marks || []), ...(exercise?.found || []), ...teacherMarks];
+  const visual=exercise?.demo||exercise;
+  const marks = [...(visual?.marks || []), ...(visual?.found || []), ...teacherMarks];
   board.root.classList.toggle('high-contrast', local.state.contrast);
   board.render({ game, diagram, selected, targets: local.state.marks ? selection.map(move => move.to) : [],
-    marks, arrow: mode === 'teacher' ? teacherMarks : exercise?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates, outerCoordinates: mode === 'teacher' || mode === 'learn' });
-  guide(mode === 'teacher' ? null : exercise,board);
+    marks, arrow: mode === 'teacher' ? teacherMarks : visual?.arrow, last: last && mode !== 'teacher' ? [last.from, last.to] : null, flipped, coordinates, outerCoordinates: mode === 'teacher' || mode === 'learn' });
+  for(const arrow of visual?.arrows||[]) board.renderArrow(arrow,true);
+  guide(mode === 'teacher' ? null : visual,board);
   board.root.style.visibility = session?.handoff ? 'hidden' : '';
   board.root.inert = Boolean(session?.handoff);
   const result = !exercise && game?.result;
@@ -1058,15 +1120,38 @@ function render() {
   let feedback = result ? resultText(result) : status;
   if (!feedback && game?.chess.isCheck()) feedback = sideName(game.turn) + ' står i sjakk.';
   if(workshop?.pilot) feedback=workshop.pilot.why;
-  if (!feedback && workshop && exercise?.preview) feedback = 'Følg pila og sjå kva trekket gjer før du startar repetisjonen.';
+
   if (!feedback && game && !exercise && !review && !editor) feedback = 'Vel brikka du vil flytte, så ruta ho skal til.';
-  if (!feedback && mode==='learn' && !cursor) feedback = 'Kvar rute har ein bokstav nedst og eit tal langs sida.';
+
   if (mode==='learn' && exercise.done) feedback = exercise.completion || exercise.item.reason;
-  if (mode==='learn' && !feedback && exercise.item.origin) feedback='Sjå på brikka på ' + exercise.item.origin + '. Du skal merke ' + (exercise.item.squares.length===1 ? 'éi rute.' : exercise.item.squares.length + ' ruter.');
-  if (mode==='learn' && !feedback && game) feedback='Vel brikka først, så ruta ho skal til.';
-  if (!exercise?.done && !result && status && game?.chess.isCheck() && !status.includes('sjakk')) feedback += ' ' + sideName(game.turn) + ' står i sjakk.';
+
+
+  if (!exercise?.done && !exercise?.attempt && !result && status && game?.chess.isCheck() && !status.includes('sjakk')) feedback += ' ' + sideName(game.turn) + ' står i sjakk.';
+  if(mode==='learn') {
+    byId('progress').textContent+=' · '+(exercise.demo?'Døme '+exercise.demo.step+' av 2':exercise.quiz?'Verdsprøve':exercise.item.defence?'3 · Motspel':exercise.item.transfer?'2 · På eiga hand':'1 · Med støtte');
+    if(exercise.demo || exercise.quiz) {
+      byId('task-text').textContent=exercise.demo ? (exercise.demo.step===1?'Sjå etter regelen':'Sjå kva som endra seg') : checks[exercise.item.id][0];
+      byId('turn-text').textContent='';
+      feedback=exercise.demo?.text || status || 'Vel forklaringa som passar til brettet.';
+    } else if(!status && !exercise.done) {
+      feedback=exercise.rule || (diagram?'Merk rutene som passar.':'Vel brikka og så målet.');
+    }
+  }
+  if(exercise?.demo?.length) {
+    const {title,text,step,length}=exercise.demo;
+    byId('progress').textContent='Døme · '+step+' av '+length;
+    byId('task-text').textContent=title;
+    byId('turn-text').textContent='';
+    feedback=text;
+  }
+  if(mode==='puzzles' && !status && !exercise.done) feedback=concept(exercise.item);
+  if(mode==='learn' && exercise.done && !exercise.quiz) {
+    byId('task-text').textContent=exercise.checked?'Du forklarte kvifor!':exercise.item.defence?'Du fann forsvaret!':
+      exercise.item.transfer?'Du brukte regelen!':'Første del er løyst!';
+  }
+  if(exercise?.attempt) byId('turn-text').textContent='Prøvetrekk · sjå kva som skjedde.';
   const live = byId('move-status');
-  const state = mode === 'teacher' ? '' : exercise?.done ? 'success' : exercise?.attempt || exercise?.missed ? 'retry' :
+  const state = exercise?.demo?'example':exercise?.quiz?(status?'retry':''):mode === 'teacher' ? '' : exercise?.done ? 'success' : exercise?.attempt || exercise?.missed ? 'retry' :
     exercise?.hint && (exercise.showingHint || workshop) && !selected && feedback ? 'hint' : feedback.startsWith('Godt trekk') || feedback.includes(' funne.') ? 'right' : '';
   live.dataset.state = state;
   if (state==='success' && !workshop) feedback = '✓ Du klarte det! ' + feedback;
@@ -1097,10 +1182,10 @@ function render() {
   const extra = [['Snu brettet', () => {
     flipped = !flipped;
     if (exercise) exercise.flipped = flipped;
-    if (exercise?.item.id === 'snu' && !exercise.done) status = flipped ? 'No ser du brettet frå svart si side. Finn c6.' : 'Snu brettet slik at svart er nærast.';
+    if (!exercise?.item.transfer && exercise?.item.id === 'snu' && !exercise.done) status = flipped ? 'No ser du brettet frå svart si side. Finn c6.' : 'Snu brettet slik at svart er nærast.';
     render();
   }]];
-  if (exercise && mode !== 'teacher' && mode !== 'daily' && !workshop) extra.push(['Start oppgåva om att', resetExercise]);
+  if (exercise && !exercise.demo && mode !== 'teacher' && mode !== 'daily' && !workshop) extra.push(['Start oppgåva om att', resetExercise]);
   if (review?.fromOpening) extra.push(['Spel frå stillinga', () => {
     const fen = getGame().chess.fen();
     open('play');

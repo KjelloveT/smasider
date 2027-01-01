@@ -148,8 +148,8 @@ export class Board {
     }
   }
 
-  renderArrow([from, to]) {
-    this.arrows.replaceChildren();
+  renderArrow([from, to], append=false) {
+    if(!append) this.arrows.replaceChildren();
     if (!from || !to || from === to) return;
     const point = square => {
       const index = this.order.findIndex(({ cell }) => cell.dataset.square === square);

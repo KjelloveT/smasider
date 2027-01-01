@@ -12,7 +12,8 @@ def page(width):
     p.on("pageerror",lambda e:errors.append(str(e)))
     p.on("request",lambda r:errors.append(r.url) if r.url.startswith("http") and not r.url.startswith("http://127.0.0.1:8173/") else None)
     p.set_default_timeout(20000)
-    p.goto(url,timeout=45000)
+    p.goto(url.split('/sjakk/')[0]+'/',timeout=45000)
+    p.locator('a[href="sjakk/index.html"]').first.click()
     expect(p.locator('#board .square')).to_have_count(64)
     expect(p.locator('#offline')).to_have_text('Klar utan nett',timeout=45000)
     return p
@@ -51,6 +52,9 @@ def run(width):
     snap('03-verda')
     click('.steps button')
     snap('04-oppdrag')
+    text('Sjå døme')
+    text('Vis resultatet')
+    text('Prøv sjølv')
     square('b2')
     snap('05-feil')
     hint();hint()
@@ -66,7 +70,11 @@ def run(width):
     assert state()==before and p.locator('#move-status').inner_text()==message
     snap('07-rett')
     if width==390:
+        i_step=0
         for squares,shape,expected in [('h8','file',set('h'+i for i in '12345678')),('b3 c3 d3 e3','rank',set(i+'3' for i in 'abcdefgh')),('f2 f3 f4 f5','file',set('f'+i for i in '12345678')),('b2 c3 d4 e5','diagonal',set(f'{i}{j}' for j,i in enumerate('abcdefgh',1)))]:
+            text('Prøv i ei ny stilling')
+            for sq in ['f3','h1 h8','c6 d6 e6 f6 g6','c3 c4 c5 c6 c7'][i_step].split():square(sq)
+            i_step+=1
             text('Neste oppdrag');hint();hint()
             for i in range(2):
                 actual=p.locator('[data-guide='+shape+']').evaluate_all('cells=>cells.map(c=>c.dataset.square)')
@@ -117,13 +125,41 @@ with sync_playwright() as w:
     for size in [390,1280,320]:run(size)
     p=page(390)
     enter('map');click('.trail-next button')
-    for i in range(40):
+    bank=p.evaluate("""async()=>{
+        const {lessons}=await import('/sjakk/js/lessons.mjs');
+        const {course,checks}=await import('/sjakk/js/progresjon.mjs');
+        const {Exercise}=await import('/sjakk/js/exercises.mjs');
+        const actions=l=>l.squares||[new Exercise(l).answers()[0]];
+        return lessons.map(l=>[l.id,actions(l),actions(course(l).task),checks[l.id]]);
+    }""")
+    p.context.set_offline(True)
+    def play(actions):
+        for code in actions:
+            square(code[:2])
+            if len(code)>2:square(code[2:4])
+            if len(code)>4:text(dict(q='dronning',r='tårn',n='springar',b='løpar')[code[4]])
+    for i,(key,first,second,quiz) in enumerate(bank):
         if i==5:text('Snu brettet')
-        for j in range(27):
-            if p.locator('#move-status').get_attribute('data-state')=='success':break
-            hint()
-        assert p.locator('#move-status').get_attribute('data-state')=='success',(i,p.locator('#move-status').inner_text())
-        print(i+1,p.locator('#activity-title').inner_text(),flush=True)
+        text('Sjå døme');text('Vis resultatet')
+        if key=='gaffel':assert p.locator('#board .board-arrows path').count()==2
+        text('Prøv sjølv')
+        if key=='gaffel':
+            play(['e3d5']);expect(p.locator('#move-status')).to_contain_text('ikkje tårnet')
+            text('Prøv att')
+        play(first)
+        if key=='gaffel':play(['f5h6'])
+        assert key not in state()['completed']
+        text('Prøv i ei ny stilling')
+        assert not p.locator('#board .board-arrows path').count()
+        play(second)
+        if key=='gaffel':
+            play(['e5g6']);text('Prøv motspelet');play(['g6f5'])
+        if quiz:
+            text('Forklar kvifor');text(quiz[2])
+            assert key not in state()['completed']
+            text(quiz[1])
+        assert key in state()['completed'],key
+        print(i+1,key,flush=True)
         if i<39:click('#primary-actions button')
     assert len(state()['completed'])==40
     p.reload();p.wait_for_selector('#continue')
