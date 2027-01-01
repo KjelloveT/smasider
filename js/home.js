@@ -145,6 +145,40 @@
     return el;
   }
 
+  async function showLatestSummary() {
+    try {
+      const response = await fetch('json/endringslogg.json');
+      if (!response.ok) return;
+      const { versjonar } = await response.json();
+      const latest = versjonar?.[0];
+      const summary = document.getElementById('latestSummary');
+      if (!latest?.samandrag || !document.querySelector('.vp-home-kicker').textContent.endsWith(' ' + latest.versjon)) return;
+      summary.textContent = latest.samandrag;
+      summary.hidden = false;
+    } catch {
+      // Versjonsnummeret og lenkja står i sjølve sida.
+    }
+  }
+  showLatestSummary();
+
+  async function showQuizTeaser() {
+    try {
+      const response = await fetch('frodebrett/json/weekly-news.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const { quiz, testRun } = await response.json();
+      if (testRun || !quiz?.title || !Array.isArray(quiz.categories)) return;
+      const sample = quiz.categories.flatMap(category => category.questions || [])
+        .find(item => typeof item.question === 'string' && item.question.endsWith('?') &&
+          item.question.length <= 110 && !item.image);
+      if (!sample) return;
+      document.getElementById('quizTitle').textContent = quiz.title;
+      document.getElementById('quizTeaser').textContent = sample.question;
+    } catch {
+      // Den faste omtalen og lenkja er tilgjengelege òg utan nett.
+    }
+  }
+  showQuizTeaser();
+
   Promise.all([
     fetch('json/apps.json').then(response => {
       if (!response.ok) throw new Error('Appkatalogen kunne ikkje lastast');
@@ -176,11 +210,9 @@
         });
         document.querySelector('.teacher-tip').hidden = !teacher;
         const hub = document.querySelector('.daily-hub');
-        hub.hidden = !pupil;
+        hub.hidden = teacher;
         host.replaceChildren();
-        if (pupil || teacher) {
-          document.querySelector('.home-roles').scrollIntoView({ block: 'nearest' });
-        }
+        if (!teacher) window.dispatchEvent(new Event('daily-visible'));
         if (pupil) {
           const grid = document.createElement('div');
           grid.className = 'card-grid';
@@ -192,7 +224,6 @@
             grid.append(card(app, logos, subject));
           }
           host.append(grid);
-          window.dispatchEvent(new Event('daily-visible'));
           if (hash === '#dagens-utfordringar') hub.scrollIntoView();
         }
         if (!teacher) return;
@@ -225,7 +256,12 @@
           host.appendChild(sec);
         });
       }
-      window.addEventListener('hashchange', showRole);
+      window.addEventListener('hashchange', () => {
+        showRole();
+        if (['#elev', '#laerar'].includes(location.hash)) {
+          document.querySelector('.home-roles').scrollIntoView();
+        }
+      });
       showRole();
     })
     .catch(e => console.error('Klarte ikkje laste json/apps.json:', e));

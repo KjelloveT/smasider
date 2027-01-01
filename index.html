@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="/_resources/vyrdepil-design/vyrde.png" sizes="any">
     <link rel="apple-touch-icon" href="/_resources/vyrdepil-design/vyrde.png">
 <link rel="stylesheet" href="css/vyrdepil-design.css?v=1.9">
-    <link rel="stylesheet" href="css/vyrdepil-home.css?v=16">
+    <link rel="stylesheet" href="css/vyrdepil-home.css?v=17">
     <script src="js/vyrdepil-icons.js" defer></script>
     <script src="js/vyrdepil-storage.js?v=6" defer></script>
     <script src="js/vyrdepil-bragd.js?v=5" defer></script>
@@ -18,7 +18,7 @@
     <script src="js/dagens-samling-ui.js?v=5" defer></script>
     <script src="js/vyrdepil-design.js?v=1.1" defer></script>
     <script src="js/home-background.js?v=2" defer></script>
-    <script src="js/home.js?v=6" defer></script>
+    <script src="js/home.js?v=7" defer></script>
     <script src="js/vyrdepil-app-shell.js?v=7" defer></script>
     <script src="js/vyrdepil-footer.js?v=2" defer></script>
     <script src="js/vyrdepil-menu.js?v=3" defer></script>
@@ -40,13 +40,9 @@
                         </div>
                     </div>
                 </div>
-                <nav class="home-roles" aria-label="Vel vising">
-                    <a href="#elev" class="vp-button vp-button--large vp-button--positive">Eg er elev</a>
-                    <a href="#laerar" class="vp-button vp-button--large vp-button--tool">Eg er lærar</a>
-                </nav>
             </div>
         </section>
-        <section id="dagens-utfordringar" class="daily-hub" hidden aria-labelledby="dailyTitle">
+        <section id="dagens-utfordringar" class="daily-hub" aria-labelledby="dailyTitle">
             <header class="daily-presenter">
                 <div class="daily-intro">
                     <img src="_resources/dagens-utfordringar/Vyrde-programleiar.webp" width="512" height="504" alt="">
@@ -71,6 +67,16 @@
             </dialog>
         </section>
 
+        <nav class="home-roles" aria-label="Vel vising">
+            <a href="#elev" class="vp-button vp-button--large vp-button--positive">
+                <img src="_resources/vyrdepil-design/vyrde-elev.png" alt="" width="160" height="160">
+                <span>Eg er elev</span>
+            </a>
+            <a href="#laerar" class="vp-button vp-button--large vp-button--tool">
+                <img src="_resources/vyrdepil-design/vyrde-laerar.png" alt="" width="160" height="160">
+                <span>Eg er lærar</span>
+            </a>
+        </nav>
         <aside class="vp-panel vp-panel--plain vp-panel--compact teacher-tip" hidden>
             <strong>Bruk elevlista fleire stader</strong>
             <p>Lag ei elevliste i <a href="flokkdeilar/">Flokkdeilar</a> og lagre henne i elevbiblioteket. Då kan du hente henne fram att i mellom anna Klassekart og Tevlingstreet i same nettlesar.</p>
@@ -78,27 +84,31 @@
         <!-- Spel, aktivitetar og verktøy byggjast frå json/apps.json av js/home.js -->
         <div id="appSections"></div>
 
-        <aside class="vp-home-note" aria-label="Nyaste endringar">
-            <details class="vp-panel vp-panel--wood vp-accordion vp-home-updates">
-                <summary>Frødebrett og nyheiter</summary>
-                <div class="vp-accordion-body">
+        <aside class="vp-panel vp-panel--wood vp-home-note" aria-label="Nytt på Vyrdepil">
+            <div class="vp-content vp-home-updates">
+              <section>
+                <h2 class="vp-heading">Nytt på Vyrdepil</h2>
                 <!-- Oppdater ikkje teksten eller versjonen frå endringsloggen utan eksplisitt beskjed frå brukaren. -->
                 <p class="vp-home-kicker">Nyaste endring på Vyrdepil · Versjon 2.4.1</p>
-                <img class="vp-home-news-art" src="frodebrett/resources/vekanyheiter.webp" width="720" height="480" alt="">
-                <h2 class="vp-home-news-title">Vekas nyheitsfrøde</h2>
-                <p>I <a href="frodebrett/#weekly-news-heading">Frødebrett</a> spelar klassen på lag med kategoriar, poeng og finale. Kvar veke får de eit nytt brett med aktuelle saker, bilete og svaralternativ.</p>
+                <p id="latestSummary" hidden></p>
                 <section class="vp-home-note-sudoku" aria-labelledby="homeSudokuTitle">
                     <img src="_resources/vyrdepil-design/logos/sudoku-mala.png" width="44" height="44" alt="">
                     <div>
-                        <h2 class="vp-home-news-title" id="homeSudokuTitle"><a href="sudoku/">Prøv Sudoku</a></h2>
+                        <h3 class="vp-home-news-title" id="homeSudokuTitle"><a href="sudoku/">Prøv Sudoku</a></h3>
                         <p>Eit komplett sudokuverktøy med dagsoppgåver, stegvis opplæring, mange variantar og arbeidshefte med reglar og fasit.</p>
                     </div>
                 </section>
                 <p><a href="endringar.html">Sjå alle endringar <span aria-hidden="true">→</span></a></p>
                 <!-- Fast del av infoskiltet: Behald knappen ved manuell oppdatering av teksten ovanfor. -->
                 <p><a class="vp-button vp-button--tool vp-button--block" href="merke.html">Vis bragder</a></p>
-                </div>
-            </details>
+              </section>
+              <section class="vp-panel vp-panel--plain home-quiz" aria-labelledby="quizTitle">
+                <img class="vp-home-news-art" src="frodebrett/resources/vekanyheiter.webp" width="720" height="480" alt="" loading="lazy">
+                <h2 id="quizTitle" class="vp-heading">Vekas nyheitsfrøde</h2>
+                <p id="quizTeaser">Kva har hendt i Noreg og verda? Spel på lag og prøv dykk på nyheitsquizen i Frødebrett.</p>
+                <a class="vp-button vp-button--primary" href="frodebrett/#weekly-news-heading">Opne nyheitsquizen</a>
+              </section>
+            </div>
         </aside>
 
         <section class="vp-home-lower-layout" aria-label="Personvern, lisens og kontakt">

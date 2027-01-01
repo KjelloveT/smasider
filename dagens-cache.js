@@ -8,7 +8,7 @@ const homeAssets = [
   './', 'js/vyrdepil-storage.js?v=6', 'dagens-utfordring/js/calendar.js?v=2',
   'js/dagens-samling.js?v=4', 'js/dagens-samling-ui.js?v=5', 'css/dagens-samling.css?v=6',
   '_resources/dagens-utfordringar/Dagsmerke-poeng.webp',
-  'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=16'
+  'css/vyrdepil-design.css?v=1.9', 'css/vyrdepil-home.css?v=17'
 ];
 
 const htmlType = /^(?:text\/html|application\/xhtml\+xml)$/;
