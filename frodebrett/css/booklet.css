@@ -142,6 +142,12 @@
   #fb-booklet-dialog .modal-footer { justify-content: center; }
 }
 @media print {
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-with-image {
+    grid-template-columns: minmax(0, 1fr) 42mm;
+  }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-with-image .fb-booklet-prompt { grid-column: 1; }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-figure { grid-area: 1 / 2 / 3; }
+  #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-brand { break-before: avoid; }
   @page fb-list { size: A4 portrait; margin: 12mm; }
   #fb-booklet-dialog.open #fb-booklet-pages:not([data-layout="double"]) { page: fb-list; }
   #fb-booklet-pages:not([data-layout="double"]) .fb-booklet-sheet {
