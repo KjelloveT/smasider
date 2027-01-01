@@ -40,9 +40,31 @@
   });
   get('prev').onclick = () => {level--;setup();};
   get('next').onclick = () => {level++;setup();};
+  const waters = {
+    reef:'Korallrevet', kelp:'Tareskogen', wreck:'Skipsvraket', crystal:'Krystallgrotta', deep:'Djuphavet'
+  };
+  function travel(stage) {
+    if (stage===round.stage) return;
+    const area = round.route[stage];
+    const backdrop = name => 'url("'+new URL('resources/'+name+'.jpg',document.baseURI).href+'")';
+    if (round.stage!==undefined && !sea.classList.contains('still')) {
+      const old = Vy.el('div','departing');
+      old.style.backgroundImage = backdrop(round.route[round.stage]);
+      sea.append(old);
+      const fade = old.animate([{opacity:1},{opacity:0}],{duration:650});
+      fade.onfinish = fade.oncancel = () => old.remove();
+    }
+    round.stage = stage;
+    sea.dataset.area = area;
+    sea.style.setProperty('--water',backdrop(area));
+    const nextArea = round.route[stage+1];
+    if (nextArea) new Image().src = 'resources/'+nextArea+'.jpg';
+  }
   function start(tasks) {
     KludreReward.unlock();
-    round = {history:[],tasks,earned:0,combo:0,best:0};
+    const first = fast ? 'deep' : 'reef';
+    const route = [first,...Vy.shuffle(Object.keys(waters).filter(key=>key!==first))];
+    round = {history:[],tasks,earned:0,combo:0,best:0,route};
     remaining = 60000;
     bag = [];
     screen('play');
@@ -56,7 +78,7 @@
     get('flow').style.transform = 'scaleX('+(remaining/60000)+')';
   }
   function update() {
-    const title = fast ? 'Havstraumen' : 'Korallrevet';
+    const title = waters[round.route[round.stage]];
     if (fast) showTime();
     const line = fast ? 'Kombo '+round.combo
       : Math.min(round.history.length+1,round.tasks?.length || 10)+' av '+(round.tasks?.length || 10);
@@ -66,14 +88,18 @@
     sea.querySelectorAll('.reward').forEach(icon=>icon.remove());
     const index = round.history.length;
     if ((!fast && index>=(round.tasks?.length || 10)) || remaining<=0) return finish();
+    if (fast) {
+      if (!index) travel(0);
+    } else travel(Math.floor(index/2));
     if (round.tasks) {
       const task = round.tasks[index];
       question = {...task,choices:Vy.shuffle(task.choices)};
     } else {
       if (!bag.length) bag = Vy.shuffle(active);
       const op = bag.pop();
+      const mastered = round.history.filter(r=>r.answer===r.question.answer).length;
       for (let i=0;i<12;i++) {
-        question = KludreMath.make(level,op);
+        question = KludreMath.make(level,op,false,Math.min(round.stage, Math.floor(mastered/2)));
         if (previous!==question.text) break;
       }
     }
@@ -174,7 +200,13 @@
     } else if (fast) {
       remaining = Math.max(0,remaining-elapsed);
       if (!remaining) finish();
-      else showTime();
+      else {
+        const stage = Math.floor((60000-remaining)/12000);
+        if (stage!==round.stage) {
+          travel(stage);
+          update();
+        } else showTime();
+      }
     }
   }
   function finish() {

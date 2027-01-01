@@ -7,8 +7,10 @@
 #sea::before,#water,#sea section:not(.sheet),#garden{position:absolute;inset:0;width:100%;height:100%}
 #sea::before{content:"";background:center/100% 100% url(../resources/lagoon.jpg);animation:swell 9s ease-in-out infinite alternate;z-index:-3}
 #water{pointer-events:none;z-index:-1}
-#sea[data-view=play]::before,#sea[data-view=rest]::before,#sea[data-view=end]::before{background-image:url(../resources/reef.jpg)}
-#sea.fast::before{background-image:url(../resources/deep.jpg)}
+#sea:is([data-view=play],[data-view=rest],[data-view=end])::before{background-image:var(--water)}
+.departing{position:absolute;inset:0;z-index:-2;pointer-events:none;background:center/100% 100%;transform:scale(1.02)}
+#sea:not([data-view=play]) .departing{display:none}
+#sea[data-area=deep]:not(.fast) #answers button{border-radius:50%;box-shadow:0 0 1.5cqw #89f3ff}
 #sea[data-view=home]::before{background-image:url(../resources/home.jpg)}
 @keyframes swell{from{transform:scale(1.012)}to{transform:scale(1.034) translate(.3%,-.3%)}}
 @keyframes float{from{transform:translateY(-4%) rotate(-3deg)}to{transform:translateY(5%) rotate(3deg)}}
@@ -137,7 +139,7 @@
   #frame:fullscreen #sea{width:100%;height:100dvh}
   #sea{width:100%;aspect-ratio:auto;height:clamp(570px,calc(100svh - 88px),960px)}
   #sea::before{background-size:cover}
-  #sea[data-view=play]:not(.fast)::before{background-size:155% 100%;background-position:100% center}
+  #sea[data-view=play]:not([data-area=deep])::before,.departing{background-size:155% 100%;background-position:100% center}
   #menu{grid-template-columns:100%;grid-template-rows:29% 70%;gap:0}
   .brand{height:100%;align-items:flex-start;justify-content:flex-start;padding:0 0 0 3%;gap:1.4cqh}
   #sea h1{width:min(61%,43cqh)}
@@ -202,4 +204,29 @@
   .fast #feedback{bottom:19%;max-width:48%}
   #sea[data-view=menu] #tools button{min-width:38px}
   #sea.fast #answers button.wide{font-size:min(5cqw,3.9cqh)}
+}
+#bays{width:max-content;max-width:96%;top:2%;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:6px}
+#bays button{white-space:nowrap;font-size:max(14px,1.7cqw)}
+#sea.treasure[data-view=home]::before{background-image:url(../resources/lagoon.jpg)}
+.sprite.rare{background-image:url(../resources/treasures.png)}
+.item16,.item18,.item19,.item21{animation:drift 5s ease-in-out infinite alternate}
+.item15,.item23{animation:shimmer 2.2s infinite alternate}
+.item14,.item17,.item20,.item22{animation:none}
+.item13{animation:drift 4s ease-in-out infinite alternate-reverse}
+#sea .item22{animation:shimmer 3s ease-in-out infinite alternate}
+#items button.vp-button--purchase{--vp-button-fill:var(--vp-honey)}
+#items button{min-width:0}
+#items b{max-width:100%;font-size:min(1em,1.45cqw)}
+#status b{font-size:.93em}
+@media(max-aspect-ratio:6/5){
+  #bays{top:11%;padding:4px}
+  #sea.treasure[data-view=home] #garden{top:12%;height:71%}
+  #sea.treasure[data-view=home] #fish{top:30%;width:23%;left:19%}
+  #bays button{min-height:40px;padding:4px 8px}
+  #items b{font-size:clamp(12px,3.3cqw,16px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #bays{padding:3px}
+  #bays button{min-height:36px;padding:4px 6px}
+  #items b{font-size:12px}
 }
