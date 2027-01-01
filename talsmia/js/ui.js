@@ -54,6 +54,8 @@ const UI = (function () {
     }
 
     function showScreen(name) {
+        VyrdepilAppShell.setGameActive(name !== 'menu');
+        window.scrollTo(0, 0);
         Object.values(screens).forEach((screen) => {
             if (screen) screen.classList.remove('active');
         });
@@ -151,17 +153,18 @@ const UI = (function () {
         list.innerHTML = '';
 
         if (history.length === 0) {
-            list.innerHTML = '<p style="text-align:center;color:#666">Ingen rundar lagra ennå</p>';
+            list.innerHTML = '<p style="text-align:center;color:#666">Ingen rundar lagra enno</p>';
             return;
         }
 
         history.forEach((entry) => {
             const row = document.createElement('div');
             row.className = 'history-item';
-            row.innerHTML = `
-                <span><strong>${formatExpression(entry.expression)}</strong> = ${entry.value}</span>
-                <span>Mål ${entry.target} | avvik ${entry.diff} | ${entry.score}p</span>
-            `;
+            const equation = document.createElement('span');
+            equation.textContent = formatExpression(entry.expression) + ' = ' + entry.value;
+            const score = document.createElement('span');
+            score.textContent = 'Mål ' + entry.target + ' · avvik ' + entry.diff + ' · ' + entry.score + ' poeng';
+            row.append(equation, score);
             list.appendChild(row);
         });
     }

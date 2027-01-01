@@ -3,7 +3,7 @@
 const UI = (function() {
     // DOM-elementer
     let screens = {};
-    let timerEl, lettersContainer, wordInput, submitBtn;
+    let timerEl, wordInput, submitBtn;
     
     // Initialiser UI-referanser
     function init() {
@@ -15,13 +15,14 @@ const UI = (function() {
             result: document.getElementById('screen-result')
         };
         timerEl = document.getElementById('timer');
-        lettersContainer = document.getElementById('letters-container');
         wordInput = document.getElementById('wordInput');
         submitBtn = document.getElementById('submitBtn');
     }
     
     // Vis skjerm
     function showScreen(name) {
+        VyrdepilAppShell.setGameActive(name !== 'menu');
+        window.scrollTo(0, 0);
         Object.values(screens).forEach(s => s.classList.remove('active'));
         if (screens[name]) screens[name].classList.add('active');
     }
@@ -35,65 +36,9 @@ const UI = (function() {
         else if (seconds <= 20) timerEl.classList.add('warning');
     }
     
-    // Vis bokstaver
-    function showLetters(letters) {
-        if (!lettersContainer) return;
-        lettersContainer.innerHTML = '';
-        letters.forEach(letter => {
-            const tile = document.createElement('div');
-            tile.className = 'letter-tile';
-            tile.textContent = letter.toUpperCase();
-            tile.dataset.letter = letter;
-            lettersContainer.appendChild(tile);
-        });
-    }
-    
-    // Marker brukte bokstaver
-    function markUsedLetters(word) {
-        const tiles = lettersContainer.querySelectorAll('.letter-tile');
-        const available = {};
-        tiles.forEach(tile => {
-            const l = tile.dataset.letter;
-            available[l] = (available[l] || 0) + 1;
-            tile.classList.remove('used');
-        });
-        
-        word = word.toLowerCase();
-        for (const char of word) {
-            if (available[char] > 0) {
-                available[char]--;
-                // Finn første umarkerte tile med denne bokstaven
-                for (const tile of tiles) {
-                    if (tile.dataset.letter === char && !tile.classList.contains('used')) {
-                        tile.classList.add('used');
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    
-    // Rens markering
-    function clearLetterMarks() {
-        const tiles = lettersContainer.querySelectorAll('.letter-tile');
-        tiles.forEach(t => t.classList.remove('used', 'error'));
-    }
-    
-    // Marker ugyldig
-    function markInvalid() {
-        const tiles = lettersContainer.querySelectorAll('.letter-tile');
-        tiles.forEach(t => t.classList.add('error'));
-        setTimeout(() => clearLetterMarks(), 300);
-    }
-    
     // Hent input-verdi
     function getInputValue() {
         return wordInput ? wordInput.value : '';
-    }
-    
-    // Tøm input
-    function clearInput() {
-        if (wordInput) wordInput.value = '';
     }
     
     // Vis resultat
@@ -135,7 +80,7 @@ const UI = (function() {
         list.innerHTML = '';
         
         if (history.length === 0) {
-            list.innerHTML = '<p style="text-align:center;color:#666">Ingen ord lagra ennå</p>';
+            list.innerHTML = '<p style="text-align:center;color:#666">Ingen ord lagra enno</p>';
             return;
         }
         
@@ -163,12 +108,7 @@ const UI = (function() {
         init,
         showScreen,
         updateTimer,
-        showLetters,
-        markUsedLetters,
-        clearLetterMarks,
-        markInvalid,
         getInputValue,
-        clearInput,
         showResult,
         updateStats,
         showHistory,

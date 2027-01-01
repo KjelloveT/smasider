@@ -9,24 +9,6 @@
     <link rel="apple-touch-icon" href="/_resources/vyrde-ikon-180.png">
     <link rel="stylesheet" href="css/style.css">
     <style>
-        /* Ekstra stiler for nye funksjoner */
-        .mode-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin: 24px 0;
-        }
-        
-        .mode-btn {
-            min-width: 140px;
-            text-align: center;
-        }
-        
-        .mode-btn.selected {
-            background: var(--accent-green);
-        }
-        
         .letter-controls {
             display: flex;
             gap: 16px;
@@ -34,29 +16,29 @@
             margin: 24px 0;
             flex-wrap: wrap;
         }
-        
+
         .letter-btn {
             font-size: 1.2rem;
             padding: 16px 32px;
         }
-        
+
         .letter-btn.vowel {
             background: var(--accent-pink);
         }
-        
+
         .letter-btn.consonant {
             background: var(--accent-blue);
         }
-        
+
         .letter-btn:disabled {
             opacity: 0.4;
             cursor: not-allowed;
         }
-        
+
         .undo-btn {
             background: var(--accent-orange);
         }
-        
+
         .classroom-input {
             width: 100%;
             min-height: 150px;
@@ -67,7 +49,7 @@
             box-shadow: var(--shadow);
             resize: vertical;
         }
-        
+
         .word-list {
             display: flex;
             flex-direction: column;
@@ -76,7 +58,7 @@
             overflow-y: auto;
             margin: 16px 0;
         }
-        
+
         .word-item {
             display: flex;
             justify-content: space-between;
@@ -86,26 +68,26 @@
             border: 2px solid var(--border);
             box-shadow: 3px 3px 0 var(--border);
         }
-        
+
         .word-item.valid {
             background: var(--accent-green);
         }
-        
+
         .word-item.invalid {
             background: var(--accent-pink);
         }
-        
+
         .word-item .word-text {
             font-weight: 900;
             font-size: 1.1rem;
             text-transform: uppercase;
         }
-        
+
         .word-item .word-info {
             font-size: 0.85rem;
             color: #333;
         }
-        
+
         .count-display {
             font-size: 1.5rem;
             font-weight: 900;
@@ -116,7 +98,7 @@
             border: 3px solid var(--border);
             box-shadow: var(--shadow);
         }
-        
+
         .classroom-controls {
             display: flex;
             gap: 12px;
@@ -191,15 +173,14 @@
 <link rel="stylesheet" href="../css/vyrdepil-design.css?v=1.4">
       <script src="../js/vyrdepil-footer.js?v=2" defer></script>
     <link rel="stylesheet" href="../css/dagens-samling.css?v=8">
+    <link rel="stylesheet" href="../css/smiene.css">
 </head>
-<body data-daily-game="ordsmia" data-vp-app="ordsmia" data-vp-layout="medium" data-vp-site-footer>
+<body data-vp-open-shell data-daily-game="ordsmia" data-vp-app="ordsmia" data-vp-layout="medium" data-vp-site-footer>
 <div class="page-wrapper">
     <main class="main-content">
     <div class="container">
-        
-        <div class="help-bar" style="margin-bottom: 24px;">
-            <button id="openHelpBtn" class="btn">Korleis spele ordsmia</button>
-        </div>
+
+
 
         <div id="helpModal" class="help-modal vp-modal-backdrop" aria-hidden="true">
             <div class="help-modal-content vp-modal-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -221,66 +202,83 @@
         <!-- Meny-skjerm -->
         <div id="screen-menu" class="screen active">
             <!-- Game Hero Header -->
-            <div class="box2 hero-box" style="display: flex; align-items: center; gap: 24px; padding: 24px; margin-bottom: 24px; background: var(--accent); color: var(--text-on-accent);">
-                <img src="../_resources/ordsmia.png" alt="Ordsmia Logo" style="height: 120px; width: auto; object-fit: contain; filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.5));">
-                <div style="flex: 1;">
-                    <h1 style="font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin-bottom: 8px; line-height: 1; text-shadow: 2px 2px 0 rgba(0,0,0,0.3);">Ordsmia</h1>
-                    <p style="font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 600; margin: 0; opacity: 0.9;">Dann det lengste ordet du kan frå ni bokstavar!</p>
+            <div class="hero-box">
+                <img src="../_resources/vyrdepil-design/logos/ordsmia-mala.png" alt="">
+                <div>
+                    <h1>Ordsmia</h1>
+                    <p>Lag det lengste ordet du kan av ni bokstavar.</p>
                 </div>
             </div>
 
-            <h2>Vel spelemodus</h2>
-            <div class="mode-selector">
-                <button class="btn mode-btn selected" data-mode="quick"><svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Rask start</button>
-                <button class="btn mode-btn" data-mode="manual"><svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg> Vel sjølv</button>
-                <button class="btn mode-btn" data-mode="classroom"><svg width="18" height="18" style="vertical-align: -3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"/><path d="M18 5v17"/><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg> Klasserom</button>
-            </div>
-            
-            <div id="time-section">
-                <h3>Vel tidsavgrensing</h3>
-                <div class="time-selector">
-                    <button class="btn btn-time" data-time="30">30s</button>
-                    <button class="btn btn-time" data-time="45">45s</button>
-                    <button class="btn btn-time selected" data-time="60">60s</button>
-                    <button class="btn btn-time" data-time="90">90s</button>
-                    <button class="btn btn-time" data-time="120">120s</button>
+            <div class="sm-setup vp-panel">
+                <div class="vp-decor vp-decor--grain"></div>
+                <div class="vp-content sm-options">
+                    <div class="sm-row" role="group" aria-label="Spelemåte">
+                        <button class="vp-button" data-mode="quick" data-description="Du får ni bokstavar. Dra, trykk eller skriv for å lage eit ord."><span data-icon="check"></span>Rask start</button>
+                        <button class="vp-button" data-mode="manual" data-description="Vel vokal eller konsonant for kvar brikke før klokka startar."><span data-icon="check"></span>Trekk sjølv</button>
+                        <button class="vp-button" data-mode="classroom" data-description="Trekk bokstavar på tavla og sjekk fleire elevsvar i lag."><span data-icon="check"></span>Klasserom</button>
+                    </div>
+                    <p id="modeDescription"></p>
+
+                    <div class="sm-fields">
+                        <label id="countField" class="vp-field">Ni bokstavar
+                            <select id="tileCount" class="vp-input">
+                                <option value="0">0 vokalar og 9 konsonantar</option>
+                                <option value="1">1 vokal og 8 konsonantar</option>
+                                <option value="2">2 vokalar og 7 konsonantar</option>
+                                <option value="3">3 vokalar og 6 konsonantar</option>
+                                <option value="4" selected>4 vokalar og 5 konsonantar</option>
+                                <option value="5">5 vokalar og 4 konsonantar</option>
+                                <option value="6">6 vokalar og 3 konsonantar</option>
+                                <option value="7">7 vokalar og 2 konsonantar</option>
+                                <option value="8">8 vokalar og 1 konsonant</option>
+                                <option value="9">9 vokalar</option>
+                            </select>
+                        </label>
+                        <label class="vp-field">Tid
+                            <select id="roundTime" class="vp-input">
+                                <option value="30">30 sekund</option>
+                                <option value="45">45 sekund</option>
+                                <option value="60" selected>60 sekund</option>
+                                <option value="90">90 sekund</option>
+                                <option value="120">120 sekund</option>
+
+                            </select>
+                        </label>
+                        <button id="startBtn" class="vp-button vp-button--primary"><span data-icon="play"></span><span id="startText">Start spel</span></button>
+                    </div>
+                    <p id="startError" role="status"></p>
                 </div>
             </div>
-            
-            <div style="text-align: center; margin: 32px 0;">
-                <button id="startBtn" class="btn" style="font-size: 1.3rem; padding: 16px 40px;">START SPEL</button>
-            </div>
-            
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <span id="stat-highscore" class="stat-value">0</span>
-                    <span class="stat-label">Toppscore</span>
+            <div class="help-bar">
+            <button id="openHelpBtn" class="btn">Korleis spele Ordsmia</button>
+        </div>
+            <details class="vp-accordion">
+                <summary>Mine resultat</summary>
+                <div class="vp-accordion-body">
+                    <p>Beste poengsum <strong id="stat-highscore">0</strong></p>
+                    <div id="history-list" class="history-list"></div>
                 </div>
-            </div>
-            
-            <h3 style="margin-top: 32px;">Dine beste ord</h3>
-            <div id="history-list" class="history-list">
-                <p style="text-align:center;color:#666">Ingen ord lagra enno</p>
-            </div>
+            </details>
         </div>
 
-        <!-- Spel-skjerm (Rask start) -->
         <div id="screen-game" class="screen">
             <div class="timer-container">
                 <div id="timer">30</div>
             </div>
-            
-            <div id="letters-container" class="letters-container">
-                <!-- Bokstavar genereres her -->
-            </div>
-            
+
+            <div id="letters-container" class="sm-bank"></div>
+            <div class="sm-zone"></div>
+            <p class="sm-status" role="status"></p>
+
             <div class="word-input">
-                <input type="text" id="wordInput" placeholder="SKRIV ORD" maxlength="9" autocomplete="off">
+                <input type="text" id="wordInput" aria-label="Ordet ditt" placeholder="Skriv ord" maxlength="9" autocomplete="off">
                 <button id="submitBtn" class="btn">SJEKK</button>
             </div>
-            
+
             <div style="text-align: center; margin-top: 16px;">
                 <button id="giveUpBtn" class="btn" style="background: #FFB2EF;">GJE OPP</button>
+                <button class="vp-button vp-button--tool" data-sm-home><span data-icon="arrowLeft"></span>Til start</button>
             </div>
         </div>
 
@@ -289,29 +287,30 @@
             <div class="timer-container">
                 <div id="timer-manual">30</div>
             </div>
-            
+
             <div class="count-display">
                 Bokstavar: <span id="letter-count">0</span>/9
             </div>
-            
-            <div id="letters-container-manual" class="letters-container">
-                <!-- Bokstavar genereres her -->
-            </div>
-            
+
+            <div id="letters-container-manual" class="sm-bank"></div>
+            <div class="sm-zone"></div>
+            <p class="sm-status" role="status"></p>
+
             <div class="letter-controls">
                 <button id="btnVowel" class="btn letter-btn vowel" disabled>VOKAL</button>
                 <button id="btnConsonant" class="btn letter-btn consonant" disabled>KONSONANT</button>
                 <button id="btnUndo" class="btn letter-btn undo-btn" disabled><svg width="18" height="18" style="vertical-align: -3px; margin-right: 6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> ANGRE</button>
             </div>
-            
+
             <div class="word-input">
-                <input type="text" id="wordInputManual" placeholder="SKRIV ORD" maxlength="9" autocomplete="off">
+                <input type="text" id="wordInputManual" aria-label="Ordet ditt" placeholder="SKRIV ORD" maxlength="9" autocomplete="off">
                 <button id="submitBtnManual" class="btn">SJEKK</button>
             </div>
-            
+
             <div style="text-align: center; margin-top: 16px;">
                 <button id="startTimerBtn" class="btn" style="background: var(--accent-green);">START TID <svg width="18" height="18" style="vertical-align: -3px; margin-left: 6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
                 <button id="giveUpBtnManual" class="btn" style="background: #FFB2EF;">GJE OPP</button>
+                <button class="vp-button vp-button--tool" data-sm-home><span data-icon="arrowLeft"></span>Til start</button>
             </div>
         </div>
 
@@ -337,37 +336,37 @@
                 <button id="stopClassTimerBtn" class="btn" style="background: var(--accent-pink);">STOPP</button>
                 <button id="resetClassTimerBtn" class="btn" style="background: var(--accent-orange);">NULLSTILL TID</button>
             </div>
-            
+
             <div class="count-display">
                 Bokstavar: <span id="letter-count-class">0</span>/9
             </div>
-            
+
             <div id="letters-container-class" class="letters-container">
                 <!-- Bokstavar genereres her -->
             </div>
-            
+
             <div class="letter-controls">
                 <button id="btnVowelClass" class="btn letter-btn vowel">VOKAL</button>
                 <button id="btnConsonantClass" class="btn letter-btn consonant">KONSONANT</button>
                 <button id="btnUndoClass" class="btn letter-btn undo-btn"><svg width="18" height="18" style="vertical-align: -3px; margin-right: 6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> ANGRE</button>
                 <button id="btnClearClass" class="btn letter-btn" style="background: #FFB2EF;"><svg width="18" height="18" style="vertical-align: -3px; margin-right: 6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> TØM</button>
             </div>
-            
+
             <div style="margin-top: 32px; border-top: 3px solid #000; padding-top: 24px;">
                 <h3>Sjekk elevane sine ord</h3>
                 <p style="margin-bottom: 12px;">Skriv inn alle ord, ein per linje:</p>
                 <textarea id="classroomWords" class="classroom-input" placeholder="ord1&#10;ord2&#10;ord3&#10;..."></textarea>
-                
+
                 <div class="classroom-controls">
                     <button id="checkWordsBtn" class="btn" style="font-size: 1.1rem; padding: 12px 24px;">SJEKK ORD</button>
                     <button id="resetClassBtn" class="btn" style="background: var(--accent-orange);">NY RUNDE</button>
                 </div>
-                
+
                 <div id="classroom-results" style="margin-top: 24px;">
                     <!-- Resultat vert vist her -->
                 </div>
             </div>
-            
+
             <div style="text-align: center; margin-top: 24px;">
                 <button id="backToMenuBtn" class="btn">← TILBAKE TIL MENY</button>
             </div>
@@ -376,7 +375,7 @@
         <!-- Resultat-skjerm -->
         <div id="screen-result" class="screen">
             <h2>Runden er ferdig!</h2>
-            
+
             <div id="result-content">
                 <p>Ditt ord:</p>
                 <div id="your-word" class="your-word">-</div>
@@ -395,7 +394,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div style="text-align: center; margin-top: 24px;">
                 <button id="playAgainBtn" class="btn" style="font-size: 1.2rem; padding: 14px 32px;">SPEL IGJEN</button>
             </div>
@@ -412,17 +411,20 @@
 
     <script src="../js/vyrdepil-storage.js?v=6"></script>
     <script src="js/storage.js"></script>
-    <script src="js/game.js?v=2"></script>
+    <script src="js/game.js?v=3"></script>
     <script src="js/ui.js"></script>
+    <script src="../js/smiene-start.js"></script>
+    <script src="../js/smiene-brikker.js"></script>
+
+    <script src="js/board.js"></script>
     <script>
         // Hovedlogikk
         let selectedTime = 60;
         let currentMode = 'quick';
         let currentLetters = [];
-        let playerWord = '';
         let timerStarted = false;
         let classroomTimerInterval = null;
-        
+
         // Initialiser
         document.addEventListener('DOMContentLoaded', async () => {
             if (DagensSamling.route('ordsmia')) return;
@@ -430,12 +432,12 @@
             UI.showHistory();
             UI.updateStats();
             initHelpModal();
-            
+
             // Last ordliste
             document.getElementById('loading').style.display = 'block';
             const loaded = await Game.loadWordList();
             document.getElementById('loading').style.display = 'none';
-            
+
             if (!loaded) {
                 const detail = window._ordsmiaLoadError ? '\n\nFeilmelding: ' + window._ordsmiaLoadError : '';
                 alert('Kunne ikkje laste ordliste. Sjekk at fila norsk_ordliste.json finst.' + detail + '\n\nOBS: Spelet må køyrast via ein webserver (t.d. Live Server / VS Code) — ikkje direkte frå filsystemet (file://), då nettlesaren blokkerer fetch().');
@@ -458,46 +460,21 @@
 
             closeBtn.addEventListener('click', closeModal);
         }
-        
-        // Modusveljar
-        document.querySelectorAll('.mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                currentMode = btn.dataset.mode;
-                
-                // Vis/skjul tidsveljar for klasseromsmodus
-                const timeSection = document.getElementById('time-section');
-                if (currentMode === 'classroom') {
-                    timeSection.style.display = 'none';
-                } else {
-                    timeSection.style.display = 'block';
-                }
-            });
-        });
-        
-        // Tidsveljar
-        document.querySelectorAll('.btn-time').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.btn-time').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                selectedTime = parseInt(btn.dataset.time);
 
-                const classSelect = document.getElementById('classroom-time');
-                if (classSelect) {
-                    classSelect.value = String(selectedTime);
-                    updateClassroomTimerVisual(selectedTime);
-                }
-            });
+        SmiaStart.init((mode, time) => {
+            currentMode = mode;
+            selectedTime = Number(time);
+        }, () => {
+            Game.stopGame();
+            UI.showScreen('menu');
         });
-        
-        // Start knapp
+
         document.getElementById('startBtn').addEventListener('click', () => {
             if (Game.getWordListSize() === 0) {
                 alert('Ordlista er ikkje lasta enno. Vent litt og prøv igjen.');
                 return;
             }
-            
+
             if (currentMode === 'classroom') {
                 startClassroomMode();
             } else if (currentMode === 'manual') {
@@ -506,44 +483,44 @@
                 startQuickMode();
             }
         });
-        
+
         // === RASK START MODUS ===
         function startQuickMode() {
-            currentLetters = Game.generateLetters(4);
-            playerWord = '';
+            currentLetters = Game.generateLetters(Number(document.getElementById('tileCount').value));
             timerStarted = true;
-            
+
             UI.showScreen('game');
-            UI.showLetters(currentLetters);
-            UI.clearInput();
+            WordBoard.quick(currentLetters);
             UI.setInputEnabled(true);
             UI.updateTimer(selectedTime);
-            document.getElementById('wordInput').focus();
-            
+            if (window.matchMedia('(pointer: fine)').matches) {
+                document.getElementById('wordInput').focus({ preventScroll: true });
+            }
+
             Game.setOnTimeUpdate((time) => UI.updateTimer(time));
             Game.setOnGameEnd(() => endGame('game'));
             Game.startTimer(selectedTime);
         }
-        
+
         // === MANUELL MODUS ===
         function startManualMode() {
             Game.resetLetters();
             currentLetters = Game.getCurrentLetters();
-            playerWord = '';
             timerStarted = false;
             updateManualUI();
-            
+
             UI.showScreen('manual');
-            UI.showLetters([]);
+            document.querySelector('#screen-manual .letter-controls').hidden = false;
+            document.querySelectorAll('#screen-manual .sm-zone, #screen-manual .sm-status').forEach(el => el.hidden = true);
             document.getElementById('wordInputManual').value = '';
             document.getElementById('wordInputManual').disabled = true;
             document.getElementById('submitBtnManual').disabled = true;
-            
+
             // Oppdater timer-visning uten å starte
             document.getElementById('timer-manual').textContent = selectedTime;
             document.getElementById('timer-manual').classList.remove('warning', 'danger');
         }
-        
+
         // Manuell bokstavkontroller
         document.getElementById('btnVowel').addEventListener('click', () => {
             if (currentLetters.length < 9) {
@@ -551,14 +528,14 @@
                 updateManualUI();
             }
         });
-        
+
         document.getElementById('btnConsonant').addEventListener('click', () => {
             if (currentLetters.length < 9) {
                 Game.addLetter('consonant'); // Legger til i currentLetters internt
                 updateManualUI();
             }
         });
-        
+
         document.getElementById('btnUndo').addEventListener('click', () => {
             if (currentLetters.length > 0) {
                 Game.removeLastLetter();
@@ -566,23 +543,24 @@
                 updateManualUI();
             }
         });
-        
+
         document.getElementById('startTimerBtn').addEventListener('click', () => {
             if (currentLetters.length < 9) {
                 alert('Du må velje alle 9 bokstavane først!');
                 return;
             }
             if (timerStarted) return;
-            
+
             timerStarted = true;
+            document.querySelector('#screen-manual .letter-controls').hidden = true;
             document.getElementById('btnVowel').disabled = true;
             document.getElementById('btnConsonant').disabled = true;
             document.getElementById('btnUndo').disabled = true;
             document.getElementById('startTimerBtn').style.display = 'none';
             document.getElementById('wordInputManual').disabled = false;
             document.getElementById('submitBtnManual').disabled = false;
-            document.getElementById('wordInputManual').focus();
-            
+            WordBoard.manual(currentLetters);
+
             Game.setOnTimeUpdate((time) => {
                 const timerEl = document.getElementById('timer-manual');
                 timerEl.textContent = time;
@@ -593,32 +571,31 @@
             Game.setOnGameEnd(() => endGame('manual'));
             Game.startTimer(selectedTime);
         });
-        
+
         document.getElementById('submitBtnManual').addEventListener('click', () => {
             const word = document.getElementById('wordInputManual').value.trim();
             if (!word) return;
-            
-            playerWord = word;
+
             const result = Game.validateWord(word);
-            
+
             if (!result.valid) {
-                alert(result.reason);
+                document.querySelector('#screen-manual .sm-status').textContent = result.reason;
                 return;
             }
-            
+
             endGame('manual');
         });
-        
+
         document.getElementById('giveUpBtnManual').addEventListener('click', () => {
             endGame('manual');
         });
-        
+
         document.getElementById('wordInputManual').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
                 document.getElementById('submitBtnManual').click();
             }
         });
-        
+
         function updateManualUI() {
             currentLetters = Game.getCurrentLetters();
             const count = currentLetters.length;
@@ -633,21 +610,21 @@
                 tile.dataset.letter = letter;
                 container.appendChild(tile);
             });
-            
+
             // Oppdater knappestatus
             document.getElementById('btnVowel').disabled = count >= 9 || timerStarted;
             document.getElementById('btnConsonant').disabled = count >= 9 || timerStarted;
             document.getElementById('btnUndo').disabled = count === 0 || timerStarted;
-            
+
             // Vis/skjul start timer knapp
             const startBtn = document.getElementById('startTimerBtn');
             if (count === 9 && !timerStarted) {
                 startBtn.style.display = 'inline-block';
-            } else if (timerStarted) {
+            } else {
                 startBtn.style.display = 'none';
             }
         }
-        
+
         // === KLASSEROMSMODUS ===
         function startClassroomMode() {
             Game.resetLetters();
@@ -711,21 +688,21 @@
             const resetTo = parseInt(document.getElementById('classroom-time').value, 10) || selectedTime;
             updateClassroomTimerVisual(resetTo);
         });
-        
+
         document.getElementById('btnVowelClass').addEventListener('click', () => {
             if (currentLetters.length < 9) {
                 Game.addLetter('vowel');
                 updateClassroomUI();
             }
         });
-        
+
         document.getElementById('btnConsonantClass').addEventListener('click', () => {
             if (currentLetters.length < 9) {
                 Game.addLetter('consonant');
                 updateClassroomUI();
             }
         });
-        
+
         document.getElementById('btnUndoClass').addEventListener('click', () => {
             if (currentLetters.length > 0) {
                 Game.removeLastLetter();
@@ -733,7 +710,7 @@
                 updateClassroomUI();
             }
         });
-        
+
         document.getElementById('btnClearClass').addEventListener('click', () => {
             Game.resetLetters();
             currentLetters = Game.getCurrentLetters();
@@ -741,20 +718,20 @@
             document.getElementById('classroom-results').innerHTML = '';
             updateClassroomUI();
         });
-        
+
         document.getElementById('checkWordsBtn').addEventListener('click', () => {
             const text = document.getElementById('classroomWords').value.trim();
             if (!text) {
                 alert('Ingen ord å sjekke!');
                 return;
             }
-            
+
             const words = text.split('\n').map(w => w.trim()).filter(w => w);
             const results = Game.validateMultipleWords(words);
-            
+
             displayClassroomResults(results);
         });
-        
+
         document.getElementById('resetClassBtn').addEventListener('click', () => {
             Game.resetLetters();
             currentLetters = Game.getCurrentLetters();
@@ -762,17 +739,17 @@
             document.getElementById('classroom-results').innerHTML = '';
             updateClassroomUI();
         });
-        
+
         document.getElementById('backToMenuBtn').addEventListener('click', () => {
             stopClassroomCountdown();
             UI.showScreen('menu');
         });
-        
+
         function updateClassroomUI() {
             currentLetters = Game.getCurrentLetters();
             const count = currentLetters.length;
             document.getElementById('letter-count-class').textContent = count;
-            
+
             // Oppdater bokstavvisning
             const container = document.getElementById('letters-container-class');
             container.innerHTML = '';
@@ -783,26 +760,26 @@
                 tile.style.background = Game.isVowel(letter) ? 'var(--accent-pink)' : 'var(--accent-blue)';
                 container.appendChild(tile);
             });
-            
+
             // Oppdater knappestatus
             document.getElementById('btnVowelClass').disabled = count >= 9;
             document.getElementById('btnConsonantClass').disabled = count >= 9;
             document.getElementById('btnUndoClass').disabled = count === 0;
         }
-        
+
         function displayClassroomResults(results) {
             const container = document.getElementById('classroom-results');
             container.innerHTML = '';
-            
+
             if (results.length === 0) {
                 container.innerHTML = '<p style="text-align:center;">Ingen ord å vise</p>';
                 return;
             }
-            
+
             // Lag oversikt
             const validCount = results.filter(r => r.valid).length;
             const longestValid = results.filter(r => r.valid)[0];
-            
+
             const summary = document.createElement('div');
             summary.className = 'result-section';
             const summaryTitle = document.createElement('div');
@@ -827,11 +804,11 @@
                 summary.appendChild(longestWord);
             }
             container.appendChild(summary);
-            
+
             // Lag ordliste
             const listDiv = document.createElement('div');
             listDiv.className = 'word-list';
-            
+
             results.forEach(result => {
                 const div = document.createElement('div');
                 div.className = 'word-item ' + (result.valid ? 'valid' : 'invalid');
@@ -846,9 +823,9 @@
                 div.append(wordText, wordInfo);
                 listDiv.appendChild(div);
             });
-            
+
             container.appendChild(listDiv);
-            
+
             // Vis også mulige ord (manuell vis/skjul)
             const possibleWords = Game.findLongestPossibleWords(10);
             const toggleBtn = document.createElement('button');
@@ -883,27 +860,26 @@
                 toggleBtn.textContent = opening ? 'SKJUL MOGLEGE LØYSINGAR' : 'VIS MOGLEGE LØYSINGAR';
             });
         }
-        
+
         // === FELLES FUNKSJONAR ===
         document.getElementById('submitBtn').addEventListener('click', () => {
             const word = UI.getInputValue().trim();
             if (!word) return;
-            
-            playerWord = word;
+
             const result = Game.validateWord(word);
-            
+
             if (!result.valid) {
-                UI.markInvalid();
+                document.querySelector('#screen-game .sm-status').textContent = result.reason;
                 return;
             }
-            
+
             endGame('game');
         });
-        
+
         document.getElementById('giveUpBtn').addEventListener('click', () => {
             endGame('game');
         });
-        
+
         document.getElementById('playAgainBtn').addEventListener('click', () => {
             document.getElementById('ordsmia-solutions-wrap').style.display = 'none';
             document.getElementById('toggleOrdsmiaSolutionsBtn').textContent = 'VIS LØYSINGAR';
@@ -917,21 +893,15 @@
             wrap.style.display = opening ? 'block' : 'none';
             btn.textContent = opening ? 'SKJUL LØYSINGAR' : 'VIS LØYSINGAR';
         });
-        
+
         // Enter-tast i input
         document.getElementById('wordInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') document.getElementById('submitBtn').click();
         });
-        
-        // Oppdater bokstavmarkering ved tasting
-        document.getElementById('wordInput').addEventListener('input', (e) => {
-            UI.clearLetterMarks();
-            UI.markUsedLetters(e.target.value);
-        });
-        
+
         function endGame(mode) {
             Game.stopGame();
-            
+
             let word, inputEl;
             if (mode === 'game') {
                 inputEl = document.getElementById('wordInput');
@@ -939,23 +909,24 @@
             } else if (mode === 'manual') {
                 inputEl = document.getElementById('wordInputManual');
             }
-            
-            word = playerWord || (inputEl ? inputEl.value.trim() : '');
-            
+
+            word = inputEl ? inputEl.value.trim() : '';
+
             const result = Game.validateWord(word);
             const score = result.valid ? result.score : 0;
-            
+
             // Lagre (kun i quick/manual modus)
             if (result.valid && mode !== 'classroom') {
                 Storage.saveHighScore(score);
                 Storage.saveToHistory(word, Game.getCurrentLetters(), score);
             }
-            
+
             // Finn lengste mogelege ord
             const possibleWords = Game.findLongestPossibleWords(10);
-            
+
             // Vis resultat
             UI.showResult(word, result.valid, score, possibleWords);
+            UI.showHistory();
             document.getElementById('ordsmia-solutions-wrap').style.display = 'none';
             document.getElementById('toggleOrdsmiaSolutionsBtn').textContent = 'VIS LØYSINGAR';
             UI.showScreen('result');
