@@ -18,6 +18,15 @@
     [22,'Gullkrone',750,51,62,6,5], [21,'Blåkval',1000,35,22,14,0,'swim'],
     [23,'Havperle',1500,92,73,10,7], [20,'Havslott',2500,53,36,13,1]
   ];
+  // Portrait artwork has its own ledges. Heights are percentages of the uncropped painting.
+  const portrait = {
+    6:[11,62,18], 4:[24,46,17], 2:[39,69,14], 7:[21,60,13],
+    5:[37,43,14], 10:[63,27,12], 8:[57,65,12], 3:[71,40,11],
+    9:[63,43,14], 11:[51,48,8], 12:[26,68,10], 13:[73,54,13],
+    14:[89,60,11], 15:[83,51,17], 16:[32,52,15], 17:[70,68,16],
+    18:[10,41,12], 19:[83,32,18], 20:[50,40,19], 21:[37,27,19],
+    22:[49,57,11], 23:[90,66,14]
+  };
   const read = () => {
     const data = VyrdepilStorage.getGameState(id);
     return {version:1, pearls: Number.isSafeInteger(data?.pearls) ? data.pearls : 0,
@@ -95,9 +104,15 @@
       if (existing) return;
       const icon = sprite(key);
       icon.dataset.piece = key;
+      const [px,py,pw] = portrait[key];
+      icon.style.setProperty('--x',x+'%');
+      icon.style.setProperty('--y',y+'%');
       icon.style.setProperty('--size',w+'%');
+      icon.style.setProperty('--px',px+'%');
+      icon.style.setProperty('--py',py-50);
+      icon.style.setProperty('--pw',pw+'%');
       icon.classList.add('placed',motion || 'anchored');
-      Object.assign(icon.style,{left:x+'%',top:y+'%',width:w+'%',zIndex:depth,
+      Object.assign(icon.style,{zIndex:depth,
         animationDelay:-(key*.83)+'s'});
       garden.append(icon);
     });
