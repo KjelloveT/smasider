@@ -151,7 +151,7 @@
       exact(s),p('For kvar plass har vi eitt kort mindre å velje mellom. Alle rekkjene er like sannsynlege.'));
   }
   function rowOfCards(cards,compare){
-    const view=box('desk-line studio-dealt');
+    const view=box('desk-line studio-dealt'+(compare?' after-shuffle':''));
     cards.forEach((c,i)=>{
       const node=L.card(c);
       if(compare&&i===c)node.classList.add('picked');
@@ -182,11 +182,7 @@
     question:s=>L.numberPreset(s.v)?'Kor sjeldan er alle rette?':'Kor mange ulike utval kan vi få?',
     ask:'Tel rekkjefølgja?',tip:'Vi samanliknar tala med den faste rekkja. Kva skjer om to tal byter plass?',
     edit:'Endre tala',explore:'Finn para i 2 av 5',count:()=> 'Alle rette',
-    picture:(m,s)=>{
-      const result=L.scene(s);
-      if(s.data.last)result.lastChild.classList.add('studio-draw');
-      return result;
-    },
+    picture:(m,s)=>L.scene({...s,animate:false}),
     record:s=>L.paths.bars('Rette hovudtal',range(s.v[1]+1).map(i=>s.data.bins[i]||0),range(s.v[1]+1),s.data.n),
     math:numbersMath,work:orderedWork
   };

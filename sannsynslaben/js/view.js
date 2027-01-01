@@ -18,6 +18,18 @@
     b.onclick=fn;
     return b;
   }
+  L.homeLink=function(onHome){
+    const link=el('a','lab-brand'),logo=el('img');
+    link.href='#tavle';
+    link.setAttribute('aria-label','Sannsynslaben – framside');
+    logo.alt='';logo.src='../_resources/vyrdepil-design/logos/sannsynslaben-mala.png';
+    link.append(logo,bold('Sannsynslaben'));
+    if(onHome)link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+      e.preventDefault();onHome();
+    };
+    return link;
+  };
   function art(id){
     const img=el('img','lab-art');
     img.alt='';

@@ -6,9 +6,13 @@ for(const name of ['model','experiment','board','desk-state','desk-library'])req
 const D=Lab.desk;
 const board=(route='tavle',skip=true)=>D.create(route,()=>{},()=>skip);
 
-test('To inngangar og eitt startforsøk. Deling tek berre med aktive oppsett',()=>{
+test('Felles framside og eitt startforsøk. Deling tek berre med aktive oppsett',()=>{
   const m=board();
   assert.equal(m.screen,'home');
+  const free=board('tavle-fri');
+  assert.equal(free.screen,'free');
+  assert.equal(free.invalid,false);
+  assert.equal(free.active().length,1);
   assert.equal(board('undervisning').screen,'library');
   assert.equal(board('tavle-%').invalid,true);
   assert.equal(m.active().length,1);
@@ -120,6 +124,27 @@ test('Pause, avbrot, gå rett til resultatet og lukk begge visingane',()=>{
   m.close();
   const count=s.data.n;
   m.run([s],5);assert.equal(s.data.n,count);
+});
+
+test('Rørsla får berre det verkelege siste kastet og lagar ingen ekstra kast',()=>{
+  for(const reduced of [false,true])for(const id of ['die','dice','coin']){
+    const seen=[];
+    const m=D.create('tavle-fri',(targets=[])=>targets.forEach(s=>seen.push(s.data.last)),()=>reduced);
+    m.choose(id,0);
+    const s=m.active()[0];
+    m.run([s],1);
+    assert.deepEqual(seen,reduced?[]:[s.data.last]);
+    seen.length=0;
+    m.run([s],100);
+    assert.equal(s.data.n,101);
+    assert.deepEqual(seen,reduced?[]:[s.data.last]);
+    seen.length=0;
+    m.run([s],10);
+    if(!reduced)m.skip();
+    assert.equal(s.data.n,111);
+    assert.equal(seen.length,reduced?0:1);
+    m.close();
+  }
 });
 
 test('Alle korte økter har fem steg, rett tidsramme og eigne rundar',()=>{

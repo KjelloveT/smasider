@@ -1,7 +1,7 @@
 /* To visingar av den same tavla på éin PC. Ingen meldingar, elevkontoar eller lagring. */
 (function(L,D){
   'use strict';
-  const {el,box,p,bold,navButton}=L;
+  const {el,box,p,bold}=L;
   const {line,spread,stack,area,panel,title,label,action}=D;
   const focusables='button,select,input,a,summary';
   function key(node){
@@ -103,10 +103,9 @@
     }
     function toolbar(){
       const start=m.screen==='home';
-      const head=start?label('Open tavle','presentation'):action('Tavlestart',home,'quiet','arrowLeft');
+      const head=L.homeLink(home);
       const group=line();
       const guide=start?action('Ny på tavla?',()=>m.begin('guide'),'tool','helpCircle'):null;
-      if(start)group.append(navButton('Til elevstien','sti','map'),navButton('Labmeny','meny','menu'));
       if((m.screen==='class'&&m.lesson!=='guide')||(m.screen==='free'&&!m.edit&&m.pick===null)){
         group.append(action(m.screen==='class'?'Del økta':'Del oppsett',share,'quiet','link'));
       }
@@ -154,10 +153,7 @@
         if(!container)continue;
         if(s.id==='bowl')D.bowl.animate(container,s,duration);
         else if(D.stations[s.id])D.animateTrial(container,s,duration);
-        else for(const f of container.querySelectorAll('.desk-faces .die-face')){
-          f.animate([{transform:'translateY(-9px) rotate(-14deg)'},{transform:'rotate(5deg)'},{transform:'none'}],
-            {duration:Math.min(300,duration),easing:'ease-out'});
-        }
+        else L.solids.animate(container,duration*.91);
       }
     }
     function render(targets=[],duration=0){

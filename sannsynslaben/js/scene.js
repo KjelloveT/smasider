@@ -99,8 +99,7 @@
     const face=box('die-face');
     if(sides===8)face.append(bold(n));
     else {
-      const positions=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
-      for(const pos of positions[n]){
+      for(const pos of L.solids.pips[n]){
         const pip=el('i');
         pip.style.gridArea=(1+Math.floor(pos/3))+' / '+(1+pos%3);
         face.append(pip);
@@ -109,7 +108,7 @@
     return face;
   }
   function die(n,i,sides){
-    return box('lab-panel',dieFace(n,sides),bold((i?'B':'A')+' · '+n));
+    return box('lab-panel',L.solids.die(n,i?'blue':'red',sides),bold((i?'B':'A')+' · '+n));
   }
   function matrix(s){
     const [a,b]=s.v;
@@ -128,6 +127,17 @@
     }
     return grid;
   }
+  function deal(stage,id,ms){
+    if(L.reduced.matches)return;
+    const results=stage.querySelectorAll(id==='shuffle'?'.after-shuffle .playing':'.studio-dealt .playing,.studio-draw .token');
+    results.forEach((node,i)=>{
+      const start=id==='numbers'?'translateY(-65%) rotate(-160deg) scale(.5)':
+        id==='cards'?'perspective(420px) translate(-45%,-20%) rotateY(-100deg)':
+          'translate('+(i%2?-75:75)+'%,-18%) rotate('+(i%2?-18:18)+'deg)';
+      node.animate([{transform:start,opacity:0},{opacity:1,offset:.48},{transform:'none',opacity:1}],
+        {duration:ms*.57,delay:ms*.33*i/results.length,easing:'ease-out',fill:'backwards'});
+    });
+  }
   function scene(s){
     const {id,v,data,show}=s,[a,b,c]=v,t=data.last;
     const stage=box('scene');
@@ -140,15 +150,16 @@
     }
     if(id==='cards'){
       stage.append(art('cards'),t?row(...t.cards.map(card)):bold('13 hjarter i ein stokk med 52 kort'));
+      if(t)stage.lastChild.classList.add('studio-dealt');
       if(t&&a===2)stage.append(p('Etter første trekk · '+(13-(!b&&t.cards[0]<13?1:0))+' hjarter av '+(b?52:51)+' kort.'));
     }
     if(id==='coin'){
-      const coin=art('coin');
-      if(t&&!t.hit)coin.classList.add('reverse');
+      const coin=L.solids.coin(t?.hit??true);
       stage.append(coin,bold(t?(t.hit?'Kron':'Mynt'):'Kron eller mynt?'));
     }
     if(id==='die'||id==='dice'){
       if(t)stage.append(row(...t.cards.map((n,i)=>die(n,i,i?a:6))));
+      else if(id==='dice'&&a===8)stage.append(row(die(2,0,6),die(5,1,8)));
       else stage.append(art(id));
       if(id==='dice'&&show)stage.append(matrix(s),p('Vel ein sum i tabellen for å starte ein ny serie.'),button('Bygg søylene',()=>L.buildBars(s)));
     }
@@ -190,6 +201,12 @@
         door.disabled=!!s.pending;
         if(closed&&a===3)door.append(art('monty'));
         door.append(bold(i+1),!closed?'Tom':!s.pending&&t?.prize===i?'Premie':d?.first===i?'Vald':'');
+        if(a===3&&!L.reduced.matches&&(s.pending&&!closed||s.animate&&t?.prize===i)){
+          const leaf=art('monty');
+          leaf.className='door-leaf';door.append(leaf);
+          leaf.animate([{transform:'rotateY(0)'},{transform:'perspective(340px) rotateY(-95deg)'}],
+            {duration:510,easing:'ease-out',fill:'forwards'});
+        }
         doors.append(door);
       }
       stage.append(doors);
@@ -203,10 +220,11 @@
         const face=card(n);if(n===i)face.classList.add('picked');return face;
       })));
       else stage.append(art('shuffle'));
+      if(t)stage.lastChild.classList.add('after-shuffle');
     }
     if(id==='numbers'){
       const preset=L.numberPreset(v);
-      const chips=(values,limit=0)=>row(...values.map(i=>{
+      const chips=(values,limit)=>box('lab-row'+(limit==null?'':' studio-draw'),...values.map(i=>{
         const matched=i<limit;
         const chip=el('b','token'+(matched?' picked':''),i+1);
         if(matched)chip.setAttribute('aria-label',(i+1)+', rett');
@@ -225,7 +243,11 @@
       if(id==='bowl'&&c===2)stage.append(p('Etter første trekk · '+(a-(!v[3]&&t.cards[0]<a?1:0))+' raude av '+(a+b-(v[3]?0:1))+'.'));
       stage.append(row('Siste trekk',...t.cards.map(n=>box('mini',art(color(n>=red)),n<red?'Raud':'Blå'))));
     }
+    if(s.animate&&t){
+      if(['die','dice','coin'].includes(id))L.solids.animate(stage);
+      if(['cards','shuffle','numbers'].includes(id))deal(stage,id,680);
+    }
     return stage;
   }
-  Object.assign(L,{settings,scene,card,bowl,dieFace});
+  Object.assign(L,{settings,scene,card,bowl,dieFace,deal});
 })(Lab);

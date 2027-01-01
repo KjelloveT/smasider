@@ -13,8 +13,7 @@
 .desk-panel .studio-large { overflow-wrap:anywhere; font-size:clamp(1.15rem,1.7vw,1.45rem); }
 .studio-object,.studio-slots { display:flex; gap:clamp(8px,2vw,26px); justify-content:center; align-items:center; min-width:0; }
 .studio-coin { display:grid; gap:10px; justify-items:center; min-width:0; font-size:1.25rem; }
-.studio-coin img { max-width:172px; }
-.studio-reverse img { filter:grayscale(1); transform:scaleX(-1); }
+.studio-coin .lab-solid { width:min(100%,172px); }
 .studio-trail { display:grid; grid-template-columns:repeat(var(--columns,10),minmax(0,1fr)); gap:4px; }
 .studio-trail>* { display:grid; place-items:center; min-width:0; border-radius:4px; }
 .studio-trail .wheel-part { border:1px solid var(--vp-frame); }

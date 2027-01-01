@@ -74,11 +74,12 @@
       const prev=document.activeElement;
       const key=node=>node.dataset.ball??node.dataset.control??node.getAttribute('aria-label')??node.textContent;
       const keep=!newStep&&host.contains(prev)?key(prev):null;
+      const practice=index===L.forestPracticeId;
+      const section=practice?'Valfri øving':'Oppdrag '+mission.number+' av '+L.mainSteps[mission.world].length;
       const header=box('forest-head',
         nav('Til stien','verd-'+(mission.world+1)+'-'+mission.number,'arrowLeft'),
-        box('forest-heading',el('span','',L.worlds[mission.world][0]+' · Oppdrag '+mission.number+' av '+L.worldSteps[mission.world].length),h(mission.name)),
+        box('forest-heading',el('span','',L.worlds[mission.world][0]+' · '+section),h(mission.name)),
         button('Del oppdraget',()=>L.copyRoute('steg-'+(index+1)),'quiet'));
-      const practice=index===31;
       const total=lessons.length-(practice?1:0);
       const progress=box('forest-progress',...L.range(total).map((_,i)=>el('span',i<pos||solved?'past':i===pos?'now':'')));
       progress.setAttribute('aria-hidden','true');
@@ -110,7 +111,7 @@
       const tools=box('forest-tools',prompt?question:null,...actions,feedback);
       const navigation=box('forest-navigation');
       if(solved){
-        navigation.append(button(index===29?'Fullfør stien':mission.number===L.worldSteps[mission.world].length?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
+        navigation.append(button(index===29?'Fullfør stien':mission.number>=L.mainSteps[mission.world].length?'Til neste verd':'Neste oppdrag',()=>finish(index),'positive'),
           button(practice?'Ny øvingsrunde':'Start oppdraget på nytt',()=>forest(index,host,finish,mark,buildLessons),'quiet'));
       }else if(pos)navigation.append(button('Førre steg',back,'quiet'));
       const scene=box('forest-visual',...visual);

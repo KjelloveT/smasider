@@ -16,7 +16,7 @@
   function create(route,paint,reduced=()=>L.reduced.matches){
     const lesson=lessonIds.find(k=>route==='tavle-okt-'+k);
     const library=route==='undervisning';
-    const payload=L.decodeBoard(route);
+    const payload=L.decodeBoard(route==='tavle-fri'?'tavle':route);
     const [,setup,count]=payload||L.decodeBoard('tavle');
     const m={
       screen:library?'library':route==='tavle'||!payload?'home':'free',
@@ -123,19 +123,21 @@
       else if(m.screen==='class'&&m.lesson==='bowl'&&m.step===2&&j.interval>100){
         timer=setTimeout(()=>{cancel();refresh();},j.interval);
       }else cancel();
-      paint(j.interval>100?j.targets:[],j.interval);
+      // Lange seriar går i bolkar. Vis det siste kastet utan å gjere eit nytt forsøk.
+      const last=j.showLast&&!j.left?j.targets.filter(s=>['die','dice','coin'].includes(s.id)):[];
+      paint(j.interval>100?j.targets:last,j.showLast?720:j.interval);
     }
     function run(targets,n){
       if(closed||m.job||!targets.length||!Number.isInteger(n)||n<1||n>100000||targets.some(s=>s.pending||s.out!==null))return;
       const slow=!reduced()&&n<=20;
       const time=Math.max(...targets.map(s=>s.id==='bowl'?(s.v[2]===2?1150:700):
-        ({bag:600,coin:420,wheel:710,cards:480,walk:500,shuffle:460,numbers:440})[s.id]||340));
+        ({die:780,dice:780,bag:680,coin:820,wheel:800,cards:650,walk:570,shuffle:720,numbers:770,monty:720})[s.id]||340));
       m.more=null;m.undo=null;
       for(const s of targets){
         s.built=null;s.replay=null;
         if(s.id==='bag'&&!s.data.n&&m.screen==='class')s.study.first=s.estimate;
       }
-      m.job={targets,total:n,left:n,paused:false,step:slow?1:n<=1000?100:2000,interval:slow?time:55};
+      m.job={targets,total:n,left:n,paused:false,showLast:n>20&&!reduced(),step:slow?1:n<=1000?100:2000,interval:slow?time:55};
       tick();
     }
     function pause(){
@@ -148,7 +150,7 @@
     function skip(){
       if(!m.job)return;
       clearTimeout(timer);
-      Object.assign(m.job,{paused:false,step:2000,interval:25});tick();
+      Object.assign(m.job,{paused:false,showLast:false,step:2000,interval:25});tick();
     }
     function prepare(id){
       m.guess=null;m.exit=null;

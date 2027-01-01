@@ -104,12 +104,8 @@
       const wheel=stage.querySelector('.disc');
       if(wheel)spin(wheel,s.data.last.x,L.paths.sum(s.v),ms*.82);
     }
-    if(s.id==='coin')animate(stage.querySelector('.studio-coin'),[
-      {transform:'rotateX(0)'},{transform:'translateY(-20px) rotateX(370deg)'},{transform:'rotateX(720deg)'}]);
-    if(s.id==='cards'||s.id==='shuffle'||s.id==='numbers'){
-      for(const [i,item] of [...stage.querySelectorAll('.studio-dealt .playing,.studio-draw .token')].entries())
-        animate(item,[{transform:'translateY(-12px) rotate(-7deg)',opacity:.35},{transform:'none',opacity:1}],Math.min(i,6)*18);
-    }
+    if(s.id==='coin')L.solids.animate(stage,ms*.91);
+    if(['cards','shuffle','numbers'].includes(s.id))L.deal(stage,s.id,ms);
     if(s.id==='walk'){
       const steps=stage.querySelectorAll('.walk-map .trace');
       steps.forEach((line,i)=>line.animate([{opacity:0},{opacity:1}],{fill:'backwards',duration:ms/steps.length,delay:i*ms/steps.length}));

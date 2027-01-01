@@ -37,20 +37,38 @@
   };
   const tasks={bowl:[3,4,31,32],die:[7],dice:[8,9,10]};
   function home(m){
-    function path(artwork,headline,desc,button){
-      return box('vp-panel vp-panel--plain desk-path',artwork,stack(subtitle(headline),p(desc),button));
+    const picture=kind=>box('lab-scene '+kind);
+    function path(kind,headline,desc,button){
+      const node=box('vp-panel vp-panel--plain desk-path',picture(kind),stack(subtitle(headline),p(desc),button));
+      node.onclick=e=>{
+        if(!e.target.closest('a,button')&&!window.getSelection().toString())button.click();
+      };
+      button.setAttribute('aria-describedby','about-'+kind);
+      node.querySelector('p').id='about-'+kind;
+      return node;
     }
-    const bowl=L.forestView.bowl({balls:[false,false,true,false,false,true,false,false],out:null});
-    const matrix=D.dice.matrix(null,{v:[6,7],goal:7},true,true);
-    const logo=el('img','desk-logo');logo.alt='';logo.src='../_resources/vyrdepil-design/logos/sannsynslaben-mala.png';
+    function link(route,name,desc){
+      const a=el('a','vp-panel vp-panel--plain lab-shortcut');
+      a.href='#'+route;
+      a.append(picture(route),box('lab-copy',bold(name),p(desc)));
+      return a;
+    }
     return box('desk-stack desk-home',m.invalid?area('warm',p('Vi kjenner ikkje att denne tavlelenkja. Vel ei ny oppgåve.')):null,
-      box('vp-panel desk-welcome',logo,stack(bold('Sannsynslaben · Open tavle'),title('Kva vil du gjere?'))),
-      pair(path(box('desk-sky desk-picture',bowl),'Prøv med klassen',
-        m.started?'Hald fram med forsøket eller vel eit nytt.':'Start med ei skål. Trekk ei kule, byt forsøk eller samanlikn to skåler.',
-        action('Utforsk sjølv',()=>m.go('free'),'primary','compass')),
-      path(box('desk-mint desk-picture',art('dice'),matrix),'Følg ei økt steg for steg',
-        'Vel eit spørsmål. Les lærarnotata først, eller gå rett til elevvisinga.',
-        action('Bruk ei ferdig økt',()=>m.go('library'),'positive','bookOpen'))));
+      box('vp-panel lab-greeting',el('h1','desk-question','Kva vil du gjere?')),
+      box('lab-routes',
+        path('atlas','Verdskart','For elevar. Følg stien gjennom seks verder og lær det grunnleggjande om sannsyn.',
+          navButton('Gå til verdskartet','sti','map','positive')),
+        path('board','Open tavle',m.started?'For heile klassen. Hald fram med forsøket eller vel eit nytt.':
+          'For heile klassen. Trekk kuler, kast terningar og samanlikn to forsøk på tavla.',
+          action('Utforsk sjølv',()=>m.go('free'),'primary','presentation')),
+        path('lessons','Undervisning','For lærarar. Vel ei økt med fagstoff, spørsmål og forsøk klassen kan gjere saman.',
+          action('Bruk ei ferdig økt',()=>m.go('library'),'tool','bookOpen'))),
+      box('lab-more',
+        link('utforsk','Utforsk','For elevar som vil prøve sjølve. Endre eit forsøk og sjå kva som skjer.'),
+        link('laer','Lær','For deg som treng ei forklaring. Sjå døme på korleis vi reknar ut sannsyn.'),
+        link('oppdrag','Utfordringar','For deg som vil teste det du kan. Klarer du å byggje ei skål med 50 % raude kuler?'),
+        link('forskar','Forskarverkstad','For elevar som vil gå djupare. Lag ein hypotese, prøv han og tolk tala.')),
+      L.progressControl());
   }
   function library(m){
     const groups={

@@ -1,9 +1,31 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;
 require('../../js/vyrdepil-util.js');
-for(const name of ['model','missions','paths-model'])require('../js/'+name+'.js');
+for(const name of ['model','missions','paths-model','paths'])require('../js/'+name+'.js');
 const P=Lab.paths;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-12,a+' ≠ '+b);
+
+test('Kvart kart har øving og fordjuping med eigne mål og status',()=>{
+  for(let w=0;w<6;w++){
+    const [practice,hard,walk]=P.detours(w,new Set(),new Set());
+    assert.equal(practice.url,w?'tur-oving'+(w+1)+'-1':'steg-32');
+    assert.equal(practice.detail,w?'8 øvingar':'16 øvingar');
+    assert.equal(hard.url,'veg-'+(w+1));
+    assert.equal(walk?.url,w===1?'vandring':undefined);
+    const done=new Set();
+    const routes=P.routes.filter(r=>r.w===w);
+    for(const r of routes)done.add('tur-'+r.key+'-1');
+    const partial=P.detours(w,new Set(),done);
+    assert.equal(partial[0].passed,false);
+    assert.equal(partial[1].detail,'2 av 4');
+    if(w)assert.equal(partial[0].url,'tur-oving'+(w+1)+'-2');
+    for(const r of routes)for(let n=2;n<=r.count;n++)done.add('tur-'+r.key+'-'+n);
+    const all=P.detours(w,new Set([31]),done);
+    assert.equal(all[0].passed,true);
+    assert.equal(all[1].passed,true);
+    assert.equal(all[0].url,practice.url);
+  }
+});
 
 test('64 eigne oppdrag med stabile elev- og tavlelenkjer',()=>{
   const ids=new Set();

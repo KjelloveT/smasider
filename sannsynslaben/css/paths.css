@@ -44,7 +44,6 @@
 .lab .path-tree>div { border-top:3px solid var(--vp-frame); padding-top:8px; }
 .lab.teaching .path-lab { font-size:1.3rem; }
 .lab.teaching .path-lab .vp-button { font-size:1.1rem; }
-.lab .fork-links { justify-content:center; gap:12px; }
 @media(max-width:760px){
  .path-pair,.path-layout { grid-template-columns:minmax(0,1fr); }
  .lab .path-lab { padding:10px; }

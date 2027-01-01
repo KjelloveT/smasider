@@ -106,7 +106,7 @@
     const [step,description,go]=views[i];
     return panel(stepBar(i,4,step,'Ny på tavla?'),title(step),p(description),
       pair(dish(m,s,false),stack(D.bowl.results(m,s),s.show?model(s):null)),
-      m.job?D.progress(m,false):spread(action('Tavlestart',()=>m.go('home'),'quiet','arrowLeft'),go));
+      m.job?D.progress(m,false):spread(action('Til framsida',()=>m.go('home'),'quiet','arrowLeft'),go));
   }
   Object.assign(D,{lesson,stepBar});
 })(Lab,Lab.desk);

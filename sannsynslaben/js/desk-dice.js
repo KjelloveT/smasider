@@ -17,7 +17,7 @@
     const faces=box('desk-faces');
     if(cards){
       for(const [i,n] of cards.entries()){
-        const f=face(n,i,i?sides:6);
+        const f=L.solids.die(n,i?'blue':'red',i?sides:6);
         if(i)faces.append(bold('+'));
         if(manual&&!m.job){
           const b=action('',()=>pick(i),'quiet',null,'die-'+i);
@@ -26,9 +26,10 @@
           b.append(f);faces.append(b);
         }else faces.append(f);
       }
-    }else faces.append(art(s.id));
+    }else if(sides===8)faces.append(L.solids.die(2),bold('+'),L.solids.die(5,'blue',8));
+    else faces.append(art(s.id));
     const result=cards?cards.join(' + ')+(two?' = '+(cards[0]+cards[1]):''):'';
-    const surface=area('wood',cards?bold(s.built?'Laga av dykk · tel ikkje i serien':'Siste kast'):null,faces,
+    const surface=area('wood',cards?bold(s.built?'Laga av dykk · tel ikkje i serien':'Siste kast · les av toppen'):null,faces,
       cards?subtitle(result):bold(two?'Raud har 6 sider · Blå har '+sides:'Seks like sannsynlege sider'),
       manual&&!m.job?s.built?line(action('Tilbake til kasta',()=>{s.built=null;m.refresh();},'quiet','undo'),
         two?action('Finn paret',()=>{s.explore(cards[0]+cards[1]);},'tool'):null):

@@ -39,20 +39,53 @@
 .desk-picker .lab-art,.desk-card .lab-art { height:clamp(84px,12vw,135px); }
 .desk-other .lab-art,.desk-other svg:not(.vp-selection-mark svg) { height:70px; }
 .desk-card { grid-template-rows:auto auto auto 1fr auto auto; }
-.desk-home { width:min(1020px,100%); margin:auto; padding-block:clamp(4px,2vh,24px); }
-.desk-home .desk-welcome { width:min(820px,100%); margin:auto; display:flex; align-items:center; gap:clamp(14px,2vw,30px); }
-.desk-logo { width:clamp(62px,8vw,96px); }
-.lab .desk-path { padding:0; overflow:hidden; display:grid; grid-template-rows:auto 1fr; }
-.desk-path>.desk-stack { padding:clamp(16px,2vw,28px); grid-template-rows:auto 1fr auto; }
-.desk-path .vp-button { min-height:56px; font-size:1.12rem; }
-.desk-picture { display:flex; align-items:center; justify-content:center; gap:8%; height:clamp(145px,23vh,204px); }
-.desk-picture>.lab-art { width:28%; }
-.desk-picture>.forest-stage { width:min(70%,320px); }
-.desk-picture>.desk-matrix { width:min(34%,146px); margin:0; gap:2px; }
-.desk-picture .desk-square.sum,.desk-picture .desk-matrix .die-face { border-radius:3px; border-width:0; }
-.desk-picture .desk-square.is-hit { border-width:2px; }
-.desk-picture .desk-matrix>strong { font-size:0; }
-.desk-picture .forest-stage,.desk-area .desk-glass { padding:0; background:none; border:none; }
+/* Dei tre vanlegaste inngangane og fire sjølvstendige verktøy. */
+.lab .desk-home { width:min(1150px,100%); margin:auto; }
+.lab .lab-greeting { justify-self:center; padding:10px clamp(24px,4vw,62px); text-align:center; }
+.lab-greeting .desk-question { font-size:clamp(1.4rem,2.4vw,2rem); }
+.lab-routes,.lab-more { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.1vw,16px); }
+.lab .desk-path:hover .desk-topic { text-decoration:underline; }
+.lab .desk-path { cursor:pointer; padding:0; overflow:hidden; display:grid; grid-template-rows:auto 1fr; }
+.desk-path>.desk-stack { padding:clamp(12px,1.35vw,19px); grid-template-rows:auto 1fr auto; gap:9px; }
+.desk-path .vp-button { min-height:50px; }
+.lab .desk-home p { font-size:clamp(1rem,1.2vw,1.08rem); line-height:1.38; }
+.lab-scene { display:grid; overflow:hidden; place-items:center; grid-template:100% / 100%; }
+.desk-path .lab-scene { height:clamp(126px,17vh,190px); }
+.lab-scene.atlas { background:center / cover url(../art/fjordbrua.jpg); }
+.lab-scene:not(.atlas)::before {
+  content:""; width:100%; aspect-ratio:1; background:url(../art/framside.jpg) var(--place,0% 0%) / 300% 200%;
+}
+.lab-scene.lessons { --place:50% 0%; }
+.lab-scene.utforsk { --place:100% 0%; }
+.lab-scene.laer { --place:0% 100%; }
+.lab-scene.oppdrag { --place:50% 100%; }
+.lab-scene.forskar { --place:100% 100%; }
+.lab-more { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.lab .lab-shortcut { padding:0; color:var(--vp-ink); text-decoration:none; display:grid; align-items:center; grid-template-columns:104px 1fr; }
+.lab-shortcut .lab-scene { margin:7px; aspect-ratio:1; border-radius:var(--vp-radius); }
+.lab-shortcut strong { font-size:1.18rem; }
+.lab-shortcut .lab-copy { padding:10px; }
+.lab .lab-shortcut p { font-size:1rem; margin-top:3px; }
+.lab-shortcut:hover strong { text-decoration:underline; }
+@media (max-width:940px) {
+  .lab .lab-shortcut { grid-template-columns:84px 1fr; }
+  .lab .desk-path .vp-button { padding-inline:8px; }
+}
+@media (max-width:760px) {
+  .lab-routes,.lab-more { grid-template-columns:minmax(0,1fr); }
+  .lab .desk-path { grid-template:1fr / 28% 1fr; align-items:center; }
+  .desk-path .lab-scene { height:auto; aspect-ratio:1; margin-left:9px; border-radius:var(--vp-radius); }
+  .desk-path>.desk-stack { gap:6px; }
+  .lab .desk-path .vp-button { min-height:44px; }
+}
+@media (max-width:480px){
+  .lab .desk-path { display:block; padding:12px; }
+  .desk-path .lab-scene { float:left; width:74px; margin:0 12px 6px 0; }
+  .lab .desk-path>.desk-stack { display:block; padding:0; }
+  .lab .desk-path p { margin-top:4px; }
+  .lab .desk-path .vp-button { margin-top:10px; width:100%; }
+}
+.desk-area .desk-glass { padding:0; background:none; border:none; }
 .desk-area .desk-glass { width:100%; }
 .desk-area .desk-glass button[data-ball] { touch-action:none; user-select:none; }
 .desk-area .desk-glass .travelling { z-index:4; pointer-events:none; }
@@ -73,11 +106,14 @@
 .desk-faces .lab-art { height:clamp(110px,15vw,170px); }
 .desk-face-button { display:grid; border:none; padding:0; background:none; cursor:pointer; }
 .desk-area .die-face,.desk-matrix .die-face { box-shadow:none; border:2px solid var(--vp-frame); }
-:is(.desk-area,.desk-picture) .die-face.desk-red { background:#ab381e; }
-:is(.desk-area,.desk-picture) .die-face.desk-blue { background:#056683; }
+.desk-area .die-face.desk-red { background:#ab381e; }
+.desk-area .die-face.desk-blue { background:#056683; }
 .desk-area .die-face i,.desk-matrix .die-face i { background:var(--vp-paper); }
 .desk-area .die-face.desk-blue:has(strong) { background:var(--vp-sky); }
-.desk-area .desk-faces .die-face { width:clamp(68px,10vw,128px); }
+.desk-area .desk-faces .lab-solid { width:clamp(72px,12vw,175px); margin:0; }
+.desk-faces .lab-solid:only-child { max-width:100%; }
+.desk-faces .desk-face-button { min-width:0; }
+.desk-faces .desk-face-button .lab-solid { max-width:100%; }
 .desk-area .die-face.is-hit { outline:4px solid var(--vp-frame); outline-offset:1px; }
 .desk-face-line .die-face,.desk-area>.desk-line>.die-face { width:clamp(28px,4vw,55px); border-radius:7px; padding:4px; }
 .desk-matrix,.desk-sides { width:min(100%,420px); margin:auto; display:grid; align-items:center; justify-items:center; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:4px; }
@@ -123,7 +159,7 @@
 .desk-compact .desk-vessel .glass .lab-art { max-height:none; }
 .desk-compact .forest-strip img { max-width:32px; }
 .desk-compact .desk-traces img { max-width:28px; }
-.desk-compact .desk-faces .die-face { width:80px; }
+.desk-compact .desk-faces .lab-solid { width:95px; }
 .desk-compact .bar-track { background:var(--vp-paper); }
 @media(min-width:1070px){
  .desk-with-notes { grid-template-columns:minmax(0,1fr) minmax(275px,27%); }
@@ -150,19 +186,8 @@
   .desk-panel .desk-controls .vp-button { flex:auto; }
   .lab.teaching .desk-panel .vp-button { min-height:44px; }
   .desk-matrix { gap:3px; }
-  .desk-picture>.desk-matrix { max-width:120px; }
-  .desk-picture>.forest-stage { width:min(70%,260px); }
-  .desk-picture { height:104px; }
-  .desk-home .desk-path>.desk-stack { padding:12px; gap:7px; }
-  .desk-home .desk-path .vp-button { min-height:48px; }
-  .desk-picture>.forest-stage { max-width:200px; }
-  .desk-picture>.desk-matrix { max-width:92px; }
-  .desk-home { padding-block:0; }
-  .desk-home p { font-size:1rem; }
-  .desk-home .desk-welcome .desk-stack { gap:3px; }
   .lab.teaching .desk-matrix .vp-button { min-height:0; padding:0; }
-  .lab .desk-home .desk-welcome { padding:14px; }
-  .desk-panel .desk-faces .die-face { width:70px; }
+  .desk-panel .desk-faces .lab-solid { width:clamp(64px,24vw,125px); }
   .desk-bin { font-size:.78rem; }
   .lab.teaching #tabs { padding:6px; }
   .teaching #tabs .desk-line { gap:7px; }

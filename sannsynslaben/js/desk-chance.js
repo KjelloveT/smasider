@@ -5,8 +5,7 @@
   const {choice,action,pair,area,line,stack,subtitle,equivalent,select,helpers,sequence,colourTile,colour,changeCount}=D;
   const F=L.forestView;
   function coin(hit){
-    const face=box('studio-coin'+(hit?'':' studio-reverse'),art('coin'),bold(hit?'Kron':'Mynt'));
-    return face;
+    return box('studio-coin',L.solids.coin(hit),bold(hit?'Kron':'Mynt'));
   }
   function coinPairs(weight){
     return [true,false].flatMap(a=>[true,false].map(b=>({

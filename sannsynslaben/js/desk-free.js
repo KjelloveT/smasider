@@ -34,7 +34,7 @@
     }
     const two=s.id==='dice';
     const editor=D.stations[s.id]?D.editPreview(m,s):s.id==='bowl'?D.bowl.editor(m,s):pair(
-      area('wood',art(s.id),subtitle(two?'Sum '+s.v[1]:'Talet '+s.v[0])),
+      area('wood',two&&s.v[0]===8?box('desk-faces',L.solids.die(2),L.solids.die(5,'blue',8)):art(s.id),subtitle(two?'Sum '+s.v[1]:'Talet '+s.v[0])),
       area('sky',two?stack(bold('Sider på den blå terningen'),line(...[6,8].map(k=>choice(k+' sider',()=>set(0,k),s.v[0]===k)))):null,
         subtitle(two?'Kva sum skal vi telje?':'Kva tal skal vi telje?'),
         two?options(1,s.v[0]+5,2):options(0,6,1)));

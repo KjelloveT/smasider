@@ -20,16 +20,17 @@ Køyr `node --test sannsynslaben/tests/*.cjs` frå rota. Testane brukar Node og 
 
 ## Sannsynsstien og Open tavle
 
-- Start med tom nettlesarprofil. Gå gjennom dei seks verdene med sju oppdrag i Trekkjeskogen og fem i kvar av dei andre. Sjekk gissing, praktisk handling, feil svar og rett svar. Last inn att og sjå at berre fullførte oppdrag blir hugsa. Prøv delingslenkja for steg 14 i ein ny profil og slett framgang i den første.
+- Opne Sannsynslaben frå Vyrdepil. Tomt fragment, `#tavle` og den gamle lenkja `#meny` gir same framside. Prøv alle sju inngangane, logoen attende og snarvegen til ei fri tavle med eitt forsøk.
+- Vel «Gå til verdskartet» i ein tom nettlesarprofil. Følg dei seks hovudoppdraga i Trekkjeskogen og fem i kvar av dei andre verdene. Prøv båe sidegreinene i alle seks kart og gå òg rett til utgangen. Prøv Vandring i Kastetind og begge dei gamle lenkjene `#verd-1-7` og `#steg-32` til dei 16 valfrie skogøvingane. Sjekk gissing, praktisk handling, feil svar og rett svar. Last inn att og sjå at berre fullførte oppdrag blir hugsa. Prøv delingslenkja for steg 14 i ein ny profil og slett framgang i den første.
 - Kontroller Vyrde langs stien, Hopp over, mjuk overgang frå skog til fjell og direkte overgang ved redusert rørsle. Sjekk skilt og knutepunkt ved 320, 390, 600, 768, 1024 og 1440 pikslar.
 - Prøv kvar simulator på tavla. Køyr berre A, berre B og så begge med 100 000 forsøk. Ta pause, hald fram, endre innstillingane for B og kontroller at A er uendra. Vis og skjul teori. Del tavla og kontroller at oppsetta følgjer med utan målingar. Hemmeleg pose får nytt innhald.
-- I Meny → Utfordringar → 2.2 skal to raude og to blå gi rett svar, tre raude og éi blå feil. Gjenta med eitt og to trekk både med og utan tilbakelegging.
+- Frå framsida → Utfordringar → 2.2 skal to raude og to blå gi rett svar, tre raude og éi blå feil. Gjenta med eitt og to trekk både med og utan tilbakelegging.
 
 ## Open tavle med skål og terningar
 
 1. Gå frå framsida via Sannsynslaben til «Open tavle». Prøv «Ny på tavla?» og tel elleve trekk. Vel «Utforsk sjølv». Start med éi skål. Dra, trykk eller bruk Enter på ei raud kule. Sjekk 1/7 når ho ligg på bordet og 2/8 når ho er tilbake. Flytting skal aldri telje som eit tilfeldig trekk.
 2. Trekk ti. Prøv pause og «Vis resten no». Samanlikn med ei ny skål. Endre berre B til to trekk utan tilbakelegging. Prøv begge, éi om gongen og nullstill med angring. Skjul B, vis B igjen og sjekk at serien er intakt. Opne graf og tabell.
-3. Vel sidene 2, 4 og 6 på éin terning. Sjekk 3/6. Med to terningar, lag eit par sjølv og finn ruta. Merk para for summen 7. Byt til åtte sider på blå og sjekk 1/48 for sum 14. Dei sjølvvalde para skal aldri auke talet på kast.
+3. Kast mynten og trill terningane enkeltvis og i serie. Sjekk samsvar mellom toppsida, summen og statistikken i begge vindauga. Når rørsle er redusert, skal utfallet visast direkte. Vel sidene 2, 4 og 6 på éin terning. Sjekk 3/6. Med to terningar, lag eit par sjølv og finn ruta. Merk para for summen 7. Byt til åtte sider på blå og sjekk 1/48 for sum 14. Dei sjølvvalde para skal aldri auke talet på kast.
 4. Følg kvar av dei tre korte øktene frå «Bruk ei ferdig økt» og via `#tavle-okt-bowl`, `#tavle-okt-die` og `#tavle-okt-dice`. Gjer eitt forsøk, deretter resten. Gå attende utan å få nye data. Kontroller lærarstoff, deling, øvingslenkjer, samtale og siste spørsmål. Sjekk dei fire lengre øktene under `#undervisning`.
 5. På éin PC med utvida skrivebord, vel «Opne elevskjerm», flytt vindauget til tavla og vel «Vis på elevskjermen». Byt på å styre med begge vindauga. Sjekk lærarlås, graf, skjult vising, lærarnotat, lukking og blokkert sprettoppvindauge. Ved spegling blir alt på lærarskjermen synleg. Bruk då berre elevstega i klassen.
 6. Prøv redusert rørsle, berøring, tastatur, fullskjerm og skjermbreidder frå 320 til 1920. Test på fysisk tavle i tillegg til nettlesarkontroll.

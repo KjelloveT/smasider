@@ -40,8 +40,8 @@ test('Trekkjeskogen får to nye oppdrag utan å endre gamle delingslenkjer eller
   assert.equal(nextMission(done),30);
   assert.equal(afterMission(4),'verd-1-6');
   done.add(30);
-  assert.equal(nextMission(done),31);
-  assert.equal(afterMission(30),'verd-1-7');
+  assert.equal(nextMission(done),0);
+  assert.equal(afterMission(30),'overgang-1');
   assert.equal(afterMission(31),'overgang-1');
   done.add(31);
   assert.equal(nextMission(done),0);
@@ -49,13 +49,25 @@ test('Trekkjeskogen får to nye oppdrag utan å endre gamle delingslenkjer eller
 });
 test('Hald fram følgjer heile stien og kan hoppe over einskildoppdrag som er ferdige',()=>{
   const done=new Set([3,30,6]);
-  for(const ids of worldSteps)for(const id of ids){
+  for(const ids of Lab.mainSteps)for(const id of ids){
     if(done.has(id))continue;
     assert.equal(nextMission(done),id);
     assert.equal(nextMission(done,missions[id].world),id);
     done.add(id);
   }
   assert.equal(nextMission(done,1),5);
+});
+test('Ei valfri øving sperrar aldri den neste verda eller gjer om på lagra oppdragsnummer',()=>{
+  assert.deepEqual(Lab.mainSteps.map(ids=>ids.length),[6,5,5,5,5,5]);
+  const done=new Set(Lab.mainSteps[0]);
+  assert.equal(nextMission(done),5);
+  assert.equal(missions[Lab.forestPracticeId].number,7);
+  assert.equal(missions[Lab.forestPracticeId].name,'Øv på sannsyn');
+  done.add(Lab.forestPracticeId);
+  assert.equal(nextMission(done),5);
+  for(const [w,ids] of Lab.mainSteps.entries()){
+    assert.equal(afterMission(ids.at(-1)),w===5?'sti':'overgang-'+(w+1));
+  }
 });
 test('Utvalde fasitar stemmer med modellen',()=>{
   for(const [i,f] of [[3,'1/15'],[8,'1/6'],[9,'1/8'],[10,'1/3'],[11,'1/2'],[16,'1/17'],[19,'1/15'],[23,'2/3'],[24,'99/100'],[25,'1/6'],[27,'1/10'],[28,'1/5379616']]){
