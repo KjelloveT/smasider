@@ -3,7 +3,7 @@
   "version": 1,
   "period": {
     "from": "2026-01-01",
-    "through": "2026-12-27",
+    "through": "2026-12-31",
     "edition": "2026-12-27"
   },
   "quiz": {
@@ -85,24 +85,25 @@
             "points": 300
           },
           {
-            "question": "Kva ministerpost fekk Sigrun Aasland i regjeringsendringa 11. september?",
-            "answer": "Klima- og miljøminister",
+            "question": "Kva organisasjon vart Noreg valt til å leie i 2027, etter semje på nyttårsaftan 2026?",
+            "answer": "OSSE",
             "options": [
-              "Finansminister",
-              "Klima- og miljøminister",
-              "Justisminister",
-              "Kunnskapsminister"
+              "NATO",
+              "Europarådet",
+              "OECD",
+              "OSSE"
             ],
             "source": {
-              "title": "Regjeringsendringa i september",
-              "publisher": "Regjeringa",
-              "url": "https://www.regjeringen.no/no/aktuelt/endringar-i-regjeringa/id3172378/",
-              "published": "2026-09-11",
-              "eventDate": "2026-09-11",
-              "story": "statsraad",
+              "title": "Noreg valt til å leie OSSE i 2027",
+              "publisher": "Utenriksdepartementet",
+              "url": "https://www.regjeringen.no/no/aktuelt/norge-overtar-lederskapet-i-osse-i-2027/id3198642/",
+              "published": "2026-12-31",
+              "eventDate": "2026-12-31",
+              "story": "osse-leiing-2027",
               "importance": "major"
             },
-            "points": 400
+            "points": 400,
+            "hint": "Organisasjonen arbeider for tryggleik og samarbeid og har hovudsete i Wien."
           },
           {
             "question": "Kor mange år hadde Erna Solberg vore partileiar i Høgre då ho gjekk av i februar?",
@@ -1050,11 +1051,12 @@
     "https://www.nobelpeaceprize.org/presse/pressemeldinger/nobel-peace-prize-for-2026-1",
     "https://www.norges-bank.no/aktuelt/nyheter/Foredrag-og-taler/2026/2026-05-07-pk/",
     "https://www.norsar.no/news/jjordskjelvet-i-oslo-omradet",
+    "https://www.osce.org/chairpersonship/671185",
     "https://www.regjeringen.no/en/whats-new/government-submits-bill-on-an-age-limit-on-social-media-to-parliament/id3197762/",
-    "https://www.regjeringen.no/no/aktuelt/endringar-i-regjeringa/id3172378/",
     "https://www.regjeringen.no/no/aktuelt/farder/id3144852/",
     "https://www.regjeringen.no/no/aktuelt/fortsatt-kraftig-nedgang-for-norske-elever-i-lesing-og-matematikk/id3172084/",
     "https://www.regjeringen.no/no/aktuelt/innlegg-i-stortingets-debatt-om-statsbudsjettet/id3196002/",
+    "https://www.regjeringen.no/no/aktuelt/norge-overtar-lederskapet-i-osse-i-2027/id3198642/",
     "https://www.regjeringen.no/no/aktuelt/ny-side3/id3197979/",
     "https://www.regjeringen.no/no/aktuelt/oppfolging-av-stortingets-vedtak-om-reduksjon-i-avgifter-pa-drivstoff/id3155277/",
     "https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/",
